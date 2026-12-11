@@ -39,4 +39,22 @@ HOLON.data("artifacts/decision", [
   ],
   "decided_on": "2026-12-11"
 },
+{
+  "id": "gathering-earth:decision/one-lockup-and-header-on-every-slide-in-the-official-logo-s",
+  "type": "decision",
+  "title": "One lockup and header on every slide, in the official logo's proportions",
+  "state": "agreed",
+  "band": "finished",
+  "body": "Every slide uses one lockup (_lockup.html) and one header (_header.html), built from the mark, one rule and live text, sized from the mark's height, in the official logo file's proportions (matched to the pixel). We don't copy Canva's hand-made variations from slide to slide: on the cover Canva enlarges the mark, and the camp carousel places its header differently. Why: Victor saw that the human-made Canva versions had slight mistakes and asked for one consistent element that can be reused for new patterns.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "by": [
+    "victor-vorski"
+  ],
+  "decided_on": "2026-12-11"
+},
 ]);

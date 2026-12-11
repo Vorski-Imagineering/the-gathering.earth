@@ -83,4 +83,36 @@ HOLON.data("artifacts/document", [
   "created": "2026-12-11",
   "updated": "2026-12-11"
 },
+{
+  "id": "gathering-earth:document/learned-rebuild-canva-designs-from-their-exact-positions-not",
+  "type": "document",
+  "title": "Learned: rebuild Canva designs from their exact positions, not by eye",
+  "state": "drafted",
+  "band": "active",
+  "body": "To rebuild a Canva design as a template, read its exact positions and sizes from Canva (read-design gives each element's box), place everything from those numbers, never by eye, and render a side-by-side comparison with Canva before showing anyone. Placing by eye gave the misaligned header dates, uneven gaps between hexagons and a wash cropped mid-page, which the numbers then fixed.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "what we learned about turning Canva designs into templates"
+},
+{
+  "id": "gathering-earth:document/instagram-templates",
+  "type": "document",
+  "title": "Social post templates off Canva",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "Documents/instagram-templates/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The team's checklist for rebuilding the 15 'For METIS' Canva post templates as our own templates: where each stands, who has taken it, the groundwork, open decisions and the Canva clean-up",
+  "owner": "victor-vorski"
+},
 ]);

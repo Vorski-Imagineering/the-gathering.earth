@@ -112,9 +112,9 @@ Look at it yourself first, then show it to the person (SendUserFile, rendered). 
 - spacing between repeated shapes (hexagon gaps) even, as in Canva.
 
 Fix from the numbers (step 2), render, compare again. Keep going until the person says it matches.
-Where we choose to differ from Canva (the official logo's proportions instead of Canva's
-hand-enlarged mark, say), write it in the README's "Where ours differs from Canva" and ask the
-person; don't decide it silently.
+Where we choose to differ from Canva, write it in the README's "Where ours differs from Canva".
+The lockup and header are settled (always the shared ones); any other difference, ask the person,
+don't decide it silently.
 
 ## 6. Finish
 
@@ -145,9 +145,10 @@ person; don't decide it silently.
   of anything inside it.
 - **Canva cuts one logo into two pieces** (a turned figure and a wordmark, both cropped from the same
   image). Do the same: two fields (`logo`, `figure`) cut once from the partner's file in Drive.
-- **Header pieces drift.** Canva's slide headers differ by carousel (where the lockup sits, the dates'
-  colour, weight and rule). Check a shared header against every carousel with `--zoom` on the header
-  band before calling it done.
+- **Canva's hand-made variations.** Canva's headers and lockups differ from design to design (a
+  bigger mark on a cover, the camp carousel's own header). We decided (11 Dec) not to copy them:
+  every slide uses the shared `_lockup.html` and `_header.html`, in the official logo's proportions.
+  Match everything else to Canva; when the only difference left is the lockup or header, it is done.
 - **Django scope.** `{% with %}` ends at `{% endwith %}`: anything set inside it (`as render_url`) is
   gone after it. Close the `with` after the last use.
 - **CSS order.** A later `<style>` block in the page wins at the same specificity; make the slide's
