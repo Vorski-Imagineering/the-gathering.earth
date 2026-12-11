@@ -37,17 +37,6 @@ body { margin: 0; background: var(--surface-canvas); }
 .topics .tg-tag { height: 40px; padding-inline: var(--space-5); font-size: 14px; color: var(--text-primary); border-color: var(--border-default); background: var(--white); }
 .section-lede { margin: var(--space-6) auto 0; text-align: center; }
 
-/* DNA: honeycomb of the six marks, then one card per pattern. */
-.dna-comb { --tg-hex-w: clamp(130px, 13vw, 190px); }
-.dna-comb .tg-hex-label { font-size: var(--fs-body); }
-.dna-comb .tg-icon { width: 44px; height: 44px; }
-.dna-cards { margin-top: var(--space-9); }
-.dna-cards .tg-card { display: flex; flex-direction: column; gap: var(--space-3); }
-.dna-cards .tg-icon { width: 40px; height: 40px; color: var(--accent); }
-.dna-cards h3 { font-family: var(--font-display); font-weight: var(--fw-medium); font-size: 24px; margin: 0; }
-.dna-cards p { margin: 0; font-family: var(--font-text); font-size: var(--fs-body-sm); line-height: 1.5; color: var(--text-secondary); }
-.dna-cards .tg-note { margin-top: auto; padding-top: var(--space-3); }
-
 /* Icon rows (programme, amenities): brand icons tinted olive by mask. */
 .icon-row { margin-top: var(--space-8); }
 .icon-row .tg-icon { color: var(--olive-green-600); width: 64px; height: 64px; }
@@ -76,12 +65,7 @@ body { margin: 0; background: var(--surface-canvas); }
   .topics .tg-tag { height: auto; min-height: 32px; padding: 6px var(--space-3); font-size: 12px; text-align: center; }
 }
 
-.dna-cards p.tg-note { color: var(--accent); }
-.dna-comb .tg-hex-tile { padding: 0 8%; gap: 8px; }
-.dna-comb .tg-hex-label { font-size: 16px; hyphens: none; }
 .tg-ink-host { overflow: clip; }
-@media (max-width: 600px) { .dna-comb .tg-hex-label { font-size: 14px; } }
-.ink-band--end { margin-bottom: 0; }
 
 /* ---- Edition colours, from the designer's Figma file (The Gathering ReBrand, logo sheet) ----
    Each edition has four shades: 900 dark ground, the accent for text and lines on light grounds,
@@ -93,4 +77,169 @@ body { margin: 0; background: var(--surface-canvas); }
   --mexico-900: #003D28;    --mexico-700: #109367;    --mexico-600: #15BC84;    --mexico-50: #E8FCF6;
   --pakistan-900: #15321F;  --pakistan-600: #3F925B;  --pakistan-400: #6DC089;  --pakistan-50: #EDF7F1;
   --portugal-900: #2F3017;  --portugal-600: #989B4B;  --portugal-400: #B9BB72;  --portugal-50: #F6F7EE;
+}
+
+/* ================================================================
+   DNA and Co-created Programme, laid out as in the Figma home page
+   (The Gathering ReBrand, page FINAL, frame Home). On wide screens
+   every position is Figma's own, in units of --u (1/1440 of the
+   layout width); on narrower screens the hexagons stack.
+   Backgrounds always sit under the content (z-index 0 vs 1).
+   ================================================================ */
+
+/* ---------- DNA ---------- */
+.dna { position: relative; overflow: hidden; background: none; container-type: inline-size; isolation: isolate; }
+.dna-bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: #050b0a url(images/dna-background.jpg) center / cover no-repeat;
+  -webkit-mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
+          mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
+}
+.dna-stage { position: relative; z-index: 1; --u: calc(min(100cqw, 1440px) / 1440); }
+.dna .tg-title .tg-accent { color: var(--olive-green-400); }
+.dna-intro .tg-intro { color: var(--white); }
+.dna-intro .tg-body, .dna-outro .tg-body { font-size: var(--fs-body-sm); color: var(--white); }
+.dna-hex {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: rgba(40, 77, 70, .74); color: var(--white);
+}
+.dna-hex-icon { color: var(--olive-green-400); }
+.dna-hex h3 { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); color: var(--white); }
+.dna-hex-text p { margin: 0; font-family: var(--font-text); line-height: 1.45; color: rgba(255,255,255,.92); }
+.dna-hex-text p + p { margin-top: .9em; }
+.dna-hex-tag { margin: auto 0 0; font-family: var(--font-text); line-height: 1.4; color: var(--olive-green-400); }
+.dna-hex-tag b { font-weight: 600; color: var(--olive-green-300); }
+.dna-hex--logo { background: none; }
+.dna-hex--logo img { width: 100%; height: 100%; display: block; }
+.dna-outro p { margin: 0; }
+.dna-outro p + p { margin-top: var(--space-6); }
+
+@media (min-width: 1200px) {
+  .dna-stage { width: calc(var(--u) * 1440); height: calc(var(--u) * 2397); margin: 0 auto; }
+  .dna-intro { position: absolute; left: calc(var(--u) * 60); top: calc(var(--u) * 200); width: calc(var(--u) * 440); }
+  .dna-hex {
+    position: absolute; width: calc(var(--u) * 516); height: calc(var(--u) * 591);
+    clip-path: url(#tg-hex-clip);
+    padding: calc(var(--u) * 68) calc(var(--u) * 38) calc(var(--u) * 62);
+  }
+  .dna-hex-icon { width: calc(var(--u) * 56); height: calc(var(--u) * 56); }
+  .dna-hex h3 { font-size: max(16px, calc(var(--u) * 24)); margin: calc(var(--u) * 12) 0 calc(var(--u) * 20); }
+  .dna-hex-text p, .dna-hex-tag { font-size: max(11.5px, calc(var(--u) * 13)); }
+  .dna-hex--cocreation  { left: calc(var(--u) * 596); top: calc(var(--u) * 200); }
+  .dna-hex--action      { left: calc(var(--u) * 328); top: calc(var(--u) * 668); }
+  .dna-hex--nature      { left: calc(var(--u) * 863); top: calc(var(--u) * 668); }
+  .dna-hex--weaving     { left: calc(var(--u) * 60);  top: calc(var(--u) * 1136); }
+  .dna-hex--celebration { left: calc(var(--u) * 596); top: calc(var(--u) * 1136); }
+  .dna-hex--belonging   { left: calc(var(--u) * 328); top: calc(var(--u) * 1605); }
+  .dna-hex--logo        { left: calc(var(--u) * 1131); top: calc(var(--u) * 200); width: calc(var(--u) * 520); padding: 0; clip-path: none; }
+  .dna-outro { position: absolute; left: calc(var(--u) * 925); top: calc(var(--u) * 1890); width: calc(var(--u) * 435); text-align: right; }
+}
+@media (max-width: 1199.98px) {
+  .dna-stage { padding: clamp(96px, 14vw, 140px) clamp(20px, 4.2vw, 60px); }
+  .dna-intro, .dna-outro { max-width: 560px; margin: 0 auto; }
+  .dna-outro { margin-top: var(--space-8); text-align: center; }
+  .dna-hexes { display: grid; gap: 14px; max-width: 560px; margin: var(--space-8) auto 0; }
+  /* A taller hexagon, so the full text fits on a phone. */
+  .dna-hex {
+    --cut: clamp(64px, 18vw, 96px);
+    clip-path: polygon(50% 0, 100% var(--cut), 100% calc(100% - var(--cut)), 50% 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+    padding: calc(var(--cut) - 8px) 30px calc(var(--cut) + 4px);
+  }
+  .dna-hex-icon { width: 48px; height: 48px; }
+  .dna-hex h3 { font-size: 22px; margin: 10px 0 16px; }
+  .dna-hex-text p, .dna-hex-tag { font-size: 14px; }
+  .dna-hex-tag { margin-top: 18px; }
+  .dna-hex--logo { display: none; }
+}
+
+/* ---------- Co-created Programme ---------- */
+.programme { position: relative; overflow: hidden; container-type: inline-size; isolation: isolate; }
+.programme-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--surface-canvas) url(images/programme-ink.jpg) center bottom / cover no-repeat; }
+.programme > :not(.programme-bg) { position: relative; z-index: 1; }
+.programme-head .tg-body p { color: var(--text-primary); }
+.prog-stage { --u: calc(min(100cqw, 1440px) / 1440); }
+.prog-comb { list-style: none; margin: 0; padding: 0; }
+.prog-hex {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: var(--white); color: var(--dark-green-900);
+  font-family: var(--font-display); font-weight: var(--fw-medium); line-height: 1.25;
+  clip-path: url(#tg-hex-clip);
+}
+.prog-icon { color: var(--olive-green-600); }
+.prog-centre { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-text); color: var(--dark-green-900); }
+.prog-centre img { display: block; }
+.prog-deco--blank { background: var(--white); clip-path: url(#tg-hex-clip); }
+
+@media (min-width: 900px) {
+  .programme-head { padding-bottom: calc(var(--u, 1px) * 70); }
+  .prog-stage { position: relative; width: calc(var(--u) * 1440); height: calc(var(--u) * 1100); margin: 0 auto; }
+  .prog-hex, .prog-centre, .prog-deco { position: absolute; width: calc(var(--u) * 308); height: calc(var(--u) * 353); }
+  .prog-hex { gap: calc(var(--u) * 14); font-size: max(13px, calc(var(--u) * 18)); padding: 0 calc(var(--u) * 28); }
+  .prog-icon { width: calc(var(--u) * 64); height: calc(var(--u) * 64); }
+  .prog-hex:nth-child(1)  { left: calc(var(--u) * 79);   top: 0; }
+  .prog-hex:nth-child(2)  { left: calc(var(--u) * 404);  top: 0; }
+  .prog-hex:nth-child(3)  { left: calc(var(--u) * 729);  top: 0; }
+  .prog-hex:nth-child(4)  { left: calc(var(--u) * 1054); top: 0; }
+  .prog-hex:nth-child(5)  { left: calc(var(--u) * 241);  top: calc(var(--u) * 286); }
+  .prog-hex:nth-child(6)  { left: calc(var(--u) * 891);  top: calc(var(--u) * 286); }
+  .prog-hex:nth-child(7)  { left: calc(var(--u) * 79);   top: calc(var(--u) * 572); }
+  .prog-hex:nth-child(8)  { left: calc(var(--u) * 404);  top: calc(var(--u) * 572); }
+  .prog-hex:nth-child(9)  { left: calc(var(--u) * 729);  top: calc(var(--u) * 572); }
+  .prog-hex:nth-child(10) { left: calc(var(--u) * 1054); top: calc(var(--u) * 572); }
+  .prog-centre { left: calc(var(--u) * 566); top: calc(var(--u) * 286); gap: calc(var(--u) * 20); font-size: max(12px, calc(var(--u) * 16)); }
+  .prog-centre img { width: calc(var(--u) * 149); height: calc(var(--u) * 149); }
+  .prog-deco--logo  { left: calc(var(--u) * -86);  top: calc(var(--u) * 286); }
+  .prog-deco--blank { left: calc(var(--u) * 1216); top: calc(var(--u) * 286); }
+}
+@media (max-width: 899.98px) {
+  .programme-head { padding-bottom: var(--space-7); }
+  .prog-stage { padding: 0 clamp(16px, 4vw, 40px) clamp(96px, 30vw, 200px); }
+  .prog-centre { gap: 10px; font-size: 14px; margin-bottom: var(--space-6); }
+  .prog-centre img { width: 104px; height: 104px; }
+  .prog-comb { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 8px; max-width: 560px; margin: 0 auto; }
+  .prog-hex { grid-column: span 2; aspect-ratio: 1 / 1.1255; margin-bottom: -21%; gap: 6px; padding: 0 12%; font-size: clamp(11px, 3vw, 15px); }
+  .prog-hex:nth-child(4), .prog-hex:nth-child(9)  { grid-column: 2 / 4; }
+  .prog-hex:nth-child(5), .prog-hex:nth-child(10) { grid-column: 4 / 6; }
+  .prog-icon { width: clamp(30px, 9vw, 48px); height: clamp(30px, 9vw, 48px); }
+  .prog-deco { display: none; }
+}
+
+/* Soften the ink image's own top and bottom edges into the page. */
+.programme-bg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 90%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 90%, transparent 100%);
+}
+
+/* ---------- Invitation to host ---------- */
+.host { position: relative; overflow: hidden; container-type: inline-size; isolation: isolate; background: var(--surface-canvas); }
+/* The ink comes on white: multiply turns the white into the page colour. Always under the hexagon. */
+.host-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url(images/host-ink.jpg) center bottom / cover no-repeat; mix-blend-mode: multiply; }
+.host-stage { position: relative; z-index: 1; --u: calc(min(100cqw, 1440px) / 1440); }
+.host-hex {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: var(--white);
+}
+.host-hex .tg-intro { margin-inline: auto; max-width: 560px; }
+.host-hex .tg-body { margin: var(--space-6) auto 0; max-width: 470px; color: var(--text-secondary); }
+.host-hex p:last-child { margin: var(--space-7) 0 0; }
+@media (min-width: 900px) {
+  .host-stage { width: calc(var(--u) * 1440); height: calc(var(--u) * 1605); margin: 0 auto; }
+  .host-hex {
+    position: absolute; left: calc(var(--u) * 305); top: calc(var(--u) * 280);
+    width: calc(var(--u) * 830); height: calc(var(--u) * 951);
+    clip-path: url(#tg-hex-clip); padding: 0 calc(var(--u) * 120);
+  }
+}
+@media (max-width: 899.98px) {
+  .host-stage { padding: clamp(64px, 12vw, 120px) clamp(16px, 4vw, 40px) clamp(180px, 50vw, 320px); }
+  .host-hex {
+    --cut: clamp(70px, 22vw, 130px);
+    max-width: 560px; margin: 0 auto;
+    clip-path: polygon(50% 0, 100% var(--cut), 100% calc(100% - var(--cut)), 50% 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+    padding: calc(var(--cut) + 8px) 28px calc(var(--cut) + 16px);
+  }
+}
+.host-bg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
