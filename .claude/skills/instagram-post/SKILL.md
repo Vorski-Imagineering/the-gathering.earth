@@ -28,6 +28,9 @@ slides each carousel has, and how ours differ from Canva. Everything with a look
 
 ## Changing a template
 
+`brand/instagram/INDEX.md` says which templates use which header and shared piece: check it before
+changing one, and run `python3 index.py` after.
+
 To build templates from a new Canva design, or to match one to Canva again, use the
 `canva-to-template` skill.
 

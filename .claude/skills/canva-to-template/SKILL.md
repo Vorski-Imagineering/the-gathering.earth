@@ -118,6 +118,10 @@ difference, ask the person, don't decide it silently.
 
 ## 6. Finish
 
+- Run `python3 index.py` (in `brand/instagram/`) and commit `INDEX.md`. If the design brings a new
+  header (or another piece several templates share), give it its own base template or include and
+  a line in `PATTERNS` in `index.py`, so the index names it.
+
 - README: add the slides to "The slides built so far" (each slide, its fields, its Canva page) and
   any deliberate differences.
 - Render the `*-example.json` posts and commit their PNGs with the templates. A change to a shared

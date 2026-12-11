@@ -2,6 +2,8 @@
 
 Our Instagram posts, made here instead of in Canva. The templates are **METIS card-pack templates**: the same language (Django templates), the same folder layout (`templates/iris/cards/<pack>/`) and the same pieces as METIS's own "The Gathering" pack. A finished template can therefore move into METIS by copying files, once METIS can render carousels (see "Merging with METIS" below).
 
+**[INDEX.md](INDEX.md)** lists every template, the header pattern each uses (standard, camp, cover lockup), the shared pieces and brand graphics behind it, and which carousels it is in, then the same the other way round. `index.py` writes it from the templates: run `python3 index.py` after adding or changing a template.
+
 ## Set up once
 
 You need Python 3.10 or later. In this folder:
@@ -66,6 +68,7 @@ Brand graphics (washes, lockups, the country location renders) are not private a
 | Path | What it is |
 |---|---|
 | `compare.py` | Sets Canva's export beside our render, a row per slide (or one band at full size with `--zoom`); see the `canva-to-template` skill |
+| `index.py`, `INDEX.md` | What uses what: templates, header patterns, shared pieces, brand graphics, carousels (generated) |
 | `render.py` | Fills each slide's template and screenshots it, as METIS does |
 | `cardtags.py` | Stand-ins for METIS's card tags (`brand_tokens`, `card_asset`, `card_wash`, `card_variant`) |
 | `templates/iris/cards/_fit_script.html`, `_hex_defs.html` | **From METIS, unchanged**: shrink-to-fit for long text, and the brand's softened hexagon |
