@@ -7,7 +7,9 @@ HOLON.data("holon", [
   "parent": "gathering-global",
   "children": [],
   "github": null,
-  "types": [],
+  "types": [
+    "document"
+  ],
   "plugin_version": "1.0.45",
   "schema_version": 3,
   "migrations": [

@@ -1,0 +1,64 @@
+path,canva title,canva design id,canva design title,last modified (sitemap),in sitemap,status,proposed treatment,notes
+/,The Gathering,DAG6XUKe3pI,The Gathering,2026-07-25,yes,active,rewrite,Home
+/brand,The Gathering Brand Guidelines,DAG4ku4VJ9I,The Gathering Brand Guidelines,2026-05-11,yes,active,rewrite,Brand guidelines; could live in the repo instead
+/czechia,The Gathering Czechia 2027,DAHA7GORzVg,The Gathering Czechia 2027,2026-05-04,yes,active,rewrite,Czechia 2027
+/dna,The Gathering DNA,DAG7yaNu_FI,The Gathering DNA,2026-07-25,yes,active,rewrite,
+/host-invite,The Gathering's Invitation To Host,DAG7BPsSLDE,The Gathering's Invitation To Host,2026-07-25,yes,active,rewrite,
+/partner,Partnership Invitation The Gathering,DAGiK1i3VOc,Partnership Invitation The Gathering,2026-07-25,yes,active,rewrite,
+/podcasts,The Gathering's Podcasts,DAGlh5h-iX8,The Gathering's Podcasts,2025-07-14,yes,active,rewrite,
+/portugal,The Gathering Portugal,DAG8UhP5DDQ,The Gathering Portugal,2026-07-10,yes,active,rewrite,Portugal 2027 (10-16 May 2027)
+/portugal-pt,The Gathering Portugal 2027 - PT,DAHD2caQ6qk,The Gathering Portugal 2027 - PT,2026-07-10,yes,active,rewrite,"Portugal 2027, Portuguese"
+/sitemap,The Gathering - Sitemap,DAHFgFg2zHc,The Gathering - Sitemap,2026-07-25,yes,active,rewrite,Rebuild as real navigation; uses canva-embed iframes
+/about-the-gathering-mx-eng-live,,,About The Gathering MX (eng) LIVE,,no,decide,archive?,Mexico 2026
+/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style,,DAGpIKfLPIs,Brand Agency Portfolio Website in White Black Sleek Monochrome Style,,no,decide,drop?,"An unedited Canva template, published by mistake?"
+/collaborator-webpage-portugal,,DAHE9s4FGyY,Collaborator Webpage Portugal,,no,decide,rewrite?,Portugal 2027
+/czechia-pop-up,,,Czechia,,no,decide,archive?,
+/glamping-guide,<LIVE> Glamping Guide,DAGo0rbH8d8,2024 Glamping Guide,,no,decide,rewrite?,"Published from ""2024 Glamping Guide""; still linked from /portugal and /czechia"
+/invitacion-camp-leaders,Invitación a camp leaders The Gathering (esp),DAGwmQWMYbQ,Invitación a camp leaders The Gathering (esp),2026-03-04,yes,decide,archive?,"Mexico camp leaders, Spanish"
+/mexico,The Gathering MX (eng) LIVE,DAGivPsGnMI,The Gathering MX (eng) LIVE,2026-07-31,yes,decide,archive?,Mexico 2026 (23-27 ... 2026)
+/mexico-2026-crowdfunding,,DAHOKm_uKn8,The Gathering MX 2026 Crowdfunding (ENG),,no,decide,archive?,Mexico 2026
+/mexico-esp,The Gathering MX (Esp),DAGkO3rAv5U,The Gathering MX (Esp),2026-07-31,yes,decide,archive?,"Mexico 2026, Spanish"
+/mexico-media-kit,,DAHQPeI4eWE,Media Kit The Gathering MX 2026,,no,decide,archive?,Mexico 2026
+/mexico-website-v3-esp-draft,,DAHEY8QA7Rs,Mexico website V3 DRAFT,,no,decide,drop?,"A draft, published by mistake?"
+/mx-2026-artizen,,DAHOPpz_3oA,The Gathering MX 2026 fondeo (ESP),,no,decide,archive?,Mexico 2026
+/nft,The Gathering Portugal 2026 NFT,DAG-UMHmjZk,The Gathering Portugal 2026 NFT,2026-02-09,yes,decide,archive?,Portugal 2026 NFT; still matters to pre-sale buyers?
+/partnership-camp-invitation-template,Partnership & Camp Invitation - Template,DAHELgyXWjo,Partnership & Camp Invitation - Template,2026-07-10,yes,decide,drop?,A template; probably should not be public
+/portugal-camp-landing,Partnership & Camp Invitation - The Gathering Portugal 2026,DAG_O9dnl54,Partnership & Camp Invitation - The Gathering Portugal 2026,2026-06-13,yes,decide,rewrite?,Title says 2026; linked from Portugal 2027
+/pt-partnership-camp-invitation-the-gathering-portugal-2027,,DAHJcTMJxoA,PT - Partnership & Camp Invitation - The Gathering Portugal 20267,,no,decide,rewrite?,Portuguese twin of /portugal-camp-landing
+/que-es-the-gathering-mx,Qué es The Gathering MX,DAHNyVY_Hdw,Qué es The Gathering MX,2026-08-01,yes,decide,archive?,Mexico 2026
+/summit,,,coherence.tv/summit,,no,decide,archive? or move to coherence.tv,The Coherence Company page
+/tgp26-crowdfunding,The Gathering Portugal 2026 Crowdfunding,DAHC4ycYvl8,The Gathering Portugal 2026 Crowdfunding,2026-06-16,yes,decide,archive?,Portugal 2026 crowdfunding; uses canva-embed
+/tgp26-role-artist-and-media-hub-lead,,,TGP26 Role - Artist and Media Hub Lead,,no,decide,archive? or rewrite,Role page
+/tgp26-role-camps-lead,,,TGP26 Role - Camps Lead,,no,decide,archive? or rewrite,Role page
+/tgp26-role-production-lead,,,TGP26 Role - Production Lead,,no,decide,archive? or rewrite,Role page
+/tgp26-role-volunteer-coordinator-and-collaborator-weaver,,,TGP26 Role - Volunteer Coordinator and Collaborator Weaver,,no,decide,archive? or rewrite,Role page
+/tgp27-collaborator-roles,,DAHMMDCBoJM,TGP27 Collaborator Roles,,no,decide,rewrite?,Portugal 2027
+/2024-participants-guide,2024 Participants Guide,DAGitxDn0n8,2024 Participants Guide,2025-07-30,yes,historical,archive as-is,
+/2024-partnership-invitation,2024 Partnership Invitation - Gathering Of Tribes 2024,DAGgUQEy_wc,2024 Partnership Invitation - Gathering Of Tribes 2024,2025-07-30,yes,historical,archive as-is,
+/2024-portugal,GoT 24 Website,DAGX4Rk6geU,GoT 24 Website,2025-07-30,yes,historical,archive as-is,
+/2024-portugal-camp-build,2024 🎪Camp Builders' Guide - Gathering of Tribes,DAGY4OCQQ_4,2024 🎪Camp Builders' Guide - Gathering of Tribes,2025-07-30,yes,historical,archive as-is,
+/2024-portugal-choose-camp,2024 Choose your camp,DAGY4aqRgJQ,2024 Choose your camp,2025-07-30,yes,historical,archive as-is,
+/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal,"2024 ES Gathering of Tribes 2024 : 11-15 September 2024, Portugal",DAGY4MdVqE8,2024 ES Gathering of Tribes 2024,2025-07-30,yes,historical,archive as-is,
+/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal,2024 PT  Gathering of Tribes 2024 :  11-15 September 2024 Portugal,DAGY4N8RChg,2024 PT Gathering of Tribes 2024,2025-07-30,yes,historical,archive as-is,
+/2024-top,<LIVE> The Gathering Portugal 2024 Website,DAGiK0epWtk,<OLD IGNORE> The Gathering Portugal 2024 Website,2025-07-30,yes,historical,archive as-is,
+/archived-top-page,[ARCHIVE] ⬢ The Gathering,DAGiuonQibg,[ARCHIVE] ⬢ The Gathering,2026-01-22,yes,historical,archive as-is,
+/choose-camp,,DAGY4aqRgJQ?,2024 Choose your camp: likely moved to /2024-portugal-choose-camp,,gone,historical,restore from Wayback?,404 now; 5 live 2024 pages still link here; Wayback 2024-08..10
+/coherence-mvp,Website COHERENCE 2025 MVP,DAGnjvCXsUs,Website COHERENCE 2025 MVP,2025-07-30,yes,historical,archive as-is,
+/connect-for-action,Connect For Action by The Gathering,DAGX4RfNYH0,Connect For Action by The Gathering,2025-07-30,yes,historical,archive as-is,
+/czechia-2025-choose-camp,Camp Selection - Czechia 2025 - The Gathering,DAGwsunGBlU,Camp Selection - Czechia 2025 - The Gathering,2025-08-21,yes,historical,archive as-is,
+/czechia2025-coherence-studio,Coherence Studio,DAGxE8ROAKU,Coherence Studio,2025-08-28,yes,historical,archive as-is,
+/es,,,,,gone,historical,restore from Wayback?,404; Wayback 2024-10
+/eternalforest,,,,,gone,historical,restore from Wayback?,404; Wayback 2024-09
+/fifth-fire-pilgrimage-2025,,,A Pilgrimage to the Fifth Fire : Into The Heart of the World,,no,historical,archive as-is,
+/gatherers-guide,,,,,gone,historical,restore from Wayback?,404; was password-protected; Wayback 2024-08
+/grandmother-circle-san-marcos,,,"Grandmother Circle, San Marcos, 13 Dec 2025",,no,historical,archive as-is,
+/guatemala,The Gathering Guatemala 2025,DAGwakQarYw,The Gathering Guatemala 2025,2025-12-06,yes,historical,archive as-is,
+/guatemala-esp,[ES] The Gathering Guatemala,DAGm2eneqa8,[ES] The Gathering Guatemala,2025-07-30,yes,historical,archive as-is,
+/live-the-gathering-website-rebrand-2025,,DAG6XY1DYDU,(Archive) - The Gathering Website - ReBrand 2025,,no,historical,archive as-is,
+/project-guide-coherence-2025-mvp,,,Participating Project's Guide - COHERENCE 2025 MVP,,no,historical,archive as-is,
+/pt,,,,,gone,historical,restore from Wayback?,404; Wayback 2024-10
+/regenaissancecamp,,,,,gone,historical,restore from Wayback?,404; Wayback 2024-08
+/website-coherence-2025-mvp-website,,DAGnl2B2OAw,Website COHERENCE 2025 MVP (Website),,no,historical,archive as-is,Second copy of /coherence-mvp
+/partner-invitation,,,,,never found,broken link,fix the link,linked from invitacion-camp-leaders
+/portugal-tickets,,DAG97uUatS0?,(ARCHIVED) The Gathering Portugal 2027 Ticketing Page (not published at this path),,never found,broken link,fix the link,"Linked from a live page; its design ""(ARCHIVED) Portugal 2027 Ticketing Page"" is not published"
+/tgp26-collaborator-roles,,DAHMMDCBoJM,TGP27 Collaborator Roles,,never found,broken link,redirect to /tgp27-collaborator-roles,Linked from /portugal; the page is published at /tgp27-collaborator-roles

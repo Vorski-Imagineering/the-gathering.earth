@@ -1,0 +1,178 @@
+# Website migration: the-gathering.earth off Canva
+
+Taking Canva out from behind the-gathering.earth and putting our own site in its place, at the same address. Old pages are kept exactly as
+they are (a frozen copy); the pages we still use are rewritten so we can keep them up to date.
+Every URL stays the same.
+
+- Audit date: 2026-12-11 (Victor Vorski, with Claude)
+- Page list: [inventory.csv](inventory.csv), one row per path with the proposed treatment
+
+## What is there now (audit, 11 Dec 2026)
+
+**Hosting.** The apex `the-gathering.earth` points at Canva (A record `103.169.142.0`). DNS is on
+Cloudflare, in a Cloudflare account other than the one Claude's Cloudflare connector can see.
+`www` redirects to the apex. The subdomains are **not** Canva and are unaffected by the move:
+`invite.`, `view.` and `app.` (our own apps, behind Cloudflare) and `cfa.` (Firebase,
+`connect-for-action.web.app`).
+
+**Pages.** 54 live Canva pages, each its own Canva design published at a path. Canva's
+**Settings → Web domains → the-gathering.earth** lists them all; every one returns 200. Only 33
+are in `sitemap.xml`, so the sitemap is not a complete list.
+
+| Group | Count | Pages |
+|---|---|---|
+| Active: rewrite and maintain | 10 | `/`, `/portugal`, `/portugal-pt`, `/czechia`, `/dna`, `/host-invite`, `/partner`, `/brand`, `/podcasts`, `/sitemap` |
+| To decide | 24 | Portugal 2027 helpers (`/glamping-guide`, `/portugal-camp-landing` and its PT twin, `/collaborator-webpage-portugal`, `/tgp27-collaborator-roles`, four `/tgp26-role-*` pages); Portugal 2026 (`/nft`, `/tgp26-crowdfunding`); Mexico 2026 (8 pages); `/czechia-pop-up`; `/summit` (a Coherence page); a template; two pages that look published by mistake (`/mexico-website-v3-esp-draft` and an unedited Canva template) |
+| Historical: archive as-is | 20 | all `/2024-*` (8), `/archived-top-page`, `/live-the-gathering-website-rebrand-2025`, the three Coherence 2025 pages, `/connect-for-action`, `/guatemala`, `/guatemala-esp`, `/czechia-2025-choose-camp`, `/czechia2025-coherence-studio`, `/fifth-fire-pilgrimage-2025`, `/grandmother-circle-san-marcos` |
+
+**Gone.** Six paths that the Wayback Machine saw in 2024 now return 404: `/choose-camp`,
+`/gatherers-guide` (was password-protected), `/es`, `/pt`, `/eternalforest`,
+`/regenaissancecamp`. Five live 2024 pages still link to `/choose-camp`.
+
+**Broken links on live pages.** `/choose-camp`, `/partner-invitation`, `/portugal-tickets`,
+`/tgp26-collaborator-roles`, and `mexico-invite.the-gathering.earth` (no DNS).
+
+**A lapsed domain.** `gatheringoftribes.earth` now redirects to an unrelated meme site, and
+`2024.gatheringoftribes.earth` / `invite.gatheringoftribes.earth` no longer resolve. The 2024 pages
+link there about 30 times. The archived copies should point those links at our own archive (or
+drop them) rather than at a domain someone else now holds.
+
+**How Canva pages are built.** The HTML Canva serves has almost no text in it: the words, layout
+and images live in a JSON blob that Canva's JavaScript renders in the browser. Each page also pulls
+150–400 files from its own `_assets/` folder (fonts, images, media, video); about 5,500 files across
+the site. So "scrape the HTML" means one of:
+
+1. **Mirror** each page with its `_assets/` and Canva's scripts, served from our host. Pixel-identical,
+   but it keeps Canva's code running and must be tested offline.
+2. **Render and freeze**: open each page in a headless browser, save the rendered DOM with its
+   assets as static HTML. Plain HTML that will last; animations and some interactions may be lost.
+
+No page uses a Canva form. `/sitemap` and `/tgp26-crowdfunding` embed other pages through
+`canva-embed.com` iframes, which will need replacing.
+
+## What Canva says (11 Dec 2026)
+
+The list of 54 comes from Canva's Web domains page for the-gathering.earth; each row in the
+inventory carries the Canva design ID where the connector found it. Canva also shows the domain
+with three records connected: a TXT verification record and two A records (`@` and `www`) to
+`103.169.142.0`. These are what change at the switch.
+
+Two broken links have designs behind them: `/tgp26-collaborator-roles` should go to
+`/tgp27-collaborator-roles`, where the page now lives; `/portugal-tickets` belongs to "(ARCHIVED)
+The Gathering Portugal 2027 Ticketing Page", which is no longer published.
+
+Two Canva designs are templates other gatherings use for their own sites ("Local Gathering
+Website Template" and "CAMP ONBOARDING - The Gathering Website Template"). The new site may need a
+template of its own to replace them.
+
+## Pilot: keeping old pages (11 Dec 2026)
+
+Tried both methods on `/2024-portugal` and `/guatemala`, served from this computer.
+
+**Mirror (chosen).** Download the page and every file Canva serves for it, at the same paths,
+and serve them as plain files. Both pages look and behave like the live site, on desktop and on a
+phone (Canva's phone layout still switches in). After three rounds of fixes to the script, every
+request returned 200 and nothing went to Canva or any other outside address. What the script has
+to collect, beyond the files the page names:
+- code and style files that Canva's runtime loads on demand, named inside the runtime;
+- fonts named inside stylesheets, and one WebAssembly file;
+- an empty `/_online` file at the site root, which Canva's code checks to see if it is online.
+
+The page also tries to send error reports to `/_api/errors`; on our host that fails quietly.
+
+**Render and freeze (rejected).** Rendering each page in headless Chrome and saving it without
+scripts lost the fonts (Canva loads them from code), broke the layout, and left 25–35 images per
+page empty (Canva draws them in the browser as temporary `blob:` images). Fixable only with much
+more work, and it would still lose the phone layout.
+
+**Size.** The two pages came to 660 and 836 files, 83 MB and 185 MB, and share only about 20 MB.
+The 54 pages will likely come to several GB and tens of thousands of files. That is too big for a
+Git repository and above Cloudflare Pages' file limit, so the archive's files should live in
+object storage (Cloudflare R2) served at the same paths, with only the active pages in Git.
+
+**One question.** Mirroring keeps Canva's own JavaScript running on our host. Check that Canva's
+terms allow that for our own published designs before going live; if not, the archive needs the
+harder freeze route.
+
+## The plan
+
+**0. Back up from Canva.** Download each design in the inventory as a backup before anything is
+unpublished. (The page list is confirmed: done 11 Dec 2026.)
+
+**1. Decide the open rows** in the inventory (see Questions below). The site stays exactly where
+it is: same domain, same paths. Only what answers behind `the-gathering.earth` changes, from
+Canva to our own files. Proposed: a GitHub repository for the site under one of our orgs, served
+by Cloudflare (Workers static assets or Pages), since the domain's DNS is already on Cloudflare.
+
+**2. Archive the historical pages** by mirroring them (the pilot's choice, below): run
+[`scripts/mirror.py`](scripts/mirror.py) on each, keep each page at its own path with its
+`_assets/` folder, and add an empty `/_online` file at the site root. Then fix the lapsed-domain
+links, restore the six Wayback-only pages where the captures are complete, and add a small,
+consistent "archive" banner linking to the home page.
+
+*Done 11 Dec 2026 for the 20 historical pages that are still live:* all 20 mirrored (1.7 GB,
+about 11,900 files) to `~/Holons/The Gathering/website-archive/site/`, outside the repository,
+with `mirror-log.txt` and `verify-log.txt` beside it. Each page was then opened in a headless
+browser from a local server: all 20 render with no missing files and no calls to Canva. Checked
+by eye: `/connect-for-action`, `/fifth-fire-pilgrimage-2025`, `/coherence-mvp`,
+`/archived-top-page`. Files Canva itself no longer serves (a few old scripts and right-to-left
+stylesheets) are the only gaps, and the pages don't need them. `/connect-for-action` is an older
+Canva page with its files beside `index.html` instead of in `_assets/`; the script handles both.
+No single file is over 20 MB. Still to do in this step: the lapsed-domain links, the Wayback
+pages and the banner.
+
+**3. Rewrite the active pages** as plain, maintainable HTML (or a small static-site generator) in
+The Gathering's brand (`Documents/brand/README.md`): one shared layout, header and footer, real
+navigation in place of `/sitemap`'s iframes, English and Portuguese versions side by side. Content
+is taken from the live pages; images are downloaded once and kept in the repository.
+
+**4. Keep every URL.** Serve `/path` and `/path/` the same, with a redirects file for the four
+broken links (for example `/choose-camp` to the 2024 camp page) and for anything we retire. A
+script checks every path in the inventory, plus every link found on the old site, against the new
+site before the switch.
+
+**5. Switch.** Deploy to a preview address and check it page by page against Canva. Lower the DNS
+TTL a day ahead, then point the apex and `www` at the new host. The subdomains stay as they are.
+Keep the Canva sites published (unlisted) for a month as a fallback, then unpublish.
+
+**6. After.** Generate `sitemap.xml` from the inventory, submit it to Google Search Console, and
+watch 404s for a few weeks.
+
+## Questions for the team
+
+1. **Mexico 2026**: is it over? If so, the eight Mexico pages become archive.
+2. **Portugal 2026 pages** (`/nft`, `/tgp26-crowdfunding`, `/portugal-camp-landing`): still in
+   use by pre-sale buyers or partners now that Portugal is 10–16 May 2027?
+3. **`/glamping-guide`**: still current for 2027?
+4. **`/partnership-camp-invitation-template`** and **`/brand`**: should they be public at all?
+   And the two that look published by mistake (`/mexico-website-v3-esp-draft` and
+   `/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style`): drop them?
+5. **Portugal 2027 helpers**: the collaborator pages and the four `/tgp26-role-*` pages, kept
+   and rewritten, or archived?
+6. **`/summit`**: a Coherence Company page; does it belong on coherence.tv instead?
+7. **Cloudflare**: which account holds the `the-gathering.earth` zone, and who can change it?
+8. **Editing**: who updates the new site day to day, and do they need something easier than
+   editing HTML in GitHub?
+
+## Log
+
+- 2026-12-11: Audit of the live site (sitemap, every page, links, subdomains, DNS, Wayback
+  Machine). Raw crawl kept outside the repository.
+- 2026-12-11: Canva connected; live pages matched to their designs (design IDs in the inventory).
+- 2026-12-11: Pilot of the two archive methods on /2024-portugal and /guatemala: mirroring
+  works; script in scripts/mirror.py; copies kept outside the repository.
+- 2026-12-11: Read Canva's Web domains page: 54 published pages, 21 of them missing from the
+  sitemap. Inventory updated.
+- 2026-12-11: Images out of Canva, first round, saved in the LDA Drive under
+  `Website/Canva images/` (photos of people stay out of this repository):
+  - `active pages/`: the 401 images the 10 active pages use, one folder per page, taken from
+    the live site's `_assets/` (most are full size there), with `index.csv` (Canva ID, ours or
+    Canva library, web and original size). 52 are noticeably larger in Canva. Canva library
+    images are prefixed `STOCK-`: they can't be used outside Canva and need replacing.
+  - `squiggles/` (17) and `rebranded assets/` (squiggles 23, icons 11, DNA icons 6, the
+    background, 4 loose images): originals downloaded from Canva's Uploads folders.
+  - The Canva connector lists images but only gives 200 px previews; originals come from
+    Canva's own Download in the browser.
+- 2026-12-11: Mirrored all 20 live historical pages (1.7 GB) to a folder outside the
+  repository and checked each renders complete; mirror.py now handles Canva's older page layout
+  and retries timeouts.
