@@ -10,4 +10,8 @@ HOLON.data("actions", [
 {"when": "2026-12-11T13:44:54+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/home-page-figma"], "why": "Victor asked for the Figma home design built in HTML next to the current draft", "via": "assistant"},
 {"when": "2026-12-11T14:05:40+00:00", "who": "victor-vorski", "did": "added decision", "on": ["gathering-earth:decision/keep-the-old-canva-pages-as-mirrored-copies-in-the-website-r"], "why": "decided in this session", "via": "assistant"},
 {"when": "2026-12-11T14:05:40+00:00", "who": "victor-vorski", "did": "added to-do", "on": ["gathering-earth:to-do/finish-the-website-archive-lapsed-domain-links-wayback-pages"], "why": "agreed in this session", "via": "assistant"},
+{"when": "2026-12-11T14:07:28+00:00", "who": "victor-vorski", "did": "added person", "on": ["abdul-wasay-farooqui"], "why": "Victor is bringing Wasay into the website project", "via": "assistant"},
+{"when": "2026-12-11T14:08:25+00:00", "who": "victor-vorski", "did": "added person", "on": ["zainab-abbasi"], "why": "Victor is bringing Zainab into the website project; GitHub username to come", "via": "assistant"},
+{"when": "2026-12-11T14:09:41+00:00", "who": "victor-vorski", "did": "changed github", "on": ["zainab-abbasi"], "why": "Zainab's GitHub account, matched by her email on METIS-pub", "via": "assistant", "change": {"github": [null, "Zundapp-2005"]}},
+{"when": "2026-12-11T14:09:54+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/welcome-email-to-wasay-and-zainab"], "why": "welcome for two new members", "via": "assistant"},
 ]);
