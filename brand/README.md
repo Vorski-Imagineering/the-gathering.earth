@@ -52,6 +52,16 @@ Each lockup comes in two versions:
 
 Twelve came straight from Figma. Four were rebuilt from their pair because Figma's plan limit stopped the export:
 Portugal and Mexico on light, Czechia and Pakistan on dark. Each pair has identical shapes and differs only in its
-colours, which follow the file's colour variables. The edition colours are in `site.css`.
+colours, which follow the file's colour variables. The country colours, four shades each, are in
+`style/tokens/colors.css` and described in `style/README.md` (Country colours).
 
 Don't recolour or rearrange the logo. Keep it at least 180 px wide on screen, and use the hexagon on its own where there isn't room.
+
+**Gathering of Tribes.** The Portugal gathering's own name, as two lockups from the same Figma file
+(UPDATE page): `gathering-of-tribes` and `gathering-of-tribes-portugal-2027`, each on light and on dark.
+On light, the words are forest and the line and "Portugal 2027" olive, like the other lockups.
+
+The country colours appear in four other places, which must agree with `style/tokens/colors.css`:
+`guide/digital/brand.json`, `kit/brand-tokens.json`, `kit/BRAND_GUIDE.md` (the accent only) and the
+Instagram kit's `countries.json`.
+

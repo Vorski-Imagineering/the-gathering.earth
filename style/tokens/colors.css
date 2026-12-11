@@ -100,3 +100,35 @@
   /* Focus ring */
   --focus-ring:          var(--olive-green-600);
 }
+
+
+/* ---- Country (edition) colours ----
+   From the designer's Figma file (The Gathering ReBrand, colour variables and the logo sheet).
+   Each country has four shades:
+     -dark       the dark ground of a country page or card (white text only)
+     -accent     the country colour on light grounds: the country word in the logo, lines, titles' accent
+                 (this is the one value the brand guide lists for the country)
+     -on-dark    the country colour on its dark ground or on deep forest
+     -light      a light ground, the country's version of the canvas
+   Portugal reuses the core olive. The country word in a logo keeps its colour; never recolour a lockup. */
+:root {
+  --portugal-dark:  #2f3017; --portugal-accent:  #989b4b; --portugal-on-dark:  #b9bb72; --portugal-light:  #f6f7ee;
+  --mexico-dark:    #003d28; --mexico-accent:    #109367; --mexico-on-dark:    #15bc84; --mexico-light:    #e8fcf6;
+  --usa-dark:       #121236; --usa-accent:       #4240bf; --usa-on-dark:       #8685d6; --usa-light:       #ececf9;
+  --guatemala-dark: #122a36; --guatemala-accent: #347a9d; --guatemala-on-dark: #62a8cb; --guatemala-light: #ecf4f9;
+  --czechia-dark:   #072341; --czechia-accent:   #1566bc; --czechia-on-dark:   #4394ea; --czechia-light:   #e9f2fd;
+  --pakistan-dark:  #15321f; --pakistan-accent:  #3f925b; --pakistan-on-dark:  #6dc089; --pakistan-light:  #edf7f1;
+}
+
+/* A country page: put data-country="mexico" on <body> (or on one section). Its accent then
+   replaces the olive in titles, lines and lists, on light and on dark grounds alike. */
+[data-country="portugal"]  { --country-dark: var(--portugal-dark);  --country-accent: var(--portugal-accent);  --country-on-dark: var(--portugal-on-dark);  --country-light: var(--portugal-light); }
+[data-country="mexico"]    { --country-dark: var(--mexico-dark);    --country-accent: var(--mexico-accent);    --country-on-dark: var(--mexico-on-dark);    --country-light: var(--mexico-light); }
+[data-country="usa"]       { --country-dark: var(--usa-dark);       --country-accent: var(--usa-accent);       --country-on-dark: var(--usa-on-dark);       --country-light: var(--usa-light); }
+[data-country="guatemala"] { --country-dark: var(--guatemala-dark); --country-accent: var(--guatemala-accent); --country-on-dark: var(--guatemala-on-dark); --country-light: var(--guatemala-light); }
+[data-country="czechia"]   { --country-dark: var(--czechia-dark);   --country-accent: var(--czechia-accent);   --country-on-dark: var(--czechia-on-dark);   --country-light: var(--czechia-light); }
+[data-country="pakistan"]  { --country-dark: var(--pakistan-dark);  --country-accent: var(--pakistan-accent);  --country-on-dark: var(--pakistan-on-dark);  --country-light: var(--pakistan-light); }
+[data-country] { --accent: var(--country-accent); --rule-accent: var(--country-accent); --text-accent: var(--country-accent); --focus-ring: var(--country-accent); }
+[data-country] .tg-dark, [data-country].tg-dark { --accent: var(--country-on-dark); --rule-accent: var(--country-on-dark); }
+[data-country] .tg-country-ground { background: var(--country-dark); color: var(--white); --accent: var(--country-on-dark); --rule-accent: var(--country-on-dark); }
+

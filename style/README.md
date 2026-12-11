@@ -50,6 +50,32 @@ automatically. Don't recolour children by hand.
 
 Palette is warm and desaturated — earth, not jewel tones. No neon, no purple gradients.
 
+### Country colours
+
+Each country (edition) has its own colour, and four shades of it in `tokens/colors.css`, from the
+designer's Figma file. The `-accent` shade is the one the brand guide lists, and the colour of the
+country word in its logo.
+
+| Country | `-dark` ground | `-accent` on light | `-on-dark` | `-light` ground |
+|---|---|---|---|---|
+| Portugal (the core olive) | `#2F3017` | `#989B4B` | `#B9BB72` | `#F6F7EE` |
+| Mexico | `#003D28` | `#109367` | `#15BC84` | `#E8FCF6` |
+| USA | `#121236` | `#4240BF` | `#8685D6` | `#ECECF9` |
+| Guatemala | `#122A36` | `#347A9D` | `#62A8CB` | `#ECF4F9` |
+| Czechia | `#072341` | `#1566BC` | `#4394EA` | `#E9F2FD` |
+| Pakistan | `#15321F` | `#3F925B` | `#6DC089` | `#EDF7F1` |
+
+On a country's page, put `data-country="mexico"` on `<body>`: the country's accent then takes the
+olive's place in title accents, rules and lists, and `.tg-dark` sections switch to its `-on-dark`
+shade by themselves. `.tg-country-ground` gives a section the country's dark ground. Rules:
+
+- The canvas, the deep forest, the orange Tickets button and the logo stay the same everywhere.
+  The country colour replaces the olive, nothing else.
+- On a country colour or a country dark ground, text is white only (the brand guide's rule).
+- The country accent on light is for titles, lines and the logo, not for small text.
+- Use the country's own lockup from `brand/logos/` (`the-gathering-<country>--on-light/-on-dark.svg`); never recolour one.
+- Global pages (the home page, the DNA) keep the olive: no `data-country`.
+
 ## Type
 
 | Family | Token | Job |
@@ -200,6 +226,23 @@ always behind content, never over paragraphs.
 **Header / footer** — `.tg-header` is lockup · slogan · nav · one button, 100px tall.
 `.tg-footer` is the same inverted, with social icons where the nav was.
 
+**Country page header** — the top of a country's page, drawn in Figma (UPDATE page, frame
+"Country/Event"; a picture is in `brand/guide/figma-country-header.jpg`). Not built as a pattern
+yet; build it from this when the first country page is made:
+
+- **Header bar** (100px), on the landscape's sky, not on the canvas:
+  lockup · the **edition** where the home page has the slogan, as a rule item in two capital lines,
+  the country above and the year below in the country accent (`PORTUGAL` / `2026`) ·
+  nav *About · Get Involved · FAQ* · the orange **Tickets** button (`.tg-btn--tickets`, small, with
+  the ticket icon) · the language switch (`PT`) at the far right.
+- **Title**, 100px under the header: a block title in two lines, the second in the country accent:
+  *A seven-day temporary village / in nature in Portugal*.
+- **Details**, 40px under the title: two rule items side by side, the same two-line capitals as the
+  edition, dates first and the place second (`21–27` / `SEPTEMBER`, `BIOPARQUE,` / `SÃO PEDRO DO SUL`).
+- **Landscape**: the country's landscape illustration, full width, 952px tall at 1440 wide, starting
+  behind the header, with the torn bottom edge (`masks/cut-mask-bottom.svg`) onto the canvas.
+  The text sits on its pale sky, so it stays dark.
+
 ## Motion & states
 
 0.16–0.25s ease. Hover = darker fill (outline buttons fill in, nav goes olive). Cards lift
@@ -224,6 +267,10 @@ Invitation to host*. Headlines sentence case, labels uppercase mono, buttons cap
 - `ink/` — five flourishes + `green-wash.jpg`.
 - `masks/` — `cut-mask-top/bottom.svg` for band edges, plus `mask-1/2.svg`,
   `dna-section-mask.svg`. All carry `preserveAspectRatio="none"` so they stretch to any box.
+- `landscapes/` — each country's landscape illustration for the top of its page: `portugal.jpg`
+  (from Figma). Guatemala's is in the Instagram kit
+  (`brand/instagram/templates/iris/cards/the-gathering/assets/renders/guatemala.png`), cut for a
+  portrait card; a wide one is still to be made, as are the others.
 
 ## Before calling a screen done
 
