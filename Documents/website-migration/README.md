@@ -151,10 +151,11 @@ are listed in [inventory.csv](inventory.csv).
 - [x] Mirror the 20 live historical pages and check each renders complete
 - [x] Put them in this repository at their own paths, de-duplicated (`/_shared/`)
 - [x] Check them on GitHub Pages (Victor: "the historical pages are good now", 11 Dec 2026)
-- [ ] Fix the links to lapsed domains
-- [ ] Restore the six Wayback-only pages where the captures are complete
-- [ ] Add the small "archive" banner linking to the home page
-- [ ] Re-encode the archive's photos as WebP (see "Size") and check every page again
+- [x] Fix the links to lapsed domains
+- [x] Restore the six Wayback-only pages where the captures are complete (none was complete:
+      all six are now small `noindex` redirect pages to the closest archived page)
+- [x] Add the small "archive" banner linking to the home page
+- [x] Re-encode the archive's photos as WebP (see "Size") and check every page again
 
 **3. Active pages (rewrite in the brand)**
 - [x] The hexagon kit and the photo frames, for every page (`style/`, `hexagons` skill)
@@ -326,3 +327,15 @@ watch 404s for a few weeks.
   mirror's copy to MEGA failed (over quota, nothing uploaded); where it goes is Victor's to-do.
   New to-do: plan an image-finding skill, an index of our photos in MEGA built the way Rao's
   librarian does it (local quality score, Claude descriptions, search, contact sheet).
+- 2026-12-11: Archive finished, with Claude. Photos re-encoded: 262 opaque PNGs over 300 KB
+  became WebP under their own names (410 MB to 32 MB; PNGs with transparency left alone), so the
+  site's published files went from 975 MB to 597 MB. 67 links to `gatheringoftribes.earth` in the
+  2024 pages' design data now point at our own pages on the-gathering.earth (full addresses:
+  Canva's runtime drops relative links); the words on the pages are unchanged. The six gone paths
+  have no complete Wayback capture (`/regenaissancecamp` came closest, two pictures short), so each
+  is a `noindex` redirect page: `/choose-camp`, `/eternalforest`, `/regenaissancecamp` to
+  `/2024-portugal-choose-camp/`, `/gatherers-guide` to `/2024-participants-guide/`, `/es` and
+  `/pt` to the 2024 ES and PT pages. A 36 px archive bar on every archived page links to today's
+  site. All 20 pages checked in headless Chromium (desktop and phone) and WebKit: every file loads,
+  nothing leaves our host. Scripts: `scripts/shrink-archive.py`, `fix-lapsed-links.py`,
+  `add-archive-banner.py`, `check-archive.py`.
