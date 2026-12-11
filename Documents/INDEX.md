@@ -8,11 +8,12 @@
 | [Home page, Figma version](<../home-figma.html>) | The home page built from the designer's Figma design, as an alternative to the first draft, to choose between them |  |  | drafted |
 | [Logos](<../brand/>) | The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master |  |  | drafted |
 | [Canva images skill](<../.claude/skills/canva-images/>) | How to get images out of Canva at full size into the LDA Drive: by folder, by search, by page, or the full catalogue |  | Victor Vorski | drafted |
-| [Social post templates off Canva](<../Documents/instagram-templates/>) | The team's checklist for rebuilding the 15 'For METIS' Canva post templates as our own templates: where each stands, who has taken it, the groundwork, open decisions and the Canva clean-up |  | Victor Vorski | drafted |
 | [Website migration off Canva](<../Documents/website-migration/>) | The audit of the Canva website, the page inventory, the plan for moving the-gathering.earth to our own pages, and the script that mirrors the old pages |  |  | drafted |
 | [Image frames](<../Documents/website-migration/frames/>) | The brand's wavy photo frames rebuilt as SVG clip shapes, with how to use them |  | Victor Vorski | drafted |
 | [Test plan for the active pages](<../Documents/website-migration/test-plan.md>) | ? |  | Victor Vorski | drafted |
 | [Instagram templates](<../brand/instagram/README.md>) | The Gathering's Instagram carousels as HTML templates, rebuilt from the Canva originals and rendered to 1080 x 1350 PNGs; photos of people come from the LDA Drive (drive: paths), and cutout.py removes backgrounds (remove-background skill) |  | Victor Vorski | drafted |
+| [Hexagon kit](<../style/hex.js>) | The one brand hexagon (height = 1.1297 x width, traced from the live site) as files, CSS and a honeycomb script that re-flows from the designer's layout to a phone, with a check script and a skill |  | Victor Vorski | drafted |
+| Learned: copy the designer's own shapes, not lookalikes | what we learned about rebuilding Canva pages |  |  | drafted |
 | Learned: rebuild Canva designs from their exact positions, not by eye | what we learned about turning Canva designs into templates |  |  | drafted |
 
 The project's pages show the same documents with the processes that worked on them (.imagineering/viewer/documents.html). Meeting notes, decisions and to-dos have pages of their own: [Conversations](../.imagineering/viewer/conversations.html), [Decisions](../.imagineering/viewer/decisions.html) and [To-dos](../.imagineering/viewer/todos.html).

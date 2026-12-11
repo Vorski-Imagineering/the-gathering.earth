@@ -84,23 +84,6 @@ HOLON.data("artifacts/document", [
   "purpose": "what we learned about turning Canva designs into templates"
 },
 {
-  "id": "gathering-earth:document/instagram-templates",
-  "type": "document",
-  "title": "Social post templates off Canva",
-  "state": "drafted",
-  "band": "active",
-  "files": [
-    "Documents/instagram-templates/"
-  ],
-  "runs": [],
-  "evidence": null,
-  "approved": null,
-  "created": "2026-12-11",
-  "updated": "2026-12-11",
-  "purpose": "The team's checklist for rebuilding the 15 'For METIS' Canva post templates as our own templates: where each stands, who has taken it, the groundwork, open decisions and the Canva clean-up",
-  "owner": "victor-vorski"
-},
-{
   "id": "gathering-earth:document/website-test-plan",
   "type": "document",
   "title": "Test plan for the active pages",
