@@ -18,6 +18,9 @@ live page may be used on ours; Canva stock images may not (they are Canva's).
 
 ## 0. Start: which page, and is it free
 
+Before anything: `git pull`, so you start from what the others pushed (several people push to
+`main`). If `python3 scripts/setup.py --check` reports anything missing, fix that first.
+
 1. Ask which page, or offer the next one: the `Rebuild` actions in the plan's step 3 that are
    not ticked, in the order `/dna`, `/host-invite`, `/partner`, `/podcasts`, `/czechia`,
    `/portugal` with `/portugal-pt`. `/brand` only once the team has decided it stays public.
@@ -139,6 +142,14 @@ This is part B of the test plan done with the person: record it.
 3. Run the `public-review` skill, then push only on the person's yes. Give them the preview link,
    https://vorski-imagineering.github.io/the-gathering.earth/<page>/, about a minute later.
 4. Remind them to mark the action Done in METIS (the Exit Canva quest, Website off Canva).
+
+## When the person isn't there to answer
+
+The checkpoints need a person. If they've gone, or a decision is Victor's (what's out of date,
+whether a page stays): write it as a line under the page in
+`Documents/website-migration/test-results.md`, `- [ ] Question: … — asked by <name>, <date>`,
+tell the person to raise it with Victor, and carry on with the parts that don't depend on it.
+Never guess an answer to keep going.
 
 ## Pitfalls
 
