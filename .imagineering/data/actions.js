@@ -4,4 +4,5 @@ HOLON.data("actions", [
 {"when": "2026-12-11T13:21:35+00:00", "who": "victor-vorski", "did": "added person", "on": ["victor-vorski"], "why": "starting the project", "via": "assistant"},
 {"when": "2026-12-11T13:27:50+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/website-migration"], "why": "Record the website migration work moved here from The Gathering Global", "via": "assistant"},
 {"when": "2026-12-11T13:28:21+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/home-page"], "why": "First draft of the home page moved here from The Gathering Global", "via": "assistant"},
+{"when": "2026-12-11T13:36:16+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/logos"], "why": "Logo SVGs exported from the ReBrand Figma file for the website", "via": "assistant"},
 ]);

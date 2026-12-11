@@ -82,3 +82,15 @@ body { margin: 0; background: var(--surface-canvas); }
 .tg-ink-host { overflow: clip; }
 @media (max-width: 600px) { .dna-comb .tg-hex-label { font-size: 14px; } }
 .ink-band--end { margin-bottom: 0; }
+
+/* ---- Edition colours, from the designer's Figma file (The Gathering ReBrand, logo sheet) ----
+   Each edition has four shades: 900 dark ground, the accent for text and lines on light grounds,
+   the accent on dark grounds, and 50 light ground. Portugal uses the core olive. */
+:root {
+  --usa-900: #121236;       --usa-500: #4240BF;       --usa-300: #8685D6;       --usa-50: #ECECF9;
+  --czechia-900: #072341;   --czechia-600: #1566BC;   --czechia-400: #4394EA;   --czechia-50: #E9F2FD;
+  --guatemala-900: #122A36; --guatemala-600: #347A9D; --guatemala-400: #62A8CB; --guatemala-50: #ECF4F9;
+  --mexico-900: #003D28;    --mexico-700: #109367;    --mexico-600: #15BC84;    --mexico-50: #E8FCF6;
+  --pakistan-900: #15321F;  --pakistan-600: #3F925B;  --pakistan-400: #6DC089;  --pakistan-50: #EDF7F1;
+  --portugal-900: #2F3017;  --portugal-600: #989B4B;  --portugal-400: #B9BB72;  --portugal-50: #F6F7EE;
+}

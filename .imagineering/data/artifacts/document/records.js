@@ -34,4 +34,20 @@ HOLON.data("artifacts/document", [
   "updated": "2026-12-11",
   "purpose": "The new home page of the-gathering.earth, rebuilt from the Canva design in the brand's style kit so the team can edit it"
 },
+{
+  "id": "gathering-earth:document/logos",
+  "type": "document",
+  "title": "Logos",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "brand/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master"
+},
 ]);

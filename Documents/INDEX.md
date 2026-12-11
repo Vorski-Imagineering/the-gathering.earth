@@ -5,6 +5,7 @@
 | Document | What it is for | For | Owner | Stage |
 |---|---|---|---|---|
 | [Home page](<../index.html>) | The new home page of the-gathering.earth, rebuilt from the Canva design in the brand's style kit so the team can edit it |  |  | drafted |
+| [Logos](<../brand/>) | The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master |  |  | drafted |
 | [Website migration off Canva](<../Documents/website-migration/>) | The audit of the Canva website, the page inventory, the plan for moving the-gathering.earth to our own pages, and the script that mirrors the old pages |  |  | drafted |
 
 The project's pages show the same documents with the processes that worked on them (.imagineering/viewer/documents.html). Meeting notes, decisions and to-dos have pages of their own: [Conversations](../.imagineering/viewer/conversations.html), [Decisions](../.imagineering/viewer/decisions.html) and [To-dos](../.imagineering/viewer/todos.html).
