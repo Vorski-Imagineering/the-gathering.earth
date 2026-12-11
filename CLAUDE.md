@@ -4,7 +4,8 @@
 
 The Gathering's website and the work around it. It is an Imagineering project (short name
 `gathering-earth`), a sub-project of The Gathering Global (`gathering-global`), whose repository
-is the folder above this one. That project ignores this folder, so the two never share commits.
+sits next to this one, at `../The Gathering Global`. The two never share commits; that project
+holds only a link named `the-gathering.earth` pointing here, which its Git ignores.
 
 ## GitHub and the website
 
@@ -28,7 +29,7 @@ This repository is public. Before any `git push`, look at what would go
 (`git log origin/main..` and `git diff origin/main --stat`) for anything private: contact details,
 finance files, buyer lists, emails, keys. Those belong in The Gathering LDA Drive (see the parent
 project's CLAUDE.md), never here. Push only after that check and the person's yes. The parent
-project's `privacy-review` skill (`../.claude/skills/privacy-review/`) does this check in full.
+project's `privacy-review` skill (`../The Gathering Global/.claude/skills/privacy-review/`) does this check in full.
 
 ## Brand
 
