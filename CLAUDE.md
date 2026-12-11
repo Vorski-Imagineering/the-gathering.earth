@@ -25,13 +25,19 @@ holds only a link named `the-gathering.earth` pointing here, which its Git ignor
 
 ## Before every push
 
-This repository is public. Before any `git push`, look at what would go
-(`git log origin/main..` and `git diff origin/main --stat`) for anything private: contact details,
-finance files, buyer lists, emails, keys. Those belong in The Gathering LDA Drive (see the parent
-project's CLAUDE.md), never here. Push only after that check and the person's yes. The parent
-project's `privacy-review` skill (`../The Gathering Global/.claude/skills/privacy-review/`) does this check in full.
+This repository is public, and a push to `main` is live on GitHub Pages a minute later. Run the
+`public-review` skill (`.claude/skills/public-review/`) before any `git push`, and push only after
+a clean review and the person's yes. Contact details, finance files, buyer lists, emails, keys,
+unannounced plans, and photos or logos we have no right to publish belong in The Gathering LDA
+Drive (see the parent project's CLAUDE.md) or in The Gathering Global, never here.
+
+## What lives here
+
+The website, and everything The Gathering makes that has a look: the brand guide, logos and
+icons (`brand/`), the style kit (`style/`), the Word and spreadsheet templates
+(`brand/templates/`) and the Instagram templates (`brand/instagram/`). New templates go here
+too. Team work (finance, reconciliation, members, decisions) stays in The Gathering Global.
 
 ## Brand
 
-Anything with a look follows The Gathering's brand: start with `brand/README.md` (the full guide, the digital guide, the brand kit, logos and icons), then `style/README.md`, and
-`Documents/brand/README.md` in the parent project.
+Anything with a look follows The Gathering's brand: start with `brand/README.md` (the full guide, the digital guide, the brand kit, logos and icons), then `style/README.md`.
