@@ -34,9 +34,10 @@ Drive (see the parent project's CLAUDE.md) or in The Gathering Global, never her
 ## What lives here
 
 The website, and everything The Gathering makes that has a look: the brand guide, logos and
-icons (`brand/`), the style kit (`style/`), the Word and spreadsheet templates
-(`brand/templates/`) and the Instagram templates (`brand/instagram/`). New templates go here
-too. Team work (finance, reconciliation, members, decisions) stays in The Gathering Global.
+icons (`brand/`), the style kit (`style/`) and the Instagram templates (`brand/instagram/`).
+New web and Instagram templates go here too. The Word and spreadsheet templates stay in The
+Gathering Global (`Documents/brand/`), with the team work (finance, reconciliation, members,
+decisions).
 
 ## Brand
 
