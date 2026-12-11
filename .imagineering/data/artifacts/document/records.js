@@ -37,7 +37,7 @@ HOLON.data("artifacts/document", [
 {
   "id": "gathering-earth:document/logos",
   "type": "document",
-  "title": "Logos",
+  "title": "The Gathering brand (brand/)",
   "state": "drafted",
   "band": "active",
   "files": [
@@ -48,7 +48,7 @@ HOLON.data("artifacts/document", [
   "approved": null,
   "created": "2026-12-11",
   "updated": "2026-12-11",
-  "purpose": "The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master"
+  "purpose": "The brand in one place: the full ReBrand 2025 guide, the digital guide from METIS, the Brand Kit, the logo lockups (SVG and the designer's PNGs) and the icons; start with brand/README.md"
 },
 {
   "id": "gathering-earth:document/home-page-figma",
@@ -193,5 +193,22 @@ HOLON.data("artifacts/document", [
   "created": "2026-12-11",
   "updated": "2026-12-11",
   "purpose": "what we learned about rebuilding Canva pages"
+},
+{
+  "id": "gathering-earth:document/public-review-skill",
+  "type": "document",
+  "title": "public-review skill",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    ".claude/skills/public-review/SKILL.md"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The check before every push here: this repository is public and GitHub Pages serves it, so nothing private, unannounced or unlicensed goes in",
+  "owner": "victor-vorski"
 },
 ]);

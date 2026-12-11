@@ -6,8 +6,9 @@
 |---|---|---|---|---|
 | [Home page](<../index.html>) | The new home page of the-gathering.earth, rebuilt from the Canva design in the brand's style kit so the team can edit it |  |  | drafted |
 | [Home page, Figma version](<../home-figma.html>) | The home page built from the designer's Figma design, as an alternative to the first draft, to choose between them |  |  | drafted |
-| [Logos](<../brand/>) | The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master |  |  | drafted |
+| [The Gathering brand (brand/)](<../brand/>) | The brand in one place: the full ReBrand 2025 guide, the digital guide from METIS, the Brand Kit, the logo lockups (SVG and the designer's PNGs) and the icons; start with brand/README.md |  |  | drafted |
 | [Canva images skill](<../.claude/skills/canva-images/>) | How to get images out of Canva at full size into the LDA Drive: by folder, by search, by page, or the full catalogue |  | Victor Vorski | drafted |
+| [public-review skill](<../.claude/skills/public-review/SKILL.md>) | The check before every push here: this repository is public and GitHub Pages serves it, so nothing private, unannounced or unlicensed goes in |  | Victor Vorski | drafted |
 | [Website migration off Canva](<../Documents/website-migration/>) | The audit of the Canva website, the page inventory, the plan for moving the-gathering.earth to our own pages, and the script that mirrors the old pages |  |  | drafted |
 | [Image frames](<../Documents/website-migration/frames/>) | The brand's wavy photo frames rebuilt as SVG clip shapes, with how to use them |  | Victor Vorski | drafted |
 | [Test plan for the active pages](<../Documents/website-migration/test-plan.md>) | ? |  | Victor Vorski | drafted |

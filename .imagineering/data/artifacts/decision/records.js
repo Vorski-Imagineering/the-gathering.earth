@@ -75,4 +75,22 @@ HOLON.data("artifacts/decision", [
   ],
   "decided_on": "2026-12-11"
 },
+{
+  "id": "gathering-earth:decision/brand-files-and-web-and-instagram-templates-live-here-office",
+  "type": "decision",
+  "title": "Brand files and web and Instagram templates live here; office templates stay in The Gathering Global",
+  "state": "agreed",
+  "band": "finished",
+  "body": "The brand guide, logos, icons, the style kit and the web and Instagram templates live in this public repository, so whoever works on the brand or the website finds them in one place; new ones go here too. The Word and spreadsheet templates stay in The Gathering Global (Documents/brand/), with the team work. Because this repository is public, every push gets the public-review check, and photos of people and partner logos stay in the LDA Drive behind drive: paths.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "by": [
+    "victor-vorski"
+  ],
+  "decided_on": "2026-12-11"
+},
 ]);
