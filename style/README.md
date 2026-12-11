@@ -117,26 +117,61 @@ The same construction serves the logo, slogan, dates and location tags.
 
 **Eyebrow** (`.tg-eyebrow`) — mono caps with the olive tick.
 
-**Hexagons** — the primary shape, height = 1.1255 × width. Photos, icon tiles, content
-cells, the host CTA.
+**Hexagons** — the primary shape. There is **one** hexagon, traced from the live site:
+pointy top and bottom, softly rounded corners, **height = 1.1297 × width**. Never draw
+another (no CSS polygons of your own, no other ratio).
+
+| File | What it is |
+|---|---|
+| `assets/hex/hex.svg`, `hex-white.svg`, `hex-currentcolor.svg` | The shape as a file (567 × 640.5), for masks, print and templates |
+| `assets/hex/hex-defs.html` | The clip shape. Paste it **once per page**, right after `<body>` |
+| `patterns.css`, section 7 | `.tg-hex` (photos), `.tg-hx` (hexagons that hold content), `.tg-comb` |
+| `hex.js` | Lays out a honeycomb (`.tg-comb`) that fits any width |
+| `hex-check.js` | A console check: every hexagon keeps its ratio and nothing spills, at eight widths |
+
+Without the pasted clip shape, hexagons fall back to sharp corners at the right ratio.
+
+A photo:
 
 ```html
 <div class="tg-hex tg-hex--soft"><img src="…" alt="…"></div>
 ```
 
-`.tg-hex` is a plain polygon clip and works anywhere. `.tg-hex--soft` is the exact Figma
-silhouette and **requires this pasted once per document** — without it the element clips to
-nothing (an SVG clipPath can't be referenced across files in Chrome):
+A hexagon that holds content. The shape is drawn under the content, and everything inside
+scales with the hexagon's width (`--hx-w`), so it fits at every size:
 
 ```html
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="tg-hex-clip" clipPathUnits="objectBoundingBox"><path d="M0.4937 0.0002 C0.5064 -0.0007 0.5195 0.0014 0.5313 0.0059 L0.9643 0.2264 C0.9853 0.2382 0.9991 0.2574 1.0 0.2795 V0.7206 C0.9969 0.7554 0.9738 0.7668 0.9434 0.7831 C0.8089 0.8551 0.6687 0.9194 0.5341 0.9915 C0.5048 1.0034 0.4846 0.9992 0.4573 0.9870 C0.3145 0.9225 0.1769 0.8378 0.0345 0.7714 C0.0127 0.7577 0.0019 0.7427 0.0 0.7189 V0.2761 C0.0025 0.2546 0.0149 0.2394 0.0345 0.2270 C0.0742 0.2020 0.1322 0.1769 0.1759 0.1544 C0.2732 0.1045 0.3715 0.0560 0.4687 0.0059 C0.4763 0.0030 0.4854 0.0008 0.4937 0.0002 Z"/></clipPath>
-</defs></svg>
+<article class="tg-hx">                                   <!-- forest green; --light for white -->
+  <div class="tg-hx-head"><span class="tg-icon" style="mask-image:url(…)"></span><h3>Action</h3></div>
+  <div class="tg-hx-body"><p>…</p></div>
+  <p class="tg-hx-foot">The Gathering fosters a culture of<br><b>connect-for-action</b></p>
+</article>
+<li class="tg-hx tg-hx--light tg-hx--tile"><span class="tg-icon" …></span><span>Circles</span></li>
 ```
 
-Icon+text hexes (`.tg-hex-tile`) are white with olive-600 icons on light, deep green with
-olive-400 icons on dark — `.tg-dark` switches that. `.tg-honeycomb` tiles them: rows of
-`.tg-honeycomb-row`, alternate rows `--offset`.
+A honeycomb. `hex.js` places the hexagons (load it at the end of the page):
+
+```html
+<div class="tg-comb" data-comb='{"w":483,"gap":33,"min":420,
+     "design":{"from":1100,"width":1440,"left":94}}'>
+  <article class="tg-hx" data-c="2" data-r="0">…</article>   <!-- column in half steps, row -->
+  …
+  <div class="tg-hx tg-hx--plain" data-deco data-c="4" data-r="0"></div>   <!-- decoration -->
+</div>
+<script src="style/hex.js"></script>
+```
+
+- `design`: from `from` px of width up, the designer's layout, scaled to the width. Read each
+  hexagon's place off the design: `data-c` = (its left − `left`) ÷ half the column pitch,
+  `data-r` = its row. `w` and `gap` are the design's hexagon width and gap (DNA: 483 and 33;
+  programme: 266 and 9, with `"row":0.887`).
+- Narrower, the comb re-flows: as many per row as fit (n, n−1, n…), then a ladder, then one
+  column while a whole hexagon still fits (`min`), then a stack. In the stack, a text hexagon
+  keeps its head and foot inside the shape and its text follows below.
+- `data-deco` items show only in the design layout.
+
+The older `.tg-honeycomb` (flex rows, `--offset` rows) still works for a few photos side by
+side.
 
 **Icons** — single-colour SVGs, tinted by masking a coloured box so `color` drives the hue.
 Never use a filter.

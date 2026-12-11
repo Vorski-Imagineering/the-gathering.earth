@@ -282,52 +282,109 @@
 
 /* =========================================================== 7. HEXAGONS */
 
-/* The brand's primary shape. Ratio is fixed: height = 1.1255 × width.
-   `.tg-hex` alone is safe anywhere — a plain polygon clip.
-   Add `.tg-hex--soft` for the exact Figma silhouette with softened corners;
-   it requires the <svg> defs block from style.md pasted once per document
-   (an SVG clipPath cannot be referenced across files in Chrome — without the
-   defs the element clips to nothing). */
+/* The brand's primary shape, traced from the live site (Canva). Every
+   hexagon uses this one shape, at this one ratio: height = 1.1297 x width,
+   pointy top and bottom, softly rounded corners.
+     · assets/hex/hex.svg (+ -white, -currentcolor): the shape as a file.
+     · assets/hex/hex-defs.html: the clip shape. Paste it once per page, right
+       after <body>. Without it, .tg-hex--soft and .tg-hx fall back to sharp
+       corners (still the right proportions).
+     · hex.js: lays out a honeycomb (.tg-comb) at any width.
+   See README.md, "Hexagons". */
+:root { --tg-hex-ratio: 1.1297; --tg-hex-aspect: 567.013 / 640.532; }
+
+/* A plain hexagon, for photos and video. */
 .tg-hex {
   position: relative;
-  aspect-ratio: 1 / 1.1255;
-  clip-path: polygon(50% 0%, 100% 27.6%, 100% 72.1%, 50% 100%, 0% 71.9%, 0% 27.6%);
+  aspect-ratio: var(--tg-hex-aspect);
+  clip-path: polygon(50% 0%, 100% 26.5%, 100% 73.5%, 50% 100%, 0% 73.5%, 0% 26.5%);
   overflow: hidden;
 }
 .tg-hex--soft { clip-path: url(#tg-hex-clip); }
 .tg-hex > img, .tg-hex > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Icon + label hexagon: white on light grounds, deep green on dark ones. */
-.tg-hex-tile {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; padding: 0 14%; text-align: center;
-  background: var(--white); color: var(--dark-green-900);
+/* A hexagon that holds content (.tg-hx). The shape is drawn by ::before, so
+   it always sits under the content. Everything inside scales with the
+   hexagon's width (--hx-w), so the text fits at every size.
+     <article class="tg-hx">
+       <div class="tg-hx-head"><span class="tg-icon …"></span><h3>Title</h3></div>
+       <div class="tg-hx-body"><p>…</p></div>
+       <p class="tg-hx-foot">Tagline</p>
+     </article>
+   Variants: --light (white on canvas), --tile (icon + label, centred). */
+.tg-hx {
+  --hx-w: 483px;
+  --hx-fill: var(--dark-green-900);
+  position: relative; isolation: isolate; box-sizing: border-box;
+  width: var(--hx-w); aspect-ratio: var(--tg-hex-aspect);
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: calc(var(--hx-w) * .078) calc(var(--hx-w) * .104) calc(var(--hx-w) * .116);
+  color: var(--white);
+  font-family: var(--font-text); font-size: calc(var(--hx-w) * .0326); line-height: 1.375;
+  min-height: 0; height: calc(var(--hx-w) * var(--tg-hex-ratio));   /* the shape keeps its proportions, whatever the content */
 }
-/* On the green ground the tile lifts one step so its silhouette reads (a
-   clip-path can't carry a border). Over a photo, use --dark-green-900. */
-.tg-dark .tg-hex-tile { background: var(--dark-green-800); color: var(--white); }
-.tg-hex-tile .tg-hex-label {
-  font-family: var(--font-display); font-weight: var(--fw-medium);
-  font-size: var(--fs-body-lg); line-height: 1.3;
+.tg-hx::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--hx-fill);
+  clip-path: polygon(50% 0%, 100% 26.5%, 100% 73.5%, 50% 100%, 0% 73.5%, 0% 26.5%);
+  clip-path: url(#tg-hex-clip);
 }
-.tg-hex-tile .tg-hex-text {
-  font-family: var(--font-text); font-size: var(--fs-body);
-  line-height: var(--lh-body);
+.tg-hx-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tg-hx-head .tg-icon { width: calc(var(--hx-w) * .105); height: calc(var(--hx-w) * .105); color: var(--olive-green-400); }
+.tg-hx-head h3 {
+  margin: calc(var(--hx-w) * .012) 0 0;
+  font-family: var(--font-display); font-weight: var(--fw-regular);
+  font-size: 2em; line-height: 1.31; color: inherit;
 }
-.tg-hex-tile .tg-icon { color: var(--olive-green-600); }
-.tg-dark .tg-hex-tile .tg-icon { color: var(--olive-green-400); }
+.tg-hx-body { align-self: center; padding-block: calc(var(--hx-w) * .012); }
+.tg-hx-body p { margin: 0; }
+.tg-hx-body p + p { margin-top: 1.375em; }
+.tg-hx-foot { margin: 0; text-align: center; color: var(--olive-green-200); }
+.tg-hx-foot b { font-weight: var(--fw-semibold, 600); }
 
-/* Honeycomb: rows of hexes, alternate rows nudged half a cell across, rows
-   overlapping vertically by ~19% of a cell's height. */
+.tg-hx--light { --hx-fill: var(--white); color: var(--dark-green-900); }
+.tg-hx--light .tg-hx-head .tg-icon { color: var(--olive-green-600); }
+.tg-hx--light .tg-hx-foot { color: var(--olive-green-600); }
+
+.tg-hx--tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--hx-w) * .045); padding: 0 calc(var(--hx-w) * .1);
+  text-align: center; font-family: var(--font-display); font-weight: var(--fw-medium);
+  font-size: calc(var(--hx-w) * .058); line-height: 1.25;
+}
+.tg-hx--tile .tg-icon { width: calc(var(--hx-w) * .21); height: calc(var(--hx-w) * .21); color: var(--olive-green-600); }
+.tg-hx--plain { padding: 0; }           /* a bare shape, e.g. an empty hexagon */
+.tg-hx--plain > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: url(#tg-hex-clip); }
+
+/* Honeycomb laid out by hex.js (see the notes at the top of that file). */
+.tg-comb { position: relative; container-type: inline-size; }
+.tg-comb > * { position: absolute; }
+.tg-comb > [hidden] { display: none; }
+/* Stacked: the narrowest screens. A text hexagon keeps its head and foot
+   inside the shape and puts its text below it. */
+.tg-comb.is-stacked > * { position: relative; margin: 0 auto; }
+.tg-comb.is-stacked > * + * { margin-top: var(--space-7, 32px); }
+.tg-comb.is-stacked > .tg-hx { --hx-w: min(100cqw, 483px); }
+.tg-comb.is-stacked > .tg-hx:has(.tg-hx-body) {
+  --hx-h: calc(var(--hx-w) * var(--tg-hex-ratio));
+  aspect-ratio: auto; height: auto; font-size: 15px; padding: 0;
+  grid-template-rows: calc(var(--hx-h) * .58) calc(var(--hx-h) * .42) auto;
+}
+.tg-comb.is-stacked > .tg-hx:has(.tg-hx-body)::before { bottom: auto; height: var(--hx-h); }
+.tg-comb.is-stacked .tg-hx:has(.tg-hx-body) .tg-hx-head { grid-row: 1; justify-content: flex-end; font-size: 15px; }
+.tg-comb.is-stacked .tg-hx:has(.tg-hx-body) .tg-hx-head .tg-icon { width: 52px; height: 52px; }
+.tg-comb.is-stacked .tg-hx:has(.tg-hx-body) .tg-hx-foot { grid-row: 2; align-self: start; padding: 14px 15% 0; }
+.tg-comb.is-stacked .tg-hx:has(.tg-hx-body) .tg-hx-body { grid-row: 3; padding: var(--space-5, 20px) 4px 0; }
+
+/* Older flex honeycomb, for a few photos side by side. */
 .tg-honeycomb { --tg-hex-w: 252px; --tg-hex-gap: 15px; display: flex; flex-direction: column; align-items: center; }
 .tg-honeycomb-row { display: flex; gap: var(--tg-hex-gap); }
-.tg-honeycomb-row + .tg-honeycomb-row { margin-top: calc(var(--tg-hex-w) * 1.1255 * -0.189); }
+.tg-honeycomb-row + .tg-honeycomb-row { margin-top: calc((var(--tg-hex-w) + var(--tg-hex-gap)) * .878 - var(--tg-hex-w) * var(--tg-hex-ratio)); }
 .tg-honeycomb-row--offset { margin-left: calc((var(--tg-hex-w) + var(--tg-hex-gap)) / 2); }
 .tg-honeycomb .tg-hex { width: var(--tg-hex-w); flex: none; }
 @media (max-width: 720px) {
   .tg-honeycomb { --tg-hex-w: 44vw; }
 }
-
 
 /* ============================================================== 8. ICONS */
 
