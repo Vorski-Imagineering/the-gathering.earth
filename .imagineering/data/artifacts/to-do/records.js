@@ -91,10 +91,10 @@ HOLON.data("artifacts/to-do", [
 {
   "id": "gathering-earth:to-do/test-the-rewritten-website-pages-side-by-side-with-canva-and",
   "type": "to-do",
-  "title": "Test the rewritten website pages side by side with Canva, and answer the team questions",
+  "title": "Rebuild the website's active pages off Canva, and answer the team questions",
   "state": "drafted",
   "band": "active",
-  "body": "Part B of Documents/website-migration/test-plan.md for each active page as it is built (words, images, links against the live Canva page), recording problems in test-results.md. Also answer the 'Questions for the team' in Documents/website-migration/README.md and help settle the 24 'decide' pages, and download each Canva design in the inventory as a backup.",
+  "body": "Wasay leads the website work, building with Claude: the active pages in Documents/website-migration/README.md step 3 (home page, /dna, /host-invite, /partner, /podcasts, /czechia, /portugal, /portugal-pt, /brand, /sitemap, shared header and footer), each checked against Canva as it is built and passing test-plan.md part A before it is pushed. Also answer the 'Questions for the team' and help settle the 24 'decide' pages, and download each Canva design in the inventory as a backup.",
   "files": [],
   "runs": [],
   "evidence": null,
