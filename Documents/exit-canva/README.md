@@ -102,14 +102,25 @@ in `inventory.csv`) from Canva as a PDF and a PNG of each page, into the LDA Dri
 > PNG of each page, into the LDA Drive under `Website/Canva backups/`, one folder per page path.
 > Then list any design you couldn't download and why.
 
-**Back up the archive mirror and the Canva originals to MEGA** · Victor
+**Back up the archive mirror and the Canva originals to MEGA, and sort out the site's images** · Victor
 The full mirror of the old site (`~/Holons/The Gathering/website-archive/`, 1.7 GB) and the
 original uploads behind the website's images go to MEGA for reference, not for serving. Check
-there is room in the MEGA account first. Done when both are in MEGA with sizes checked.
+there is room in the MEGA account first. With it, sort out the images the repository still
+carries: about 570 MB of the 626 MB served is the archive (`_shared/` 166 MB, then the old Canva
+copies), and Git history still holds the 410 MB of PNGs replaced by WebP, so a fresh clone is
+about 850 MB. The option on the table: move the archive into its own repository (served at
+`archive.the-gathering.earth`, with a small redirect page at each old path here) and rewrite this
+repository's history without the archive and the old PNGs, so a clone is about 60 MB. That needs
+everyone to clone again and the other sessions to stop pushing while it's done, so it waits until
+Wasay and Zainab are at a pause; until then the repository stays as it is for their work. Done
+when both are in MEGA with sizes checked, and the archive and image question is decided and done.
 > **Prompt:** Check the free space on the MEGA remote (`rclone about VictorsMega:`) and tell me.
 > On my yes, copy `~/Holons/The Gathering/website-archive/` to `VictorsMega:The Gathering/Website
 > archive mirror/` and check it with `rclone check`. Then tell me how we'll get the Canva originals
-> (see the `canva-images` skill and the findings in the website plan's Log).
+> (see the `canva-images` skill and the findings in the website plan's Log). Then size the
+> repository's images and history again, and lay out moving the archive into its own repository
+> and slimming this one's history: what moves, what redirects, how long, and who must clone again.
+> Do nothing to the repository until I say so and Wasay and Zainab have pushed their work.
 
 **Decide whether we still need Canva, and on which plan** · Victor
 Once the missions are done: see who still uses Canva and for what, then cancel, downgrade or keep
