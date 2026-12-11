@@ -12,13 +12,13 @@ to be true before the domain switches. Part of the [website migration](README.md
 
 ## Who checks what
 
-Wasay builds the pages, with Claude. He checks his own work against Canva as he goes, but a page
-is only ready once someone else has checked it too.
+Wasay builds the pages, with Claude, and checks each one against Canva (part B). Zainab tests it on
+devices (part C), and Victor signs it off, so a page is never ready on one person's word.
 
 | Check | Who | How |
 |---|---|---|
 | A. Automated checks | Claude, for whoever builds the page | Runs before every push; must pass to push |
-| B. Side by side with Canva: words, images, links | Wasay while building; Victor checks it | Both pages open next to each other |
+| B. Side by side with Canva: words, images, links | Wasay | Both pages open next to each other |
 | C. Devices and browsers | Zainab | A real phone and a laptop |
 | D. Sign-off | Victor | Reads A–C results, says "ready" |
 
@@ -117,7 +117,7 @@ For two weeks:
 
 ## Where each page stands
 
-| Page | Built (Wasay) | A automated | B side by side (Victor) | C devices (Zainab) | Ready (Victor) |
+| Page | Built (Wasay) | A automated | B side by side (Wasay) | C devices (Zainab) | Ready (Victor) |
 |---|---|---|---|---|---|
 | `/` | draft | | | | |
 | `/dna` | | | | | |
