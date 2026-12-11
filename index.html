@@ -13,12 +13,14 @@
 <meta property="og:url" content="https://the-gathering.earth/">
 <link rel="icon" href="style/assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style/style.css">
+<link rel="stylesheet" href="layout.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <!--
   The home page of the-gathering.earth.
-  To change a sentence, change it here. The upcoming gatherings list is in
+  To change a sentence, change it here. The header, menu and footer are shared by every page:
+  change them in _layout/site.json and run python3 scripts/build-layout.py. The upcoming gatherings list is in
   gatherings.js. The look comes from style/ (the brand's style kit; read
   style/README.md before adding anything new) and site.css.
 -->
@@ -28,13 +30,28 @@
 </defs></svg>
 
 <!-- HERO: the mountains, as in the Canva design (page 1) -->
-<header class="cv-hero">
+<div class="cv-hero">
   <img class="cv-hero-img" src="images/canva/hero-mountains.png" alt="">
-  <div class="cv-hero-bar">
-    <a class="cv-hero-logo" href="/" aria-label="The Gathering, connect for action, home"><img src="brand/logos/the-gathering-connect-for-action--on-light.svg" alt=""></a>
-    <a class="tg-btn tg-btn--tickets cv-hero-btn" href="/host-invite">Invitation to host</a>
+  <!-- site-header over-hero -->
+<header class="site-head site-head--over">
+  <div class="site-head-in">
+    <a class="site-logo" href="./" aria-label="The Gathering, connect for action, home"><img src="brand/logos/the-gathering-connect-for-action--on-light.svg" alt="" width="263" height="85"></a>
+    <a class="site-menu-btn" href="sitemap/" aria-controls="site-nav" aria-expanded="false">Menu</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="portugal/">Portugal</a></li>
+        <li><a href="czechia/">Czechia</a></li>
+        <li><a href="dna/">DNA</a></li>
+        <li><a href="podcasts/">Podcasts</a></li>
+        <li><a href="partner/">Partner</a></li>
+        <li class="site-cta-item"><a class="tg-btn tg-btn--tickets site-cta" href="host-invite/">Invitation to host</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
+<script>(function(){var b=document.querySelector('.site-menu-btn');if(!b)return;var h=b.closest('.site-head');b.addEventListener('click',function(ev){ev.preventDefault();var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu';});})();</script>
+<!-- /site-header -->
+</div>
 
 <main>
 
@@ -312,23 +329,60 @@
 
 </main>
 
-<!-- FOOTER (Canva page 16) -->
-<footer class="cv-footer">
-  <div class="cv-footer-in">
-    <a class="cv-footer-logo" href="/" aria-label="The Gathering, home"><img src="brand/logos/the-gathering--on-dark.svg" alt=""></a>
-    <div class="cv-footer-r">
-      <p>Connect For Action</p>
-      <nav class="cv-social" aria-label="The Gathering elsewhere">
+<!-- FOOTER: the shared one (Canva page 16, with the site's links) -->
+<!-- site-footer -->
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <nav class="site-foot-links" aria-label="All pages">
+      <div>
+        <h2>The Gathering</h2>
+        <ul>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="dna/">Our DNA</a></li>
+          <li><a href="podcasts/">Podcasts</a></li>
+          <li><a href="brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Gatherings</h2>
+        <ul>
+          <li><a href="portugal/">Portugal 2027</a></li>
+          <li><a href="portugal-pt/">Portugal 2027, em português</a></li>
+          <li><a href="czechia/">Czechia 2027</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get involved</h2>
+        <ul>
+          <li><a href="host-invite/">Host a Gathering</a></li>
+          <li><a href="partner/">Partner with us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="sitemap/">Site map</a></li>
+          <li><a href="sitemap/#archive">Past Gatherings</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="site-foot-base">
+      <a class="site-foot-logo" href="./" aria-label="The Gathering, home"><img src="brand/logos/the-gathering--on-dark.svg" alt="" width="600" height="160"></a>
+      <div class="site-foot-r">
+        <p>Connect For Action</p>
+        <nav class="site-social" aria-label="The Gathering elsewhere">
         <a href="https://www.linkedin.com/company/the-gathering-earth/" aria-label="LinkedIn" target="_blank" rel="noopener"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/social/LinkedIn.svg);mask-image:url(style/assets/icons/social/LinkedIn.svg)"></span></a>
-        <a href="https://www.youtube.com/@thegatheringearth" aria-label="YouTube" target="_blank" rel="noopener"><span class="tg-icon cv-social-yt" style="-webkit-mask-image:url(style/assets/icons/social/Youtube.svg);mask-image:url(style/assets/icons/social/Youtube.svg)"></span></a>
+        <a href="https://www.youtube.com/@thegatheringearth" aria-label="YouTube" target="_blank" rel="noopener"><span class="tg-icon site-social-wide" style="-webkit-mask-image:url(style/assets/icons/social/Youtube.svg);mask-image:url(style/assets/icons/social/Youtube.svg)"></span></a>
         <a href="https://t.me/the_gathering_earth" aria-label="Telegram" target="_blank" rel="noopener"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/social/Telegram.svg);mask-image:url(style/assets/icons/social/Telegram.svg)"></span></a>
         <a href="https://www.facebook.com/thegathering.earth" aria-label="Facebook" target="_blank" rel="noopener"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/social/Facebook.svg);mask-image:url(style/assets/icons/social/Facebook.svg)"></span></a>
         <a href="https://x.com/gathering_earth" aria-label="X" target="_blank" rel="noopener"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/social/X.svg);mask-image:url(style/assets/icons/social/X.svg)"></span></a>
         <a href="https://www.instagram.com/thegathering.earth/" aria-label="Instagram" target="_blank" rel="noopener"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/social/Instagram.svg);mask-image:url(style/assets/icons/social/Instagram.svg)"></span></a>
-      </nav>
+        </nav>
+      </div>
     </div>
   </div>
 </footer>
+<!-- /site-footer -->
 
 <script src="gatherings.js"></script>
 <script src="style/hex.js"></script>

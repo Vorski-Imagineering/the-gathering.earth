@@ -41,7 +41,10 @@ To build: `scripts/check-site.py`, run against a local server and against the pr
 6. **Weight:** the page with everything it loads is under 5 MB.
 7. **The draft marker:** while we are on github.io, the page has `noindex`; the switch removes it
    everywhere at once.
-8. **The same header and footer** as every other active page.
+8. **The same header and footer** as every other active page: `python3 scripts/build-layout.py --check`
+   passes, and the page is in `_layout/site.json`.
+10. **Readable by agents:** the page's facts are in its text, it carries its JSON-LD, and it is
+    listed in `llms.txt`, `sitemap.xml` and `pages.json`.
 9. **Every URL kept:** every path in the inventory and every link found on the old site answers
    200 or the intended redirect (the whole site, before the switch).
 

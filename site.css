@@ -218,10 +218,6 @@ body { margin: 0; background: var(--surface-canvas); }
 /* Hero: the mountains, the lockup and one button */
 .cv-hero { position: relative; background: var(--white); }
 .cv-hero-img { display: block; width: 100%; height: auto; min-height: 420px; object-fit: cover; object-position: 50% 100%; }
-.cv-hero-bar { position: absolute; inset: 0 0 auto; max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
-  padding: max(20px, calc(var(--s) * 71)) max(20px, calc(var(--s) * 90)) 0; }
-.cv-hero-logo img { display: block; width: max(170px, calc(var(--s) * 263)); height: auto; }
-.cv-hero-btn { height: max(44px, calc(var(--s) * 63)); width: max(190px, calc(var(--s) * 300)); padding-inline: 12px; font-size: max(14px, calc(var(--s) * 20)); border-radius: 4px; }
 
 /* Two columns: left from 90, right from 730 (Why, In Nature) */
 .cv-why .cv-in, .cv-nature .cv-in { display: grid; grid-template-columns: minmax(0, calc(var(--s) * 640)) minmax(0, calc(var(--s) * 619)); }
@@ -329,17 +325,6 @@ body { margin: 0; background: var(--surface-canvas); }
 .cv-yt-list--interviews { grid-area: interviews; margin-top: calc(var(--s) * 50); }
 
 /* Footer: the dark band with a cut top */
-.cv-footer { position: relative; color: var(--white); background: var(--cv-ink);
-  -webkit-mask: url(style/assets/masks/footer-frame.svg) 0 0 / 100% 100% no-repeat; mask: url(style/assets/masks/footer-frame.svg) 0 0 / 100% 100% no-repeat; }
-.cv-footer-in { max-width: 1440px; margin: 0 auto; min-height: max(160px, calc(var(--s) * 216)); padding: calc(var(--s) * 45) max(20px, calc(var(--s) * 50)) calc(var(--s) * 30); display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
-.cv-footer-logo img { display: block; width: max(220px, calc(var(--s) * 600)); height: auto; }
-.cv-footer-r { border-left: 2px solid var(--cv-olive); padding-left: calc(var(--s) * 40); display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 30); }
-.cv-footer-r p { margin: 0; font-family: var(--font-display); font-size: max(20px, calc(var(--s) * 32)); color: var(--cv-olive); }
-.cv-social { display: flex; align-items: center; gap: calc(var(--s) * 33); }
-.cv-social a { color: var(--white); display: block; }
-.cv-social .tg-icon { display: block; width: max(26px, calc(var(--s) * 38)); height: max(26px, calc(var(--s) * 38)); }
-.cv-social .cv-social-yt { width: max(36px, calc(var(--s) * 56)); }
-.cv-social a:hover { color: var(--cv-olive); }
 
 /* Narrower screens: one column, the pictures between the text */
 @media (max-width: 900px) {
@@ -370,12 +355,5 @@ body { margin: 0; background: var(--surface-canvas); }
   .cv-yt .cv-in { grid-template-columns: 1fr; grid-template-areas: "copy" "channel" "progress" "dna" "interviews"; padding-left: max(20px, calc(var(--s) * 90)); }
   .cv-yt-channel { justify-self: start; margin-top: 24px; }
   .cv-yt-list--progress, .cv-yt-list--dna, .cv-yt-list--interviews { width: 100%; margin-top: 20px; }
-  .cv-footer-in { flex-direction: column; align-items: flex-start; }
-  .cv-footer-r { border-left: 0; padding-left: 0; align-items: flex-start; }
-  .cv-social { gap: 20px; flex-wrap: wrap; }
-}
-@media (max-width: 520px) {
-  .cv-hero-bar { flex-direction: column; }
-  .cv-hero-btn { width: auto; padding-inline: 20px; }
 }
 .cv-event-copy .cv-lead { max-width: max(280px, calc(var(--s) * 560)); }

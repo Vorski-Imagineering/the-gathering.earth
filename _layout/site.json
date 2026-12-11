@@ -1,0 +1,71 @@
+{
+  "about": "The site's menu, footer links and site map, in one place. Change a page's name or add a page here, then run: python3 scripts/build-layout.py. Paths are from the site's root, without a leading slash.",
+  "cta": { "label": "Invitation to host", "path": "host-invite/" },
+  "menu": [
+    { "label": "Portugal", "path": "portugal/" },
+    { "label": "Czechia", "path": "czechia/" },
+    { "label": "DNA", "path": "dna/" },
+    { "label": "Podcasts", "path": "podcasts/" },
+    { "label": "Partner", "path": "partner/" }
+  ],
+  "groups": [
+    {
+      "title": "The Gathering",
+      "pages": [
+        { "label": "Home", "path": "", "about": "What The Gathering is, and the gatherings coming up." },
+        { "label": "Our DNA", "path": "dna/", "about": "The principles every Gathering shares." },
+        { "label": "Podcasts", "path": "podcasts/", "about": "Conversations from and around The Gathering." },
+        { "label": "Brand", "path": "brand/", "about": "Our logos, colours and how to use them." }
+      ]
+    },
+    {
+      "title": "Gatherings",
+      "pages": [
+        { "label": "Portugal 2027", "path": "portugal/", "about": "Gathering of Tribes Portugal, 10 to 16 May 2027." },
+        { "label": "Portugal 2027, em português", "path": "portugal-pt/", "about": "A página de Portugal 2027 em português." },
+        { "label": "Czechia 2027", "path": "czechia/", "about": "The Gathering in Czechia, 2027." }
+      ]
+    },
+    {
+      "title": "Get involved",
+      "pages": [
+        { "label": "Host a Gathering", "path": "host-invite/", "about": "Bring The Gathering to your land and community." },
+        { "label": "Partner with us", "path": "partner/", "about": "Partner with a Gathering as an organisation." }
+      ]
+    },
+    {
+      "title": "Archive",
+      "about": "Pages from past Gatherings, kept as they were.",
+      "pages": [
+        { "label": "Portugal 2024: the Gathering of Tribes", "path": "2024-portugal/" },
+        { "label": "Portugal 2024: em português", "path": "2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/" },
+        { "label": "Portugal 2024: en español", "path": "2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/" },
+        { "label": "Portugal 2024: the website", "path": "2024-top/" },
+        { "label": "Portugal 2024: participants’ guide", "path": "2024-participants-guide/" },
+        { "label": "Portugal 2024: choose your camp", "path": "2024-portugal-choose-camp/" },
+        { "label": "Portugal 2024: camp builders’ guide", "path": "2024-portugal-camp-build/" },
+        { "label": "Portugal 2024: partnership invitation", "path": "2024-partnership-invitation/" },
+        { "label": "Guatemala 2025", "path": "guatemala/" },
+        { "label": "Guatemala 2025, en español", "path": "guatemala-esp/" },
+        { "label": "Grandmother Circle, San Marcos", "path": "grandmother-circle-san-marcos/" },
+        { "label": "A Pilgrimage to the Fifth Fire, 2025", "path": "fifth-fire-pilgrimage-2025/" },
+        { "label": "Czechia 2025: choose your camp", "path": "czechia-2025-choose-camp/" },
+        { "label": "Czechia 2025: Coherence Studio", "path": "czechia2025-coherence-studio/" },
+        { "label": "Coherence 2025", "path": "coherence-mvp/" },
+        { "label": "Coherence 2025: the website", "path": "website-coherence-2025-mvp-website/" },
+        { "label": "Coherence 2025: participating project’s guide", "path": "project-guide-coherence-2025-mvp/" },
+        { "label": "Connect for Action", "path": "connect-for-action/" },
+        { "label": "The Gathering: the earlier home page", "path": "archived-top-page/" },
+        { "label": "The Gathering: the 2025 rebrand", "path": "live-the-gathering-website-rebrand-2025/" }
+      ]
+    }
+  ],
+  "social": [
+    { "label": "LinkedIn", "icon": "LinkedIn", "url": "https://www.linkedin.com/company/the-gathering-earth/" },
+    { "label": "YouTube", "icon": "Youtube", "url": "https://www.youtube.com/@thegatheringearth", "wide": true },
+    { "label": "Telegram", "icon": "Telegram", "url": "https://t.me/the_gathering_earth" },
+    { "label": "Facebook", "icon": "Facebook", "url": "https://www.facebook.com/thegathering.earth" },
+    { "label": "X", "icon": "X", "url": "https://x.com/gathering_earth" },
+    { "label": "Instagram", "icon": "Instagram", "url": "https://www.instagram.com/thegathering.earth/" }
+  ]
+}

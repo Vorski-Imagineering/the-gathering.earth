@@ -1,0 +1,85 @@
+/* =====================================================================
+   The shared header, footer and site map: on every page of the site.
+   The markup is written into each page by scripts/build-layout.py from
+   _layout/site.json; change the menu there, not in the pages.
+   Load after style/style.css. Uses the brand's tokens only.
+   ===================================================================== */
+:root { --site-ink: var(--dark-green-900); --site-olive: var(--olive-green-600); --site-pad: clamp(20px, 6.25vw, 90px); }
+
+/* ---- Header ------------------------------------------------------- */
+.site-head { position: relative; z-index: 20; background: var(--surface-canvas); }
+.site-head--over { position: absolute; inset: 0 0 auto; background: transparent; }
+.site-head-in { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: clamp(16px, 4.9vw, 71px) var(--site-pad) clamp(12px, 2vw, 24px); }
+.site-head:not(.site-head--over) .site-head-in { padding-top: clamp(14px, 2vw, 28px); }
+.site-logo { flex: none; }
+.site-logo img { display: block; width: clamp(150px, 18.3vw, 263px); height: auto; }
+.site-head:not(.site-head--over) .site-logo img { width: clamp(140px, 13vw, 190px); }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); }
+.site-nav a:not(.tg-btn) { font-family: var(--font-display); font-weight: 500; font-size: clamp(15px, 1.25vw, 18px); color: var(--site-ink);
+  text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
+.site-nav a:not(.tg-btn):hover { border-bottom-color: var(--site-olive); }
+.site-nav a[aria-current="page"]:not(.tg-btn) { border-bottom-color: var(--site-ink); }
+.site-cta { height: clamp(44px, 4.4vw, 63px); padding-inline: clamp(18px, 2vw, 32px); font-size: clamp(14px, 1.4vw, 20px); border-radius: 4px; white-space: nowrap; }
+.site-cta-item { margin-left: clamp(4px, 1vw, 16px); }
+
+/* The menu button only shows on narrow screens. Without JavaScript it opens the site map. */
+.site-menu-btn { display: none; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--site-ink);
+  text-decoration: none; padding: 10px 16px; border: 2px solid var(--site-ink); border-radius: 4px; background: var(--surface-canvas); }
+
+@media (max-width: 1023.98px) {
+  .site-head-in { flex-wrap: wrap; }
+  .site-menu-btn { display: inline-block; }
+  .site-nav { display: none; flex-basis: 100%; }
+  .site-head.is-open .site-nav { display: block; }
+  .site-head.is-open { background: var(--surface-canvas); box-shadow: 0 8px 24px rgba(25, 47, 43, .12); }
+  .site-nav ul { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 16px; }
+  .site-nav li { border-top: 1px solid var(--border-subtle); }
+  .site-nav a:not(.tg-btn) { display: block; padding: 14px 0; font-size: 18px; border-bottom: 0; }
+  .site-nav a[aria-current="page"]:not(.tg-btn) { color: var(--site-olive); }
+  .site-cta-item { margin: 0; padding-top: 16px; }
+  .site-cta { width: 100%; }
+}
+
+/* ---- Footer ------------------------------------------------------- */
+.site-foot { color: var(--white); background: var(--site-ink); }
+.site-foot-in { max-width: 1440px; margin: 0 auto; padding: clamp(40px, 4.5vw, 64px) var(--site-pad) clamp(28px, 3vw, 40px); }
+.site-foot-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px;
+  padding-bottom: clamp(32px, 3.5vw, 48px); border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.site-foot-links h2 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--olive-green-400); }
+.site-foot-links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.site-foot-links a { font-family: var(--font-text); font-size: 16px; color: var(--white); text-decoration: none; }
+.site-foot-links a:hover, .site-foot-links a[aria-current="page"] { color: var(--olive-green-400); text-decoration: underline; text-underline-offset: 3px; }
+.site-foot-base { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-top: clamp(32px, 3.5vw, 48px); }
+.site-foot-logo img { display: block; width: clamp(220px, 34vw, 480px); height: auto; }
+.site-foot-r { border-left: 2px solid var(--site-olive); padding-left: clamp(20px, 2.8vw, 40px); display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2vw, 30px); }
+.site-foot-r p { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 32px); color: var(--site-olive); }
+.site-social { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 33px); }
+.site-social a { color: var(--white); display: block; }
+.site-social a:hover { color: var(--olive-green-400); }
+.site-social .tg-icon { display: block; width: clamp(26px, 2.6vw, 38px); height: clamp(26px, 2.6vw, 38px); }
+.site-social .site-social-wide { width: clamp(36px, 3.9vw, 56px); }
+
+@media (max-width: 899.98px) {
+  .site-foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-foot-base { flex-direction: column; align-items: flex-start; }
+  .site-foot-r { border-left: 0; padding-left: 0; align-items: flex-start; }
+  .site-social { flex-wrap: wrap; gap: 20px; }
+}
+
+/* ---- Site map page ------------------------------------------------ */
+.sm-page { max-width: 1080px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) var(--site-pad) clamp(56px, 7vw, 104px); }
+.sm-page > h1 { margin: 0 0 12px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(44px, 5.6vw, 80px); line-height: 1; color: var(--site-ink); }
+.sm-page > .sm-lead { margin: 0 0 clamp(32px, 4vw, 56px); font-family: var(--font-display); font-size: clamp(19px, 1.7vw, 24px); color: var(--text-secondary); max-width: 640px; }
+.sm-group { padding-block: clamp(24px, 3vw, 40px); border-top: 2px solid var(--site-olive); }
+.sm-group h2 { margin: 0 0 6px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); color: var(--site-ink); }
+.sm-about { margin: 0 0 16px; color: var(--text-secondary); }
+.sm-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
+.sm-list a { font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--site-ink); text-decoration: none; }
+.sm-list a:hover { color: var(--site-olive); text-decoration: underline; text-underline-offset: 3px; }
+.sm-list span { display: block; margin-top: 4px; font-family: var(--font-text); font-size: 16px; line-height: 1.4; color: var(--text-secondary); }
+#archive .sm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 40px; }
+#archive .sm-list a { font-weight: 500; font-size: 17px; }
+@media (max-width: 719.98px) { .sm-list, #archive .sm-list { grid-template-columns: 1fr; } }

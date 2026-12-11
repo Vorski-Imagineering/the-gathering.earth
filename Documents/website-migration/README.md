@@ -156,7 +156,7 @@ are listed in [inventory.csv](inventory.csv).
 
 **3. Active pages (rewrite in the brand)**
 - [x] The hexagon kit and the photo frames, for every page (`style/`, `hexagons` skill)
-- [ ] `/` home page: copied from the Canva design, wording word for word; still to check side by
+- [ ] `/` home page (Victor): copied from the Canva design, wording word for word; still to check side by
       side: programme and host, the typos copied from Canva, the phone layout
 - [ ] `/dna`
 - [ ] `/host-invite`
@@ -166,8 +166,18 @@ are listed in [inventory.csv](inventory.csv).
 - [ ] `/portugal` and `/portugal-pt`
 - [ ] `/brand` (decide first whether it is public; the repository's `brand/` folder holds the
       brand kit at that path today)
-- [ ] `/sitemap`: real navigation instead of iframes
-- [ ] One shared header and footer for every page
+- [x] `/sitemap`: real navigation instead of iframes (`sitemap/index.html`, built from `_layout/site.json`)
+- [x] One shared header, menu and footer for every page: `_layout/site.json` holds the menu, the
+      footer links and the site map; `python3 scripts/build-layout.py` writes them into every page
+      between `<!-- site-header -->`, `<!-- site-footer -->` and `<!-- site-map -->` markers, as plain
+      HTML with links relative to the page (they work on github.io and on the domain); styles in
+      `layout.css`. A new page gets the markers and is added to `site.json`. On phones and tablets
+      the menu opens from a Menu button, and "Invitation to host" is inside it
+- [ ] Make the site easy for agents to read and to find everything in: `llms.txt` at the root
+      (what The Gathering is, every page with one line, where the facts are), schema.org JSON-LD
+      on each page (Organization on the home page, Event for each gathering with dates, place and
+      tickets), `sitemap.xml` and a `pages.json` made from `site.json`, and every fact (dates,
+      places, prices, how to take part, contacts) in the page's text, never only in an image
 - [ ] A country-page template that replaces Canva's two website templates for local gatherings
 - [ ] Every active page passes the [test plan](test-plan.md)
 
@@ -302,3 +312,7 @@ watch 404s for a few weeks.
   MEGA for the backup, not the host. Which Canva code the archive carries, and that the new pages
   use none. The active pages' images brought into the repository (`images/pages/`, 27 MB from
   273 MB). A [test plan](test-plan.md) for the active pages, with who checks what.
+- 2026-12-11: The shared header, menu and footer, and `/sitemap/` as plain links, all built from
+  `_layout/site.json` by `scripts/build-layout.py`; the home page uses them. Checked at 1440,
+  768 and 375 px. Wasay leads the website work; Victor finishes the home page. New action: make
+  the site easy for agents to read.
