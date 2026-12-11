@@ -57,4 +57,22 @@ HOLON.data("artifacts/decision", [
   ],
   "decided_on": "2026-12-11"
 },
+{
+  "id": "gathering-earth:decision/the-home-page-copies-the-canva-design",
+  "type": "decision",
+  "title": "The home page copies the Canva design",
+  "state": "agreed",
+  "band": "finished",
+  "body": "The home page follows the Canva design DAG6XUKe3pI: its wording word for word (typos included for now), its images, sizes and positions. The DNA section takes the look of the Figma thread's version (translucent hexagons, centred text) on the hexagon kit. Why: the live site comes from that Canva design, and the Figma DNA read better.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "by": [
+    "victor-vorski"
+  ],
+  "decided_on": "2026-12-11"
+},
 ]);

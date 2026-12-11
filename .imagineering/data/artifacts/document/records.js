@@ -163,7 +163,9 @@ HOLON.data("artifacts/document", [
   "state": "drafted",
   "band": "active",
   "files": [
-    "Documents/website-migration/frames/"
+    "Documents/website-migration/frames/",
+    "style/assets/masks/photo-frame.svg",
+    "style/assets/masks/footer-frame.svg"
   ],
   "runs": [],
   "evidence": null,
@@ -172,5 +174,41 @@ HOLON.data("artifacts/document", [
   "updated": "2026-12-11",
   "purpose": "The brand's wavy photo frames rebuilt as SVG clip shapes, with how to use them",
   "owner": "victor-vorski"
+},
+{
+  "id": "gathering-earth:document/hexagon-kit",
+  "type": "document",
+  "title": "Hexagon kit",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "style/hex.js",
+    "style/hex-check.js",
+    "style/assets/hex/",
+    "style/README.md",
+    ".claude/skills/hexagons/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The one brand hexagon (height = 1.1297 x width, traced from the live site) as files, CSS and a honeycomb script that re-flows from the designer's layout to a phone, with a check script and a skill",
+  "owner": "victor-vorski"
+},
+{
+  "id": "gathering-earth:document/learned-copy-the-designer-s-own-shapes-not-lookalikes",
+  "type": "document",
+  "title": "Learned: copy the designer's own shapes, not lookalikes",
+  "state": "drafted",
+  "band": "active",
+  "body": "The photo frames broke because our mask and Canva's shade image had different outlines; tracing Canva's own clip path (from the live page's DOM) and using it for photo and shade together fixed it. The hexagon was the same: the old shape had another ratio. Take shapes from the source, measure positions from it, and check with hex-check.js at every width.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "what we learned about rebuilding Canva pages"
 },
 ]);

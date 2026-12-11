@@ -202,4 +202,19 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-11",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:to-do/fix-the-typos-copied-from-canva-onto-the-home-page",
+  "type": "to-do",
+  "title": "Fix the typos copied from Canva onto the home page",
+  "state": "drafted",
+  "band": "active",
+  "body": "Donught Economics; Regenerative Tourism listed twice; 'takes brings us'; 'include a all'; 'initiative ,'; 'better future..'. Decide whether to fix them on the new page.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "owner": "victor-vorski"
+},
 ]);

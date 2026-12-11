@@ -43,3 +43,19 @@ Plan the image-finding skill over MEGA; decide where the archive mirror is backe
 ## What I need
 
 Space in MEGA or another place for the 1.7 GB archive mirror
+
+---
+
+# Check-in: victor-vorski, 2026-12-11
+
+## What I did
+
+Built the hexagon kit (one brand hexagon, honeycomb layout, check script) and the hexagons skill; rebuilt the home page from the Canva design word for word, DNA in the Figma look; traced Canva's own photo and footer frames; added a checklist to the migration plan, historical pages ticked.
+
+## What's next
+
+Programme and host side by side with Canva; the other active pages (/dna, /host-invite, /partner, /podcasts, /czechia, /portugal, /sitemap).
+
+## What I need
+
+A call on the typos copied from Canva, and on the /brand path clash with the brand/ folder.
