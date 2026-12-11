@@ -250,6 +250,12 @@ watch 404s for a few weeks.
    *Answered 11 Dec 2026 (Victor):* the Vorski.com Cloudflare account.
 8. **Editing**: who updates the new site day to day, and do they need something easier than
    editing HTML in GitHub?
+9. **Templates for local gatherings**: Canva has two designs other gatherings copy to make their
+   own page ("Local Gathering Website Template" and "CAMP ONBOARDING - The Gathering Website
+   Template"); that is how `/czechia` and `/mexico` were made. Once we leave Canva, what does a new
+   gathering or camp start from? Proposed: a country-page template in this site, made from the
+   rewritten `/czechia` and `/portugal`. Who makes a new gathering's page, and do they need to do
+   it without help?
 
 ## Log
 
