@@ -8,15 +8,17 @@ Context: country, country_name, dates, year.
 The lockup is the shared one (_lockup.html) with the dates as a fourth line,
 the same proportions as on every other slide. (Canva's cover lockup is drawn
 by hand, with a larger mark than the logo file; we keep the logo's.)
-Canva's misty landscape illustration is not in our files yet; the brand's ink
-wash stands in, masked to the floor as METIS's cards do.
+The background is the country's location render (assets/renders/<country>.png,
+the brand guide's poster; Guatemala's exported from Canva). A country without
+one gets the brand's ink wash, masked to the floor.
 {% endcomment %}
 {% block slide_style %}<style>
 .presenting { position: absolute; left: 78px; top: 108px; margin: 0; font-size: 80px; line-height: 1.2; letter-spacing: -0.002em; }
 </style>{% endblock %}
 
-{% block before_band %}{% card_wash "the-gathering" as wash_url %}
-{% if wash_url %}<div class="ink ink--floor" style="background-image: url({{ wash_url }}); background-position: center bottom;"></div>{% endif %}{% endblock %}
+{% block before_band %}{% with "renders/"|add:country|add:".png" as r %}{% card_asset "the-gathering" r as render_url %}
+{% if render_url %}<img src="{{ render_url }}" alt="" style="position:absolute;inset:0;width:1080px;height:1350px;display:block">{% else %}{% card_wash "the-gathering" as wash_url %}
+{% if wash_url %}<div class="ink ink--floor" style="background-image: url({{ wash_url }}); background-position: center bottom;"></div>{% endif %}{% endif %}{% endwith %}{% endblock %}
 {% block band %}{% endblock %}
 
 {% block slide %}
