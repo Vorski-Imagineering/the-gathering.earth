@@ -157,6 +157,11 @@ def render(post_path: pathlib.Path) -> list[pathlib.Path]:
 
 
 if __name__ == "__main__":
+    import catalogue  # every template and shared piece must be in catalogue.json
+    problems = catalogue.check(quiet=True)
+    if problems:
+        sys.exit("catalogue.json is out of date, so nothing was rendered:\n  "
+                 + "\n  ".join(problems) + "\nAdd them to catalogue.json (see README.md, \"The catalogue\").")
     for arg in sys.argv[1:]:
         for path in render(pathlib.Path(arg)):
             print(path)

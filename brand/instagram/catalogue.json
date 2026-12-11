@@ -1,0 +1,542 @@
+{
+  "_about": "The catalogue of our post templates and the components they are built from. Every slide template and every shared piece must be listed here: `python3 catalogue.py check` (and every render) fails otherwise. `python3 catalogue.py gallery` builds gallery/index.html from it. Which templates use a component is worked out from the files (its `detect` patterns, found in the slide's file or what it extends or includes; `unless` patterns in the slide's own file rule it out), not written by hand. Status: planned, building, matching (built, waiting for the side-by-side to be accepted), matched, in use.",
+  "templates": [
+    {
+      "id": "gathering-announcement",
+      "name": "Gathering announcement carousel",
+      "size": "1080x1350",
+      "status": "matching",
+      "taken_by": "Victor",
+      "canva": "DAHdbETzLak",
+      "canva_source": "DAG4mCIE2lU",
+      "example": "posts/gathering-announcement-example.json",
+      "slides": [
+        {
+          "card": "announcement_cover",
+          "name": "Cover",
+          "fields": [
+            "country",
+            "dates",
+            "year"
+          ]
+        },
+        {
+          "card": "venue",
+          "name": "Venue",
+          "fields": [
+            "title",
+            "title_accent",
+            "photo"
+          ]
+        },
+        {
+          "card": "venue_reasons",
+          "name": "Why this venue",
+          "fields": [
+            "venue_name",
+            "town",
+            "reasons",
+            "photos (3)"
+          ]
+        },
+        {
+          "card": "event",
+          "name": "Event",
+          "fields": [
+            "city",
+            "event_name",
+            "date_line",
+            "photo"
+          ]
+        },
+        {
+          "card": "camps",
+          "name": "Camps",
+          "fields": [
+            "camp_count",
+            "theme_count",
+            "logos (up to 14)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camp-announcement",
+      "name": "Camp announcement carousel",
+      "size": "1080x1350",
+      "status": "matching",
+      "taken_by": "Victor",
+      "canva": "DAHdbPD5pm0",
+      "canva_source": "DAG4mBF2z98",
+      "example": "posts/camp-announcement-example.json",
+      "slides": [
+        {
+          "card": "camp_cover",
+          "name": "Cover",
+          "fields": [
+            "camp_name",
+            "photo",
+            "logo"
+          ]
+        },
+        {
+          "card": "camp_leader",
+          "name": "Camp leader",
+          "fields": [
+            "title",
+            "text",
+            "photo (cut out)"
+          ]
+        },
+        {
+          "card": "camp_venue",
+          "name": "Venue",
+          "fields": [
+            "title",
+            "text",
+            "photo"
+          ]
+        },
+        {
+          "card": "camp_activities",
+          "name": "Activities",
+          "fields": [
+            "title",
+            "text",
+            "photos (up to 7)"
+          ]
+        },
+        {
+          "card": "camp_join",
+          "name": "How to join",
+          "fields": [
+            "title",
+            "text",
+            "logo"
+          ]
+        },
+        {
+          "card": "camp_announcement",
+          "name": "Camp announcement",
+          "fields": [
+            "camp_name or line",
+            "logo",
+            "figure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gathering-announcement-post",
+      "name": "Gathering announcement post (2 versions)",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbFIFfX8",
+      "canva_source": "DAG4mO7-cd8",
+      "slides": []
+    },
+    {
+      "id": "venue-carousel",
+      "name": "Venue carousel",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbENeAnE",
+      "canva_source": "DAHBH6hedq4",
+      "slides": []
+    },
+    {
+      "id": "testimonial-quote",
+      "name": "Testimonial and quote (2 versions)",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbEiNeG8",
+      "canva_source": "DAHBH6hedq4",
+      "slides": []
+    },
+    {
+      "id": "interview-post",
+      "name": "Interview post (4 versions)",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbEiyCaY",
+      "canva_source": "DAG4mfo_xPA",
+      "slides": []
+    },
+    {
+      "id": "single-photo",
+      "name": "Single photo",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHda075ZC8",
+      "canva_source": "DAG4l_oOhxU",
+      "slides": []
+    },
+    {
+      "id": "photo-carousel",
+      "name": "Photo carousel",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbOdNGlo",
+      "canva_source": "DAG4mFtQMNs",
+      "slides": []
+    },
+    {
+      "id": "info-card",
+      "name": "Info card (4 layouts)",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbASjgcQ",
+      "canva_source": "DAG4mN_BxVs",
+      "slides": []
+    },
+    {
+      "id": "question-card",
+      "name": "Question card",
+      "size": "1080x1440",
+      "status": "planned",
+      "canva": "DAHdbP5boW8",
+      "canva_source": "DAHda4KGydo",
+      "slides": []
+    },
+    {
+      "id": "ask-for-testimonials",
+      "name": "Ask for testimonials",
+      "size": "1080x1350",
+      "status": "planned",
+      "canva": "DAHdbIvAnTM",
+      "canva_source": "DAHUuP3QVcc",
+      "slides": []
+    },
+    {
+      "id": "camp-lead-interview-cover",
+      "name": "Camp lead interview cover",
+      "size": "1080x1920",
+      "status": "planned",
+      "canva": "DAHdbC2HLmU",
+      "canva_source": "DAG4mCnL0qY",
+      "slides": []
+    },
+    {
+      "id": "video-cover-wide",
+      "name": "Wide video covers (8 layouts)",
+      "size": "1920x1080",
+      "status": "planned",
+      "canva": "DAHdbKrrpHU",
+      "canva_source": "DAG4k9UWqRs",
+      "slides": []
+    },
+    {
+      "id": "video-cover-tall",
+      "name": "Tall video covers (3 colours)",
+      "size": "1080x1920",
+      "status": "planned",
+      "canva": "DAHdbKUP2Zo",
+      "canva_source": "DAG4kzgk8dc",
+      "slides": []
+    },
+    {
+      "id": "values-stories",
+      "name": "Values stories (7 cards)",
+      "size": "1080x1920",
+      "status": "planned",
+      "canva": "DAHdbB_v3NY",
+      "canva_source": "DAHF70OGh3M",
+      "slides": []
+    }
+  ],
+  "components": [
+    {
+      "id": "base-card",
+      "name": "Base card",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_base_card.html",
+      "what": "From METIS, unchanged: the pack's page, grounds, type, ink plate and hexagon cells, and the brand fonts (Newsreader with its optical sizes, Red Hat Display and Text).",
+      "detect": [
+        "_base_card\\.html"
+      ]
+    },
+    {
+      "id": "slide",
+      "name": "Slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_slide.html",
+      "what": "What every carousel slide shares: the 1080 × 1350 page, the standard header, the accent colour (the country's, or olive), photo slots, torn edges, the hexagon clip and the duotone filter.",
+      "detect": [
+        "_slide\\.html"
+      ]
+    },
+    {
+      "id": "camp-slide",
+      "name": "Camp slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_camp_slide.html",
+      "what": "The camp carousel's base: white page, Canva's header wash duotoned to the country colour, the camp header pattern, and the camp title, body and logo styles.",
+      "detect": [
+        "_camp_slide\\.html"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 3,
+        "box": [
+          0,
+          0,
+          1080,
+          300
+        ]
+      }
+    },
+    {
+      "id": "lockup",
+      "name": "Lockup",
+      "kind": "brand",
+      "file": "templates/iris/cards/the-gathering/_lockup.html",
+      "what": "The Gathering lockup as live parts: mark | rule | THE GATHERING / COUNTRY, in the official logo's proportions, sized from the mark's height. Can take the dates as a fourth line.",
+      "patterns": [
+        {
+          "name": "header",
+          "how": "Inside the header, mark 150 tall."
+        },
+        {
+          "name": "cover",
+          "how": "With the dates as a fourth line, mark 230 tall (Gathering cover)."
+        }
+      ],
+      "detect": [
+        "_lockup\\.html"
+      ],
+      "preview": {
+        "post": "gathering-announcement-example",
+        "slide": 1,
+        "box": [
+          60,
+          230,
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "id": "header",
+      "name": "Header",
+      "kind": "brand",
+      "file": "templates/iris/cards/the-gathering/_header.html",
+      "what": "The slide header: the lockup top left, DATES / YEAR top right, drawn from one height so both line up. A slide that empties the band block (the cover, Why this venue) has no header.",
+      "patterns": [
+        {
+          "name": "standard",
+          "how": "Lockup at 75,59; dates behind a rule at x 709, DATES ink, YEAR accent (Gathering carousel)."
+        },
+        {
+          "name": "camp",
+          "how": "Lockup at 36,65; dates at 734 in the country colour, DATES semibold, no rule (camp carousel; set in _camp_slide.html, to become an option of the header)."
+        }
+      ],
+      "detect": [
+        "_header\\.html"
+      ],
+      "preview": {
+        "post": "gathering-announcement-example",
+        "slide": 2,
+        "box": [
+          0,
+          20,
+          1080,
+          250
+        ]
+      },
+      "unless": [
+        "{% block band %}\\s*{% endblock %}"
+      ]
+    },
+    {
+      "id": "hexagon-cell",
+      "name": "Hexagon photo cell",
+      "kind": "shape",
+      "file": "templates/iris/cards/the-gathering/_slide.html",
+      "what": "A photo clipped to Canva's own hexagon outline (#cv-hex-clip), 306.4 × 346.2, set evenly with a 21px gap. Class cv-hex. See the hexagons skill.",
+      "detect": [
+        "class=\"[^\"]*\\bcv-hex\\b"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 4,
+        "box": [
+          0,
+          660,
+          1080,
+          1350
+        ]
+      }
+    },
+    {
+      "id": "brand-hexagon",
+      "name": "Brand hexagon (softened)",
+      "kind": "shape",
+      "file": "templates/iris/cards/_hex_defs.html",
+      "what": "From METIS: the brand's hexagon with softened corners, as a clip path, for the base card's cells.",
+      "detect": [
+        "_hex_defs\\.html"
+      ]
+    },
+    {
+      "id": "photo-slot",
+      "name": "Photo slot",
+      "kind": "image",
+      "file": "templates/iris/cards/the-gathering/_slide.html",
+      "what": "A photo box that crops its photo to fill, and shows a labelled placeholder when the post has no photo yet.",
+      "detect": [
+        "class=\"[^\"]*\\bphoto\\b"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 3,
+        "box": [
+          0,
+          560,
+          1080,
+          1350
+        ]
+      }
+    },
+    {
+      "id": "torn-edge",
+      "name": "Torn edge",
+      "kind": "image",
+      "file": "templates/iris/cards/the-gathering/_slide.html",
+      "what": "A photo band with a torn paper edge, top or bottom (masks/cut-mask-top.svg, cut-mask-bottom.svg). Classes torn-top, torn-bottom.",
+      "detect": [
+        "class=\"[^\"]*\\btorn-(top|bottom)\\b"
+      ],
+      "preview": {
+        "post": "gathering-announcement-example",
+        "slide": 4,
+        "box": [
+          0,
+          230,
+          1080,
+          1100
+        ]
+      }
+    },
+    {
+      "id": "duotone-wash",
+      "name": "Duotone wash",
+      "kind": "image",
+      "file": "cardtags.py",
+      "what": "A watercolour wash tinted to the country colour, as Canva's Duotone does (shadows the colour, highlights white): the duotone_filter tag, used with class duo. Canva's own washes are in assets/washes/canva-*.png, placed at Canva's crop.",
+      "detect": [
+        "class=\"[^\"]*\\bduo\\b"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 5,
+        "box": [
+          0,
+          860,
+          1080,
+          1350
+        ]
+      }
+    },
+    {
+      "id": "ink-wash",
+      "name": "Ink wash ground",
+      "kind": "image",
+      "file": "cardtags.py",
+      "what": "One of the brand's six ink washes (assets/washes/ink-*.jpg), masked to the floor of the slide: the card_wash tag. The fallback where a country has no location render.",
+      "detect": [
+        "card_wash"
+      ]
+    },
+    {
+      "id": "location-render",
+      "name": "Location render",
+      "kind": "image",
+      "file": "templates/iris/cards/the-gathering/assets/renders/",
+      "what": "The country's landscape poster as a full-page background (assets/renders/<country>.png). Only Guatemala's so far.",
+      "detect": [
+        "renders/"
+      ],
+      "preview": {
+        "post": "gathering-announcement-example",
+        "slide": 1,
+        "box": [
+          0,
+          560,
+          1080,
+          1350
+        ]
+      }
+    },
+    {
+      "id": "display-title",
+      "name": "Display title",
+      "kind": "type",
+      "file": "templates/iris/cards/the-gathering/_slide.html",
+      "what": "A big title in Newsreader (its display cut), ink with an accent second line. Classes big and accent; lede for the sentence under it.",
+      "detect": [
+        "class=\"[^\"]*\\bbig\\b"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 6,
+        "box": [
+          0,
+          300,
+          1080,
+          760
+        ]
+      }
+    },
+    {
+      "id": "camp-title",
+      "name": "Camp title and body",
+      "kind": "type",
+      "file": "templates/iris/cards/the-gathering/_camp_slide.html",
+      "what": "The camp carousel's titles in Red Hat Display caps, in the country colour, and its body in Red Hat Text. Classes c-title, c-body.",
+      "detect": [
+        "class=\"[^\"]*\\bc-title\\b"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 2,
+        "box": [
+          0,
+          300,
+          1080,
+          680
+        ]
+      }
+    },
+    {
+      "id": "logo-plate",
+      "name": "Partner logo plate",
+      "kind": "image",
+      "file": "templates/iris/cards/the-gathering/_camp_slide.html",
+      "what": "A partner's logo on a rounded square of deep green. Class c-logo.",
+      "detect": [
+        "class=\"[^\"]*\\bc-logo\\b"
+      ],
+      "preview": {
+        "post": "camp-announcement-example",
+        "slide": 5,
+        "box": [
+          600,
+          400,
+          1080,
+          860
+        ]
+      }
+    },
+    {
+      "id": "fit-script",
+      "name": "Shrink to fit",
+      "kind": "behaviour",
+      "file": "templates/iris/cards/_fit_script.html",
+      "what": "From METIS: shrinks display type that would overflow its box.",
+      "detect": [
+        "_fit_script\\.html"
+      ]
+    }
+  ]
+}

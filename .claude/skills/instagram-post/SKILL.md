@@ -40,6 +40,8 @@ To build templates from a new Canva design, or to match one to Canva again, use 
   committed) and copy their `left`, `top`, `width`, `height`, font sizes and image crops.
 - A change to `_slide.html`, `_camp_slide.html`, `_header.html` or `_lockup.html` touches every
   slide: render both example posts and look at all of them.
+- A new slide template or shared piece goes into `catalogue.json` first (`render.py` refuses
+  otherwise); after rendering the examples, rebuild the gallery with `python3 catalogue.py gallery`.
 - After a change, render both `*-example.json` posts and commit their PNGs with the templates, so
   the examples always show the current templates. Those examples use placeholders only.
 - Compare with Canva side by side (Canva's export on the left, ours on the right) when matching a

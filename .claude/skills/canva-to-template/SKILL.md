@@ -27,8 +27,8 @@ marks) may come here.
 - Show the person the pages and agree: which pages become templates, what each slide is called
   (`snake_case`, like `camp_venue`), and which parts are **fields** (words, photos, logos that
   change each time) and which are **fixed** (header, washes, hexagon layout). Check
-  `brand/instagram/README.md` "The slides built so far": reuse a slide or a shared piece
-  (`_slide.html`, `_camp_slide.html`, `_header.html`, `_lockup.html`) where Canva reuses one.
+  the gallery (`brand/instagram/gallery/`, made from `catalogue.json`): reuse a component or one
+  of its named patterns (lockup, header, hexagon cells, photo slots, washes) where Canva reuses one.
   Several carousels of one kind (camp announcements) share one base template, as
   `_camp_slide.html` does.
 
@@ -117,6 +117,12 @@ For the lockup and header, use a named pattern (see "Patterns" under the pitfall
 difference, ask the person, don't decide it silently.
 
 ## 6. Finish
+
+- **Catalogue:** add the template to `brand/instagram/catalogue.json` (slides, fields, size, Canva
+  file, `status`, `taken_by`, example post) and any new shared piece or named pattern as a
+  component with its `detect` pattern and a `preview` box. Set `status` to `matching` while the
+  person checks the side-by-side, and `matched` when they say it matches. `render.py` refuses to
+  render while a slide or shared piece is missing from it. Then `python3 catalogue.py gallery`.
 
 - Run `python3 index.py` (in `brand/instagram/`) and commit `INDEX.md`. If the design brings a new
   header (or another piece several templates share), give it its own base template or include and

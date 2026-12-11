@@ -63,10 +63,20 @@ uv run cutout.py "drive:Canva migration/images/camp-leader.png"
 
 Brand graphics (washes, lockups, the country location renders) are not private and live in `templates/iris/cards/the-gathering/assets/`.
 
+## The catalogue
+
+[`catalogue.json`](catalogue.json) lists every **template** (its slides and their fields, size, Canva file, status, who has taken it, its example post) and every **component**, the shared pieces the templates are built from (lockup, header and their patterns, hexagon cells, photo slots, torn edges, washes, type). Which templates use a component is worked out from the files, not written by hand.
+
+- **The gallery:** [`gallery/index.html`](gallery/index.html) shows all of it, with each template's example slides and a preview of each component. On GitHub Pages: `/brand/instagram/gallery/`.
+- **Keep it current:** a new slide template or shared piece (a file starting with `_`) must be added to `catalogue.json`. `render.py` refuses to render until it is. `python3 catalogue.py check` says what is missing.
+- **After a change:** render the example posts, then `python3 catalogue.py gallery`, and commit the gallery with them. Change a template's `status` (planned, building, matching, matched, in use) and `taken_by` as work moves.
+- `python3 catalogue.py uses` lists, for each component, the slides that use it.
+
 ## What's where
 
 | Path | What it is |
 |---|---|
+| `catalogue.json`, `catalogue.py`, `gallery/` | The catalogue of templates and components, its check, and the gallery page made from it |
 | `compare.py` | Sets Canva's export beside our render, a row per slide (or one band at full size with `--zoom`); see the `canva-to-template` skill |
 | `index.py`, `INDEX.md` | What uses what: templates, header patterns, shared pieces, brand graphics, carousels (generated) |
 | `render.py` | Fills each slide's template and screenshots it, as METIS does |
