@@ -1,0 +1,18 @@
+{% extends "iris/cards/the-gathering/_camp_slide.html" %}
+{% comment %}
+Camp carousel, slide 2: the camp leader — a title, a few lines about them and
+their organisation, and their photo bottom right (best as a cut-out PNG, as in
+Canva). Context: shared fields, title (default "Camp leader"), text, photo.
+{% endcomment %}
+{% block slide_style %}<style>
+.cl-title { left: 67px; top: 369px; font-size: 119.8px; }
+.cl-body { left: 67px; top: 512px; width: 652px; }
+.cl-photo { position: absolute; left: 424px; top: 551px; width: 799px; height: 799px; }
+.cl-photo img { width: 100%; height: 100%; object-fit: contain; object-position: left bottom; display: block; }
+.cl-photo.photo:not(:has(img)) { left: 520px; top: 640px; width: 560px; height: 710px; }
+</style>{% endblock %}
+{% block slide %}
+<h1 class="c-title cl-title">{{ title|default:"Camp leader" }}</h1>
+<p class="c-body cl-body">{{ text }}</p>
+<div class="cl-photo{% if not photo %} photo{% endif %}">{% if photo %}<img src="{{ photo }}" alt="">{% endif %}</div>
+{% endblock %}

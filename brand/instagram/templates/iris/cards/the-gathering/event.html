@@ -1,0 +1,25 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% comment %}
+Carousel slide: an event before the Gathering — a photo band torn top and
+bottom, then the event's name and day.
+Canva: For METIS – Gathering Announcement Carousel, slide 4 (olive).
+Context: shared fields, city, event_name, date_line, photo. Set accent "olive".
+{% endcomment %}
+{% block slide_style %}<style>
+/* Canva: the torn photo at -37,281, 1197 x 788; the photo inside it at
+   -225,-268, 1456 x 1096 (scaled evenly, cropped). Text from y 1108. */
+.band-photo { left: -37.2px; top: 280.8px; width: 1197px; height: 788.4px; }
+.band-photo .torn-top { position: absolute; inset: 0; }
+.band-photo img { position: absolute; left: -225.3px; top: -267.5px; width: 1455.9px; height: 1096.2px; max-width: none; }
+.event-text { position: absolute; left: 45.8px; width: 988.5px; top: 1108.4px; text-align: center; }
+.event-text .big { font-size: 61.8px; line-height: 0.98; margin: 0; letter-spacing: -0.003em; }
+.event-text .lede { position: absolute; left: 0; right: 0; top: 133.6px; margin: 0; font-family: var(--text); font-size: 43.5px; line-height: 1.4; color: #2f3017; }
+</style>{% endblock %}
+
+{% block slide %}
+<div class="photo band-photo torn-bottom" style="background:none"><div class="photo torn-top" style="width:100%;height:100%">{% if photo %}<img src="{{ photo }}" alt="">{% endif %}</div></div>
+<div class="event-text">
+  <p class="big">The Gathering comes to {{ city }}:<br><span class="accent">{{ event_name }}</span></p>
+  <p class="lede">{{ date_line }}</p>
+</div>
+{% endblock %}

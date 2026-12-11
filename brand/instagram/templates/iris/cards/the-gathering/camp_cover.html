@@ -1,0 +1,17 @@
+{% extends "iris/cards/the-gathering/_camp_slide.html" %}
+{% comment %}
+Camp carousel, slide 1: a photo of the camp, the camp's logo and its name.
+Context: shared fields, camp_name, photo, logo.
+{% endcomment %}
+{% block slide_style %}<style>
+.cc-photo { left: 0; right: 0; top: 264px; height: 731px; }
+.cc-logo { left: 36px; top: 1031px; width: 267px; height: 267px; }
+.cc-name { position: absolute; left: 289px; width: 763px; top: 1012px; height: 207px; margin: 0;
+  display: flex; align-items: flex-start; justify-content: flex-end; text-align: right;
+  font-family: var(--text); font-size: 92.2px; line-height: 1.06; color: var(--accent); text-transform: uppercase; }
+</style>{% endblock %}
+{% block slide %}
+<div class="photo cc-photo">{% if photo %}<img src="{{ photo }}" alt="">{% endif %}</div>
+<div class="c-logo cc-logo">{% if logo %}<img src="{{ logo }}" alt="">{% endif %}</div>
+<p class="cc-name">{{ camp_name }}</p>
+{% endblock %}

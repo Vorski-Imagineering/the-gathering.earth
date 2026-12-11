@@ -1,0 +1,53 @@
+{
+  "_note": "The Canva example with Canva's own images. Photos and partner logos are in the LDA Drive folder (Canva migration/images), not in the repository.",
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year",
+    "camp_name": "Camp name goes here"
+  },
+  "slides": [
+    {
+      "card": "camp_cover",
+      "photo": "drive:Canva migration/images/camp-cover.png",
+      "logo": "drive:Canva migration/images/logo-nera.png"
+    },
+    {
+      "card": "camp_leader",
+      "text": "About the camp leader and their organization",
+      "photo": "drive:Canva migration/images/camp-leader.png"
+    },
+    {
+      "card": "camp_venue",
+      "text": "About the camp venue and its significance",
+      "photo": "drive:Canva migration/images/camp-venue.png"
+    },
+    {
+      "card": "camp_activities",
+      "text": "Activities offered by the camp and some images representing them (can be picked from camp leader’s organization)",
+      "photos": [
+        "drive:Canva migration/images/activity-1.png",
+        "drive:Canva migration/images/activity-2.png",
+        "drive:Canva migration/images/activity-3.png",
+        "drive:Canva migration/images/activity-4.png",
+        "drive:Canva migration/images/activity-5.png",
+        "drive:Canva migration/images/activity-6.png",
+        "drive:Canva migration/images/activity-7.png"
+      ]
+    },
+    {
+      "card": "camp_join",
+      "text": "Ticketing information, prices, registration link",
+      "logo": "drive:Canva migration/images/logo-nera.png"
+    },
+    {
+      "card": "camp_announcement",
+      "accent": "olive",
+      "camp_name": "Camp Name",
+      "logo": "drive:Canva migration/images/logo-fractal-wordmark.png",
+      "figure": "drive:Canva migration/images/logo-fractal-figure.png"
+    }
+  ]
+}

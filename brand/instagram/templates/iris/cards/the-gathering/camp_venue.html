@@ -1,0 +1,18 @@
+{% extends "iris/cards/the-gathering/_camp_slide.html" %}
+{% comment %}
+Camp carousel, slide 3: the camp's venue — a title, a few lines, and a photo
+filling the lower part, its top fading into the page.
+Context: shared fields, title (default "Venue"), text, photo.
+{% endcomment %}
+{% block slide_style %}<style>
+.cv-title { left: 74px; top: 344px; font-size: 123.8px; }
+.cv-body { left: 74px; top: 487px; width: 652px; }
+.cv-photo { left: 0; width: 1081.7px; top: 596.2px; height: 753.8px; background: none;
+  -webkit-mask: linear-gradient(to bottom, transparent 0, transparent 8%, #000 48%); mask: linear-gradient(to bottom, transparent 0, transparent 8%, #000 48%); }
+.cv-photo img { position: absolute; left: -65.9px; top: 0; width: 1213.6px; height: 809px; max-width: none; }
+</style>{% endblock %}
+{% block slide %}
+<h1 class="c-title cv-title">{{ title|default:"Venue" }}</h1>
+<p class="c-body cv-body">{{ text }}</p>
+<div class="photo cv-photo">{% if photo %}<img src="{{ photo }}" alt="">{% endif %}</div>
+{% endblock %}

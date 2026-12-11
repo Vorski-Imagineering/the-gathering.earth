@@ -1,0 +1,17 @@
+{% comment %}
+The slide header, as one element: the lockup at the top left and DATES / YEAR
+at the top right, each with its rule. Both are drawn at the same size from the
+same h, so the two rules start and stop together and DATES / YEAR sit on the
+same lines as THE / GATHERING.
+
+  {% include "iris/cards/the-gathering/_header.html" %}
+
+Defaults are the Gathering carousel's (lockup at 75,59, mark 150 tall, the
+dates' rule at x 709); pass x, y, h or dates_x to move it.
+{% endcomment %}<header class="tg-header">
+  {% include "iris/cards/the-gathering/_lockup.html" with x=x|default:75 y=y|default:59 h=h|default:150 with_dates=False %}
+  <div class="tg-dates" style="--x:{{ dates_x|default:709 }}px; --y:{{ y|default:59 }}px; --h:{{ h|default:150 }}px">
+    <span class="tg-rule"></span>
+    <span class="tg-words"><span class="tg-l tg-d">{{ dates }}</span><span class="tg-l tg-y">{{ year }}</span></span>
+  </div>
+</header>

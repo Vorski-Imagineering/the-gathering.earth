@@ -1,0 +1,230 @@
+{% load iris_card_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% comment %}
+The Gathering pack — "Ink Field".
+
+The brand's six hand-painted flourishes carry the card. A different plate is
+drawn per render from a shuffled deck, so a conversation that publishes a
+thumbnail, a header and three quote cards gets five different grounds without
+anyone choosing them — the same mechanism the audax-os pack uses for its washes.
+
+THE LEGIBILITY CONTRACT. The plate is chosen at render time, so no layout may
+depend on which one lands. A card that looks right against a sparse plate and
+unreadable against a dense one is broken, not unlucky:
+
+1. Mask the plate, never veil it. These are green strokes on cream at full
+   strength; dropping them to a low opacity greys the brushwork and reads as a
+   mistake. Every card that sets type over a plate defines its own mask so the
+   ink dies out before the words begin.
+2. The plates are green-on-cream, which decides the blend mode per ground.
+   Multiplied into canvas they keep full strength. On deep green, multiplying
+   loses them entirely and screening blows the ground out to white — so on green
+   they are *overlaid*, which keeps the ground and lifts the brushwork through it.
+3. Portrait cells and attributions sit on the ground, never on raw artwork.
+
+Two grounds and only two (specs/the-gathering-style.zip, style.md §Colour): warm
+canvas and deep forest green. Put .on-green on .card to flip the ground and every
+token that depends on it.
+
+Fonts load from Google Fonts, as the other packs do. If the render host has no
+network the cards fall back to Georgia/Helvetica — wrong, but still legible, and
+the shrink-to-fit below waits on document.fonts.ready so it measures whichever
+face actually arrived.
+{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Red+Hat+Display:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+{% brand_tokens "the-gathering" %}
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Card-only aliases and the ground flip. An alias is not a value: every
+   number lives in gathering/css/tokens/brand.css and arrives via
+   the brand_tokens tag above (design-system.md §4.10).
+
+   The faces are the pack extending its brand, not contradicting it: Gathering's
+   brand file names no typefaces (the product uses the platform's), and
+   Newsreader is a card-only display face. They stay here, and in the pack's own
+   Google Fonts <link>. */
+:root {
+  --ground:    var(--tg-canvas);
+  --ink:       var(--tg-green-900);
+  --ink-soft:  var(--tg-ink-soft);
+  --ink-faint: var(--tg-ink-faint);
+  --accent:    var(--tg-olive-600);
+  --cell:      var(--tg-beige);
+  --cell-ink:  var(--tg-green-900);
+
+  /* Height is always 1.1255 x width — a brand constant, so a brand token. */
+  --hex: var(--tg-hex-clip);
+  /* The kit's real silhouette: same hexagon with the corners softened. Needs
+     the clipPath inlined into this document — see _hex_defs.html, included
+     below. The polygon above stays for decorations too small to show a corner
+     radius, where depending on the defs would be a cost with no payoff. */
+  --hex-soft: url(#tg-hex-clip);
+
+  --serif:   Newsreader, Georgia, "Times New Roman", serif;
+  --display: "Red Hat Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --text:    "Red Hat Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:    "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.on-green {
+  --ground:    var(--tg-green-900);
+  --ink:       var(--tg-canvas);
+  --ink-soft:  var(--tg-sage-200);
+  --ink-faint: var(--tg-sage-300);
+  --accent:    var(--tg-olive-400);
+  --cell:      var(--tg-ink-muted);
+  --cell-ink:  var(--tg-olive-400);
+}
+
+html, body {
+  font-family: var(--text);
+  background: var(--tg-canvas);
+  color: var(--tg-green-900);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* ---------- The plate ----------
+   Full strength, held off the type by a mask rather than veiled by an opacity.
+   See the contract above for why the blend mode changes with the ground. */
+.ink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: .88;
+}
+.on-green .ink { mix-blend-mode: overlay; opacity: .55; }
+
+/* Masks. Each names the direction the ink comes *from*, so a template picks the
+   one that clears its own type block. */
+.ink--right {
+  -webkit-mask-image: linear-gradient(96deg, transparent 34%, rgba(0,0,0,.35) 56%, black 82%);
+          mask-image: linear-gradient(96deg, transparent 34%, rgba(0,0,0,.35) 56%, black 82%);
+}
+.ink--left {
+  -webkit-mask-image: linear-gradient(264deg, transparent 30%, rgba(0,0,0,.4) 54%, black 80%);
+          mask-image: linear-gradient(264deg, transparent 30%, rgba(0,0,0,.4) 54%, black 80%);
+}
+.ink--floor {
+  -webkit-mask-image: linear-gradient(180deg, transparent 26%, rgba(0,0,0,.5) 62%, black 100%);
+          mask-image: linear-gradient(180deg, transparent 26%, rgba(0,0,0,.5) 62%, black 100%);
+}
+
+/* Fixed-height flex column. Content that overflows it grows scrollHeight, which
+   is what the shrink-to-fit below measures — so this must stay height:100%. */
+.inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+
+/* ---------- Type ---------- */
+.eyebrow {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0;
+}
+.eyebrow::before {
+  content: "";
+  width: 0.62em;
+  height: 0.7em;
+  background: var(--accent);
+  clip-path: var(--hex);
+  flex: none;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 0;
+}
+/* IRIS writes plain strings, so nothing marks the accent phrase up today. These
+   cost nothing until a step emits one. */
+.title .accent { color: var(--accent); }
+.title em { font-style: italic; color: var(--accent); }
+
+.subtitle {
+  font-family: var(--display);
+  font-weight: 300;
+  line-height: 1.32;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+/* The kit's single olive rule under a title block. */
+.rule { height: 2px; background: var(--accent); }
+
+/* ---------- People ----------
+   Hexagonal cells, small: the plate keeps the field. A portrait fills the cell;
+   the initials are the fallback, not the plan. */
+.faces { display: flex; align-items: center; }
+.face {
+  width: var(--face);
+  height: calc(var(--face) * 1.1255);
+  clip-path: var(--hex-soft);
+  background: var(--cell);
+  color: var(--cell-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: calc(var(--face) * 0.34);
+  flex: none;
+}
+.face + .face { margin-left: calc(var(--face) * -0.18); }
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.names { font-family: var(--display); font-weight: 400; color: var(--ink-soft); margin: 0; }
+/* Break between names, never inside one: at the sizes this row is set, a
+   three-name list wraps, and "Andrew / Alan" reads as two people. */
+.names .name { white-space: nowrap; }
+
+/* The rule-item: 1px olive with two lines of Display hung off it. */
+.ruled { border-left: 1px solid var(--accent); padding-left: var(--rule-gap, 24px); }
+
+
+/* ---------- The logotype ----------
+   The designed lockup — mark, olive rule and wordmark — not a mark beside type
+   we set ourselves. It ships as artwork in two colourways because the wordmark
+   is not `currentColor`: dark green on canvas, white on green. Width is set per
+   card; the aspect ratio comes from the file, which is trimmed to the lockup so
+   the declared width IS the lockup's width.
+
+   Source: specs/"The Gathering - Logo Types - ReBrand2025 - transparent.zip". */
+.logotype { display: block; height: auto; }
+
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+{% include "iris/cards/_hex_defs.html" %}
+{% block content %}{% endblock %}
+{% include "iris/cards/_fit_script.html" with primary=".title" primary_floor="0.5" secondary=".subtitle" secondary_floor="0.7" only %}
+</body>
+</html>

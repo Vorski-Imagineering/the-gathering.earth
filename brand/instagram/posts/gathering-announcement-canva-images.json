@@ -1,0 +1,52 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year"
+  },
+  "slides": [
+    {
+      "card": "announcement_cover"
+    },
+    {
+      "card": "venue",
+      "title": "Venue",
+      "title_accent": "Name",
+      "photo": "drive:Canva migration/images/venue.png"
+    },
+    {
+      "card": "venue_reasons",
+      "venue_name": "Venue Name",
+      "town": "Town Name",
+      "reasons": [
+        "First reason for choosing it",
+        "Second reason",
+        "Third reason",
+        "Fourth reason",
+        "Fifth reason"
+      ],
+      "photos": [
+        "drive:Canva migration/images/reasons-1.png",
+        "drive:Canva migration/images/reasons-2.png",
+        "drive:Canva migration/images/reasons-3.png"
+      ]
+    },
+    {
+      "card": "event",
+      "accent": "olive",
+      "city": "City",
+      "event_name": "Event Name",
+      "date_line": "Weekday, Day Month Year",
+      "photo": "drive:Canva migration/images/event.png"
+    },
+    {
+      "card": "camps",
+      "camp_count": "XX",
+      "theme_count": "XX",
+      "logos": []
+    }
+  ],
+  "_note": "The Canva example with Canva's own images (photos in the LDA Drive folder, Canva migration/images)."
+}

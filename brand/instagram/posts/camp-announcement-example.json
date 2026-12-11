@@ -1,0 +1,18 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year",
+    "camp_name": "Camp name goes here"
+  },
+  "slides": [
+    {"card": "camp_cover", "photo": null, "logo": null},
+    {"card": "camp_leader", "text": "About the camp leader and their organization", "photo": null},
+    {"card": "camp_venue", "text": "About the camp venue and its significance", "photo": null},
+    {"card": "camp_activities", "text": "Activities offered by the camp and some images representing them (can be picked from camp leader’s organization)", "photos": []},
+    {"card": "camp_join", "text": "Ticketing information, prices, registration link", "logo": null},
+    {"card": "camp_announcement", "accent": "olive", "camp_name": "Camp Name", "logo": null}
+  ]
+}

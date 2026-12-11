@@ -1,0 +1,21 @@
+{% extends "iris/cards/the-gathering/_camp_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Camp carousel, slide 5: how to join — a title, ticket information, the camp's
+logo, and a wash along the bottom: Canva's own "green 8-li.png", mirrored and
+cropped as Canva has it, duotoned to the country colour.
+Context: shared fields, title (default "How to join"), text, logo.
+{% endcomment %}
+{% block slide_style %}<style>
+.c-title.cj-title { left: 67px; top: 320px; width: 760px; font-size: 138.5px; line-height: 1.11; }
+.cj-body { left: 67px; top: 657px; width: 656px; font-size: 43px; }
+.cj-logo { left: 687px; top: 464px; width: 347px; height: 348px; }
+.cj-wash { position: absolute; left: 233.2px; top: 885.2px; width: 907.1px; height: 379px; overflow: hidden; }
+.cj-wash img { position: absolute; left: 0; top: -5.9px; width: 907.1px; height: 390.9px; max-width: none; transform: scaleX(-1); }
+</style>{% endblock %}
+{% block slide %}
+<div class="cj-wash"><img class="duo" src="{% card_asset "the-gathering" "washes/canva-wash-bottom.png" %}" alt=""></div>
+<h1 class="c-title cj-title">{{ title|default:"How to join" }}</h1>
+<p class="c-body cj-body">{{ text }}</p>
+<div class="c-logo cj-logo">{% if logo %}<img src="{{ logo }}" alt="">{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The camp announcement carousel's slides (Canva: For METIS – Camp Announcement
+Carousel, slides 1–5) use the same header as every slide (_header.html; Canva
+draws this carousel's header slightly differently, which we don't copy), on
+white, with a watercolour wash, tinted to the country colour, runs off the top right: Canva's own image
+("green 4-inst.png", exported from Canva), scaled and cropped exactly as Canva
+places it (the whole image, evenly scaled, its top part showing), then duotoned.
+All positions are Canva's own, read from the design's geometry.
+{% endcomment %}
+{% block band %}
+<style>
+.card { background: #fff; }
+.camp-wash { position: absolute; z-index: 1; left: 148px; top: -46.6px; width: 1044.9px; height: 309.3px; overflow: hidden; }
+.camp-wash img { position: absolute; left: -91.6px; top: 0; width: 1189.6px; height: 507.3px; max-width: none; }
+.c-title { position: absolute; font-family: var(--display); font-weight: 400; line-height: 1.4;
+  color: var(--accent); text-transform: uppercase; margin: 0; }
+.c-body { position: absolute; font-family: var(--text); font-size: 42.7px; line-height: 1.4; color: #000; margin: 0; }
+.c-logo { position: absolute; overflow: hidden; border-radius: 22%; background: var(--tg-green-900); }
+.c-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+<div class="camp-wash"><img class="duo" src="{% card_asset "the-gathering" "washes/canva-wash-header.png" %}" alt=""></div>
+{% include "iris/cards/the-gathering/_header.html" %}
+{% endblock %}

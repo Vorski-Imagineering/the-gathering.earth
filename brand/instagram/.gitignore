@@ -1,0 +1,5 @@
+# Renders made with photos from the LDA Drive (people, partners' logos) stay out of this public repository.
+posts/*-canva-images/
+compare-with-canva.png
+.venv/
+__pycache__/

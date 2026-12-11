@@ -1,0 +1,17 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% comment %}
+Carousel slide: the venue's name, big, over a photo with a torn top edge.
+Canva: For METIS – Gathering Announcement Carousel, slide 2.
+Context: shared fields, title (first line, ink), title_accent (second line,
+accent colour), photo.
+{% endcomment %}
+{% block slide_style %}<style>
+.venue-title { position: absolute; left: 75px; right: 75px; top: 308px; font-size: 149px; line-height: 0.98; }
+.card { background: color-mix(in oklab, var(--accent) 9%, white); }
+.venue-photo { left: 0; right: 0; top: 675px; bottom: 0; }
+</style>{% endblock %}
+
+{% block slide %}
+<h1 class="big venue-title">{{ title }}<br><span class="accent">{{ title_accent }}</span></h1>
+<div class="photo venue-photo torn-top">{% if photo %}<img src="{{ photo }}" alt="">{% endif %}</div>
+{% endblock %}

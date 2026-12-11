@@ -1,0 +1,140 @@
+# Instagram templates
+
+Our Instagram posts, made here instead of in Canva. The templates are **METIS card-pack templates**: the same language (Django templates), the same folder layout (`templates/iris/cards/<pack>/`) and the same pieces as METIS's own "The Gathering" pack. A finished template can therefore move into METIS by copying files, once METIS can render carousels (see "Merging with METIS" below).
+
+## Set up once
+
+You need Python 3.10 or later. In this folder:
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+.venv/bin/pip install -r requirements.txt
+```
+
+```bash
+.venv/bin/playwright install chromium
+```
+
+On Windows the two programs are `.venv\Scripts\pip` and `.venv\Scripts\playwright`. The `.venv` folder stays on your computer (Git ignores it). The fonts load from Google Fonts, so rendering needs a network connection.
+
+## Make a post
+
+```bash
+python3 render.py posts/gathering-announcement-example.json
+```
+
+This writes one PNG per slide, 1080 × 1350, into `posts/gathering-announcement-example/`. `render.py` runs itself under `.venv` (or under METIS's environment, if METIS is checked out beside this repository).
+
+To make a new post: copy one of the `*-example.json` files in `posts/`, change the words and point it at the photos, render, and look at the PNGs. The two carousels so far:
+
+- **The Gathering announcement** (5 slides): `gathering-announcement-example.json`
+- **A camp announcement** (6 slides): `camp-announcement-example.json`
+
+## Photos: keep them in Drive
+
+**This repository is public.** Photos of people and partners' logos never go in it. Keep them in The Gathering LDA Drive and name them in the post with `drive:` and their path inside the folder "✨ The Gathering LDA":
+
+```json
+{"card": "camp_leader", "photo": "drive:Canva migration/images/camp-leader.png"}
+```
+
+`render.py` finds the folder where Google Drive for desktop syncs it (on a Mac, `~/Library/CloudStorage/GoogleDrive-…/My Drive/`). If yours is elsewhere, set `TG_LDA_DRIVE` to the folder "✨ The Gathering LDA". Name a post that uses Drive photos `<something>-canva-images.json`, or any name, and add its output folder to `.gitignore`: renders with people in them must not be committed. The `posts/*-canva-images.json` posts rebuild the Canva originals with their own images, from `Canva migration/images`; the side-by-side comparisons with Canva are in `Canva migration/` on Drive.
+
+Brand graphics (washes, lockups, the country location renders) are not private and live in `templates/iris/cards/the-gathering/assets/`.
+
+## What's where
+
+| Path | What it is |
+|---|---|
+| `render.py` | Fills each slide's template and screenshots it, as METIS does |
+| `cardtags.py` | Stand-ins for METIS's card tags (`brand_tokens`, `card_asset`, `card_wash`, `card_variant`) |
+| `templates/iris/cards/_fit_script.html`, `_hex_defs.html` | **From METIS, unchanged**: shrink-to-fit for long text, and the brand's softened hexagon |
+| `the-gathering/_base_card.html`, `pack.json`, `README.metis.md` | **From METIS, unchanged**: the pack's base card (grounds, ink plate, type, hex cells) and its notes |
+| `the-gathering/tokens.css` | **From METIS**: `gathering/css/tokens/brand.css`, the brand tokens |
+| `the-gathering/assets/` | **From METIS**: logotypes, the six ink washes, the torn-edge masks, the marks. **Ours**: `lockups/`, the official country lockups (Global, Portugal, Mexico, Czechia), trimmed |
+| `the-gathering/_slide.html` | **Ours**: what every carousel slide shares (header band, accent colour, photo slots, torn edges, hexagons) |
+| `the-gathering/announcement_cover.html` … `camps.html` | **Ours**: the five slides of the Gathering announcement carousel |
+| `posts/` | Post files (`.json`) and their rendered slides |
+
+## A post file
+
+```json
+{
+  "pack": "the-gathering",
+  "shared": {"country": "portugal", "country_name": "Portugal", "dates": "15–21 June", "year": "2027"},
+  "slides": [
+    {"card": "announcement_cover"},
+    {"card": "venue", "title": "Quinta", "title_accent": "do Vale", "photo": "photos/venue.jpg"}
+  ]
+}
+```
+
+Every slide gets the `shared` fields plus its own. Fields named `photo`, `photos`, `logo` or `logos` are file paths relative to the post file. A missing photo shows as a labelled placeholder.
+
+## The slides built so far
+
+Gathering announcement carousel, from Canva "For METIS – Gathering Announcement Carousel" (`DAHdbETzLak`). The comparison with Canva, with the real photos, is `gathering-announcement-compare-with-canva.png` in `Canva migration/` on Drive (it shows people, so it is not kept here).
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `announcement_cover` | (shared only) |
+| 2 | `venue` | `title`, `title_accent`, `photo` |
+| 3 | `venue_reasons` | `venue_name`, `town`, `reasons` (list), `photos` (3) |
+| 4 | `event` | `city`, `event_name`, `date_line`, `photo`; `"accent": "olive"` |
+| 5 | `camps` | `camp_count`, `theme_count`, `logos` (up to 14) |
+
+Camp announcement carousel, from Canva "For METIS – Camp Announcement Carousel" (`DAHdbPD5pm0`); `camp-announcement-compare-with-canva.png` in `Canva migration/` on Drive sets Canva beside ours. Slides 1–5 share `_camp_slide.html` (its own header: lockup further left, dates in the country colour, a country-tinted wash).
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `camp_cover` | `camp_name`, `photo`, `logo` |
+| 2 | `camp_leader` | `text`, `photo` (a cut-out PNG works best), `title` |
+| 3 | `camp_venue` | `text`, `photo`, `title` |
+| 4 | `camp_activities` | `text`, `photos` (up to 7), `title` |
+| 5 | `camp_join` | `text`, `logo`, `title` |
+| 6 | `camp_announcement` | `camp_name` or `line`, `logo`; `"accent": "olive"` |
+
+Every position is Canva's own, read from the design's geometry (Canva's read-design), not judged by eye. The hexagons use Canva's own hexagon outline (`#cv-hex-clip` in `_slide.html`), sized 306.4 × 346.2 and set evenly, so the gaps match on every side.
+
+**Next:** the announcement post (2 versions, `DAHdbFIFfX8`).
+
+## Countries
+
+`templates/iris/cards/the-gathering/countries.json` holds each country's colour from the brand guide (Portugal #989B4B, Mexico #109367, USA #4240BF, Guatemala #347A9D, Czechia #1566BC, Pakistan #3F925B); the renderer passes it to every slide as `country_color`, and it is the slides' accent. Set `"country"` in a post and the lockup, the accent and the tinted washes follow. Lockups (ink and white) are in `assets/lockups/` for global, portugal, mexico, usa, guatemala, czechia and pakistan, trimmed from the official "Logo Types - ReBrand2025" files.
+
+Washes are tinted the way the brand guide says Canva's Duotone does it (highlights white, shadows the country colour, intensity 100): the `duotone_filter` tag in `cardtags.py`, used with `class="duo"`.
+
+## Where ours differs from Canva, on purpose or for now
+
+- **The country word in the logo is the country's own colour**, from the official lockup files, unchanged (the guide says not to recolour the logo). Canva's templates show a "COUNTRY" placeholder in turquoise; the examples use Guatemala, whose colour that is.
+- **The washes are ours, not Canva's exact images.** The camp carousel uses "green 4-inst.png" and "green 8-li.png" from Canva, and its last slide a Midjourney ink render; Canva's connector only gives 200px previews, so ours use the same family of ink washes (`assets/washes/`), tinted the same way.
+- **The camp announcement's partner logo goes in one box.** Canva crops the Fractal logo twice by hand (figure and wordmark).
+- **The cover's background is the brand's ink wash.** The Canva cover uses a misty mountain illustration that isn't in our files yet.
+- **The camps slide uses a pale turquoise tint**, as Canva does. The guide's grounds are canvas and forest; this needs a decision.
+- **No photos or partner logos yet.** They are placeholders until we have the files.
+
+## Merging with METIS
+
+METIS renders single cards (thumbnail, LinkedIn header, quote card, answer card) from template packs; see `README.metis.md` and METIS-pub's docs (`docs-pub/metis_apps/coherence/iris/`). Three things don't exist there yet:
+
+1. **Carousels:** one post made of several slides sharing fields.
+2. **Posts made from data rather than from a conversation**, such as a Gathering's dates, venue and camps.
+3. **Country lockups and `_slide.html`.** These would join the pack.
+
+`cardtags.py` is the only part that would not move: in METIS the real tags take its place.
+
+## Background
+
+- Wasay's email of 2026-12-11, "Canva to METIS templates: what's done, what we found, what's next", lists the 15 "For METIS" Canva files and the order to build them in.
+- The raw list of Canva designs edited since 2025-11-01 is in the LDA Drive folder, under `Canva migration/`.
+
+## Rendering with real photos
+
+Photos of people and partners' logos stay in the LDA Drive folder, not here. A post
+can name them as `drive:<path inside ✨ The Gathering LDA>`, and `render.py` finds the
+synced folder on this computer. The Canva originals' images are in
+`Canva migration/images`; `posts/*-canva-images.json` use them, and their renders
+(with `compare-with-canva.png`) stay out of Git (`.gitignore`).

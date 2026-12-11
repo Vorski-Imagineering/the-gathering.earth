@@ -1,0 +1,89 @@
+{% extends "iris/cards/the-gathering/_base_card.html" %}
+{% load iris_card_tags %}
+{% comment %}
+1080x1350 carousel slide — the parts every announcement slide shares.
+
+Rebuilt from the Canva "For METIS" announcement designs (2026-12-11). A slide
+template extends this and fills {% block slide %}. Context it reads:
+
+  country       lockup file: global, portugal, mexico, czechia
+  country_name  the country as words ("Portugal")
+  dates, year   for the header band
+  country_color the country's colour (render.py fills it from countries.json)
+  accent        "olive" for an olive slide; otherwise the country's colour
+
+The header is one element, _header.html (the lockup, _lockup.html, plus
+DATES / YEAR), the same on every slide. The torn edge
+on photos is the brand's own cut mask from the website, not a drawn wave.
+{% endcomment %}
+{% block content %}
+<style>
+html, body { width: 1080px; height: 1350px; }
+.card { width: 1080px; height: 1350px; --accent: {{ country_color|default:"#347A9D" }}; }
+.card.accent-olive { --accent: var(--tg-olive-600); }
+
+/* ---------- Lockup and header (_lockup.html, _header.html) ----------
+   One element, sized from --h, the mark's height. Proportions are the official
+   lockup file's (see _lockup.html). --cap sets where the first line's capitals
+   start: level with the top of the mark, as in the logo file. */
+.tg-lockup, .tg-dates { position: absolute; z-index: 4; left: var(--x); top: var(--y); height: var(--h);
+  --fs: calc(var(--h) * 0.357); --cap: calc(var(--h) * -0.043); letter-spacing: 0.017em;
+  font-family: var(--display); font-size: var(--fs); line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.tg-mark { position: absolute; left: 0; top: 0; height: var(--h); width: calc(var(--h) * 0.8827); }
+.tg-lockup .tg-rule { position: absolute; left: calc(var(--h) * 1.0965); top: 0; height: var(--h);
+  width: calc(var(--h) * 0.0153); background: var(--accent); }
+.tg-lockup .tg-words { position: absolute; left: calc(var(--h) * 1.3214); top: var(--cap); }
+.tg-l { display: block; }
+.tg-name    { font-weight: 600; color: var(--tg-green-900, #192F2B); }
+.tg-country { font-weight: 300; color: var(--accent); margin-top: 0.045em; }
+.tg-when    { font-weight: 700; color: var(--accent); margin-top: 0.1em; }
+/* With the dates as a fourth line, the rule runs down to their baseline. */
+.tg-with-dates .tg-rule { height: calc(var(--h) + var(--fs) * 1.1); }
+/* DATES / YEAR: the same rule, the same type size, on the lines of THE / GATHERING. */
+.tg-dates .tg-rule { position: absolute; left: 0; top: 0; height: var(--h); width: calc(var(--h) * 0.0153); background: var(--accent); }
+.tg-dates .tg-words { position: absolute; left: calc(var(--h) * 0.2249); top: var(--cap); }
+.tg-d { font-weight: 500; color: var(--tg-green-900, #192F2B); }
+.tg-y { font-weight: 500; color: var(--accent); }
+
+/* ---------- Type ---------- */
+.big { font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.big .accent { color: var(--accent); }
+.lede { font-family: var(--display); font-weight: 400; color: var(--ink); line-height: 1.35; }
+
+/* ---------- Photos ----------
+   A photo slot shows the photo, or a quiet placeholder when none was given. */
+.photo { position: absolute; overflow: hidden; background:
+  linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo:not(:has(img))::after { content: "photo"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--mono); font-size: 26px; letter-spacing: .08em; text-transform: uppercase; color: rgba(246,247,238,.55); }
+
+/* Torn edges: the brand's cut masks, stretched to the element. */
+.torn-top    { -webkit-mask: url({% card_asset "the-gathering" "masks/cut-mask-top.svg" %}) 0 0 / 100% 100% no-repeat;
+                       mask: url({% card_asset "the-gathering" "masks/cut-mask-top.svg" %}) 0 0 / 100% 100% no-repeat; }
+.torn-bottom { -webkit-mask: url({% card_asset "the-gathering" "masks/cut-mask-bottom.svg" %}) 0 0 / 100% 100% no-repeat;
+                       mask: url({% card_asset "the-gathering" "masks/cut-mask-bottom.svg" %}) 0 0 / 100% 100% no-repeat; }
+
+/* Canva's own hexagon (the outline its templates clip photos with, viewBox
+   566.467 x 639.922). Size these 306.4 x 346.2, or keep that ratio; placed
+   21px apart they sit evenly on every side, as in Canva. */
+.cv-hex { position: absolute; overflow: hidden; clip-path: url(#cv-hex-clip); }
+.duo { filter: url(#duo); }
+
+/* Hexagons: the brand silhouette (softened corners), height = 1.1255 x width. */
+.hex { position: absolute; width: var(--w); height: calc(var(--w) * var(--tg-hex-ratio)); clip-path: url(#tg-hex-clip); }
+</style>
+{% block slide_style %}{% endblock %}
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="cv-hex-clip" clipPathUnits="objectBoundingBox"><path transform="scale(0.00176532 0.00156269)" d="M281.8 0c-3.57.04-8.64.72-11.25 1.51s-9.81 4.4-16 8.04-46.12 26.52-88.75 50.84-86.28 49.08-97 55.01-23.32 13.07-28 15.84c-4.68 2.76-12.32 7.61-17 10.77s-10.64 8.04-13.25 10.84c-2.61 2.79-5.99 7.67-7.49 10.83L0 169.43v300c3.930 9.61 6.97 14.2 10.08 17.51 3.81 4.07 8.64 7.43 18.53 12.92 7.36 4.08 22.83 12.81 34.39 19.41 11.55 6.6 41.47 24.35 66.49 39.45s55.63 33.32 68 40.47c12.37 7.16 31.72 17.95 43 23.97s22.08 11.64 24 12.47c1.92.84 5.75 2.15 8.51 2.91 2.75.76 7.59 1.39 10.75 1.39 3.25 0 8.36-.81 11.5-1.8 3.16-.99 13.4-6.32 22.76-11.85 9.35-5.52 24.41-14.32 33.49-19.56s40.57-23.15 70-39.8c29.43-16.64 60.48-34.31 69-39.25 8.52-4.93 22.71-13.28 31.51-18.52 8.79-5.25 18.47-11.13 21.49-13.07s7.690-5.57 10.36-8.08c2.68-2.51 5.92-6.35 7.23-8.56 1.31-2.2 3.04-7.15 3.88-11 1.29-6.04 1.51-26.19 1.51-147.49.01-87.2-.36-142.77-.96-146.51-.55-3.29-2.32-8.69-3.93-12-1.63-3.29-5.2-8.24-7.95-11-4.07-4.05-28.49-18.53-129.32-76.68C330.41 20.6 298.52 2.68 294 1.5 290.79.65 285.39 0 281.8 0Z"/></clipPath>
+  {% duotone_filter "duo" country_color|default:"#347A9D" %}
+</defs></svg>
+<div class="card{% if accent == "olive" %} accent-olive{% endif %}{% block card_class %}{% endblock %}">
+  {% block before_band %}{% endblock %}
+  {% block band %}
+  {% include "iris/cards/the-gathering/_header.html" %}
+  {% endblock %}
+  {% block slide %}{% endblock %}
+</div>
+{% endblock %}

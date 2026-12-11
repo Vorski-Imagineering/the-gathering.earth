@@ -1,0 +1,23 @@
+{% extends "iris/cards/the-gathering/_camp_slide.html" %}
+{% comment %}
+Camp carousel, slide 4: activities — a title, a few lines, and seven photos in
+a honeycomb across the bottom (top row of four, running off the left edge,
+then three). Canva's hexagons are placed by hand and vary from 303 to 314px;
+here they are all 306.4 x 346.2 on an even grid (323.5px across, 283.7px down)
+so the gaps are the same everywhere.
+Context: shared fields, title (default "Activities"), text, photos (up to 7).
+{% endcomment %}
+{% block slide_style %}<style>
+.ca-title { left: 67px; top: 282px; font-size: 138.5px; }
+.ca-body { left: 78px; top: 448px; width: 652px; }
+.ah { width: 306.4px; height: 346.2px; }
+.a1 { left: -98px;    top: 694px; } .a2 { left: 225.5px;  top: 694px; }
+.a3 { left: 549px;    top: 694px; } .a4 { left: 872.5px;  top: 694px; }
+.a5 { left: 63.75px;  top: 977.7px; } .a6 { left: 387.25px; top: 977.7px; }
+.a7 { left: 710.75px; top: 977.7px; }
+</style>{% endblock %}
+{% block slide %}
+<h1 class="c-title ca-title">{{ title|default:"Activities" }}</h1>
+<p class="c-body ca-body">{{ text }}</p>
+{% for p in photo_cells %}<div class="cv-hex photo ah a{{ forloop.counter }}">{% if p %}<img src="{{ p }}" alt="">{% endif %}</div>{% endfor %}
+{% endblock %}

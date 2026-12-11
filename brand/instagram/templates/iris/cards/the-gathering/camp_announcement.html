@@ -1,0 +1,33 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Camp carousel, slide 6 (Canva puts it last; it also works as a single post):
+"Camp Announcement", a line, and the partner's logo on a green ink wash. It
+uses the same header as every slide. Set accent "olive" to match Canva.
+The wash is Canva's own ink render, left in its own green, as in Canva. As in Canva, the partner's
+logo can come as two pieces: the wordmark on a canvas-coloured plate, and the
+figure large and turned.
+Context: shared fields, camp_name, line (optional), logo (the wordmark), figure
+(optional: the partner's mark, set large and turned, as Canva does).
+{% endcomment %}
+{% block slide_style %}<style>
+.card { background: var(--tg-canvas, #F6F7EE); }
+.ann-title { position: absolute; left: 75px; top: 349px; width: 915px; margin: 0; font-size: 130px; line-height: 0.98; letter-spacing: -0.003em; color: #2f3017; }
+.ann-line { position: absolute; left: 75px; top: 628px; width: 784px; margin: 0; font-family: var(--text); font-size: 42.7px; line-height: 1.4; color: #000; }
+.ann-wash { position: absolute; left: -38.6px; top: 683.2px; width: 1170.4px; height: 780.2px; mix-blend-mode: multiply; filter: brightness(1.02); }
+/* Canva's boxes: the partner's figure at -12,725 (492 x 552, turned 6°), a
+   canvas plate at 425,928 (655 x 145) and the wordmark over it at 379,909
+   (718 x 207). Logos on white blend into the page (multiply). */
+.ann-figure { position: absolute; left: -12.1px; top: 724.6px; width: 492px; height: 552.1px; transform: rotate(6deg); }
+.ann-plate { position: absolute; left: 425px; top: 928px; width: 655px; height: 145px; background: var(--tg-canvas, #F6F7EE); }
+.ann-mark { position: absolute; left: 378.8px; top: 909.1px; width: 717.8px; height: 207px; }
+.ann-figure, .ann-mark { mix-blend-mode: multiply; }
+.ann-figure img, .ann-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+</style>{% endblock %}
+{% block slide %}
+<img class="ann-wash" src="{% card_asset "the-gathering" "washes/canva-wash-ink-render.png" %}" alt="">
+<h1 class="big ann-title">Camp<br><span class="accent">Announcement</span></h1>
+<p class="ann-line">{{ line|default:"" }}{% if not line %}{{ camp_name }} is coming to The Gathering {{ country_name }} {{ year }}!{% endif %}</p>
+{% if figure %}<div class="ann-figure"><img src="{{ figure }}" alt=""></div>{% endif %}
+{% if logo %}<div class="ann-plate"></div><div class="ann-mark"><img src="{{ logo }}" alt=""></div>{% endif %}
+{% endblock %}

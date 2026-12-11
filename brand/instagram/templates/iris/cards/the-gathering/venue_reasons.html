@@ -1,0 +1,35 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Carousel slide: why we chose the venue — three photos in hexagons beside the
+mark, then a sentence and a list of reasons. No header band.
+Canva: For METIS – Gathering Announcement Carousel, slide 3.
+Context: shared fields, venue_name, town, reasons (list), photos (up to 3).
+
+Every box below is Canva's own, read from the design's geometry, and the
+hexagons are clipped with Canva's own hexagon outline (viewBox 566.467 x
+639.922), so the gaps between them are the same 21px all round as in Canva.
+{% endcomment %}
+{% block slide_style %}<style>
+.mark { left: 75px; top: 328.8px; width: 305.9px; height: 346.2px; clip-path: none; }
+.mark img { width: 100%; height: 100%; display: block; }
+.p1 { left: 238.2px; top: 41.5px;   width: 306.4px; height: 346.2px; }
+.p2 { left: 402.3px; top: 328.8px;  width: 306.4px; height: 346.2px; }
+.p3 { left: 565.7px; top: -209.9px; width: 602.7px; height: 680.9px; }
+.reasons { position: absolute; left: 75px; width: 845px; top: 746px; font-family: var(--text, "Red Hat Text"), var(--display);
+  font-size: 41.3px; line-height: 1.4; color: #2f3017; }
+.reasons b { font-weight: 700; }
+.reasons p { margin: 0; }
+.reasons ul { margin: 21px 0 0; padding-left: 62px; }
+</style>{% endblock %}
+{% block band %}{% endblock %}
+
+{% block slide %}
+<div class="cv-hex mark"><img src="{% card_asset "the-gathering" "marks/logo-mark-deep-olive.svg" %}" alt=""></div>
+{% for p in photos|slice:":3" %}<div class="cv-hex photo p{{ forloop.counter }}">{% if p %}<img src="{{ p }}" alt="">{% endif %}</div>{% empty %}
+<div class="cv-hex photo p1"></div><div class="cv-hex photo p2"></div><div class="cv-hex photo p3"></div>{% endfor %}
+<div class="reasons">
+  <p>The Gathering {{ country_name }} {{ year }} will take place at <b>{{ venue_name }} near {{ town }}.</b><br>We chose this location for its:</p>
+  <ul>{% for r in reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+</div>
+{% endblock %}

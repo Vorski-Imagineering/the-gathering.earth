@@ -1,0 +1,31 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% comment %}
+Carousel slide: the camps — a count, a sentence, and a honeycomb of partner
+logos running off the bottom right.
+Canva: For METIS – Gathering Announcement Carousel, slide 5.
+Context: shared fields, camp_count, theme_count, hex_cells (14 entries, logo
+data URLs then blanks; the renderer pads `logos` to that).
+{% endcomment %}
+{% block slide_style %}<style>
+.card.camps { background: color-mix(in oklab, var(--tg-turquoise) 9%, white); }
+.camps-title { position: absolute; left: 51.6px; top: 310.5px; margin: 0; font-size: 149.3px; line-height: 0.98; }
+.camps-text { position: absolute; left: 51.6px; width: 705px; top: 489.4px; margin: 0; font-family: var(--text); font-size: 53.3px; line-height: 1.4; }
+.cell { --w: 226px; margin: 6px 0 0 5px; background: #fff; display: grid; place-items: center; }
+.cell img { max-width: 62%; max-height: 46%; object-fit: contain; }
+/* Pointy-top honeycomb: columns 248px apart, rows offset by half a column and
+   stacked at 0.74 of a cell's height. Cells 1–4 are the most central. */
+.c1  { left: 552px; top: 788px; }  .c2  { left: 676px; top: 993px; }
+.c3  { left: 800px; top: 788px; }  .c4  { left: 428px; top: 993px; }
+.c5  { left: 676px; top: 583px; }  .c6  { left: 924px; top: 583px; }
+.c7  { left: 304px; top: 788px; }  .c8  { left: 924px; top: 993px; }
+.c9  { left: 552px; top: 1198px; } .c10 { left: 800px; top: 1198px; }
+.c11 { left: 180px; top: 993px; }  .c12 { left: 304px; top: 1198px; }
+.c13 { left: 1048px; top: 788px; } .c14 { left: 1048px; top: 1198px; }
+</style>{% endblock %}
+{% block card_class %} camps{% endblock %}
+
+{% block slide %}
+<h1 class="big camps-title">Camps</h1>
+<p class="lede camps-text">More than {{ camp_count }} camps across {{ theme_count }} themes are coming to The Gathering {{ country_name }}</p>
+{% for logo in hex_cells %}<div class="hex cell c{{ forloop.counter }}">{% if logo %}<img src="{{ logo }}" alt="">{% endif %}</div>{% endfor %}
+{% endblock %}

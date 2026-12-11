@@ -13,6 +13,7 @@ Start with the full guide; the digital guide has the exact colour, type and spac
 | `logos/*.svg` | The logo lockups as SVG (see below) | Figma, The Gathering ReBrand |
 | `logos/png/transparent/`, `logos/png/with-background/` | The designer's logo files as PNG: The Gathering, Global, LDA, Connect For Action and each edition, in the variants as delivered | The Gathering - Logo Types - ReBrand2025 (both zips) |
 | `icons/` | The icon set METIS and the site use (`icons.svg` sprite, each icon on its own, the TGG hexagon in dark and white) | view.the-gathering.earth |
+| `instagram/` | **Instagram templates**: our posts and carousels as HTML templates, rendered to PNG (see `instagram/README.md`) | Rebuilt from the Canva templates, Dec 2026 |
 | `../style/` | The website's style kit: fonts, tokens, icons (DNA, programme, amenities), ink, masks | the-gathering-style.zip |
 
 The digital guide in `guide/digital/` is a snapshot: METIS generates it from the live stylesheets, so the

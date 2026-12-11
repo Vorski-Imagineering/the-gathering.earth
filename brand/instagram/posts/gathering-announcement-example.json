@@ -1,0 +1,19 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year"
+  },
+  "slides": [
+    {"card": "announcement_cover"},
+    {"card": "venue", "title": "Venue", "title_accent": "Name", "photo": null},
+    {"card": "venue_reasons", "venue_name": "Venue Name", "town": "Town Name",
+     "reasons": ["First reason for choosing it", "Second reason", "Third reason", "Fourth reason", "Fifth reason"],
+     "photos": []},
+    {"card": "event", "accent": "olive", "city": "City", "event_name": "Event Name",
+     "date_line": "Weekday, Day Month Year", "photo": null},
+    {"card": "camps", "camp_count": "XX", "theme_count": "XX", "logos": []}
+  ]
+}

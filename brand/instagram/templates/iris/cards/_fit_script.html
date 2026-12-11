@@ -1,0 +1,110 @@
+{% comment %}
+Shrink-to-fit for a card's display type — the one behaviour every pack needs and
+none of them can express in CSS.
+
+The sizes a template declares are the design's intent for text of ordinary
+length. Longer text overflows a fixed canvas and clips *silently*, because the
+card is a screenshot: nothing surfaces the overflow, the image just comes out
+with half a word missing. This only ever steps sizes down, never up.
+
+Include it once per pack, from that pack's _base_card.html, naming the elements
+that may shrink and how far each may go (a floor as a fraction of the declared
+size — past that the card is better off wrapping than whispering):
+
+    {% templatetag openblock %} include "iris/cards/_fit_script.html" with
+        primary=".title" primary_floor="0.5"
+        secondary=".subtitle" secondary_floor="0.7" {% templatetag closeblock %}
+
+It lives here rather than four times over because it was already copied into
+four base cards, and the copies had drifted: three carried a fix the fourth
+never got, so long quotes on the Audax pack sat in the card's bottom padding
+with the attribution shoved against the edge.
+{% endcomment %}
+<script>
+(function () {
+  /* scrollHeight alone is not enough: on an overflowing flex column the browser
+     leaves the container's bottom padding out of it, so a card reads as "fits"
+     while its last row sits in the padding, flush against the card edge. Check
+     the last child's box against the content-box floor as well. */
+  function overflows(box) {
+    if (box.scrollHeight > box.clientHeight + 1) return true;
+    var last = box.lastElementChild;
+    if (!last) return false;
+    var padBottom = parseFloat(getComputedStyle(box).paddingBottom) || 0;
+    var floorY = box.getBoundingClientRect().bottom - padBottom;
+    return last.getBoundingClientRect().bottom > floorY + 1;
+  }
+
+  /* Largest size in [floor, declared] that fits, by bisection. Stepping down a
+     fixed 2px at a time both overshoots — the card keeps up to a whole step of
+     type it was entitled to — and costs a reflow per step on the long text
+     where it matters most. Text height is monotonic in font size, so bisection
+     is exact to well under a pixel in a fixed number of measurements. */
+  function fit(el, floorRatio) {
+    var box = document.querySelector('.inner');
+    if (!el || !box || !overflows(box)) return;
+
+    var declared = parseFloat(getComputedStyle(el).fontSize);
+    var lo = declared * floorRatio, hi = declared;
+
+    el.style.fontSize = lo + 'px';
+    if (overflows(box)) return;  // even the floor overflows — hold there, so a
+                                 // runaway string clips instead of vanishing.
+    for (var i = 0; i < 12; i++) {
+      var mid = (lo + hi) / 2;
+      el.style.fontSize = mid + 'px';
+      if (overflows(box)) { hi = mid; } else { lo = mid; }
+    }
+    el.style.fontSize = lo + 'px';
+  }
+
+  /* How many lines the text ended up on, counted from its own line boxes: a
+     Range over each text node yields one rect per line, which survives whatever
+     size the fit chose and whatever wrapper a pack put around the words. Nodes
+     inside [data-fit-ignore] are skipped — Audax's opening quote glyph is a
+     block inside the blockquote so that it scales with the type, but it is a
+     decoration, not a line of the quote.
+
+     Reported as `data-lines`, and as the class `fit--paragraph` past two lines:
+     three lines is where a quote stops reading as a phrase and starts reading
+     as a paragraph, which is the point some packs justify it. The class only
+     carries the fact — what it means is each card's CSS to say. */
+  function countLines(el) {
+    var range = document.createRange();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var rows = {}, lines = 0, node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement.closest('[data-fit-ignore]')) continue;
+      range.selectNodeContents(node);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) {
+        if (rects[i].height < 1) continue;
+        var row = Math.round(rects[i].top);
+        if (!rows[row]) { rows[row] = true; lines++; }
+      }
+    }
+    return lines;
+  }
+
+  function run() {
+    var lead = document.querySelector('{{ primary }}');
+    fit(lead, {{ primary_floor }});
+    {% if secondary %}fit(document.querySelector('{{ secondary }}'), {{ secondary_floor }});{% endif %}
+    if (lead) {
+      var lines = countLines(lead);   // after the fit: the size decides the count
+      lead.setAttribute('data-lines', lines);
+      if (lines > 2) lead.classList.add('fit--paragraph');
+    }
+  }
+
+  /* Safe to run before the screenshot: Playwright calls set_content with
+     wait_until="networkidle", and the fit waits on document.fonts.ready first,
+     so it measures the real webfont rather than the fallback. */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(run);
+  } else {
+    run();
+  }
+})();
+</script>

@@ -1,0 +1,22 @@
+{% load iris_card_tags %}{% comment %}
+The Gathering lockup, as one element: mark | rule | THE GATHERING / COUNTRY,
+built from live parts so it scales cleanly and can take a fourth line.
+
+  {% include "iris/cards/the-gathering/_lockup.html" with x=75 y=59 h=150 %}
+  {% include "iris/cards/the-gathering/_lockup.html" with x=98 y=257 h=220 with_dates=True %}
+
+x, y  where the mark's top-left corner goes (px)
+h     the mark's height (px); everything else follows from it
+with_dates  add "DATES, YEAR" (bold, country colour) as a fourth line; the
+            rule then runs down past it
+
+Proportions come from the official lockup files (Logo Types - ReBrand2025),
+measured in units of the mark's height h: mark 0.883h wide; rule at 1.097h,
+0.0153h thick, the full height of the mark, in the country colour; words from
+1.332h, Red Hat Display at 0.357h on solid leading — THE GATHERING semibold in
+forest, the country light in the country colour. Styles: .tg-* in _slide.html.
+{% endcomment %}<div class="tg-lockup{% if with_dates %} tg-with-dates{% endif %}" style="--x:{{ x }}px; --y:{{ y }}px; --h:{{ h }}px">
+  <img class="tg-mark" src="{% card_asset "the-gathering" "marks/logo-mark-dark.svg" %}" alt="">
+  <span class="tg-rule"></span>
+  <span class="tg-words"><span class="tg-l tg-name">The</span><span class="tg-l tg-name">Gathering</span><span class="tg-l tg-country">{{ country_name }}</span>{% if with_dates %}<span class="tg-l tg-when">{{ dates }}, {{ year }}</span>{% endif %}</span>
+</div>
