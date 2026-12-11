@@ -120,7 +120,7 @@ For two weeks:
 | Page | Built (Wasay) | A automated | B side by side (Wasay) | C devices (Zainab) | Ready (Victor) |
 |---|---|---|---|---|---|
 | `/` | draft | | | | |
-| `/dna` | in progress (Victor, pilot) | | | | |
+| `/dna` | done 11 Dec (Claude with Victor, pilot) | pass 11 Dec | Wasay: final check | | |
 | `/host-invite` | | | | | |
 | `/partner` | | | | | |
 | `/podcasts` | | | | | |

@@ -161,7 +161,8 @@ are listed in [inventory.csv](inventory.csv).
 - [x] The hexagon kit and the photo frames, for every page (`style/`, `hexagons` skill)
 - [ ] `/` home page (Victor): copied from the Canva design, wording word for word; still to check side by
       side: programme and host, the typos copied from Canva, the phone layout
-- [ ] `/dna`
+- [x] `/dna`: built 11 Dec 2026 (pilot of the `rebuild-page` skill, Claude with Victor); Wasay
+      does the final side-by-side check
 - [ ] `/host-invite`
 - [ ] `/partner`
 - [ ] `/podcasts`
@@ -344,3 +345,8 @@ watch 404s for a few weeks.
   `scripts/compare-page.py <page>` puts the live Canva page and ours side by side at 1440 and
   390 px and lists every place the words differ (output in `.compare/`, ignored by Git). Tried on
   the home page: 19 differences, each a known choice.
+- 2026-12-11: `/dna` rebuilt as the pilot of the `rebuild-page` skill (Claude, with Victor
+  deciding): the home page's components with /dna's own words and look (black DNA ground, olive
+  title, its own green paint behind Invitation to Host), Canva's "Our Vision" line, four typos
+  fixed (incl. bi-annual -> biennial). Part A passes; Wasay does the final check (part B). The
+  pilot added `scripts/canva-content.py` and section-by-section sheets to `compare-page.py`.

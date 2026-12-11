@@ -1,0 +1,41 @@
+/* /dna: only what differs from the home page's components (../site.css), so the page looks like
+   its own Canva design (DAG7yaNu_FI). Numbers are Canva's, on its 1366 px wide pages. */
+
+/* WHY (Canva page 2): the cream torn band under the ink (MAG72nbSnuU, a cut-out: 1366 x 371 at
+   the foot of the page, its image 1520 x 1541 placed at -136, -11 inside it). */
+.cv-why::before { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0;
+  height: calc(100vw * 371 / 1366); pointer-events: none;
+  background: url(../images/pages/dna/MAG72nbSnuU-Union-4.webp) no-repeat
+    calc(100vw * -136 / 1366) calc(100vw * -11 / 1366) / calc(100vw * 1520 / 1366) auto; }
+
+/* OUR VISION (Canva page 3): on the cream ground, not white. */
+.dna-vision { --above: var(--cv-cream) !important; --below: var(--cv-cream) !important; background: var(--cv-cream); }
+
+/* DNA (Canva page 5): a near-black ground, the title in olive, the text in the hexagons set left,
+   the taglines in pale olive, and the logo mark cut by the right edge (MAG2nIpxD0g, recoloured
+   to the forest green: 268 x 546 at 1096, 122, the mark 482 wide). */
+#dna .dna-bg::after { background: rgba(6, 10, 9, .9); }
+#dna .tg-title { color: var(--cv-olive); }
+#dna .dna-mark { position: absolute; z-index: 0; pointer-events: none; top: calc(100vw * 122 / 1366);
+  left: calc(100vw * 1096 / 1366); width: calc(100vw * 482 / 1366); aspect-ratio: 482 / 546;
+  background: var(--dark-green-900);
+  -webkit-mask: url(../style/assets/logo-mark.svg) center / contain no-repeat;
+          mask: url(../style/assets/logo-mark.svg) center / contain no-repeat; }
+#dna .dna-comb .tg-hx { --hx-fill: rgba(28, 47, 43, .92); }
+#dna .dna-comb:not(.is-stacked) .tg-hx-body { text-align: left; font-size: calc(var(--hx-w) * .0326); }
+#dna .dna-comb:not(.is-stacked) .dna-body--lg { font-size: calc(var(--hx-w) * .0326); }
+#dna .dna-comb:not(.is-stacked) .tg-hx-foot { font-family: var(--font-text); font-size: calc(var(--hx-w) * .0326); color: #d8d9b0; }
+#dna .dna-comb .tg-hx-foot b { font-weight: 700; }
+@media (max-width: 899.98px) { #dna .dna-mark { display: none; } }
+
+/* INVITATION TO HOST (Canva page 6): /dna's own green paint (MAG7A_zDBf4, a cut-out) in the lower
+   part of the page, from 449 px down, the hexagon near the top, the text set left, a square button. */
+.dna-host .host-bg { top: calc(100vw * 449 / 1366); background: url(../images/pages/dna/MAG7A_zDBf4.webp) 0 calc(100vw * -170 / 1366) / 100% auto no-repeat;
+  mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
+.dna-host .host-stage { padding-top: calc(100vw * 68 / 1366); padding-bottom: calc(100vw * 260 / 1366); }
+.dna-host .host-comb:not(.is-stacked) .host-hex .tg-hx-body { text-align: left; }
+.dna-host .tg-btn--tickets { border-radius: 4px; }
+@media (max-width: 899.98px) {
+  .dna-host .host-bg { top: auto; bottom: 0; height: 70vw; background-size: 200% auto; background-position: 70% top; }
+  .dna-host .host-stage { padding-top: 48px; padding-bottom: 60vw; }
+}

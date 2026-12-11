@@ -217,4 +217,19 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-11",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:to-do/final-check-of-dna-against-canva-it-s-built-your-sign-off",
+  "type": "to-do",
+  "title": "Final check of /dna against Canva (it's built; your sign-off)",
+  "state": "drafted",
+  "band": "active",
+  "body": "/dna is rebuilt (11 Dec 2026, by Claude with Victor, as the pilot of the rebuild-page skill) and passes part A. Please do the final side-by-side check (part B): open http://127.0.0.1:8768/dna/ beside https://the-gathering.earth/dna, or run python3 scripts/compare-page.py dna and look at .compare/dna/section-1440-*.png and section-390-*.png. Record anything off in Documents/website-migration/test-results.md under /dna, then put your name and the date in the B column of the test plan's table. Prompt: Use the test-page skill for part B on /dna. Victor's decisions are in the comment at the top of dna/index.html.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "owner": "abdul-wasay-farooqui"
+},
 ]);

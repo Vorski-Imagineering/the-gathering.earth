@@ -9,6 +9,11 @@ Problems found while testing, one line each, under the page. How to test and how
 
 ## `/dna`
 
+- [ ] later — The "Invitation to host" buttons go to `../host-invite/`, which is not built yet (Canva's
+      went to invite.the-gathering.earth) — Host section and header — found by Claude, 11 Dec 2026
+- [ ] later — On a phone the DNA section's top edge is a tall dark peak (the home page's mask) — DNA
+      section at 390 px — found by Claude, 11 Dec 2026
+
 ## `/host-invite`
 
 ## `/partner`

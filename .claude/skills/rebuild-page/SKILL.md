@@ -37,8 +37,14 @@ https://the-gathering.earth/<page>. Shall we go?"
 ## 1. Look at the Canva page together, and agree its sections
 
 - With the Canva connector: `read-design` with `fields: ["design_metadata", "page_metadata",
-  "thumbnails"]` for the title, pages and a look at each one. Canva website pages are one design
-  page per section, 1440 px wide. Never edit the person's design.
+  "thumbnails"]` and `thumbnail_pages` listing every page, for the title, pages and a look at each
+  one. Canva website pages are one design page per section; read the width from `page_metadata`
+  (`/dna` is 1366 wide, not 1440). Never edit the person's design.
+- **Check what's already built.** Many pages share sections (the hero, Why, Vision, DNA,
+  Invitation to Host, the footer are on several pages). Look for each section in the pages already
+  built (`index.html`, `*/index.html`) and reuse its markup and classes from `site.css`; only what
+  differs goes in `<page>/page.css`. The page still looks like **its own** Canva design: its own
+  words, backgrounds and colours where they differ from the other page.
 - Open the live page too (it is what visitors see; sometimes newer than the design).
 - List the sections top to bottom, one line each ("1. Hero: mountains, title, one button").
 - Ask, and write down the answers in the page's comment block:
@@ -49,18 +55,33 @@ https://the-gathering.earth/<page>. Shall we go?"
   - **Typos in Canva's text:** list them; the person chooses to keep or fix each.
 
 **Checkpoint:** the section list, with what's out of date and the typos. Wait for their answers.
+Ask about what the person **sees** and the words, never about the code: not "reuse the home page's
+components?" (Victor, in the /dna pilot: "I don't understand the question"), but "the DNA
+hexagons here look different from the home page's: match this page's Canva?". Show the two
+pictures when you ask. Choices with options work well (the app's question card).
 
 ## 2. Read Canva's words and positions exactly
 
-`read-design` with `open_transaction: true` and `filter.fields: ["design_content"]`, page by
-page (`page_indices`). The transaction is **only for reading**: never `edit-design`, never commit.
+`read-design` with `open_transaction: true` and `filter.fields: ["design_content"]`. The
+transaction is **only for reading**: never `edit-design`, never commit. The answer is usually too
+long to show and the app saves it to a file; turn it into a readable list with
+
+```bash
+python3 scripts/canva-content.py <the saved file> --page <page> -o .compare/<page>/canva.md
+```
+
+which gives, page by page, every text exactly as Canva holds it (with size, weight, colour, box
+and any link), and every image with its Canva ID, its crop and **where its web copy is** in
+`images/pages/` (or "NOT in images/pages"). Copy the words from there.
 
 - **Words: copy them exactly**, from the design content, never retyped and never summarised.
   The person's accepted typo fixes are the only changes.
 - **Positions and sizes:** use Canva's numbers, never place by eye (the learned note on this
-  repository: every mismatch the person found came from a guess). Sizes are design pixels at
-  1440 wide: write them as `calc(var(--s) * <px>)` with a readable floor, as `site.css` does
-  (`--s` is one design pixel; `max(16px, calc(var(--s) * 20))`).
+  repository: every mismatch the person found came from a guess). Sizes are design pixels:
+  in `site.css`, `--s` is one pixel of a 1440 design (`max(16px, calc(var(--s) * 20))`); for a
+  page of another width scale by its own width, e.g. `calc(100vw * 449 / 1366)` (as `dna/page.css`).
+- A word split over several text boxes at the same position (Canva's way of colouring one word,
+  "Our / Vision", or bolding a tagline) is one heading or line: join them.
 - Fonts by role, as the brand says: titles **Newsreader**, subheads **Red Hat Display**, body
   **Red Hat Text**. Colours from the tokens (`style/tokens/colors.css`), never raw hexes; a
   country page uses its country's colour and lockup.
@@ -69,8 +90,13 @@ page (`page_indices`). The transaction is **only for reading**: never `edit-desi
 
 ## 3. The images
 
-- They are already in the repository, web size: `images/pages/<page>/`, with `index.csv` giving
-  each one's Canva ID. Match them to the design's elements by Canva ID.
+- They are already in the repository, web size, under `images/pages/`. An image used on several
+  pages is kept once, in the first page's folder (most of `/dna`'s are in `images/pages/home/`):
+  `canva-content.py --page` finds each one by its Canva ID, or look it up in `images/pages/index.csv`.
+- Some come in two copies: the image on white, and a cut-out with transparency (`RGBA`). Use the
+  cut-out over a coloured ground; the white one needs `mix-blend-mode: multiply`.
+- "NOT in images/pages" for the logo, the wordmark, the orange button and the social icons is
+  expected: the shared header and footer and `brand/logos/` have them.
 - One missing or too small (`original larger` in `index.csv`)? Use the `canva-images` skill.
 - A Canva library image (they were left out, prefixed `STOCK-` in the Drive): tell the person,
   and ask for a replacement of our own. Never use it.
@@ -87,7 +113,8 @@ page (`page_indices`). The transaction is **only for reading**: never `edit-desi
   at the end. If the page is new to `_layout/site.json`, add it there. Run
   `python3 scripts/build-layout.py`.
 - One section per Canva page, each with a comment naming its Canva page number, as `index.html`
-  does. A comment block at the top says: the Canva design ID, what is in a data file, and the
+  does, **and the attribute `data-canva-page="<n>"`** on it (on the hero's wrapper, and on a
+  `<div>` around the footer markers, too): the comparison pairs Canva's page n with it. A comment block at the top says: the Canva design ID, what is in a data file, and the
   person's decisions (typos, out-of-date items).
 - **Facts in text:** dates, places, prices, how to take part and contacts are real text in the
   page, never only inside an image. A gathering page carries its schema.org `Event` JSON-LD
@@ -104,17 +131,21 @@ automatic layout and often poor: make ours readable, and say so where it differs
 python3 scripts/compare-page.py <page>
 ```
 
-It writes into `.compare/<page>/` (ignored by Git): the two pages side by side at 1440 and 390 px,
-cut into bands one screen tall (`band-1440-01.png` …), `words.txt` (every place the words differ,
-in page order) and `report.txt` (outside requests, failed files, images without alt text).
-`--ours` and `--canva` take other addresses.
+It writes into `.compare/<page>/` (ignored by Git):
+- `section-1440-NN.png` and `section-390-NN.png`: Canva's design page NN beside our section marked
+  `data-canva-page="NN"`, one sheet per section. **These are what you look at and show.**
+- `words.txt`: section by section, every place the words differ ("same", or "same words, in a
+  different order": Canva's reading order inside a page often differs).
+- `report.txt`: sections whose height is far off, outside requests, failed files, images
+  without alt text. Also whole-page sheets and bands (they drift; prefer the section sheets).
+`--ours` and `--canva` take other addresses; `--widths 1440` is faster while iterating.
 
-1. Look at it yourself first, band by band, and fix what you can see is off (from Canva's numbers,
+1. Look at it yourself first, sheet by sheet, and fix what you can see is off (from Canva's numbers,
    step 2). Read `words.txt`: every difference must be one the person chose (a typo fix, an
    out-of-date item, our menu and footer). Fix the rest.
-2. Then show the person the bands one section at a time (send the file, rendered), with one line
-   on each: "Hero: same; the button is ours from the shared header." Ask what looks off; they see
-   things a pixel count misses.
+2. Then show the person the section sheets (send the files, rendered: shrink them first, e.g.
+   `sips -Z 1600`), and a phone view, with one line on each: "Hero: same; the menu is the shared
+   one." Ask what looks off; they see things a pixel count misses.
 3. Fix, run it again, show again. Repeat until they say it matches. Where ours differs on
    purpose (the shared header, the phone layout, a fixed typo), write it in the page's comment.
 
@@ -124,13 +155,14 @@ in page order) and `report.txt` (outside requests, failed files, images without 
 
 This is part B of the test plan done with the person: record it.
 
-- Part A, automated: `python3 scripts/build-layout.py --check` passes; `report.txt` shows no
-  outside requests, no failed files, no image without alt; each image under 1 MB; the page under
-  5 MB. If `scripts/check-site.py` exists, run it on the page too.
+- Part A, automated: `python3 scripts/check-site.py <page>` (layout, links, no Canva, outside
+  requests, alt text, image and page weight, noindex, relative links, JSON-LD). Every column passes.
 - Part B: each problem the person confirmed and did not fix now goes in
   `Documents/website-migration/test-results.md` under the page:
   `- [ ] must fix | later — what is wrong — where — found by <name>, <date>`.
-- Update the page's row in the test plan's table: Built, A and B.
+- Update the page's row in the test plan's table: Built, A and B. If the person who built it is
+  not Wasay, the final part B check is his: put "Wasay: final check" in B and record a to-do for
+  him (`python3 .imagineering/holon add artifact --type to-do --set owner=abdul-wasay-farooqui ...`).
 - Part C (devices) is Zainab's: tell the person the page is ready for her.
 
 ## 7. Finish
@@ -160,5 +192,7 @@ Never guess an answer to keep going.
 - **Big images.** Use the WebP files in `images/pages/`; never the PNG from the Canva mirror.
 - **Newsreader's display cut.** Large titles need the `opsz` axis the style kit loads; don't
   swap the font link.
-- **Bands drift.** When our section is a little taller than Canva's, later bands no longer line
-  up; compare each section by its title, not by band number.
+- **Bands drift.** Use the section sheets (`data-canva-page`), not the bands.
+- **Canva is not 1440 wide everywhere.** Read each design's width; `/dna` is 1366.
+- **The phone hides the person's question.** Canva's phone page is its own automatic layout; ours
+  stacks. Show a phone view at the checkpoint even if nobody asks.
