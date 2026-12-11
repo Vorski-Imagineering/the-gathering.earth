@@ -43,6 +43,22 @@ To make a new post: copy one of the `*-example.json` files in `posts/`, change t
 
 `render.py` finds the folder where Google Drive for desktop syncs it (on a Mac, `~/Library/CloudStorage/GoogleDrive-…/My Drive/`). If yours is elsewhere, set `TG_LDA_DRIVE` to the folder "✨ The Gathering LDA". Name a post that uses Drive photos `<something>-canva-images.json`, or any name, and add its output folder to `.gitignore`: renders with people in them must not be committed. The `posts/*-canva-images.json` posts rebuild the Canva originals with their own images, from `Canva migration/images`; the side-by-side comparisons with Canva are in `Canva migration/` on Drive.
 
+## Cutting a person out of a photo
+
+Some slides want the subject without its background (the camp leader, as in Canva). Add `"cutout": true` to the slide:
+
+```json
+{"card": "camp_leader", "photo": "drive:Canva migration/images/camp-leader.png", "cutout": true}
+```
+
+The first render cuts the photo out and saves `camp-leader-cutout.png` next to it in the Drive; later renders reuse it. Open the cut-out once to check it. To cut photos out by hand, or again with `--force`:
+
+```bash
+uv run cutout.py "drive:Canva migration/images/camp-leader.png"
+```
+
+`cutout.py` runs on Windows, macOS and Linux, on your own computer (nothing is uploaded). It uses [rembg](https://github.com/danielgatis/rembg) (MIT) with the BiRefNet model, then cleans the edge so no trace of the old background shows on our light pages. It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (one line to install), which brings its own Python and packages; the first run downloads the model, about 900 MB, into `~/.u2net`. Without uv: `pip install "rembg[cpu]" pillow numpy` in a Python 3.10–3.13 and `python cutout.py <photo>`. If a cut-out comes out badly (a busy background, hair against a similar colour), remove the background by hand in Canva or Preview on a Mac and save it as `<name>-cutout.png` in the same Drive folder; the render picks it up.
+
 Brand graphics (washes, lockups, the country location renders) are not private and live in `templates/iris/cards/the-gathering/assets/`.
 
 ## What's where
@@ -91,7 +107,7 @@ Camp announcement carousel, from Canva "For METIS – Camp Announcement Carousel
 | # | Template | Fields |
 |---|---|---|
 | 1 | `camp_cover` | `camp_name`, `photo`, `logo` |
-| 2 | `camp_leader` | `text`, `photo` (a cut-out PNG works best), `title` |
+| 2 | `camp_leader` | `text`, `photo` (cut out: add `"cutout": true`), `title` |
 | 3 | `camp_venue` | `text`, `photo`, `title` |
 | 4 | `camp_activities` | `text`, `photos` (up to 7), `title` |
 | 5 | `camp_join` | `text`, `logo`, `title` |

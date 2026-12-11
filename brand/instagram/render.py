@@ -28,6 +28,8 @@ The PNGs go in a folder named after the post file: posts/<name>/01-<card>.png.
 import json
 import os
 import pathlib
+import shutil
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -84,7 +86,22 @@ def resolve(value: str, base: pathlib.Path) -> pathlib.Path:
     return base / value
 
 
+def cut_out(photo: pathlib.Path) -> pathlib.Path:
+    """The photo with its background removed (`<name>-cutout.png` beside it),
+    made by cutout.py the first time and reused after that."""
+    out = photo.with_name(photo.stem + "-cutout.png")
+    if not out.exists():
+        uv = shutil.which("uv")
+        if not uv:
+            sys.exit(f"{photo.name} needs cutting out first. Install uv (see README.md) or run:\n"
+                     f"  python cutout.py \"{photo}\"")
+        subprocess.run([uv, "run", "--quiet", str(HERE / "cutout.py"), str(photo)], check=True)
+    return out
+
+
 def inline_files(fields: dict, base: pathlib.Path) -> dict:
+    """Turn file fields into data URLs. With "cutout": true, the slide's photo
+    is used with its background removed."""
     out = dict(fields)
     for key, value in fields.items():
         if key not in FILE_FIELDS or not value:
@@ -92,7 +109,10 @@ def inline_files(fields: dict, base: pathlib.Path) -> dict:
         if isinstance(value, list):
             out[key] = [cardtags.data_url(resolve(v, base)) if v else "" for v in value]
         else:
-            out[key] = cardtags.data_url(resolve(value, base))
+            path = resolve(value, base)
+            if key == "photo" and fields.get("cutout"):
+                path = cut_out(path)
+            out[key] = cardtags.data_url(path)
     return out
 
 

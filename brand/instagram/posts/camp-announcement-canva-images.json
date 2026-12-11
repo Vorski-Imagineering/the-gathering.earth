@@ -17,7 +17,8 @@
     {
       "card": "camp_leader",
       "text": "About the camp leader and their organization",
-      "photo": "drive:Canva migration/images/camp-leader.png"
+      "photo": "drive:Canva migration/images/camp-leader.png",
+      "cutout": true
     },
     {
       "card": "camp_venue",
