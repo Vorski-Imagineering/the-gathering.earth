@@ -92,38 +92,53 @@ body { margin: 0; background: var(--surface-canvas); }
    From 1100px it takes the live page's layout, scaled to the width (u =
    1/1440 of it); below that the kit re-flows it. */
 .dna { position: relative; overflow: hidden; background: none; isolation: isolate; }
+/* The ground, as in the Figma home page: the texture in luminosity under 90% forest green */
 .dna-bg {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: #050b0a url(images/dna-background.jpg) center / cover no-repeat;
+  background: var(--dark-green-900) url(images/figma/dna-texture.jpg) center / cover no-repeat;
+  background-blend-mode: luminosity;
   -webkit-mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
           mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
 }
+.dna-bg::after { content: ""; position: absolute; inset: 0; background: rgba(25, 47, 43, .9); }
 .dna-stage { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; container-type: inline-size;
-  padding: clamp(96px, 12vw, 140px) 0; }
-.dna-comb:not(.is-design) { margin-inline: clamp(20px, 4vw, 48px); }
-.dna-intro, .dna-outro { box-sizing: content-box; padding-inline: clamp(20px, 4vw, 48px); }
-.dna-stage:has(.dna-comb.is-design) :is(.dna-intro, .dna-outro) { padding-inline: 0; }
-.dna .tg-title { margin: 0; }
-.dna .tg-title .tg-accent { color: var(--accent); }
-.dna-lead { margin: 16px 0 0; font-family: var(--font-text); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.375; color: var(--white); }
-.dna-text { margin: 24px 0 0; font-family: var(--font-text); font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; color: var(--white); }
-.dna-intro, .dna-outro { max-width: 640px; margin-inline: auto; }
-.dna-comb { margin-top: var(--space-8, 64px); }
-.dna-outro { margin-top: var(--space-8, 64px); }
-.dna-outro p:last-child { margin: 32px 0 0; }
-.dna-logo::before { display: none; }   /* the logo file is its own hexagon */
-.dna-logo img { width: 100%; height: 100%; display: block; object-fit: fill; clip-path: none; }
+  padding-block: clamp(96px, 11vw, 160px); }
+.dna-comb:not(.is-design) { margin-inline: clamp(20px, 4vw, 60px); }
+.dna-intro, .dna-outro { box-sizing: content-box; max-width: 640px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 60px); }
+.dna .tg-title { margin: 0; color: var(--white); font-size: clamp(56px, 5.6vw, 80px); line-height: 1; }
+.dna-lead { margin: 40px 0 0; font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); line-height: 1.32; color: var(--white); }
+.dna-text { margin: 32px 0 0; font-family: var(--font-text); font-size: 18px; line-height: 1.4; color: var(--white); }
+.dna-comb { margin-top: 64px; }
+.dna-outro { margin-top: 64px; }
+.dna-outro .dna-text { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.32; }
 
-/* The live page's layout. */
-.dna-stage:has(.dna-comb.is-design) { --u: calc(100cqw / 1440); padding: calc(var(--u) * 200) 0 calc(var(--u) * 290); }
+/* The hexagons, as in the Figma home page: translucent, the text centred, the tagline at the foot */
+.dna-comb .tg-hx { --hx-fill: rgba(40, 77, 70, .45); }
+.dna-comb:not(.is-stacked) .tg-hx {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--hx-w) * .116) calc(var(--hx-w) * .077) 0;
+}
+.dna-comb .tg-hx .tg-icon { width: calc(var(--hx-w) * .116); height: calc(var(--hx-w) * .116); color: var(--olive-green-400); }
+.dna-comb .tg-hx h3 { margin: calc(var(--hx-w) * .023) 0 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: calc(var(--hx-w) * .057); line-height: 1.2; }
+.dna-comb:not(.is-stacked) .tg-hx-head { display: flex; flex-direction: column; align-items: center; }
+.dna-comb:not(.is-stacked) .tg-hx-body { align-self: auto; padding: 0; margin-top: calc(var(--hx-w) * .031);
+  font-size: calc(var(--hx-w) * .0284); line-height: 1.4; color: rgba(255, 255, 255, .92); }
+.dna-comb:not(.is-stacked) .tg-hx-body p { margin: 0 0 calc(var(--hx-w) * .0193); }
+.dna-comb:not(.is-stacked) .dna-body--lg { font-size: calc(var(--hx-w) * .0347); }
+.dna-comb:not(.is-stacked) .tg-hx-foot { position: absolute; left: 0; right: 0; bottom: 12.5%; margin: 0;
+  font-family: var(--font-display); font-size: calc(var(--hx-w) * .0262); line-height: 1.35; color: var(--olive-green-400); }
+.dna-comb .tg-hx-foot b { font-weight: var(--fw-medium); }
+
+/* Wide screens: the Figma layout, a 1320 box inside 1440, scaled */
+.dna-stage:has(.dna-comb.is-design) { --u: calc(100cqw / 1440); padding: calc(var(--u) * 160) 0; }
 .dna-stage:has(.dna-comb.is-design) .dna-comb { margin: 0; }
-.dna-stage:has(.dna-comb.is-design) .dna-intro { position: absolute; z-index: 1; left: calc(var(--u) * 109); top: calc(var(--u) * 263); width: calc(var(--u) * 365); max-width: none; margin: 0; }
-.dna-stage:has(.dna-comb.is-design) .dna-outro { position: absolute; z-index: 1; left: calc(var(--u) * 925); top: calc(var(--u) * 1823); width: calc(var(--u) * 440); max-width: none; margin: 0; }
-.dna-stage:has(.dna-comb.is-design) .tg-title { font-size: calc(var(--u) * 79); line-height: 1.4; }
-.dna-stage:has(.dna-comb.is-design) .dna-lead { margin-top: calc(var(--u) * 12); font-size: calc(var(--u) * 31.5); }
-.dna-stage:has(.dna-comb.is-design) .dna-text { margin-top: calc(var(--u) * 24); font-size: calc(var(--u) * 19.7); }
-.dna-stage:has(.dna-comb.is-design) .dna-outro .dna-text { margin: 0; }
-.dna-stage:has(.dna-comb.is-design) .dna-outro p:last-child { margin-top: calc(var(--u) * 32); }
+.dna-stage:has(.dna-comb.is-design) :is(.dna-intro, .dna-outro) { position: absolute; z-index: 1; padding: 0; margin: 0; max-width: none; width: calc(var(--u) * 427); }
+.dna-stage:has(.dna-comb.is-design) .dna-intro { left: calc(var(--u) * 60); top: calc(var(--u) * 160); }
+.dna-stage:has(.dna-comb.is-design) .dna-outro { left: calc(var(--u) * 953); top: calc(var(--u) * 1783); text-align: right; }
+.dna-stage:has(.dna-comb.is-design) .tg-title { font-size: calc(var(--u) * 80); }
+.dna-stage:has(.dna-comb.is-design) .dna-lead { margin-top: calc(var(--u) * 40); font-size: calc(var(--u) * 28); }
+.dna-stage:has(.dna-comb.is-design) .dna-intro .dna-text { margin-top: calc(var(--u) * 40); font-size: calc(var(--u) * 18); }
+.dna-stage:has(.dna-comb.is-design) .dna-outro .dna-text { font-size: calc(var(--u) * 24); }
 
 /* ---------- Co-created Programme ---------- */
 .programme { position: relative; overflow: hidden; container-type: inline-size; isolation: isolate; }
