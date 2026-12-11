@@ -10,7 +10,8 @@ Every URL stays the same.
 ## What is there now (audit, 11 Dec 2026)
 
 **Hosting.** The apex `the-gathering.earth` points at Canva (A record `103.169.142.0`). DNS is on
-Cloudflare, in a Cloudflare account other than the one Claude's Cloudflare connector can see.
+Cloudflare, in the Vorski.com Cloudflare account (not the one Claude's Cloudflare connector
+could see at the audit).
 `www` redirects to the apex. The subdomains are **not** Canva and are unaffected by the move:
 `invite.`, `view.` and `app.` (our own apps, behind Cloudflare) and `cfa.` (Firebase,
 `connect-for-action.web.app`).
@@ -94,7 +95,38 @@ everything else to GitHub Pages. To decide.
 
 **One question.** Mirroring keeps Canva's own JavaScript running on our host. Check that Canva's
 terms allow that for our own published designs before going live; if not, the archive needs the
-harder freeze route.
+harder freeze route. Decided 11 Dec 2026 (Victor): keep mirroring the archive.
+
+**Which Canva code we carry (11 Dec 2026).** Only the 20 archived pages carry it: 3,871 `.js`
+files (132 MB), each page's own copy of Canva's site runtime (its loader, a `vendor.js`, a
+`strings.js` and 150–200 code chunks) and two WebAssembly files, in each page's `_assets/`. It
+draws the page from the design data saved beside it and calls nothing outside our host. The new
+pages use none of it: the home page loads only our own `gatherings.js` and `style/hex.js`, and the
+test plan checks that every active page stays that way.
+
+## Size (inventory, 11 Dec 2026)
+
+The repository's published files come to 995 MB in 7,013 files, against GitHub Pages' 1 GB limit
+(and 837 MB more of Git history, which Pages does not count).
+
+| What | MB | Files |
+|---|---|---|
+| PNG images | 725 | 1,220 |
+| Canva's JavaScript (archive only) | 132 | 3,871 |
+| JPEG images | 90 | 321 |
+| Fonts, CSS, audio, video, WebAssembly, HTML | ~45 | ~1,600 |
+
+**Why so big:** Canva saves photos as full-size PNG files, a format meant for graphics. A 2048 ×
+2048 photo is 7.3 MB as PNG and 0.7 MB as WebP at the same size, with no visible loss. The biggest
+pages are `/guatemala` (154 MB) and `/website-coherence-2025-mvp-website` (108 MB), plus 317 MB
+shared between pages in `/_shared/`.
+
+**What we do:** re-encode the archive's photos (PNG without transparency) as WebP under their
+own file names, so Canva's runtime still finds them, then check each page renders as before.
+Expected: the site drops to about 300 MB, inside GitHub Pages with room for the Mexico pages, so
+no second host is needed. MEGA keeps the untouched full mirror (`website-archive/`, 1.7 GB) and
+the Canva originals as the backup; it cannot serve a website, so it is not the host. If WebP
+under a `.png` name fails in a browser, fall back to Cloudflare R2 for the archive.
 
 ## Checklist
 
@@ -104,6 +136,10 @@ are listed in [inventory.csv](inventory.csv).
 **0. Back up from Canva**
 - [x] Confirm the list of pages (54 published, in the inventory)
 - [x] Images out of Canva, first round (LDA Drive, `Website/Canva images/`)
+- [x] The active pages' images in this repository, web size: [`images/pages/`](../../images/pages/)
+      (177 images, 27 MB, WebP at most 2400 px wide; `index.csv` gives each one's page and Canva ID;
+      the 10 Canva library images are left out and need replacing)
+- [ ] Back up the full archive mirror and the Canva originals to MEGA
 - [ ] Download each design in the inventory as a backup
 
 **1. Decide**
@@ -116,6 +152,7 @@ are listed in [inventory.csv](inventory.csv).
 - [ ] Fix the links to lapsed domains
 - [ ] Restore the six Wayback-only pages where the captures are complete
 - [ ] Add the small "archive" banner linking to the home page
+- [ ] Re-encode the archive's photos as WebP (see "Size") and check every page again
 
 **3. Active pages (rewrite in the brand)**
 - [x] The hexagon kit and the photo frames, for every page (`style/`, `hexagons` skill)
@@ -131,6 +168,8 @@ are listed in [inventory.csv](inventory.csv).
       brand kit at that path today)
 - [ ] `/sitemap`: real navigation instead of iframes
 - [ ] One shared header and footer for every page
+- [ ] A country-page template that replaces Canva's two website templates for local gatherings
+- [ ] Every active page passes the [test plan](test-plan.md)
 
 **4. Keep every URL**
 - [ ] `/path` and `/path/` both work
@@ -178,8 +217,8 @@ No single file is over 20 MB. Still to do in this step: the lapsed-domain links,
 pages and the banner.
 
 **3. Rewrite the active pages** as plain, maintainable HTML (or a small static-site generator) in
-The Gathering's brand (`Documents/brand/README.md` in The Gathering Global repository; the style
-kit is copied here in `style/`): one shared layout, header and footer, real
+The Gathering's brand ([`brand/README.md`](../../brand/README.md) and the style kit in
+[`style/`](../../style/README.md), both in this repository): one shared layout, header and footer, real
 navigation in place of `/sitemap`'s iframes, English and Portuguese versions side by side. Content
 is taken from the live pages; images are downloaded once and kept in the repository.
 
@@ -208,6 +247,7 @@ watch 404s for a few weeks.
    and rewritten, or archived?
 6. **`/summit`**: a Coherence Company page; does it belong on coherence.tv instead?
 7. **Cloudflare**: which account holds the `the-gathering.earth` zone, and who can change it?
+   *Answered 11 Dec 2026 (Victor):* the Vorski.com Cloudflare account.
 8. **Editing**: who updates the new site day to day, and do they need something easier than
    editing HTML in GitHub?
 
@@ -251,3 +291,8 @@ watch 404s for a few weeks.
   lives in the LDA Drive, not here: `Website/Canva images/catalogue/` (`images.csv` and
   `contact-sheet.html`: tick images, copy their IDs, hand the list over for download). How to
   export more: the `canva-images` skill.
+- 2026-12-11: Review of the plan. The Cloudflare zone is in the Vorski.com account. Size
+  inventory (995 MB, mostly photos Canva saves as PNG) and the plan to re-encode them as WebP;
+  MEGA for the backup, not the host. Which Canva code the archive carries, and that the new pages
+  use none. The active pages' images brought into the repository (`images/pages/`, 27 MB from
+  273 MB). A [test plan](test-plan.md) for the active pages, with who checks what.

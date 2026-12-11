@@ -9,6 +9,7 @@
 | [Logos](<../brand/>) | The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master |  |  | drafted |
 | [Social post templates off Canva](<../Documents/instagram-templates/>) | The team's checklist for rebuilding the 15 'For METIS' Canva post templates as our own templates: where each stands, who has taken it, the groundwork, open decisions and the Canva clean-up |  | Victor Vorski | drafted |
 | [Website migration off Canva](<../Documents/website-migration/>) | The audit of the Canva website, the page inventory, the plan for moving the-gathering.earth to our own pages, and the script that mirrors the old pages |  |  | drafted |
+| [Test plan for the active pages](<../Documents/website-migration/test-plan.md>) | ? |  | Victor Vorski | drafted |
 | Learned: rebuild Canva designs from their exact positions, not by eye | what we learned about turning Canva designs into templates |  |  | drafted |
 
 The project's pages show the same documents with the processes that worked on them (.imagineering/viewer/documents.html). Meeting notes, decisions and to-dos have pages of their own: [Conversations](../.imagineering/viewer/conversations.html), [Decisions](../.imagineering/viewer/decisions.html) and [To-dos](../.imagineering/viewer/todos.html).

@@ -100,4 +100,22 @@ HOLON.data("artifacts/document", [
   "purpose": "The team's checklist for rebuilding the 15 'For METIS' Canva post templates as our own templates: where each stands, who has taken it, the groundwork, open decisions and the Canva clean-up",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:document/website-test-plan",
+  "type": "document",
+  "title": "Test plan for the active pages",
+  "state": "drafted",
+  "band": "active",
+  "body": "How we know each rewritten page is ready to replace its Canva page: automated checks, side by side with Canva (Wasay), devices (Zainab), sign-off (Victor), and the go/no-go for the domain switch.",
+  "files": [
+    "Documents/website-migration/test-plan.md",
+    "Documents/website-migration/test-results.md"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "owner": "victor-vorski"
+},
 ]);
