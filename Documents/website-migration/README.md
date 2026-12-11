@@ -191,3 +191,9 @@ watch 404s for a few weeks.
   `scripts/dedupe-archive.py` keeps each picture, font or video used by several pages once, in
   `/_shared/`, found by SHA-256 of the content as Rao's librarian does, and updates Canva's
   integrity checksums. 1.7 GB became 950 MB; all 20 pages render as before.
+- 2026-12-11: Image catalogue of every Canva image (2,212 uploads plus every image the live
+  pages use; 2,638 rows): source (our upload, our team, Canva library, no access), original and
+  website size, the pages that use it, and a blank `keep` column. It names private uploads, so it
+  lives in the LDA Drive, not here: `Website/Canva images/catalogue/` (`images.csv` and
+  `contact-sheet.html`: tick images, copy their IDs, hand the list over for download). How to
+  export more: the `canva-images` skill.
