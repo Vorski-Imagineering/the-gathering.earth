@@ -118,4 +118,25 @@ HOLON.data("artifacts/document", [
   "updated": "2026-12-11",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:document/instagram-templates-2",
+  "type": "document",
+  "title": "Instagram templates",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "brand/instagram/README.md",
+    "brand/instagram/render.py",
+    "brand/instagram/cutout.py",
+    ".claude/skills/instagram-post/SKILL.md",
+    ".claude/skills/remove-background/SKILL.md"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The Gathering's Instagram carousels as HTML templates, rebuilt from the Canva originals and rendered to 1080 x 1350 PNGs; photos of people come from the LDA Drive (drive: paths), and cutout.py removes backgrounds (remove-background skill)",
+  "owner": "victor-vorski"
+},
 ]);
