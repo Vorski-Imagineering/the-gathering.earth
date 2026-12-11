@@ -111,8 +111,12 @@ HOLON.data("artifacts/document", [
     "brand/instagram/README.md",
     "brand/instagram/render.py",
     "brand/instagram/cutout.py",
+    "brand/instagram/compare.py",
+    "brand/instagram/index.py",
+    "brand/instagram/INDEX.md",
     ".claude/skills/instagram-post/SKILL.md",
-    ".claude/skills/remove-background/SKILL.md"
+    ".claude/skills/remove-background/SKILL.md",
+    ".claude/skills/canva-to-template/SKILL.md"
   ],
   "runs": [],
   "evidence": null,
@@ -209,6 +213,38 @@ HOLON.data("artifacts/document", [
   "created": "2026-12-11",
   "updated": "2026-12-11",
   "purpose": "The check before every push here: this repository is public and GitHub Pages serves it, so nothing private, unannounced or unlicensed goes in",
+  "owner": "victor-vorski"
+},
+{
+  "id": "gathering-earth:document/learned-working-notes-go-to-the-gathering-global-not-the-pub",
+  "type": "document",
+  "title": "Learned: working notes go to The Gathering Global, not the public repository",
+  "state": "drafted",
+  "band": "active",
+  "body": "Working notes (open decisions, who uses what, summaries of emails) go to The Gathering Global, not this public repository. The team plan for the Canva templates was committed here and pushed before the review caught it; it has moved, but it stays in the history. Before committing a document here, ask whether we would put it on the website.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "what we learned about what belongs in this public repository",
+  "owner": "victor-vorski"
+},
+{
+  "id": "gathering-earth:document/learned-parallel-sessions-push-each-other-s-commits",
+  "type": "document",
+  "title": "Learned: parallel sessions push each other's commits",
+  "state": "drafted",
+  "band": "active",
+  "body": "When several sessions work in the same repository at once, a push from one carries the others' commits before they are reviewed. Give each session its own repository or its own push window, and run the public review on everything a push would send, not only your own commits. Extends The Gathering Global's lesson on parallel sessions in one folder.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "what we learned about running several sessions in one repository",
   "owner": "victor-vorski"
 },
 ]);

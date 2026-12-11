@@ -15,6 +15,8 @@
 | [Instagram templates](<../brand/instagram/README.md>) | The Gathering's Instagram carousels as HTML templates, rebuilt from the Canva originals and rendered to 1080 x 1350 PNGs; photos of people come from the LDA Drive (drive: paths), and cutout.py removes backgrounds (remove-background skill) |  | Victor Vorski | drafted |
 | [Hexagon kit](<../style/hex.js>) | The one brand hexagon (height = 1.1297 x width, traced from the live site) as files, CSS and a honeycomb script that re-flows from the designer's layout to a phone, with a check script and a skill |  | Victor Vorski | drafted |
 | Learned: copy the designer's own shapes, not lookalikes | what we learned about rebuilding Canva pages |  |  | drafted |
+| Learned: parallel sessions push each other's commits | what we learned about running several sessions in one repository |  | Victor Vorski | drafted |
 | Learned: rebuild Canva designs from their exact positions, not by eye | what we learned about turning Canva designs into templates |  |  | drafted |
+| Learned: working notes go to The Gathering Global, not the public repository | what we learned about what belongs in this public repository |  | Victor Vorski | drafted |
 
 The project's pages show the same documents with the processes that worked on them (.imagineering/viewer/documents.html). Meeting notes, decisions and to-dos have pages of their own: [Conversations](../.imagineering/viewer/conversations.html), [Decisions](../.imagineering/viewer/decisions.html) and [To-dos](../.imagineering/viewer/todos.html).

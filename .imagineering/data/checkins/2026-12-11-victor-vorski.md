@@ -59,3 +59,19 @@ Programme and host side by side with Canva; the other active pages (/dna, /host-
 ## What I need
 
 A call on the typos copied from Canva, and on the /brand path clash with the brand/ folder.
+
+---
+
+# Check-in: victor-vorski, 2026-12-11
+
+## What I did
+
+Moved the Instagram templates into this repository with a setup the team can run (own Python environment, Mac, Windows, Linux; photos from Drive); wrote the canva-to-template skill, compare.py and the template index (index.py, INDEX.md); matched the camp header, the titles' font and the cover landscape to Canva; moved the team plan to The Gathering Global.
+
+## What's next
+
+The Gathering announcement post (Canva file 3); location renders for the other countries
+
+## What I need
+
+A call on which post types we keep (the open question for Wasay and Victor)
