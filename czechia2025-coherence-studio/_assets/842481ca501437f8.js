@@ -1,0 +1,11 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[82208],{
+
+/***/ 295247:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(923332);__web_req__(894240);__web_req__(4385);__web_req__(894892);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var e7=__webpack_require__(186901).EW;var Suc,Tuc,Uuc;Suc=__c.Q6({G:__c.yZ({text:(0,__c.DZ)(1),vNa:(0,__c.DZ)(2),color:__c.NZ(3),...__c.PZ(4),...__c.QZ(5)})});Tuc=__c.P6()(()=>({createDefault(){return{data:{G:{text:"[Add Text]",vNa:"[Your name]",color:"#fdf9b4",tf:"#000000",WH:{vd:"none",direction:"ltr",fontFamily:"YACgEZ1cb1Q,0",fontStyle:"normal",fontWeight:"normal",letterSpacing:100,lineHeight:1400,ng:"none",size:8,Yi:"none",textAlign:"start",textTransform:"none"}},document:{}},N:{width:100,height:100}}}}));
+Uuc=__c.N6()(()=>({G:{type:0,bz:({G:a},{N:b})=>{const c=a.WH,d=e7(()=>__c.CF.create({...__c.WC,id:__c.dD.generate(),top:0,left:0,width:b.width,height:b.height-4,fill:{...__c.XC,color:a.color}})),e=e7(()=>{const h=b.width;return __c.Qy.create({...__c.IR,id:__c.dD.generate(),top:b.height-4,left:0,width:h,height:4,gb:[{...__c.JR,d:`M0 0 ${.05*h} ${4}C${.25*h} 0 ${.75*h} 0 ${.95*h} ${4}l${.05*h}-${4}H0`,fill:{...__c.XC,color:"#394c60",wa:.9}}],viewBox:{top:0,left:0,width:h,height:4}})}),f=e7(()=>__c.CF.create({...__c.sG,
+id:__c.dD.generate(),left:6,top:6,width:b.width-12,height:b.height-4-12-6-(c.size??12)*.67*((c.lineHeight??1400)/1E3),rotation:0,wf:1,text:__c.Oi.tb().attrs({...__c.s1(c),color:a.tf}).kb(a.text).So().build()})),g=e7(()=>__c.CF.create({...__c.sG,id:__c.dD.generate(),left:6,top:b.height-4-12+6-(c.size??12)*.67*((c.lineHeight??1400)/1E3),width:b.width-12,height:(c.size??12)*.67*((c.lineHeight??1400)/1E3),rotation:0,wf:1,text:__c.Oi.tb().attrs({...__c.s1(c),color:a.tf,"text-align":"start","font-size":(c.size??
+12)*.67,"font-weight":"thin"}).kb(a.vNa).So().build()}));return{Ia:new __c.BZ([e,d,f,g])}}},exports:{}}));__c.Itc={Ki:Tuc,Wd:Uuc,Vh:Suc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/842481ca501437f8.js.map

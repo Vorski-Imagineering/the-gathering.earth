@@ -1,0 +1,10 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[17710],{
+
+/***/ 309241:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(923332);__web_req__(635048);__web_req__(894240);__web_req__(4385);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var $W=__c.$W;var T6=function(a){return{kind:1,value:a}},U6=function(a,b){return{kind:7,name:a,args:b}},V6=function(a){return{kind:9,name:a}};var Ttc,Utc,Vtc;Ttc=__c.O6({G:__c.vZ({color:__c.KZ(1),...__c.LZ(2),width:(0,__c.DZ)(3,{min:0}),height:(0,__c.DZ)(4,{min:0}),Pwb:(0,__c.BZ)(5)})});Utc=__c.N6()(()=>({aOb(a,b){return{data:{G:{color:a,borderColor:b,width:100,height:100,Pwb:"Diamond Heart"},document:{}},O:{width:100,height:100}}}}));
+Vtc=__c.L6()(()=>{var a=__c.ZW(__c.m5b([V6("C"),V6("D")]),T6(Math.sqrt(2)));var b={top:__c.ZW(__c.l5b(V6("D"),V6("d")),T6(2)),left:__c.ZW(__c.l5b(V6("C"),V6("d")),T6(2)),width:V6("d"),height:V6("d"),rotation:T6(45),P:$W([T6(10)]),fill:U6("Fill",{color:V6("A")}),stroke:U6("Stroke",{color:V6("B"),weight:T6(5),Kc:$W([]),Ee:T6(!0)})};a={kind:10,defs:new Map([["d",a]]),body:U6("RectElement",{...b,rotation:b.rotation??T6(),stroke:b.stroke??T6(),P:b.P??T6()})};b={d:T6("M17.5 2.5C9.125 2.5 2.5 9.25 2.5 17.5c0 16.875 17 21.25 28.5 37.875 11-16.5 28.625-21.625 28.625-37.875 0-8.25-6.75-15-15-15-6 0-11.25 3.5-13.625 8.625-2.375-5.125-7.5-8.625-13.5-8.625z"),
+stroke:U6("Stroke",{color:V6("B"),weight:T6(5),Ee:T6(!0),Kc:$W([])}),fill:U6("Fill",{color:T6("#ff3b4b")})};b={fb:$W([U6("Path",{...b,stroke:b.stroke??T6()})]),top:T6(28),left:T6(19),width:T6(62),height:T6(60),viewBox:{kind:6,fields:{top:T6(0),left:T6(0),width:T6(62),height:T6(60)}}};return{G:{type:0,Eu:{kind:0,z3:[],body:$W([a,U6("ShapeElement",{...b,rotation:b.rotation??T6(),va:b.va??T6()})])}},exports:{}}});__c.ttc={Lj:Utc,re:Vtc,Hi:Ttc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/87d309a09ac37a5c.js.map

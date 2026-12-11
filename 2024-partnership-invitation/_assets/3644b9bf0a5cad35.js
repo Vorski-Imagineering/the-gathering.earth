@@ -1,0 +1,13 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[14226],{
+
+/***/ 168965:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);__web_req__(190240);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var WAb,fZ,XAb,gZ,YAb;WAb=function(a){return Math.floor(a)===a?0:a.toString().split(".")[1].length};__c.bZ=function(a,b){const c=Math.pow(10,WAb(a)),d=Math.pow(10,WAb(b));return a*c*b*d/(c*d)};__c.cZ=function(a,b){if("any"===b||0>=b)return a;if(0===b)throw Error("Division by zero is not allowed");var c=a-Math.floor(a/b)*b;return a-c+(c>=b/2?b:0)};__c.dZ=function(a,b,c,d,e){if(b>=c)return d;a=Math.min(Math.max(a,b),c);e=e.get()-d;return d+(a-b)/(c-b)*(e-d)};
+__c.eZ=function(a,b,c,d){d=d.get()*Math.PI/180;return((b-(a.left+a.width/2))*Math.cos(d)+(c-(a.top+a.height/2))*Math.sin(d))/Math.sqrt(Math.pow(a.width,2)+Math.pow(a.height,2))+.5};fZ=__webpack_require__(443763);XAb=fZ.Fragment;gZ=fZ.jsx;YAb=fZ.jsxs;var hZ=__webpack_require__(875604),ZAb=hZ.forwardRef,iZ=hZ.useCallback,$Ab=hZ.useId,aBb=hZ.useState;var bBb,cBb;bBb=__c.MW("line",new Set(["x1","x2"]));cBb=__c.MW("circle",new Set(["cx","aria-valuenow","aria-valuetext"]));
+__c.jZ=ZAb((a,b)=>{const c=a.fill,d=a.strokeColor,e=a.strokeWidth,f=a.cx,g=a.cy,h=a.r,k=a.onKeyDown,l=a.value;a=a.ej;const [m,n]=aBb("none"),p=iZ(()=>{n("none")},[n]),q=iZ(u=>{u.stopPropagation();__c.ly.Kp&&n("auto")},[n]),r=iZ(()=>n("none"),[n]),t=$Ab();return YAb(XAb,{children:[gZ("defs",{children:gZ("filter",{id:t,x:"0",y:"0",filterUnits:"userSpaceOnUse",children:gZ("feDropShadow",{dx:"0",dy:"0",stdDeviation:null!==e&&void 0!==e?e:1.5,floodColor:d})})}),gZ(cBb,{ref:b,tabIndex:0,fill:c,cx:f,cy:g,
+r:h-2*(null!==e&&void 0!==e?e:1),filter:`url(#${t})`,onKeyDown:k,onMouseDown:p,onFocus:q,onBlur:r,style:{outline:`${m} -webkit-focus-ring-color`},"aria-valuenow":l,"aria-valuetext":a})]})});
+__c.kZ=ZAb((a,b)=>{const c=a.color;var d=a.zv;const e=a.strokeWidth,f=a.strokeColor,g=a.x1,h=a.y1,k=a.x2,l=d+(null!==e&&void 0!==e?e:0);d/=2;const m=l/2,n=g-m,p=h-m;return YAb("g",{children:[gZ("line",{ref:b,stroke:"transparent",strokeLinecap:"round",strokeWidth:0,x1:g,y1:h,x2:k,y2:a.y2}),gZ("rect",{fill:c,stroke:null!==f&&void 0!==f?f:"rgb(13, 18, 22)",strokeWidth:null!==e&&void 0!==e?e:0,width:k-g+2*d,height:l,rx:m,ry:m,x:n,y:p})]})});
+__c.lZ=({color:a,zv:b,x1:c,y1:d,x2:e,y2:f})=>gZ(bBb,{stroke:a,strokeLinecap:"round",strokeWidth:b,x1:c,y1:d,x2:e,y2:f});
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/3644b9bf0a5cad35.js.map

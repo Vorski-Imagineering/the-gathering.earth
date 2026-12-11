@@ -1,0 +1,10 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[64414],{
+
+/***/ 632050:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var eCc=__webpack_require__(405148),W5=eCc.jsx,fCc=eCc.jsxs;var gCc=__webpack_require__(87387).A;var hCc=__webpack_require__(371201).PA;var iCc=__webpack_require__(227200),jCc=iCc.useCallback,kCc=iCc.useMemo,lCc=iCc.useState;var mCc=__webpack_require__(487595).A;var nCc=class{get v_(){return!this.qj.active}get PE(){return __c.Xt()||this.wb||this.Uh}get A_(){return!this.PE}get wb(){return this.fj.wb(this.fill)}get Ke(){return this.fj.Ke(this.fill)}get Uh(){return this.fj.Uh(this.fill)}get fi(){return this.fj.fi(this.fill)}get duration(){return this.fj.getDuration(this.fill)}get Fn(){return this.fj.getState(this.fill).Fn}get currentTime(){return this.fj.getCurrentTime(this.fill)}get Ei(){return __c.Cy(this.fj,this.fill)}get volume(){return this.fj.getVolume(this.fill)}get muted(){return this.volume===
+0}constructor(a,b,c){this.fj=a;this.fill=b;this.qj=c;this.contentType=1;this.ja=this.zIndex=void 0;this.J9=this.vI=this.UM=this.Yy=this.AEa=this.$Da=this.RE=this.I9=!0;this.PM=this.ULa=!1}};__c.q0a=hCc(a=>{const {fj:b,XOa:c,ekb:d,...e}=a,f=e.item;__c.x(f.type==="design");const [g,h]=lCc(0),k=kCc(()=>new __c.q7a,[]),l=__c.z(__c.dz(c,__c.z(f.Z.first()))),m=jCc(r=>{r!=null&&k.Mba(r)},[k]),n=k.active?{width:g,left:0}:a.Wf,p=kCc(()=>new nCc(b,l,k),[l,k,b]),q=kCc(()=>new __c.Iy(b,l),[l,b]);return a.ga.pd?.rpa!=null?W5(d,{...e}):W5(mCc,{onResize:r=>h(r.entry?.width??0),children:({measureRef:r})=>fCc("div",{ref:gCc(m,r),className:"jkKFFw",children:[W5(d,{...e,Wf:n}),W5(__c.Hy,{store:p,controller:q,
+Aqa:!0,qj:k})]})})});
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/13c7407dbe4ec75f.js.map

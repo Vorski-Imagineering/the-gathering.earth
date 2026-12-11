@@ -1,0 +1,12 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[67635],{
+
+/***/ 89563:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(258551);__web_req__(586838);__web_req__(920725);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var qIc=__webpack_require__(405148),e7=qIc.jsx,f7=qIc.jsxs;var rIc=__webpack_require__(371201).PA;var sIc=__webpack_require__(227200),tIc=sIc.useEffect,uIc=sIc.useState;var vIc,wIc,xIc;vIc=__c.W_({G:__c.V_({...__c.U0(1),...__c.V0(2)})});wIc=__c.P_()(()=>({createDefault(){return{data:{G:{color:"#ffa500",borderColor:"#396baa"},document:{}},P:{width:400,height:300}}}}));
+xIc=__c.I_()(()=>({metadata:{type:"demo-3",name:__c.sb("vAIjvQ",[3])},G:__c.H_(rIc(({data:{G:a},pe:b,yi:{page:c,P:d}})=>{c=c.container;const e=a.color;a=a.borderColor;const [f,g]=uIc(0);tIc(()=>{const k=setInterval(()=>{g(l=>l+1)},1E3);return()=>clearInterval(k)},[]);a={outline:`1px solid ${a}`};const h=__c.pO.create({...__c.YD,Ra:{...__c.AT,Lg:[{color:"#0000ff",xa:0,position:0},{color:"#ffff00",xa:0,position:1}]}});return f7("div",{style:{width:"100%",minHeight:"100%",padding:"8px",boxSizing:"border-box",
+backgroundColor:e,display:"grid",gridGap:"8px",gridTemplateColumns:"repeat(auto-fit, minmax(100px, 1fr))",justifyContent:"center",alignItems:"center",textShadow:"1px 1px 2px black"},children:[f7("div",{style:a,children:[f7("div",{children:["Widget dimensions: ",d.width.toFixed(3),"px X",d.height.toFixed(3),"px"]}),f7("div",{children:["Document ID: ",c.id]}),f7("div",{children:["Language: ",c.language?c.language:"not set"]})]}),f7("div",{style:a,children:["Text in div ",f]}),e7("div",{style:a,children:e7(b.Fj,
+{text:__c.Lk.create(__c.Lk.Eb().attrs({"text-align":"center",color:"#0a19f9"}).bb("Multiline").hq().bb(`Richtext ${f}`).hq().build())})}),f7("div",{style:{...a,position:"relative"},children:[e7("div",{style:{position:"absolute",top:0,left:0,width:"100%",height:"100%"},children:e7(b.Dj,{fill:h})}),e7("div",{style:{position:"relative"},children:"Background Fill"})]}),f7("div",{style:a,children:[e7("div",{children:"Block Fill"}),e7("div",{style:{height:"40px"},children:e7(b.Dj,{fill:h})})]})]})})),exports:{}}));
+__c.pcc={ih:wIc,mo:xIc,jh:vIc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/61245b33a84be03f.js.map

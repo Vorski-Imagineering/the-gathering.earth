@@ -1,0 +1,11 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[82208],{
+
+/***/ 295247:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(923332);__web_req__(894240);__web_req__(4385);__web_req__(894892);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var c7=__webpack_require__(400770).computed;var Duc,Euc,Fuc;Duc=__c.O6({G:__c.vZ({text:(0,__c.BZ)(1),gOa:(0,__c.BZ)(2),color:__c.KZ(3),Xg:__c.KZ(4),...__c.MZ(5)})});Euc=__c.N6()(()=>({createDefault(){return{data:{G:{text:"[Add Text]",gOa:"[Your name]",color:"#fdf9b4",Xg:"#000000",nS:{xd:"none",direction:"ltr",fontFamily:"YACgEZ1cb1Q,0",fontStyle:"normal",fontWeight:"normal",letterSpacing:100,lineHeight:1400,vg:"none",size:8,uj:"none",textAlign:"start",textTransform:"none"}},document:{}},O:{width:100,height:100}}}}));
+Fuc=__c.L6()(()=>({G:{type:0,Eu:({G:a},{O:b})=>{const c=a.nS,d=c7(()=>__c.zF.create({...__c.TC,top:0,left:0,width:b.width,height:b.height-4,fill:{...__c.UC,color:a.color}})),e=c7(()=>{const h=b.width;return __c.My.create({...__c.ER,top:b.height-4,left:0,width:h,height:4,fb:[{...__c.FR,d:`M0 0 ${.05*h} ${4}C${.25*h} 0 ${.75*h} 0 ${.95*h} ${4}l${.05*h}-${4}H0`,fill:{...__c.UC,color:"#394c60",va:.9}}],viewBox:{top:0,left:0,width:h,height:4}})}),f=c7(()=>__c.zF.create({...__c.pG,left:6,top:6,width:b.width-
+12,height:b.height-4-12-6-(c.size??12)*.67*((c.lineHeight??1400)/1E3),rotation:0,rf:1,text:__c.Li.ub().attrs({...__c.x_(c),color:a.Xg}).kb(a.text).$p().build()})),g=c7(()=>__c.zF.create({...__c.pG,left:6,top:b.height-4-12+6-(c.size??12)*.67*((c.lineHeight??1400)/1E3),width:b.width-12,height:(c.size??12)*.67*((c.lineHeight??1400)/1E3),rotation:0,rf:1,text:__c.Li.ub().attrs({...__c.x_(c),color:a.Xg,"text-align":"start","font-size":(c.size??12)*.67,"font-weight":"thin"}).kb(a.gOa).$p().build()}));return{Ja:new __c.yZ([e,
+d,f,g])}}},exports:{}}));__c.ztc={Lj:Euc,re:Fuc,Hi:Duc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/b9f0f9a648294488.js.map

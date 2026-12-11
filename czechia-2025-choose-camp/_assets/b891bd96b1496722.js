@@ -1,0 +1,13 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[38971],{
+
+/***/ 45544:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var n2=__webpack_require__(400770),o2=n2.action,Zec=n2.computed,p2=n2.observable;var q2,$ec;
+q2=class{static D(a){__c.N(a,{definition:p2.ref,uD:p2.ref,playing:p2.ref,kt:p2.ref,play:o2,pause:o2,Gt:Zec,tick:o2,update:o2,yr:o2,Cea:o2,eHb:o2})}play(){this.playing=!0;this.V.play()}pause(){this.playing=!1}get Gt(){const a=this.kt;var b=this.definition;const c=b.kh,d=b.Qb;b=b.Xp;const e=this.uD;return a?a.get()*b*(c+d):e}tick(a){const b=this.definition.Qb,c=this.definition.kh,d=this.definition.oj;this.uD+=a;this.uD>=b+c&&(this.uD=b+c,this.pause(),d?.())}update({end:a,Qb:b,kh:c,Xp:d,easing:e,oj:f,
+kqa:g}){const h=this.state.get();this.definition={start:h,end:a,Qb:b,kh:c,Xp:d,easing:e,oj:f};g||h!==a?(this.uD=0,this.play()):(this.uD=b+c,this.pause(),f?.())}yr(a){const b=this.definition.Qb,c=this.definition.kh;__c.u(a>=0&&a<=b+c);this.uD=a}Cea(a){this.kt=a;this.pause()}eHb(){const a=this.kt;var b=this.definition;const c=b.kh,d=b.Qb;b=b.Xp;a&&(this.uD=a.get()*b*(c+d),this.kt=void 0)}constructor(a,b,c){this.V=b;this.definition=(q2.D(this),void 0);this.uD=0;this.playing=!1;this.definition=a;this.zg=
+c;this.state=Zec(()=>{var d=this.definition,e=d.start;const f=d.end;var g=d.kh,h=d.Qb;d=d.easing;var k=this.Gt;if(k<g)return e;if(k>=g+h)return f;g=k-g;var l=this.zg?.get();return l?(d=l.start,k=l.end,l=l.easing,e=l(d*e,k*f,g,h),h=l(d,k,g,h),e/h):d(e,f,g,h)})}};
+$ec=class{static D(a){__c.N(a,{tick:o2})}play(){this.playing||(this.Wya=this.now(),this.playing=!0,this.requestAnimationFrame(this.tick))}pause(){this.playing=!1}gNa(a,b){a=new q2(a,this,b);this.animations.add(a);return a}A4a(a){this.animations.delete(a)}constructor(a=c=>window.requestAnimationFrame(c),b=()=>performance.now()){this.requestAnimationFrame=a;this.now=b;this.playing=($ec.D(this),!1);this.animations=new Set;this.Wya=0;this.tick=c=>{if(this.playing){var d=!1,e=c-this.Wya;for(const f of this.animations)f.playing&&
+(f.tick(e),d=d||f.playing);this.Wya=c;d?this.requestAnimationFrame(this.tick):this.pause()}}}};__c.Zt={};__c.Zt.iJb=q2;__c.Zt.ZKa=$ec;
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/b891bd96b1496722.js.map

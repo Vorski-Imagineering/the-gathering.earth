@@ -2,3 +2,7 @@
 # not sensitive. A pattern matches the flagged text or the file's path.
 # Brand token data from METIS: CSS custom-property names such as --olive-600, not secrets.
 ^brand/guide/digital/brand\.json$
+# Archived Canva pages: exact copies of pages already public on the-gathering.earth. Their contact
+# addresses are public ones (Victor, 2026-12-11); the "card numbers" and "secrets" are layout
+# coordinates and minified code.
+^(2024-[^/]+|archived-top-page|coherence-mvp|connect-for-action|czechia-2025-choose-camp|czechia2025-coherence-studio|fifth-fire-pilgrimage-2025|grandmother-circle-san-marcos|guatemala|guatemala-esp|live-the-gathering-website-rebrand-2025|project-guide-coherence-2025-mvp|website-coherence-2025-mvp-website|_shared)/

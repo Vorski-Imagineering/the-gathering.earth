@@ -185,3 +185,9 @@ watch 404s for a few weeks.
 - 2026-12-11: The image frames (the wavy masks round photos) rebuilt in plain CSS from Canva's
   "Mask 1" and "Mask 2" designs: shapes and usage in [frames/](frames/README.md); the demo and
   the Canva originals in the LDA Drive under `Website/Canva images/frames/`.
+- 2026-12-11: The 20 historical pages put into this repository at their own paths, viewable at
+  https://vorski-imagineering.github.io/the-gathering.earth/<path>/. `scripts/prepare-archive.py`
+  makes their paths relative (so they work under github.io and on the domain);
+  `scripts/dedupe-archive.py` keeps each picture, font or video used by several pages once, in
+  `/_shared/`, found by SHA-256 of the content as Rao's librarian does, and updates Canva's
+  integrity checksums. 1.7 GB became 950 MB; all 20 pages render as before.

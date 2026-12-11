@@ -1,0 +1,11 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[82208],{
+
+/***/ 354456:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(258551);__web_req__(586838);__web_req__(920725);__web_req__(246393);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var mKc,nKc,oKc;mKc=__c.R_({D:__c.Q_({text:__c.I0.ny(1),Fwa:__c.I0.ny(2),...__c.X0(3),...__c.Z0(4),...__c.$0(5)})});nKc=__c.K_()(()=>({createDefault(){return{data:{D:{text:"[Add Text]",Fwa:"[Your name]",color:"#fdf9b4",ld:"#000000",lw:__c.a1({size:8})},document:{}},P:{width:100,height:100}}}}));
+oKc=__c.A_()(({bI:{expr:a}})=>({metadata:{type:"demo-8",name:__c.vb("vAIjvQ",[8])},D:{type:0,Sw:({D:b},{P:c})=>{const d=a.classes.e5,e=a.classes.Lfa,f=a.classes.DX,g=a.classes.zL,h=b.lw,k=()=>c.width-12,l=()=>(h.size??12)*.67*((h.lineHeight??1400)/1E3),m=a.classes.d5.create({},{S:{fill:f.create({},{attributes:{color:()=>b.color}})},attributes:{top:0,left:0,width:()=>c.width,height:()=>c.height-4}}),n=d.create({},{S:{ob:a.list([()=>g.create({d:`M0 0 ${.05*c.width} ${4}C${.25*c.width} 0 ${.75*c.width} 0 ${.95*
+c.width} ${4}l${.05*c.width}-${4}H0`},{S:{fill:f.create({},{attributes:{color:"#394c60",Qa:.9}})},attributes:{}})])},attributes:{top:()=>c.height-4,left:0,width:()=>c.width,height:4,viewBox:()=>({top:0,left:0,width:c.width,height:4})}}),p=e.create({},{S:{text:()=>__c.Rmc(b.text,{...__c.I1(h),color:b.ld})},attributes:{left:6,top:6,width:k,height:()=>c.height-4-12-6-l(),wg:1}}),q=e.create({},{S:{text:()=>__c.Rmc(b.Fwa,{...__c.I1(h),color:b.ld,"text-align":"start","font-size":(h.size??12)*.67,"font-weight":"thin"})},
+attributes:{left:6,top:()=>c.height-4-12+6-l(),width:k,height:l,wg:1}});return{Ma:a.list(()=>[n,m,p,q])}}},exports:{}}));__c.tfc={ah:nKc,xo:oKc,bh:mKc};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/0685bea7952133c5.js.map

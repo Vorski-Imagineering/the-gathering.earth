@@ -1,0 +1,11 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[60415],{
+
+/***/ 254644:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var WRb=__webpack_require__(443763),v_=WRb.jsx,XRb=WRb.jsxs;var w_=__webpack_require__(875604),x_=w_.forwardRef,YRb=w_.memo,ZRb=w_.Suspense,$Rb=w_.useMemo;var y_=__webpack_require__(519427).observable;var aSb,cSb,dSb,bSb;aSb={type:"responsive",zoom:1,uv:"print",theme:"export",Q6:"none"};__c.eSb=YRb(a=>{const b=a.zf,c=$Rb(()=>new bSb,[]);return v_(ZRb,{fallback:v_("div",{children:"Loading..."}),children:v_(cSb,{children:v_(dSb,{children:v_(__c.z_,{children:v_(b.oka,{text:a.page.text,fa:aSb,wb:c,Jg:a.page})})})})})});
+cSb=x_(({children:a,...b},c)=>XRb("html",{...b,ref:c,children:[XRb("head",{children:[v_("meta",{httpEquiv:"Content-Type",content:"text/html; charset=UTF-8"}),v_("meta",{name:"viewport",content:"width=device-width, initial-scale=1.0"}),v_("meta",{name:"format-detection",content:"telephone=no, date=no, address=no, email=no"}),v_("meta",{name:"x-apple-disable-message-reformatting"})]}),a]}));
+dSb=x_(({children:a,style:b,...c},d)=>v_("body",{...c,ref:d,style:{width:"100%",WebkitTextSizeAdjust:"100%",textSizeAdjust:"100%",margin:"10px 0",backgroundColor:"#f0f1f5",...b},children:v_(__c.z_,{padding:20,style:{maxWidth:"600px",margin:"0 auto",backgroundColor:"#ffffff"},children:a})}));
+__c.z_=x_(({children:a,style:b,padding:c=0,...d},e)=>v_("table",{align:"center",width:"100%",border:0,cellPadding:"0",cellSpacing:"0",role:"presentation",...d,ref:e,style:b,children:v_("tbody",{children:v_("tr",{children:v_("td",{style:c?{padding:`${c}px`}:{},children:a})})})}));bSb=class extends __c.OR{static A(a){__c.P(a,{mr:y_.ref,width:y_.ref,marginWidth:y_.ref})}constructor(...a){super(...a);this.mr=(bSb.A(this),void 0);this.width=600;this.marginWidth=10;this.$P=void 0}};
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/b10ad3eebcef2182.js.map

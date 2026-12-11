@@ -1,0 +1,11 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[69312],{
+
+/***/ 37420:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(396783);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var c1;__c.d1=function({C:a,Y:b,Ea:c,size:d,Ry:e,Sy:f}){const g=c1(()=>d.get()*a.fontSize);b=new __c.NY({Ib:{enter:{size:{value:k=>e?0:k}},update:{size:{value:k=>k}},exit:{size:{value:k=>f?0:k,G5:!f}},$f:{size:!0}},data:c1(()=>g.get()===0?[]:[g.get()]),Y:b,C:a,Sd:"LayoutSpacer",nl:0,Bn:0,yf:500,Wf:500,zf:500,getKey:()=>"size"});const {Kl:h}=c(b);return{size:g,dL:function(){const k=h();return tkc(()=>c1(()=>k.get().at(0)?.cc.size.get()??0),[k])}}};c1=__webpack_require__(186901).EW;var tkc=__webpack_require__(205482).useMemo;var ukc;
+ukc=class{static G(a){__c.L(a,{g7a:c1,spacing:c1,fbb:c1,$_a:c1,O:c1,height:c1,alignmentOffset:c1,offset:c1})}get g7a(){return this.El.filter(a=>a!==0)}get spacing(){return this.q5*this.C.fontSize}get fbb(){return this.El.reduce((a,b)=>a+b,0)}get $_a(){return this.El.length?this.spacing*(this.g7a.length-1):0}get O(){return this.fbb+this.$_a}get height(){return Math.max(this.O,this.minHeight)}get alignmentOffset(){const a=this.height-this.O;switch(this.align){case "start":return 0;case "center":return a/2;
+case "end":return a;default:throw new __c.A(this.align);}}get offset(){return this.alignmentOffset+this.IL}constructor(a,b,c,d,e,f){this.C=a;this.El=b;this.q5=c;this.IL=d;this.minHeight=e;this.align=f;ukc.G(this)}};
+__c.vkc=class{position(a,{spacing:b,offset:c,minHeight:d,align:e}){a=new ukc(this.C,a,b,c,d,e);b=[];c=a.offset;for(const f of a.El)b.push(c),f!==0&&(c+=f+a.spacing);return b}height(a,{offset:b,spacing:c,minHeight:d,align:e}){return(new ukc(this.C,a,c,b,d,e)).height}constructor(a){this.C=a}};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/62e2dc41dca4d042.js.map

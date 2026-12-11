@@ -1,0 +1,12 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[97607],{
+
+/***/ 950918:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);__web_req__(512118);__web_req__(25518);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var lX=__c.lX;var SAb;SAb=function(a,b,c){const d=new Map(a.map(m=>[m.id,m])),e=[];let f=0,g=0;const h=new Map;let k=!1,l;if(!b.first(m=>{++f;if(c.has(m)){const n=m.id||lX();h.set(m,n);e.push(n);m=f-g++;l!==m&&(k=!0);l=m;return!1}m=m.id?d.get(m.id):void 0;if(null!=m){e.push(m.id);m=f-g++;if(k){if(l!==m)return!0;k=!1}l=m}return!1})&&!k)return c.forEach(m=>{m.id=__c.E(h.get(m))}),e};__c.aZ=__webpack_require__(519427).computed;__c.TAb=a=>({label_by:a.one(b=>b.zb,(b,c)=>b.zb=c,{required:__c.gX(!1)})(["string","number","date"]),value_by:__c.fX(b=>b.Ob,(b,c)=>b.Ob=c,{minLength:b=>__c.LX(b)?1:0})(["number"]),filter_by:__c.pX()});
+__c.UAb=(a,b,c)=>{var d;const e=a.Wa;var f=a.data;const g=c.TB(a);var h=c.Px(a);let k=b.xn||h.label_by.ok?null===(d=g.label_by)||void 0===d?void 0:d.id:void 0;const l=b.xn&&0<g.value_by.length;d=b.action;h="new_data"===d.kind&&d.iab.some(n=>k!==n.jb.id&&null!=n.format&&c.Ae.value_by.NG(n.format.kind));if(!k||!l||h){var m=f.reduce((n,p)=>{if(null==p.Ga)return n;var q=__c.aX(p.Ga);switch(q.kind){case "string":case "date":if(k)break;k=p.id||lX();p.id=k;c.Ae.label_by.set(e,k);break;case "number":if(l)break;
+q=p.id||lX();p.id=q;n.push(q);break;default:throw new __c.F(q);}return n},[]);b=c.Ae.value_by;0<m.length?b.set(e,m):h&&(f=SAb(g.value_by,f,new Set(d.iab.map(n=>n.jb).filter(n=>n.id!==k))),null!=f&&b.set(e,f));__c.kX(c,a)}};
+__c.VAb=()=>{const a=__c.hX.create()(b=>({label_by:b.one(c=>c.zb,(c,d)=>c.zb=d,{required:__c.gX(!1)})(["string","number","date"]),value_by:b.one(c=>c.Ob,(c,d)=>c.Ob=d,{required:c=>__c.LX(c)})(["number"]),filter_by:__c.pX()}),{init(b,c){const d=b.Wa,e=b.data,f=a.TB(b),g=a.Px(b);let h=null!=f.label_by&&(c.xn||g.label_by.ok),k=null!=f.value_by&&(c.xn||g.value_by.ok);h&&k||(e.first(l=>{if(null==l.Ga)return!1;if(h&&k)return!0;var m=__c.aX(l.Ga);switch(m.kind){case "string":case "date":if(h)break;m=l.id||
+lX();h=!0;l.id=m;a.Ae.label_by.set(d,m);break;case "number":if(k)break;m=l.id||lX();k=!0;l.id=m;a.Ae.value_by.set(d,m);break;default:throw new __c.F(m);}return!1}),__c.kX(a,b))}});return a};
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/a160c16a4283fff0.js.map

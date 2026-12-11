@@ -1,0 +1,10 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[64414],{
+
+/***/ 632050:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var CEc=__webpack_require__(322594),N5=CEc.jsx,DEc=CEc.jsxs;var EEc=__webpack_require__(87387).A;var FEc=__webpack_require__(721226).PA;var GEc=__webpack_require__(205482),HEc=GEc.useCallback,IEc=GEc.useMemo,JEc=GEc.useState;var KEc=__webpack_require__(34741).A;var LEc=class{get v0(){return!this.Xj.active}get EF(){return __c.Pr()||this.Fb||this.si}get D0(){return!this.EF}get Fb(){return this.Mj.Fb(this.fill)}get Vd(){return this.Mj.Vd(this.fill)}get si(){return this.Mj.si(this.fill)}get Li(){return this.Mj.Li(this.fill)}get duration(){return this.Mj.getDuration(this.fill)}get qo(){return this.Mj.getState(this.fill).qo}get currentTime(){return this.Mj.getCurrentTime(this.fill)}get fj(){return __c.xx(this.Mj,this.fill)}get volume(){return this.Mj.getVolume(this.fill)}get muted(){return this.volume===
+0}constructor(a,b,c){this.Mj=a;this.fill=b;this.Xj=c;this.contentType=1;this.ia=this.zIndex=void 0;this.S$=this.pJ=this.PN=this.Lz=this.mFa=this.LEa=this.GF=this.R$=!0;this.KN=this.zMa=!1}};__c.j_a={l5:FEc(a=>{const {Mj:b,yPa:c,blb:d,...e}=a,f=e.item;__c.y(f.type==="design");const [g,h]=JEc(0),k=IEc(()=>new __c.v8a,[]),l=__c.z(__c.jy(c,__c.z(f.ba.first()))),m=HEc(r=>{r!=null&&k.Zca(r)},[k]),n=k.active?{width:g,left:0}:a.Dg,p=IEc(()=>new LEc(b,l,k),[l,k,b]),q=IEc(()=>new __c.Dx(b,l),[l,b]);return a.ha.Jd?.sqa!=null?N5(d,{...e}):N5(KEc,{onResize:r=>h(r.entry?.width??0),children:({measureRef:r})=>DEc("div",{ref:EEc(m,r),className:"jkKFFw",children:[N5(d,{...e,Dg:n}),N5(__c.Cx,{store:p,
+controller:q,xra:!0,Xj:k})]})})})};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/07d9ed856c0b745d.js.map

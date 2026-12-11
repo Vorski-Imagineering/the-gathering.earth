@@ -1,0 +1,10 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[17710],{
+
+/***/ 229274:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(258551);__web_req__(586838);__web_req__(920725);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var L0=__c.L0;
+var mIc=function(){var a=__c.fgc(__c.ggc([b7("C"),b7("D")]),c7(Math.sqrt(2)));var b={top:__c.fgc(__c.egc(b7("D"),b7("d")),c7(2)),left:__c.fgc(__c.egc(b7("C"),b7("d")),c7(2)),width:b7("d"),height:b7("d"),rotation:c7(45),O:L0([c7(10)]),fill:d7("Fill",{color:b7("A")}),stroke:d7("Stroke",{color:b7("B"),weight:c7(5),Rc:L0([]),ue:c7(!0)})};a={kind:10,defs:new Map([["d",a]]),body:d7("RectElement",{...b,rotation:b.rotation??c7(),stroke:b.stroke??c7(),O:b.O??c7()})};b={d:c7("M17.5 2.5C9.125 2.5 2.5 9.25 2.5 17.5c0 16.875 17 21.25 28.5 37.875 11-16.5 28.625-21.625 28.625-37.875 0-8.25-6.75-15-15-15-6 0-11.25 3.5-13.625 8.625-2.375-5.125-7.5-8.625-13.5-8.625z"),stroke:d7("Stroke",
+{color:b7("B"),weight:c7(5),ue:c7(!0),Rc:L0([])}),fill:d7("Fill",{color:c7("#ff3b4b")})};b={ib:L0([d7("Path",{...b,stroke:b.stroke??c7()})]),top:c7(28),left:c7(19),width:c7(62),height:c7(60),viewBox:{kind:6,fields:{top:c7(0),left:c7(0),width:c7(62),height:c7(60)}}};return{kind:0,a8:[],body:L0([a,d7("ShapeElement",{...b,rotation:b.rotation??c7(),xa:b.xa??c7()})])}},c7=function(a){return{kind:1,value:a}},d7=function(a,b){return{kind:7,name:a,args:b}},b7=function(a){return{kind:9,name:a}};var nIc,oIc,pIc;nIc=__c.W_({G:__c.V_({...__c.U0(1),...__c.V0(2),width:__c.I0.LE(3,{min:0}),height:__c.I0.LE(4,{min:0}),XEb:__c.I0.sx(5)})});oIc=__c.P_()(()=>({jrb(a,b){return{data:{G:{color:a,borderColor:b,width:100,height:100,XEb:"Diamond Heart"},document:{}},P:{width:100,height:100}}}}));pIc=__c.I_()(()=>({metadata:{type:"demo-2",name:()=>__c.sb("vAIjvQ",[2])},Oha:["responsive"],G:{type:0,vy:mIc()},exports:{}}));__c.occ={ih:oIc,mo:pIc,jh:nIc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/97ae3f1f580c5f98.js.map

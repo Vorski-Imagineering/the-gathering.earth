@@ -1,0 +1,13 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[38971],{
+
+/***/ 45544:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var efc=function(a){const b=cfc.box(0),c=cfc.box(a.tma),d=dfc(()=>{const {start:e,end:f,Dh:g,Rb:h,easing:k}=c.get();var l=a.Rz;var m=a.definition,n=m.Dh,p=m.Rb;m=m.Fr;l=l?l.get()*m*(n+p):b.get();if(l<g)return e;if(l>=g+h)return f;l-=g;if(m=a.Cg?.get()){n=m.start;p=m.end;const q=m.easing;m=q(n*e,p*f,l,h);l=q(n,p,l,h);return m/l}return k(e,f,l,h)});a.eq={Ln:b,definition:c,state:d}},q2=__webpack_require__(186901),dfc=q2.EW,ffc=q2.h5,cfc=q2.sH,gfc=q2.XI;var hfc,ifc;
+hfc=class{get definition(){return this.eq?.definition.get()??this.tma}set definition(a){this.eq?.definition.set(a);this.tma=a}get state(){return this.eq?.state??{get:()=>this.definition.end,set:()=>{}}}play(){this.eq!=null&&(this.playing=!0,this.U.play())}pause(){this.playing=!1}tick(a){if(this.eq!=null){var b=this.definition.Rb,c=this.definition.Dh,d=this.definition.sj;a=this.eq.Ln.get()+a;a>=b+c?(this.eq.Ln.set(b+c),this.pause(),d?.()):this.eq.Ln.set(a)}}update({end:a,Rb:b,Dh:c,Fr:d,easing:e,sj:f,
+Kqa:g}){const h=this.state.get();this.tma=d={start:h,end:a,Rb:b,Dh:c,Fr:d,easing:e,sj:f};if(g||h!==a){if(this.eq!=null)this.eq.definition.set(d),this.eq.Ln.set(0);else if(d.start!==d.end&&d.Rb!==0||g)efc(this);else{f?.();return}this.play()}else this.eq!=null&&(this.eq.definition.set(d),this.eq.Ln.set(b+c)),this.pause(),f?.()}ut(a){ffc(()=>{const b=this.definition.Rb,c=this.definition.Dh;__c.u(a>=0&&a<=b+c);this.eq!=null&&this.eq.Ln.set(a)})}swa(a){this.Rz=a;this.pause()}constructor(a,b,c){this.U=
+b;this.playing=!1;this.tma=a;this.Cg=c;a.start!==a.end&&a.Rb!==0&&efc(this)}};
+ifc=class{static D(a){__c.N(a,{tick:gfc})}play(){this.playing||(this.Aza=this.now(),this.playing=!0,this.requestAnimationFrame(this.tick))}pause(){this.playing=!1}vMa(a,b){a=new hfc(a,this,b);this.animations.add(a);return a}l4a(a){this.animations.delete(a)}constructor(a=c=>window.requestAnimationFrame(c),b=()=>performance.now()){this.requestAnimationFrame=a;this.now=b;this.playing=(ifc.D(this),!1);this.animations=new Set;this.Aza=0;this.tick=c=>{if(this.playing){var d=!1,e=c-this.Aza;for(const f of this.animations)f.playing&&
+(f.tick(e),d=d||f.playing);this.Aza=c;d?this.requestAnimationFrame(this.tick):this.pause()}}}};__c.fu={};__c.fu.$Kb=hfc;__c.fu.oKa=ifc;
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/76402b5b9799477e.js.map

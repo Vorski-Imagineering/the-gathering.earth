@@ -1,0 +1,13 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[74734],{
+
+/***/ 10588:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var T0=__webpack_require__(519427),U0=T0.action,XLb=T0.computed,V0=T0.observable;var W0,YLb;
+W0=class{static A(a){__c.Q(a,{definition:V0.ref,rD:V0.ref,playing:V0.ref,qt:V0.ref,play:U0,pause:U0,It:XLb,tick:U0,update:U0,Sr:U0,eba:U0,stb:U0})}play(){this.playing=!0;this.X.play()}pause(){this.playing=!1}get It(){const a=this.qt;var b=this.definition;const c=b.Wk,d=b.Bc;b=b.rq;const e=this.rD;return a?a.get()*b*(c+d):e}tick(a){const b=this.definition.Bc,c=this.definition.Wk,d=this.definition.xk;this.rD+=a;this.rD>=b+c&&(this.rD=b+c,this.pause(),d===null||d===void 0||d())}update({end:a,Bc:b,Wk:c,
+rq:d,easing:e,xk:f,Rla:g}){const h=this.state.get();this.definition={start:h,end:a,Bc:b,Wk:c,rq:d,easing:e,xk:f};g||h!==a?(this.rD=0,this.play()):(this.rD=b+c,this.pause(),f===null||f===void 0||f())}Sr(a){const b=this.definition.Bc,c=this.definition.Wk;__c.v(a>=0&&a<=b+c);this.rD=a}eba(a){this.qt=a;this.pause()}stb(){const a=this.qt;var b=this.definition;const c=b.Wk,d=b.Bc;b=b.rq;a&&(this.rD=a.get()*b*(c+d),this.qt=void 0)}constructor(a,b,c){this.X=b;this.definition=(W0.A(this),void 0);this.rD=0;
+this.playing=!1;this.definition=a;this.vg=c;this.state=XLb(()=>{var d,e=this.definition,f=e.start;const g=e.end;var h=e.Wk,k=e.Bc;e=e.easing;var l=this.It;if(l<h)return f;if(l>=h+k)return g;h=l-h;return(l=(d=this.vg)===null||d===void 0?void 0:d.get())?(d=l.start,e=l.end,l=l.easing,f=l(d*f,e*g,h,k),k=l(d,e,h,k),f/k):e(f,g,h,k)})}};
+YLb=class{static A(a){__c.Q(a,{tick:U0})}play(){this.playing||(this.vta=this.now(),this.playing=!0,this.requestAnimationFrame(this.tick))}pause(){this.playing=!1}pGa(a,b){a=new W0(a,this,b);this.M.add(a);return a}GWa(a){this.M.delete(a)}constructor(a=c=>window.requestAnimationFrame(c),b=()=>performance.now()){this.requestAnimationFrame=a;this.now=b;this.playing=(YLb.A(this),!1);this.M=new Set;this.vta=0;this.tick=c=>{if(this.playing){var d=!1,e=c-this.vta;for(const f of this.M)f.playing&&(f.tick(e),
+d=d||f.playing);this.vta=c;d?this.requestAnimationFrame(this.tick):this.pause()}}}};__c.nB={};__c.nB.Svb=W0;__c.nB.oEa=YLb;
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/380fa3f460ea1dba.js.map

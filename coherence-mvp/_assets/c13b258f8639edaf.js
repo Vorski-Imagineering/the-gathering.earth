@@ -1,0 +1,13 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[74734],{
+
+/***/ 10588:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var W0=__webpack_require__(519427),X0=W0.action,BQb=W0.computed,Y0=W0.observable;var Z0,CQb;
+Z0=class{static A(a){__c.P(a,{definition:Y0.ref,AB:Y0.ref,playing:Y0.ref,Fr:Y0.ref,play:X0,pause:X0,Vr:BQb,tick:X0,update:X0,rq:X0,G$:X0,Rtb:X0})}play(){this.playing=!0;this.M.play()}pause(){this.playing=!1}get Vr(){const a=this.Fr;var b=this.definition;const c=b.bk,d=b.mc;b=b.Vo;const e=this.AB;return a?a.get()*b*(c+d):e}tick(a){const b=this.definition.mc,c=this.definition.bk,d=this.definition.Fj;this.AB+=a;this.AB>=b+c&&(this.AB=b+c,this.pause(),d===null||d===void 0||d())}update({end:a,mc:b,bk:c,
+Vo:d,easing:e,Fj:f,uka:g}){const h=this.state.get();this.definition={start:h,end:a,mc:b,bk:c,Vo:d,easing:e,Fj:f};g||h!==a?(this.AB=0,this.play()):(this.AB=b+c,this.pause(),f===null||f===void 0||f())}rq(a){const b=this.definition.mc,c=this.definition.bk;__c.w(a>=0&&a<=b+c);this.AB=a}G$(a){this.Fr=a;this.pause()}Rtb(){const a=this.Fr;var b=this.definition;const c=b.bk,d=b.mc;b=b.Vo;a&&(this.AB=a.get()*b*(c+d),this.Fr=void 0)}constructor(a,b,c){this.M=b;this.definition=(Z0.A(this),void 0);this.AB=0;
+this.playing=!1;this.definition=a;this.Tf=c;this.state=BQb(()=>{var d,e=this.definition,f=e.start;const g=e.end;var h=e.bk,k=e.mc;e=e.easing;var l=this.Vr;if(l<h)return f;if(l>=h+k)return g;h=l-h;return(l=(d=this.Tf)===null||d===void 0?void 0:d.get())?(d=l.start,e=l.end,l=l.easing,f=l(d*f,e*g,h,k),k=l(d,e,h,k),f/k):e(f,g,h,k)})}};
+CQb=class{static A(a){__c.P(a,{tick:X0})}play(){this.playing||(this.fsa=this.now(),this.playing=!0,this.requestAnimationFrame(this.tick))}pause(){this.playing=!1}kFa(a,b){a=new Z0(a,this,b);this.animations.add(a);return a}RVa(a){this.animations.delete(a)}constructor(a=c=>window.requestAnimationFrame(c),b=()=>performance.now()){this.requestAnimationFrame=a;this.now=b;this.playing=(CQb.A(this),!1);this.animations=new Set;this.fsa=0;this.tick=c=>{if(this.playing){var d=!1,e=c-this.fsa;for(const f of this.animations)f.playing&&
+(f.tick(e),d=d||f.playing);this.fsa=c;d?this.requestAnimationFrame(this.tick):this.pause()}}}};__c.MB={};__c.MB.Uvb=Z0;__c.MB.fDa=CQb;
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/c13b258f8639edaf.js.map

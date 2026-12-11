@@ -1,0 +1,10 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[67408],{
+
+/***/ 320784:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(258551);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var I0=__c.I0;var Mf=__c.Mf;var xMc=__webpack_require__(405148),V7=xMc.jsx,yMc=xMc.jsxs;var zMc=__webpack_require__(371201).PA;__webpack_require__(227200);var AMc=__c.P_()(()=>({createDefault(){return{data:{G:{},document:{background:{...__c.YD,color:"#00ff00"},Yc:"#000000",tv:{size:Mf.Ib["font-size"],textTransform:Mf.Ib["text-transform"],fontStyle:Mf.Ib["font-style"],fontFamily:Mf.Ib["font-family"],letterSpacing:Mf.Ib.tracking,$i:Mf.Ib.strikethrough}}},P:{width:1366,height:50}}}}));var BMc=__c.V_({size:I0.xYa(1,{min:0}),textTransform:I0.fma(2,"none","uppercase","lowercase","capitalize"),fontStyle:I0.fma(3,"normal","italic"),fontFamily:I0.sx(4),letterSpacing:I0.xYa(5,{min:-200,max:800}),$i:I0.fma(6,"none","strikethrough")}),CMc=__c.W_({document:__c.V_({background:I0.km(1,"Fill"),Yc:I0.tD(2,I0.DMa(/^#[0-9a-fA-F]{6}$/)),tv:I0.cpa(3,BMc)})});var DMc;
+DMc=__c.I_()(()=>({metadata:{type:void 0,name:void 0},exports:{},G:__c.H_(zMc(({data:{document:a},yi:{page:b},pe:c})=>{b=b.container.Z;const d=a.Yc,e=a.tv;return yMc("div",{className:"lF7uXA",children:[V7("div",{className:"zDdLvA",children:V7(c.Dj,{fill:a.background})}),V7("div",{className:"feq0Iw",children:V7("div",{className:"_8_wXBA",children:b.filter(f=>!f.E2a).map((f,g)=>V7("div",{className:"Bs7tyA",children:V7(c.Fj,{text:__c.Lk.create(__c.Lk.Eb().attrs({"font-style":e.fontStyle,"font-family":e.fontFamily,tracking:e.letterSpacing,
+strikethrough:e.$i,"font-size":e.size,"text-transform":e.textTransform,color:d}).bb(f.title||`Page ${f.getIndex()+1}`).hq().build())})},g))})})]})}))}));__c.Acc={ih:AMc,mo:DMc,jh:CMc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/8c26e49bba1c7e47.js.map

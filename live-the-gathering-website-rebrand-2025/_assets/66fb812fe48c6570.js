@@ -1,0 +1,10 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[64414],{
+
+/***/ 632050:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var pEc=__webpack_require__(322594),N5=pEc.jsx,qEc=pEc.jsxs;var rEc=__webpack_require__(87387).A;var sEc=__webpack_require__(721226).PA;var tEc=__webpack_require__(205482),uEc=tEc.useCallback,vEc=tEc.useMemo,wEc=tEc.useState;var xEc=__webpack_require__(34741).A;var yEc=class{get s0(){return!this.Wj.active}get CF(){return __c.Yr()||this.Eb||this.si}get A0(){return!this.CF}get Eb(){return this.Lj.Eb(this.fill)}get Vd(){return this.Lj.Vd(this.fill)}get si(){return this.Lj.si(this.fill)}get Mi(){return this.Lj.Mi(this.fill)}get duration(){return this.Lj.getDuration(this.fill)}get po(){return this.Lj.getState(this.fill).po}get currentTime(){return this.Lj.getCurrentTime(this.fill)}get gj(){return __c.yx(this.Lj,this.fill)}get volume(){return this.Lj.getVolume(this.fill)}get muted(){return this.volume===
+0}constructor(a,b,c){this.Lj=a;this.fill=b;this.Wj=c;this.contentType=1;this.ia=this.zIndex=void 0;this.O$=this.oJ=this.NN=this.Kz=this.hFa=this.GEa=this.EF=this.N$=!0;this.IN=this.uMa=!1}};__c.d_a={g5:sEc(a=>{const {Lj:b,tPa:c,Pkb:d,...e}=a,f=e.item;__c.y(f.type==="design");const [g,h]=wEc(0),k=vEc(()=>new __c.p8a,[]),l=__c.z(__c.ky(c,__c.z(f.ba.first()))),m=uEc(r=>{r!=null&&k.Vca(r)},[k]),n=k.active?{width:g,left:0}:a.Bg,p=vEc(()=>new yEc(b,l,k),[l,k,b]),q=vEc(()=>new __c.Ex(b,l),[l,b]);return a.ha.Id?.lqa!=null?N5(d,{...e}):N5(xEc,{onResize:r=>h(r.entry?.width??0),children:({measureRef:r})=>qEc("div",{ref:rEc(m,r),className:"jkKFFw",children:[N5(d,{...e,Bg:n}),N5(__c.Dx,{store:p,
+controller:q,rra:!0,Wj:k})]})})})};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/66fb812fe48c6570.js.map

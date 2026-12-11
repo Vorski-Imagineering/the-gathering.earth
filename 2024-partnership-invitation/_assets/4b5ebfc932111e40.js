@@ -1,0 +1,13 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[74734],{
+
+/***/ 154279:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var Y0=__webpack_require__(519427),Z0=Y0.action,mIb=Y0.computed,$0=Y0.observable;var a1,nIb;
+a1=class{static A(a){__c.Q(a,{definition:$0.ref,KC:$0.ref,playing:$0.ref,Js:$0.ref,play:Z0,pause:Z0,mG:mIb,tick:Z0,update:Z0,xr:Z0,z$:Z0,Kpb:Z0})}play(){this.playing=!0;this.W.play()}pause(){this.playing=!1}get mG(){const a=this.Js;var b=this.definition;const c=b.Hk,d=b.Ac;b=b.Op;const e=this.KC;return a?a.get()*b*(c+d):e}tick(a){const b=this.definition.Ac,c=this.definition.Hk,d=this.definition.Yj;this.KC+=a;this.KC>=b+c&&(this.KC=b+c,this.pause(),null===d||void 0===d?void 0:d())}update({end:a,Ac:b,
+Hk:c,Op:d,easing:e,Yj:f,fka:g}){const h=this.state.get();this.definition={start:h,end:a,Ac:b,Hk:c,Op:d,easing:e,Yj:f};g||h!==a?(this.KC=0,this.play()):(this.KC=b+c,this.pause(),null===f||void 0===f?void 0:f())}xr(a){const b=this.definition.Ac,c=this.definition.Hk;__c.w(0<=a&&a<=b+c);this.KC=a}z$(a){this.Js=a;this.pause()}Kpb(){const a=this.Js;var b=this.definition;const c=b.Hk,d=b.Ac;b=b.Op;a&&(this.KC=a.get()*b*(c+d),this.Js=void 0)}constructor(a,b,c){a1.A(this);this.W=b;this.KC=0;this.playing=!1;
+this.definition=a;this.Wi=c;this.state=mIb(()=>{var d,e=this.definition,f=e.start;const g=e.end;var h=e.Hk,k=e.Ac;e=e.easing;var l=this.mG;if(l<h)return f;if(l>=h+k)return g;h=l-h;return(l=null===(d=this.Wi)||void 0===d?void 0:d.get())?(d=l.start,e=l.end,l=l.easing,f=l(d*f,e*g,h,k),k=l(d,e,h,k),f/k):e(f,g,h,k)})}};
+nIb=class{static A(a){__c.Q(a,{tick:Z0})}play(){this.playing||(this.Gra=this.now(),this.playing=!0,this.requestAnimationFrame(this.tick))}pause(){this.playing=!1}uDa(a,b){a=new a1(a,this,b);this.L.add(a);return a}dSa(a){this.L.delete(a)}constructor(a=c=>window.requestAnimationFrame(c),b=()=>performance.now()){nIb.A(this);this.requestAnimationFrame=a;this.now=b;this.playing=!1;this.L=new Set;this.Gra=0;this.tick=c=>{if(this.playing){var d=!1,e=c-this.Gra;for(const f of this.L)f.playing&&(f.tick(e),
+d=d||f.playing);this.Gra=c;d?this.requestAnimationFrame(this.tick):this.pause()}}}};__c.EB={};__c.EB.fsb=a1;__c.EB.uBa=nIb;
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/4b5ebfc932111e40.js.map

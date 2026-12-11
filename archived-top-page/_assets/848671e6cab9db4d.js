@@ -1,0 +1,10 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[17710],{
+
+/***/ 45844:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(46152);__web_req__(111943);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var h2=__c.h2;
+var jUc=function(){var a=__c.Hwc(__c.Iwc([K6("C"),K6("D")]),L6(Math.sqrt(2)));var b={top:__c.Hwc(__c.Gwc(K6("D"),K6("d")),L6(2)),left:__c.Hwc(__c.Gwc(K6("C"),K6("d")),L6(2)),width:K6("d"),height:K6("d"),rotation:L6(45),V:h2([L6(10)]),fill:M6("Fill",{color:K6("A")}),stroke:M6("Stroke",{color:K6("B"),weight:L6(5),Dc:h2([]),te:L6(!0)})};a={kind:10,defs:new Map([["d",a]]),body:M6("RectElement",{...b,rotation:b.rotation??L6(),stroke:b.stroke??L6(),V:b.V??L6()})};b={d:L6("M17.5 2.5C9.125 2.5 2.5 9.25 2.5 17.5c0 16.875 17 21.25 28.5 37.875 11-16.5 28.625-21.625 28.625-37.875 0-8.25-6.75-15-15-15-6 0-11.25 3.5-13.625 8.625-2.375-5.125-7.5-8.625-13.5-8.625z"),stroke:M6("Stroke",
+{color:K6("B"),weight:L6(5),te:L6(!0),Dc:h2([])}),fill:M6("Fill",{color:L6("#ff3b4b")})};b={fb:h2([M6("Path",{...b,stroke:b.stroke??L6()})]),top:L6(28),left:L6(19),width:L6(62),height:L6(60),viewBox:{kind:6,fields:{top:L6(0),left:L6(0),width:L6(62),height:L6(60)}}};return{kind:0,Qaa:[],body:h2([a,M6("ShapeElement",{...b,rotation:b.rotation??L6(),Fa:b.Fa??L6()})])}},L6=function(a){return{kind:1,value:a}},M6=function(a,b){return{kind:7,name:a,args:b}},K6=function(a){return{kind:9,name:a}};__c.Uuc={bo:__c.Yw()(()=>({metadata:{type:"demo-2",name:()=>__c.vb("vAIjvQ",[2])},sU:["responsive"],C:{type:0,jy:jUc()},exports:{}}))};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/848671e6cab9db4d.js.map

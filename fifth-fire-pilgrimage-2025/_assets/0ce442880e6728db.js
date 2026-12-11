@@ -1,0 +1,11 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[82208],{
+
+/***/ 354456:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(258551);__web_req__(586838);__web_req__(920725);__web_req__(246393);self._5f74ec40302898c5a55451c9fbd04240 = self._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var YIc,ZIc,$Ic;YIc=__c.W_({G:__c.V_({text:__c.I0.sx(1),gTa:__c.I0.sx(2),...__c.U0(3),...__c.W0(4),...__c.X0(5)})});ZIc=__c.P_()(()=>({createDefault(){return{data:{G:{text:"[Add Text]",gTa:"[Your name]",color:"#fdf9b4",Yc:"#000000",tv:__c.Y0({size:8})},document:{}},P:{width:100,height:100}}}}));
+$Ic=__c.I_()(({bR:{expr:a}})=>({metadata:{type:"demo-8",name:__c.sb("vAIjvQ",[8])},G:{type:0,vy:({G:b},{P:c})=>{const d=a.classes.Uta,e=a.classes.Dea,f=a.classes.a4,g=a.classes.vW,h=b.tv,k=()=>c.width-12,l=()=>(h.size??12)*.67*((h.lineHeight??1400)/1E3),m=a.classes.f4.create({},{V:{fill:f.create({},{attributes:{color:()=>b.color}})},attributes:{top:0,left:0,width:()=>c.width,height:()=>c.height-4}}),n=d.create({},{V:{ib:a.list([()=>g.create({d:`M0 0 ${.05*c.width} ${4}C${.25*c.width} 0 ${.75*c.width} 0 ${.95*
+c.width} ${4}l${.05*c.width}-${4}H0`},{V:{fill:f.create({},{attributes:{color:"#394c60",xa:.9}})},attributes:{}})])},attributes:{top:()=>c.height-4,left:0,width:()=>c.width,height:4,viewBox:()=>({top:0,left:0,width:c.width,height:4})}}),p=e.create({},{V:{text:()=>__c.dlc(b.text,{...__c.Z1(h),color:b.Yc})},attributes:{left:6,top:6,width:k,height:()=>c.height-4-12-6-l(),Ef:1}}),q=e.create({},{V:{text:()=>__c.dlc(b.gTa,{...__c.Z1(h),color:b.Yc,"text-align":"start","font-size":(h.size??12)*.67,"font-weight":"thin"})},
+attributes:{left:6,top:()=>c.height-4-12+6-l(),width:k,height:l,Ef:1}});return{Ja:a.list(()=>[n,m,p,q])}}},exports:{}}));__c.ucc={ih:ZIc,mo:$Ic,jh:YIc};
+}).call(self, self._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/0ce442880e6728db.js.map

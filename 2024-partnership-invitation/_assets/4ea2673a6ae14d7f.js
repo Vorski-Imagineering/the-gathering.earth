@@ -1,0 +1,11 @@
+(self["webpackChunk_canva_web"] = self["webpackChunk_canva_web"] || []).push([[31604],{
+
+/***/ 943970:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(813110);self._7ccc7343da2ae983607b3819c7bc1f93 = self._7ccc7343da2ae983607b3819c7bc1f93 || {};(function(__c) {var vyb=__webpack_require__(443763).jsx;var wyb=__webpack_require__(875604).Component;var uX,yyb,xyb;uX=a=>!a.defaultPrevented&&("button"in a?0===a.button:!0)&&!(a.metaKey||a.altKey||a.ctrlKey||a.shiftKey);
+__c.vX=class extends wyb{render(){const a=this.props.role;var b=this.props.tabIndex;b=null!==b&&void 0!==b?b:"button"===a?0:void 0;return vyb("g",{role:a,"aria-label":this.props.ariaLabel,tabIndex:b,onKeyDown:null!=b?this.onKeyDown:void 0,onMouseDown:this.ngb,onTouchStart:this.onTouchStart,onMouseUp:this.igb,onTouchEnd:this.onTouchEnd,onClick:this.onClick,style:__c.ly.Rk?xyb:yyb,children:this.props.children})}constructor(...a){super(...a);this.Pl=this.Ol=0;this.ngb=b=>{uX(b)&&(this.startTime=Date.now(),
+this.Ol=b.pageX,this.Pl=b.pageY)};this.onTouchStart=b=>{1===b.touches.length&&uX(b)&&(this.startTime=Date.now(),this.Ol=b.touches[0].pageX,this.Pl=b.touches[0].pageY)};this.igb=b=>{if(uX(b)){var c=this.startTime;null!=c&&(this.startTime=void 0,!(1E3<Date.now()-c)&&5>Math.abs(b.pageX-this.Ol)+Math.abs(b.pageY-this.Pl)&&(b.preventDefault(),this.props.onClick(b)))}else this.startTime=void 0};this.onTouchEnd=b=>{if(0===b.touches.length&&uX(b)){var c=this.startTime;null!=c&&(this.startTime=void 0,!(1E3<
+Date.now()-c)&&5>Math.abs(b.changedTouches[0].pageX-this.Ol)+Math.abs(b.changedTouches[0].pageY-this.Pl)&&(b.preventDefault(),this.props.onClick(b)))}else this.startTime=void 0};this.onClick=b=>{b.stopPropagationAtElementView=!0};this.onKeyDown=b=>{if(" "===b.key||"Enter"===b.key)this.props.onClick(b)}}};yyb={cursor:"pointer"};xyb={cursor:"pointer",outline:"none"};
+}).call(self, self._7ccc7343da2ae983607b3819c7bc1f93);}
+
+}])
+//# sourceMappingURL=sourcemaps/4ea2673a6ae14d7f.js.map

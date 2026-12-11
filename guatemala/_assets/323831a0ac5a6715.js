@@ -1,0 +1,12 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[79745],{
+
+/***/ 920429:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(905716);__web_req__(258551);__web_req__(586838);__web_req__(920725);__web_req__(246393);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var I0=__c.I0;var pKc=__webpack_require__(322594),R6=pKc.jsx,S6=pKc.jsxs;var qKc=__webpack_require__(721226).PA;var rKc=__webpack_require__(186901),sKc=rKc.sH,tKc=rKc.XI;var uKc,vKc,wKc,xKc;uKc=__c.R_({D:__c.Q_({h0a:I0.ny(1),QTa:I0.ny(2),g0a:I0.Yj(3,"Fill"),PTa:I0.Yj(4,"Fill"),W:I0.AF(5),...__c.$0(6)})});vKc=__c.K_()(()=>({createDefault(){return{data:{D:{h0a:"When do kookaburras 'laugh' the most?",QTa:"Dawn and dusk",g0a:{...__c.cE,color:"#ffbd59"},PTa:{...__c.cE,color:"#7ed957"},W:20,lw:__c.a1({fontWeight:"bold",size:16,textAlign:"center"})},document:{}},P:{width:400,height:200}}}}));
+wKc=class{static G(a){__c.L(a,{WEa:sKc.ref})}constructor(a){wKc.G(this);this.WEa=a}};
+xKc=__c.A_()(()=>({metadata:{type:"demo-9",name:__c.vb("vAIjvQ",[9])},i7:()=>new wKc(!1),D:__c.z_(qKc(({data:{D:a,local:b},af:c})=>{const d=b.WEa;return R6("div",{className:"uYWfzg",onClick:tKc(()=>{b.WEa=!d}),children:R6("div",{className:`${"S_dK9w"} ${d?"jOUjEg":""}`,children:S6("div",{className:"_0CDycQ",children:[S6("div",{className:"qY2Chg",children:[R6("div",{className:"brO_NQ",style:{borderRadius:`${a.W}px`},children:R6(c.pn,{fill:a.g0a})}),S6("div",{className:"hxs9tg",children:[R6("div",{children:R6(c.Pj,
+{text:__c.ji.create({...__c.CG,stream:__c.Ng.Bb().attrs({...__c.I1(a.lw),color:"#000000"}).fb(a.h0a).Ep().build()})})}),R6("div",{children:R6(c.Pj,{text:__c.ji.create({...__c.CG,stream:__c.Ng.Bb().attrs({...__c.I1(a.lw),color:"#000000","font-weight":"normal","font-size":(a.lw.size??16)/2}).fb("(Tap to reveal)").Ep().build()})})})]})]}),S6("div",{className:"_0lBZVg",children:[R6("div",{className:"brO_NQ",style:{borderRadius:`${a.W}px`},children:R6(c.pn,{fill:a.PTa})}),R6("div",{className:"hxs9tg",
+children:R6("div",{children:R6(c.Pj,{text:__c.ji.create({...__c.CG,stream:__c.Ng.Bb().attrs({...__c.I1(a.lw),color:"#000000"}).fb(a.QTa).Ep().build()})})})})]})]})})})})),exports:{}}));__c.ufc={ah:vKc,xo:xKc,bh:uKc};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/323831a0ac5a6715.js.map
