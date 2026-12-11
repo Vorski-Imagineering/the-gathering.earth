@@ -182,3 +182,6 @@ watch 404s for a few weeks.
 - 2026-12-11: Mirrored all 20 live historical pages (1.7 GB) to a folder outside the
   repository and checked each renders complete; mirror.py now handles Canva's older page layout
   and retries timeouts.
+- 2026-12-11: The image frames (the wavy masks round photos) rebuilt in plain CSS from Canva's
+  "Mask 1" and "Mask 2" designs: shapes and usage in [frames/](frames/README.md); the demo and
+  the Canva originals in the LDA Drive under `Website/Canva images/frames/`.
