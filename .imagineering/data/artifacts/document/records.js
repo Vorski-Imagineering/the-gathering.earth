@@ -69,21 +69,6 @@ HOLON.data("artifacts/document", [
   "purpose": "The home page built from the designer's Figma design, as an alternative to the first draft, to choose between them"
 },
 {
-  "id": "gathering-earth:document/welcome-email-to-wasay-and-zainab",
-  "type": "document",
-  "title": "Welcome email to Wasay and Zainab",
-  "state": "drafted",
-  "band": "active",
-  "files": [
-    "Transcripts/email/2026-12-11_welcome-wasay-zainab.md"
-  ],
-  "runs": [],
-  "evidence": null,
-  "approved": null,
-  "created": "2026-12-11",
-  "updated": "2026-12-11"
-},
-{
   "id": "gathering-earth:document/learned-rebuild-canva-designs-from-their-exact-positions-not",
   "type": "document",
   "title": "Learned: rebuild Canva designs from their exact positions, not by eye",
