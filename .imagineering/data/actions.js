@@ -8,4 +8,6 @@ HOLON.data("actions", [
 {"when": "2026-12-11T13:38:05+00:00", "who": "victor-vorski", "did": "added decision", "on": ["gathering-earth:decision/website-on-github-pages"], "why": "Victor asked to record how the repository and GitHub Pages are set up so future sessions know", "via": "assistant"},
 {"when": "2026-12-11T13:38:13+00:00", "who": "victor-vorski", "did": "changed by", "on": ["gathering-earth:decision/website-on-github-pages"], "why": "Victor made this decision", "via": "assistant", "change": {"by": [null, ["victor-vorski"]]}},
 {"when": "2026-12-11T13:44:54+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/home-page-figma"], "why": "Victor asked for the Figma home design built in HTML next to the current draft", "via": "assistant"},
+{"when": "2026-12-11T14:05:40+00:00", "who": "victor-vorski", "did": "added decision", "on": ["gathering-earth:decision/keep-the-old-canva-pages-as-mirrored-copies-in-the-website-r"], "why": "decided in this session", "via": "assistant"},
+{"when": "2026-12-11T14:05:40+00:00", "who": "victor-vorski", "did": "added to-do", "on": ["gathering-earth:to-do/finish-the-website-archive-lapsed-domain-links-wayback-pages"], "why": "agreed in this session", "via": "assistant"},
 ]);

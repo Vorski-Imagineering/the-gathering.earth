@@ -9,7 +9,8 @@ HOLON.data("holon", [
   "github": null,
   "types": [
     "decision",
-    "document"
+    "document",
+    "to-do"
   ],
   "plugin_version": "1.0.45",
   "schema_version": 3,
