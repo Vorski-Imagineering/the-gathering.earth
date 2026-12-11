@@ -16,3 +16,6 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 # imagineering:end
+
+# Side-by-side comparisons with Canva (they show people): scripts/compare-page.py
+.compare/

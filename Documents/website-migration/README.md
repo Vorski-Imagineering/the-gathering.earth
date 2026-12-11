@@ -339,3 +339,8 @@ watch 404s for a few weeks.
   site. All 20 pages checked in headless Chromium (desktop and phone) and WebKit: every file loads,
   nothing leaves our host. Scripts: `scripts/shrink-archive.py`, `fix-lapsed-links.py`,
   `add-archive-banner.py`, `check-archive.py`.
+- 2026-12-11: The `rebuild-page` skill (`.claude/skills/rebuild-page/`) takes a person through
+  rebuilding one Canva page, step by step, with checkpoints; every "Rebuild" action uses it.
+  `scripts/compare-page.py <page>` puts the live Canva page and ours side by side at 1440 and
+  390 px and lists every place the words differ (output in `.compare/`, ignored by Git). Tried on
+  the home page: 19 differences, each a known choice.
