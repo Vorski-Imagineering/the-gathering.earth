@@ -96,6 +96,60 @@ everything else to GitHub Pages. To decide.
 terms allow that for our own published designs before going live; if not, the archive needs the
 harder freeze route.
 
+## Checklist
+
+Tick a box when it is done (`- [x]`). The steps are explained under "The plan" below; the pages
+are listed in [inventory.csv](inventory.csv).
+
+**0. Back up from Canva**
+- [x] Confirm the list of pages (54 published, in the inventory)
+- [x] Images out of Canva, first round (LDA Drive, `Website/Canva images/`)
+- [ ] Download each design in the inventory as a backup
+
+**1. Decide**
+- [ ] Answer the questions for the team (below) and settle the 24 `decide` rows in the inventory
+
+**2. Historical pages (archive)**
+- [x] Mirror the 20 live historical pages and check each renders complete
+- [x] Put them in this repository at their own paths, de-duplicated (`/_shared/`)
+- [x] Check them on GitHub Pages (Victor: "the historical pages are good now", 11 Dec 2026)
+- [ ] Fix the links to lapsed domains
+- [ ] Restore the six Wayback-only pages where the captures are complete
+- [ ] Add the small "archive" banner linking to the home page
+
+**3. Active pages (rewrite in the brand)**
+- [x] The hexagon kit and the photo frames, for every page (`style/`, `hexagons` skill)
+- [ ] `/` home page: copied from the Canva design, wording word for word; still to check side by
+      side: programme and host, the typos copied from Canva, the phone layout
+- [ ] `/dna`
+- [ ] `/host-invite`
+- [ ] `/partner`
+- [ ] `/podcasts`
+- [ ] `/czechia`
+- [ ] `/portugal` and `/portugal-pt`
+- [ ] `/brand` (decide first whether it is public; the repository's `brand/` folder holds the
+      brand kit at that path today)
+- [ ] `/sitemap`: real navigation instead of iframes
+- [ ] One shared header and footer for every page
+
+**4. Keep every URL**
+- [ ] `/path` and `/path/` both work
+- [ ] Redirects for the three broken links (`/partner-invitation`, `/portugal-tickets`,
+      `/tgp26-collaborator-roles` → `/tgp27-collaborator-roles`) and anything retired
+- [ ] A script checks every path in the inventory, and every link on the old site, against the
+      new site
+
+**5. Switch**
+- [ ] Check the preview (GitHub Pages) page by page against Canva
+- [ ] Lower the DNS TTL a day ahead
+- [ ] `CNAME` file, Cloudflare DNS for the apex and `www`, custom domain and HTTPS in Pages
+- [ ] Remove the `noindex` lines
+- [ ] Keep the Canva sites published (unlisted) for a month, then unpublish
+
+**6. After**
+- [ ] `sitemap.xml` from the inventory, submitted to Google Search Console
+- [ ] Watch for 404s for a few weeks
+
 ## The plan
 
 **0. Back up from Canva.** Download each design in the inventory as a backup before anything is
