@@ -1,0 +1,18 @@
+# imagineering:start (written by the Imagineering plugin; the project's own rules go above)
+# Personal settings stay on each person's computer.
+.imagineering/settings/*
+!.imagineering/settings/README.md
+# Plugin declarations are committed even when a project ignores most top-level folders.
+!/.agents/
+!/.codex/
+# Made on each computer (the standard pages are committed; their folder ignores what is made there).
+/.imagineering/pages.js
+# The dashboard in one file, for app previews; rewritten after every change.
+/Dashboard (single file).html
+# Files the computer makes by itself (Python, macOS, Windows).
+__pycache__/
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+# imagineering:end

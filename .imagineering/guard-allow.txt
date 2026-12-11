@@ -1,0 +1,2 @@
+# Patterns (regular expressions, one per line) for things the guard flags but that are
+# not sensitive. A pattern matches the flagged text or the file's path.

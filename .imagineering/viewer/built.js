@@ -1,0 +1,1 @@
+window.IMAGINEERING_BUILT = {"release": "1.0.45 (45 \u00b7 ecbfd79)", "files": ["CLASSES.md", "about.html", "activity.html", "chapter-comparison.html", "conversations.html", "decisions.html", "document.html", "documents.html", "holon-pages.js", "index.html", "projects.html", "records.html", "registry.html", "run.html", "theme-preview.html", "time.html", "todos.html"]};

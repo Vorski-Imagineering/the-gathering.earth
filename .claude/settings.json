@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "vorski-imagineering": {
+      "source": {
+        "source": "github",
+        "repo": "Vorski-Imagineering/imagineering"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "imagineering@vorski-imagineering": true
+  }
+}
