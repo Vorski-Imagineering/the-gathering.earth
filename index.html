@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Gathering</title>
+  <!-- Not the live site yet: the-gathering.earth still serves the Canva site. -->
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root { --forest: #192F2B; --olive: #989B4B; --canvas: #F6F7EE; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+      background: var(--canvas); color: var(--forest);
+      font: 400 1.125rem/1.6 "Red Hat Text", system-ui, sans-serif;
+    }
+    main { max-width: 36rem; }
+    .eyebrow {
+      font: 500 .8rem/1 "Red Hat Display", system-ui, sans-serif;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .rule { width: 4rem; height: 2px; background: var(--olive); margin: 1.25rem 0; }
+    h1 { font: 400 clamp(2.5rem, 7vw, 4rem)/1.05 "Newsreader", Georgia, serif; }
+    p { margin-top: 1rem; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">The Gathering</div>
+    <div class="rule"></div>
+    <h1>A new home is being built.</h1>
+    <p>For now, visit <a href="https://the-gathering.earth">the-gathering.earth</a>.</p>
+  </main>
+</body>
+</html>
