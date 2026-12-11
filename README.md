@@ -18,6 +18,7 @@ finance files and anything private stay out (see `AGENTS.md`).
 | `home-figma.html`, `home-figma.css` | The home page as the designer drew it in Figma (The Gathering ReBrand, page UPDATE, frame Home), built next to `index.html` to compare. Its photos are in `images/figma/`. |
 | `gatherings.js` | The upcoming gatherings list, shown on every page. Each one disappears by itself after its last day. |
 | `site.css` | The few styles the pages need beyond the style kit. |
+| `brand/` | The brand guidelines (full guide, digital guide, brand kit, logos, icons). Start with `brand/README.md`. |
 | `style/` | The brand's style kit (fonts, colours, icons, hexagons). Read `style/README.md` before adding anything new; don't change it here. |
 | `images/` | Photos from past Gatherings (real people only, no stock or AI-made photos), plus the backgrounds and shapes exported from the Figma master file "The Gathering ReBrand": `dna-background.jpg`, `programme-ink.jpg`, `host-ink.jpg`, the two logo hexagons and the yin-yang. |
 

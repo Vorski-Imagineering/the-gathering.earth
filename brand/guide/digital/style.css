@@ -1,0 +1,1832 @@
+/* The Gathering — brand stylesheet, generated from the live product.
+
+   Brand page: https://view.the-gathering.earth/brand/gathering/
+   Brief:      https://view.the-gathering.earth/brand/gathering/style.md
+
+   Fonts are not bundled. Put these in your <head>, before this file:
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Red+Hat+Display:wght@300;400;500;600;700;900&family=Red+Hat+Text:wght@300;400;500;700&family=Red+Hat+Mono:wght@300;400;500;700&display=swap">
+
+   Generated from, in this order (the first declares the cascade layers,
+   so this file must load before any other stylesheet of yours):
+     crm/css/tokens/primitives.css
+     crm/css/tokens/semantic.css
+     crm/css/tokens/components.css
+     crm/css/tokens/apps.css
+     gathering/css/tokens/brand.css
+     gathering/css/theme.css
+
+   The Gathering's own values apply inside data-app="gathering". Put
+   it on <html> or <body> (<body data-app="gathering">); without it you
+   get the shared platform palette and fonts, not this brand's.
+
+   Deliberately not included: the shared component CSS (chips, buttons,
+   cards …) — that is the product's widget layer, not the brand — and the
+   deprecated crm/css/colours.css alias shim. */
+
+
+/* ═══ crm/css/tokens/primitives.css ═══ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TIER 1 — PRIMITIVES
+   Raw values. Never referenced by a component, never overridden by an app.
+   See docs/dev/web/design-system.md §3.2.
+
+   This file also declares the cascade-layer order for the whole product.
+   It must therefore be the FIRST stylesheet loaded on every page.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* `page`: an invitation page's own CSS, written by its editor
+   (web/invite/custom_css.py). Above the pack stylesheets in base; below
+   components, so the form's spam trap (visually-hidden) stays hidden. */
+@layer reset, tokens, base, page, components, apps, theming, utilities;
+
+@layer tokens {
+  :root {
+    /* ── Brand ramps ───────────────────────────────────────────────────
+       Promoted from web/view/static/view/css/shared.css so the CRM and the
+       public site finally share one palette. --olive-600 is what the CRM
+       called --accent; --green-900 is what it called --text. */
+    --olive-50:  #f5f6e8;
+    --olive-100: #eef0d5;
+    --olive-200: #e0e2b8;
+    --olive-300: #cdd095;
+    --olive-400: #b8bb78;
+    --olive-500: #a8ab5d;
+    --olive-600: #989B4B;
+    --olive-700: #6f7433;
+    --olive-800: #565a24;
+    --olive-900: #3d4118;
+    --olive-950: #2a2c0e;
+
+    --green-50:  #eef7f5;
+    --green-100: #ddeee9;
+    --green-200: #beddd6;
+    --green-300: #96c5bb;
+    --green-400: #6faa9e;
+    --green-500: #4f8e80;
+    --green-600: #3d7366;
+    --green-700: #2f5a4f;
+    --green-800: #234139;
+    --green-900: #192F2B;
+    --green-950: #0b1614;
+
+    --cream: #F6F7EE;
+    --white: #ffffff;
+    --black: #000000;
+
+    /* ── Neutral ramp ──────────────────────────────────────────────────
+       The product's greys are warm, not green. They get their own ramp so
+       that semantic neutrals (surfaces, borders, muted text) keep the exact
+       colours they have today instead of being pulled toward --green-*. */
+    --stone-50:  #fafaf8;
+    --stone-100: #f5f5f5;
+    --stone-150: #f0eeea;
+    --stone-200: #e8e6e1;
+    --stone-300: #b5b5b0;
+    --stone-400: #9d9d98;
+    --stone-500: #8a8a85;
+    --stone-600: #6f6f6a;
+    --stone-700: #4a4a46;
+    --stone-800: #3a3a36;
+    --stone-900: #2c2c2c;
+
+    /* ── Status hues ───────────────────────────────────────────────────
+       Deliberately outside the brand ramps: danger/success/warning must not
+       follow an app accent or a red app would have invisible errors. */
+    --red-50:  #ffebee;
+    --red-100: #ffcdd2;
+    --red-200: #f5bcbc;
+    --red-500: #e57373;
+    --red-600: #d32f2f;
+    --red-700: #c62828;
+    --red-800: #b71c1c;
+
+    --moss-50:  #e8f5e9;
+    --moss-100: #c8e6c9;
+    --moss-700: #2e7d32;
+
+    --amber-50:  #fff3e0;
+    --amber-100: #ffe0b2;
+    --amber-400: #f59e0b;
+    --amber-500: #ff9800;
+    --amber-600: #f57c00;
+    --amber-700: #f57f17;
+    --amber-900: #e65100;
+
+    --orange-500: #F84C01;
+
+    /* ── App accent hues ───────────────────────────────────────────────
+       Ramps an app theme draws its accent pair from (tokens/apps.css).
+       Coherence's teal is lifted from the real brand system in
+       metis_apps/coherence/templates/iris/cards/the-coherence-company/. */
+    --teal-100: #D6F6F6;
+    --teal-300: #9DECEC;
+    --teal-500: #4BDBDB;
+    --teal-700: #2BB8B8;
+
+    /* ── Categorical hues ──────────────────────────────────────────────
+       Identity colours for holon types, note types and interest tags. They
+       encode *which thing this is*, not *what state it is in*, so they are
+       chosen for mutual distinguishability and never derived from an accent.
+       Referenced only from tier 3. */
+    --cat-sage-100:   #d4e5d0;
+    --cat-rose-100:   #ffe4e6;
+    --cat-rose-800:   #9f1239;
+    --cat-lime-100:   #ecfccb;
+    --cat-lime-700:   #4d7c0f;
+    --cat-mint-300:   #6ee7b7;
+    --cat-mint-900:   #064e3b;
+    --cat-jade-300:   #86efac;
+    --cat-jade-900:   #14532d;
+    --cat-violet-300: #c4b5fd;
+    --cat-violet-950: #1e1b4b;
+    --cat-pink-200:   #fbcfe8;
+    --cat-pink-900:   #831843;
+    --cat-blue-100:   #dbeafe;
+    --cat-blue-900:   #1e3a8a;
+    --cat-indigo-100: #e0e7ff;
+    --cat-indigo-900: #312e81;
+    --cat-sky-100:    #e3f2fd;
+    --cat-sky-200:    #bbdefb;
+    --cat-sky-800:    #1565c0;
+    --cat-teal-600:   #109367;
+    --cat-fern-600:   #3F925B;
+    --cat-steel-600:  #347A9D;
+    --cat-emerald-100: #dcfce7;
+    --cat-emerald-800: #166534;
+    --cat-blush-50:   #fce4ec;
+
+    /* ── Non-colour scales ─────────────────────────────────────────────
+       This is where perceived polish comes from. Do not add steps. */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* Seven steps, replacing 103 ad-hoc font sizes. Sized against the CRM's
+       14px root: 9.6 / 10.5 / 11.4 / 12.3 / 14 / 17.5 / 21px. */
+    --text-xs:   0.6875rem;
+    --text-sm:   0.75rem;
+    --text-base: 0.8125rem;
+    --text-md:   0.875rem;
+    --text-lg:   1rem;
+    --text-xl:   1.25rem;
+    --text-2xl:  1.5rem;
+
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   14px;
+    --radius-full: 999px;
+
+    --elev-0: none;
+    --elev-1: 0 1px 2px rgb(25 47 43 / .06);
+    --elev-2: 0 2px 8px -2px rgb(25 47 43 / .10);
+    --elev-3: 0 8px 24px -8px rgb(25 47 43 / .18);
+
+    --ease-out:    cubic-bezier(.2, .8, .2, 1);
+    --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+
+    /* Typefaces. --font-ui and --font-mono are platform-locked and may never
+       be themed; only --font-display (tier 2) varies per app. --font-ui is
+       declared below, where a nested platform scope answers it too. */
+    --font-body:  "Red Hat Text", "Red Hat Display", system-ui, sans-serif;
+    --font-mono:  "Red Hat Mono", ui-monospace, monospace;
+    --font-serif: "Newsreader", Georgia, serif;
+  }
+
+  /* --font-ui's default, on :root, on a nested platform scope and on every
+     place band: a band inside a Coherence or Audax page (their two recorded
+     --font-ui exceptions) gets the platform face back unless its own app
+     sets one (METIS-pub#884, as tokens/semantic.css). */
+  :root,
+  [data-app="metis"],
+  .place-band[data-app] {
+    --font-ui: "Red Hat Display", system-ui, sans-serif;
+  }
+}
+
+
+/* ═══ crm/css/tokens/semantic.css ═══ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TIER 2 — SEMANTIC
+   What a colour MEANS. Defined only in terms of tier 1.
+   This is the ONLY tier an app theme may override — see tokens/apps.css and
+   docs/dev/web/design-system.md §4.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@layer tokens {
+  /* The platform's defaults, on :root, on a nested platform scope and on
+     every place band: the band wears its holon's app (data-app,
+     METIS-pub#884), and a band inside another app's page must answer every
+     token here afresh, or it inherits that app's. The band's own app theme,
+     in a later layer, then overrides only what that app sets. One copy of the
+     values; .claude/rules/web-placement.md rule 7. */
+  :root,
+  [data-app="metis"],
+  .place-band[data-app] {
+    /* ── Accent ────────────────────────────────────────────────────────
+       An app overrides --color-accent and --color-accent-text as a PAIR; a
+       dark accent needs light text and vice versa. Everything else here is
+       derived with color-mix(in oklab, …), which is what makes re-accenting
+       a whole app a one-line change. oklab, never sRGB — sRGB mixing
+       produces muddy midpoints. */
+    --color-accent:      var(--olive-600);
+    --color-accent-text: var(--white);
+
+    /* Decorative — washes, illustrations, non-load-bearing flourishes.
+       Themeable within an app's own content area only. */
+    --color-decor: var(--olive-300);
+
+    /* Display face — the platform's is the UI face. Declared on :root and NOT
+       on `*`: an app overrides this token directly, on its own content area,
+       and a `*` declaration would re-assert the default on every descendant of
+       that area and beat the inherited override. That is the opposite of the
+       accent-derived tokens, which must be on `*` precisely because they are
+       recomputed per element rather than inherited. A derivation goes on `*`;
+       a themeable token's own default goes on :root. */
+    /* Newsreader. The platform's brand IS The Gathering, and that brand sets
+       block titles in its serif — so the default display face is the serif,
+       not a second name for the UI face. An app overrides this with its own
+       display face inside its own content area (Coherence does).
+
+       This is the token page titles consume. It is NOT for 14px card titles or
+       labels: the brand uses the serif for block titles only, everything else
+       is Red Hat. A rule reaching for this token should be setting a title. */
+    --font-display: var(--font-serif);
+
+    /* Decorative backdrop. Defaults to none and is opted into per PAGE,
+       never app-wide — otherwise every dense table view inherits flavour it
+       does not want. Never place art directly behind body text; content
+       keeps its --color-surface layer. docs/dev/web/design-system.md §4.6. */
+    --app-backdrop: none;
+
+    /* ── Text and surfaces ─────────────────────────────────────────────── */
+    --color-text:        var(--green-900);
+    /* Full black, for section headings that have to read as structure rather
+       than as body copy. Deliberately blacker than --color-text, which is a
+       warm near-black chosen for long-form reading. */
+    --color-text-strong: var(--black);
+    --color-text-muted:  var(--stone-500);
+    --color-text-faint:  var(--stone-300);
+    --color-text-invert: var(--white);
+
+    --color-bg:           var(--stone-50);
+    --color-surface:      var(--white);
+    --color-surface-2:    var(--stone-100);
+    --color-border:       var(--stone-200);
+    --color-border-light: var(--stone-150);
+
+    /* ── Status ────────────────────────────────────────────────────────
+       Never themeable: an app must not be able to make its errors invisible. */
+    --color-danger:        var(--red-600);
+    --color-danger-strong: var(--red-800);
+    --color-danger-bg:     var(--red-50);
+    --color-danger-border: var(--red-100);
+
+    --color-success:        var(--moss-700);
+    --color-success-bg:     var(--moss-50);
+    --color-success-border: var(--moss-100);
+
+    --color-warning:        var(--amber-900);
+    --color-warning-bg:     var(--amber-50);
+    --color-warning-border: var(--amber-100);
+
+    /* The only genuinely missing status pair. These primitives already exist
+       and are literally the hex that outreach's `pending` state and the old
+       `.step-access-chip` hardcoded — this names a pair already in use, rather
+       than inventing a colour. Issue #208; the step chip became
+       `.chip--info` in METIS-pub#339. */
+    --color-info:        var(--cat-sky-800);
+    --color-info-bg:     var(--cat-sky-100);
+    --color-info-border: var(--cat-sky-200);
+
+    /* ── Motion ───────────────────────────────────────────────────────── */
+    --transition-fast: var(--dur-fast) var(--ease-out);
+    --transition-base: var(--dur-base) var(--ease-out);
+  }
+
+/* ── Theme-derived tokens — declared on every element, deliberately ────
+   A custom property substitutes its var()s at computed-value time on the
+   element that DECLARES it. A token declared on :root as
+   `--btn-bg: var(--color-accent)` therefore resolves against <html>'s accent
+   and inherits downward as a literal colour — overriding --color-accent on
+   <body data-app="…"> can never reach it.
+
+   So every token that transitively depends on a themeable tier-2 token is
+   declared here, on `*`, where it re-resolves against each element's own
+   inherited accent. Tokens that depend on nothing themeable stay on :root,
+   which is one declaration instead of one per element.
+
+   Adding a token that references a themeable token? It belongs in this
+   block. web/app/tests_design_tokens.py enforces that.
+   ──────────────────────────────────────────────────────────────────────── */
+  *,
+  ::before,
+  ::after {
+    --color-accent-ring:  color-mix(in oklab, var(--color-accent) 15%, transparent);
+    /* The accent darkened until it holds up as a 3px line on a light surface.
+       70% is set by the lightest accent in the system: the wash above is ~1.1:1
+       against white, this lands the palest app accent near 4:1 and everything
+       else well past it, so --focus-ring clears the 3:1 non-text contrast bar
+       (WCAG 1.4.11) in every theme without being hand-picked per app. Distinct
+       from --color-accent-hover, which is a surface fill and free to move for
+       reasons that have nothing to do with a focus outline. */
+    --color-accent-ring-solid: color-mix(in oklab, var(--color-accent) 70%, var(--black));
+    --color-accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--black));
+    --color-accent-soft:  color-mix(in oklab, var(--color-accent) 12%, var(--white));
+    --color-accent-quiet: color-mix(in oklab, var(--color-accent) 6%, var(--white));
+
+    /* The configuration chrome (METIS-pub#375): the grey ground, ruled frame
+       and quiet ink of an object's configuration view, and the hanging tab
+       that leads there. Derived from the surface and text tokens rather than
+       picked, and on `*` rather than :root: none of these inputs is on the
+       theme allowlist, but Audax re-declares the surfaces for its parchment
+       ground (design-system.md §11), and a :root declaration would freeze the
+       frame to the platform's surfaces inside Audax's pages. */
+    /* A settings page must read as a different room at a glance (METIS-pub#967):
+       a mid grey mixed with the muted ink, which white boxes stand out from. */
+    --color-config-ground: color-mix(in oklab, var(--color-surface-2) 78%, var(--color-text-muted));
+    --color-config-frame:  color-mix(in oklab, var(--color-border) 55%, var(--color-text-muted));
+    --color-config-ink:    color-mix(in oklab, var(--color-text-muted) 70%, var(--color-text));
+
+  }
+}
+
+
+/* ═══ crm/css/tokens/components.css ═══ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TIER 3 — COMPONENT
+   Per-component tokens, defined only in terms of tier 2 (or tier 1 for
+   categorical identity colours, which must not follow an accent).
+
+   NEVER a literal here. A colour that genuinely must not follow the accent
+   is allowed, but only with a comment saying why — see the extension banner
+   below for the canonical example. docs/dev/web/design-system.md §3.2.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@layer tokens {
+  :root {
+    /* ── Focus ─────────────────────────────────────────────────────────── */
+    --focus-ring-width: 3px;
+
+    /* ── List toolbar (crm/css/components/list-toolbar.css) ──────────── */
+    /* A field that must be set first (a board's Journey): a red bloom
+       around its pill. Status colours are never themeable, so :root. */
+    --list-field-needs-value-ring: 0 0 0 var(--focus-ring-width) var(--color-danger-bg);
+
+    /* ── Density (crm/css/base.css, components/field-block.css) ───────────
+       A container's choice, never an app theme value (design-system.md:
+       "Surfaces, radius and density stay platform"). Controls read these;
+       a container tightens them with data-density="compact" (the side
+       panel declares it in shell/base.html). Only existing --space-* steps:
+       the scales stay fixed. */
+    --control-pad-y:    var(--space-2);
+    --control-pad-x:    var(--space-4);
+    --control-gap:      var(--space-2);
+    --field-gap:        var(--space-2);   /* label to control */
+    --field-stack-gap:  var(--space-3);   /* between fields (the old 0.75-0.85rem) */
+    --section-gap:      var(--space-4);
+    --field-pad:        var(--space-1);   /* a text box's or select's padding */
+    --control-min-h:    auto;
+    --date-box-w:       auto;             /* the quick date's date box (follow-up-row.css) */
+
+    /* ── Buttons ───────────────────────────────────────────────────────── */
+    --btn-radius:        var(--radius-sm);
+    /* Secondary — the outlined "not the main action" button: Cancel, Reset,
+       Back out. Reads as a real button so it can sit beside a primary in a
+       form footer without looking disabled. */
+    --btn-secondary-bg:      var(--color-surface);
+    --btn-secondary-fg:      var(--color-text);
+    --btn-secondary-border:  var(--color-border);
+    --btn-secondary-hover:   var(--color-surface-2);
+
+    /* Quiet — borderless tertiary, for dense rows and toolbars where a
+       bordered button per row would be visual noise. */
+    --btn-quiet-bg:      transparent;
+    --btn-quiet-fg:      var(--color-text-muted);
+    --btn-quiet-border:  transparent;
+    --btn-quiet-hover:   var(--color-border-light);
+
+    --btn-danger-bg:     var(--color-danger);
+    --btn-danger-fg:     var(--color-text-invert);
+    --btn-danger-hover:  var(--color-danger-strong);
+
+    /* Caution — reversible-but-consequential: Reset, Re-run, Discard draft.
+       Deliberately amber rather than --color-warning: that is the warning
+       *text* colour, and this needs to read as a button, not as body copy. */
+    --btn-caution-bg:    var(--amber-500);
+    --btn-caution-fg:    var(--color-text-invert);
+    --btn-caution-hover: var(--amber-600);
+    /* Legacy name for the same pair. */
+    --btn-warning-bg:    var(--btn-caution-bg);
+    --btn-warning-hover: var(--btn-caution-hover);
+
+    /* ── Week timeline (crm/calendar/partials/week_timeline.html) ────────
+       One hour's row: tall enough for a block's time and a line of its name. */
+    --cal-hour-height: var(--space-12);
+
+    /* ── Chips / pills / badges ────────────────────────────────────────── */
+    --chip-bg:           var(--color-surface-2);
+    --chip-fg:           var(--color-text);
+    --chip-border:       var(--color-border);
+    --chip-radius:       var(--radius-full);
+
+    /* ── Cards / panels ────────────────────────────────────────────────── */
+    --card-bg:      var(--color-surface);
+    --card-border:  var(--color-border);
+    --card-radius:  var(--radius-md);
+    --card-shadow:  var(--elev-1);
+    --card-shadow-hover: var(--elev-2);
+
+    /* ── The place strip's height (crm/css/components/place-strip.css):
+       the side panel's column starts under it. ─────────────────────────── */
+    --place-strip-h: var(--space-12);
+
+    /* ── The side panel (crm/css/components/side-panel.css, METIS-pub
+       issue 825, version B): its width, from under the strip to the bottom.
+       416px to 480px, a third of the window between. ─────────────────── */
+    --side-panel-w: clamp(calc(var(--space-16) * 6.5), 34vw, calc(var(--space-16) * 7.5));
+
+    /* ── The HUD frame round every signed-in page (METIS-pub 919, 966;
+       crm/css/components/place-strip.css): the dark ground, the thin edge
+       round the page, the top bar's height, the height of the agent's corner
+       (and of the phone's bottom bar) and the corner's width. One colour
+       everywhere: the strip's own, never an app's ink. ─────────────────── */
+    --hud-ink: var(--place-strip-bg);
+    --hud-edge: var(--space-2);
+    --hud-top: var(--place-strip-h);
+    --hud-base: calc(var(--space-16) + var(--space-2));
+    --hud-corner-w: calc(var(--space-16) + var(--space-6));
+    /* The frame's label at the top bar's left end (METIS-pub 924): the badge
+       and the line; the bar's search box starts after it. */
+    --hud-label-w: calc(var(--space-16) * 4);
+
+    /* ── The two floating surfaces in the frame, the page's card and the
+       side panel (METIS-pub issue 942): one corner radius and one shadow, read by
+       both, so one cannot be square or flat where the other is round. ──── */
+    --frame-radius: var(--radius-lg);
+    --frame-shadow: var(--elev-2);
+
+    /* ── To-do kinds (crm/css/components/todo-list.css, METIS-pub
+       issue 826):
+       categorical identity colours, one per kind, so Action, Outreach and
+       Camp read apart at a glance. Tier 1 on purpose: a kind must not
+       follow an app's accent. Camp is the camp class's own pair. ───────── */
+    --todo-kind-action-bg:     var(--cat-sky-100);
+    --todo-kind-action-text:   var(--cat-sky-800);
+    --todo-kind-outreach-bg:   var(--cat-pink-200);
+    --todo-kind-outreach-text: var(--cat-pink-900);
+    --todo-kind-camp-bg:       var(--cat-mint-300);
+    --todo-kind-camp-text:     var(--cat-mint-900);
+    --todo-kind-conversation-bg:   var(--cat-indigo-100);
+    --todo-kind-conversation-text: var(--cat-indigo-900);
+
+    /* ── Tables ────────────────────────────────────────────────────────── */
+    --table-header-bg:  var(--color-surface-2);
+    --table-border:     var(--color-border-light);
+
+    /* ── Status tags ───────────────────────────────────────────────────── */
+    --tag-success-bg: color-mix(in oklab, var(--color-success) 18%, var(--white));
+    --tag-success-fg: color-mix(in oklab, var(--color-success) 65%, var(--black));
+    --tag-fail-bg:    color-mix(in oklab, var(--color-danger) 18%, var(--white));
+    --tag-fail-fg:    color-mix(in oklab, var(--color-danger) 60%, var(--black));
+
+    --published-bg: var(--cat-emerald-100);
+    --published-fg: var(--cat-emerald-800);
+
+    /* ── Due dates ─────────────────────────────────────────────────────
+       Overdue is a danger state, so it derives from --color-danger. "Today"
+       is a nudge, not an error, and keeps its own amber. */
+    --overdue-fg: var(--red-700);
+    --overdue-bg: var(--cat-blush-50);
+    --today-fg:   var(--amber-700);
+
+    /* ── Environment indicator (dev only) ──────────────────────────────
+       Deliberate exception: this stripe exists to be alarming when a dev
+       server is pointed at the production database. It must look identical
+       in every app, so it never follows an accent. */
+    --nav-env-dev:         var(--amber-400);
+    --nav-env-dev-prod-db: var(--red-200);
+    --nav-env-prod-db-rule: var(--red-500);
+
+    /* ── Holon type identity ───────────────────────────────────────────
+       Categorical, not semantic: these say *which kind of thing this is*.
+       They stay constant across app themes so a person recognises an Org
+       chip whether they are in Coherence or Audax. */
+    --holon-org-bg:      var(--cat-sage-100);
+    --holon-org-text:    var(--green-900);
+    /* The dark strip at the top of every page: one colour everywhere, never an
+       app's (METIS-pub 826, m2: it was olive on Audax pages, teal elsewhere). */
+    --place-strip-bg:    var(--green-900);
+    --holon-domain-bg:   var(--cat-rose-800);
+    --holon-domain-text: var(--cat-rose-100);
+    --holon-event-bg:    var(--cat-lime-700);
+    --holon-event-text:  var(--cat-lime-100);
+    --holon-camp-bg:     var(--cat-mint-300);
+    --holon-camp-text:   var(--cat-mint-900);
+    --holon-local-gathering-bg:          var(--cat-jade-300);
+    --holon-local-gathering-text:        var(--cat-jade-900);
+    --holon-coherence-conversation-bg:   var(--cat-violet-300);
+    --holon-coherence-conversation-text: var(--cat-violet-950);
+    --holon-experience-bg:               var(--cat-pink-200);
+    --holon-experience-text:             var(--cat-pink-900);
+    --holon-outreach-network-bg:         var(--cat-blue-100);
+    --holon-outreach-network-text:       var(--cat-blue-900);
+    /* An Outreach List sits one step along from its Network — indigo reads as
+       the same blue family without the two being mistaken for each other in a
+       tree that shows both. */
+    --holon-outreach-list-bg:            var(--cat-indigo-100);
+    --holon-outreach-list-text:          var(--cat-indigo-900);
+    /* A tenant is a boundary, not a thing anyone works on (METIS-pub 453):
+       neutral stone, so it never competes with the categorical types. */
+    --holon-tenant-bg:                   var(--stone-200);
+    --holon-tenant-text:                 var(--stone-800);
+    /* Audax's two types. Same green family as each other because a Mission
+       belongs to a Quest and the pair should read as related, distinct
+       enough from Org's sage to stay tellable apart on one row. Categorical
+       primitives, not Audax's forest tokens: these chips render on platform
+       pages too, and platform CSS must not reach into an app's tier 1. */
+    --holon-quest-bg:                    var(--cat-emerald-100);
+    --holon-quest-text:                  var(--cat-emerald-800);
+    --holon-mission-bg:                  var(--cat-lime-100);
+    --holon-mission-text:                var(--cat-lime-700);
+
+    /* ── Journey-type palette (filter chips + journey picker) ──────────
+       Person journeys are the accent-tinted default; holon journeys borrow
+       the success moss; conversation journeys are neutral. */
+    --journey-holon-bg:         var(--moss-50);
+    --journey-holon-bg-active:  var(--moss-100);
+    --journey-holon-text:       var(--moss-700);
+    --journey-convo-bg:         var(--color-surface-2);
+    --journey-convo-bg-active:  var(--color-border);
+
+    /* ── Flow note types ───────────────────────────────────────────────
+       Categorical: a comment is blue in every app. */
+    --note-comment-bg:     var(--cat-sky-100);
+    --note-comment-text:   var(--cat-sky-800);
+    --note-comment-border: var(--cat-sky-200);
+
+    /* ── Interest tags ─────────────────────────────────────────────────
+       Categorical role colours, fixed product-wide. */
+    --interest-leader-bg:     var(--cat-teal-600);
+    --interest-catalyst-bg:   var(--cat-fern-600);
+    --interest-ambassador-bg: var(--cat-steel-600);
+  }
+
+  /* ── Theme-derived component tokens ────────────────────────────────
+     On `*`, not :root — see the long note in tokens/semantic.css. These
+     reference the accent, so they must re-resolve inside a theme scope or a
+     themed app gets olive buttons and olive chips. That is not theoretical:
+     it is exactly what shipped, and what the Coherence teal exposed. */
+  *,
+  ::before,
+  ::after {
+    /* Two focus colours, because focus has two jobs and one accent wash
+       cannot do both.
+
+       --focus-ring is the *indicator*: a solid outline that has to be seen
+       against the surface behind it, so it takes the darkened accent that
+       tier 2 derives for exactly this. An accent wash cannot serve here — at
+       15% alpha it lands around 1.1:1 against white, which is a focus ring
+       only in the markup.
+
+       --focus-halo is the *emphasis*: a soft accent bloom drawn as a
+       box-shadow around an already-visible element (the autocomplete field,
+       a selected journey node). 15% is right there, and stronger is wrong.
+
+       An app brand may override either. Do it on `*` like everything else
+       accent-derived — see the note in tokens/semantic.css. */
+    --focus-ring:      var(--color-accent-ring-solid);
+    --focus-halo:      var(--color-accent-ring);
+
+    --btn-bg:          var(--color-accent);
+    --btn-fg:          var(--color-accent-text);
+    --btn-bg-hover:    var(--color-accent-hover);
+
+    --chip-accent-bg:  var(--color-accent-soft);
+    --chip-accent-fg:  var(--color-accent-hover);
+    --chip-solid-bg:   var(--color-accent);
+    --chip-solid-fg:   var(--color-accent-text);
+
+    --table-row-hover: var(--color-accent-quiet);
+
+    /* Quiet text on the HUD frame's ink (the frame's label, METIS-pub 924):
+       derived from --color-text-invert, so on `*`. */
+    --hud-on-ink-muted: color-mix(in oklab, var(--color-text-invert) 65%, transparent);
+
+    --journey-person-bg:        var(--color-accent-quiet);
+    --journey-person-bg-active: color-mix(in oklab, var(--color-accent) 22%, var(--white));
+
+    /* ── Page header (the shared list-page banner) ─────────────────────
+       The accent wash and everything drawn on it. All accent-derived, so
+       all of it lives here rather than on :root.
+
+       --page-header-count-fg is darkened rather than the raw accent on
+       purpose: as a --text-2xl numeral, Coherence's teal is too thin to read
+       on white. Mixing toward the text colour keeps it the app's colour and
+       gives it enough weight to be a figure rather than a tint. */
+    --page-header-bg:
+      linear-gradient(
+        135deg,
+        var(--color-accent-soft),
+        color-mix(in oklab, var(--color-accent) 4%, var(--color-surface)) 55%,
+        var(--color-surface)
+      );
+    --page-header-border: color-mix(in oklab, var(--color-accent) 22%, var(--color-border));
+    --page-header-count-fg: color-mix(in oklab, var(--color-accent) 62%, var(--color-text));
+
+    /* ── Touched fields (multi-field editors) ──────────────────────────
+       Quiet on purpose: this marks "you have edited this in this session",
+       which is orientation, not a warning. Strong enough to scan a long form
+       for, weak enough to read text on. */
+    --touched-field-bg:   var(--color-accent-quiet);
+    --touched-field-edge: color-mix(in oklab, var(--color-accent) 45%, var(--color-surface));
+
+    /* ── The publishing chrome (METIS-pub issue 633) ───────────────────
+       A holon's Publishing view: the configuration frame, tinted light
+       violet so the two framed views tell apart at a glance. The categorical
+       violet, not the accent: the tint names the *kind of page* and must not
+       follow an app's theme. Derived from the surface and the configuration
+       tokens, which Audax re-declares, so on `*` with them. The ink is the
+       configuration ink, so text contrast is Configuration's. */
+    --color-publish-ground: color-mix(in oklab, var(--cat-violet-300) 14%, var(--color-surface));
+    --color-publish-frame:  color-mix(in oklab, var(--cat-violet-300) 45%, var(--color-config-frame));
+    --color-publish-ink:    var(--color-config-ink);
+  }
+
+  /* Compact: one step down each. On a touch screen every control keeps a
+     finger's height, whatever the density. */
+  [data-density="compact"] {
+    --control-pad-y:    var(--space-1);
+    --control-pad-x:    var(--space-2);
+    --control-gap:      var(--space-1);
+    --field-gap:        var(--space-1);
+    --field-stack-gap:  var(--space-2);
+    --section-gap:      var(--space-3);
+    --date-box-w:       calc(var(--space-16) * 2);
+  }
+
+  @media (pointer: coarse) {
+    [data-density="compact"] {
+      --control-min-h: 44px;
+    }
+  }
+}
+
+
+/* ═══ crm/css/tokens/apps.css ═══ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   PER-APP THEMES — the `apps` cascade layer.
+
+   Scope comes from <body data-app="…">, derived from the resolved URL
+   namespace (metis_apps/metis/context_processors.py:theme_context), so a
+   theme applies exactly where the app owns the page — and nowhere else. A
+   person record opened from a Coherence conversation is platform data and
+   renders in the platform accent; that seam is honest about ownership.
+
+   ALLOWLIST — an app may set these, and nothing else:
+     page-wide   [data-app="x"]        --color-accent, --color-accent-text
+     own content [data-app="x"] main   --color-decor, --font-display
+                                       --app-backdrop (per page, §4.6)
+     place band  .place-band[data-app="x"], beside the content scope: the
+                 band wears the app of the holon it heads, whichever app
+                 serves the page (METIS-pub#884; web-placement.md rule 7).
+                 The platform's own defaults answer [data-app="metis"]
+                 (tokens/semantic.css, primitives.css), so a band wearing
+                 the platform inside another app's page is plain again.
+
+   --font-ui is allowlisted for Coherence and Audax ONLY, by two explicit
+   decisions recorded in docs/dev/web/design-system.md §10 and §11. Both brands treat
+   their body face as load-bearing rather than decorative, and both accepted the
+   cost knowingly. Two is a list, not an open door: a third app wanting its
+   own body face is a conversation about the type system, not a copy of one
+   of those blocks. The allowlist in deploy/check_design_tokens.py is keyed by
+   slug precisely so a third cannot appear quietly.
+
+   The app's own content area is <main>. `[data-app-content]` is the same
+   scope named explicitly, for the one case where the content area cannot be
+   a <main> — the styleguide's preview canvas, which sits inside the shell's
+   own <main> and so would never match the descendant selector. Without it
+   the deep half of a theme is invisible in the tool built to review it.
+
+   Never, by anyone: the type scale, the spacing scale, --font-mono, or any
+   shape/radius/density token. Those are what keep the MetisApps one product
+   rather than several sharing a login. --font-ui belongs on that list too,
+   with the two recorded exceptions noted above.
+
+   --color-accent and --color-accent-text must be set as a PAIR: everything
+   else (hover, ring, tints) is color-mix()'d off the accent in
+   tokens/semantic.css, but text contrast cannot be derived until
+   contrast-color() is Baseline.
+
+   See docs/dev/web/design-system.md §4. Enforced by deploy/check_design_tokens.py.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@layer apps {
+  /* Coherence's, Gathering's and Audax's themes live with their apps
+     (metis_apps/<app>/static/<app>/css/theme.css) because they draw on
+     app-owned brand primitives; platform CSS referencing an app's tokens
+     would point the dependency arrow upward. Apps whose theme needs only
+     platform primitives stay here.
+
+     Gathering sets no accent at all, deliberately. The platform's brand ramps
+     were promoted out of The Gathering's own palette, so --olive-600 IS its
+     brand hue and it inherits the right colour by doing nothing. It used to
+     set --orange-500 here; orange is that brand's "at most one per page"
+     ticket accent, not a second brand hue, and an app-wide orange spent that
+     budget on every chip and focus ring at once. See gathering/css/theme.css. */
+
+  /* Outreach — the steel blue already used for outreach-network holons and
+     the ambassador interest tag. */
+  [data-app="outreach"] {
+    --color-accent:      var(--cat-steel-600);
+    --color-accent-text: var(--white);
+  }
+
+  /* ── Nav tints ─────────────────────────────────────────────────────
+     An app's tabs in the place band carry its own colour, so which app a
+     tab opens is legible at a glance. Keyed on [data-app-group], NOT
+     [data-app]: the band renders on every page, so these apply wherever you
+     are — that is the point. They reference each app's primitive directly rather than
+     var(--color-accent), which outside the app's own routes would resolve to
+     whatever page you happen to be on.
+
+     Coherence's, Gathering's and Audax's tints live in their own nav.css, next
+     to the brand primitives they draw on. */
+  [data-app-group="outreach"] {
+    --app-nav-bg:          color-mix(in oklab, var(--cat-steel-600) 8%, var(--white));
+    --app-nav-bg-hover:    color-mix(in oklab, var(--cat-steel-600) 15%, var(--white));
+    --app-nav-item-active: color-mix(in oklab, var(--cat-steel-600) 24%, var(--white));
+  }
+
+  /* ── Shell chrome re-asserts platform geometry ─────────────────────
+     The strip taking each app's ink is a wanted "where am I" cue
+     (METIS-pub#793). The strip changing *shape* per app is not —
+     navigation must feel stable across apps, so chrome pins the platform
+     radii regardless of what an app theme is doing on the page. */
+  .place-strip,
+  .hijack-bar {
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   14px;
+    --radius-full: 999px;
+    --font-display: var(--font-ui);
+  }
+}
+
+
+/* ═══ gathering/css/tokens/brand.css ═══ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   THE GATHERING BRAND — app-owned tokens.
+
+   Source: specs/the-gathering-style.zip (The Gathering Design System, exported
+   from Figma; its reference page is a 1440px marketing homepage).
+
+   This file is deliberately SHORT, and that is the interesting part.
+
+   The platform's own primitive tier is already The Gathering's palette — the
+   brand ramps in crm/css/tokens/primitives.css were promoted out of the public
+   site, so --olive-600 IS the kit's #989B4B, --green-900 IS its dark-green
+   #192F2B, --cream IS its canvas #F6F7EE, --orange-500 IS the hue the kit files
+   under "core accent orange", and the --elev-* shadows are already tinted
+   rgb(25 47 43) rather than black. Even --font-serif is Newsreader and
+   --font-mono is Red Hat Mono.
+
+   Read that orange line carefully: it says the two token FILES agree on a
+   value, not that orange is this app's accent. It is not. Olive is the brand
+   hue; orange is the one loud element a page is allowed, and Gathering uses it
+   exactly once (.tg-tickets in theme.css). Nothing sets it app-wide.
+
+   So Gathering does not need to restate the palette. Restating it would fork
+   it: two sources of truth for one brand, drifting apart on the first tweak.
+   What lives here is only what the platform tier genuinely lacks —
+
+     · the four supporting hues (clay, earth red, beige, soft turquoise) that
+       the marketing system uses and the CRM never had;
+     · the hexagon's geometry, which is a brand constant, not a layout choice;
+     · the kit's editorial type scale, kept under --tg-* rather than mapped
+       onto --text-*. The platform scale is 14px-rooted and dense; this one
+       peaks at an 80px serif title. They are different instruments, and a
+       Gathering screen that wants brand metrics asks for them by name.
+
+   Deliberately NOT here, for the same reasons as Coherence's brand.css:
+
+   1. The kit's own token names (--accent, --font-display, --space-4,
+      --radius-lg, --surface-card …) collide with platform tokens of the same
+      name and different values. Brand values arrive under a --tg-* prefix and
+      are mapped onto platform tokens only at the points the theme allowlist
+      permits (theme.css).
+   2. --font-ui, the type scale and the spacing scale are untouched. The kit
+      wants Red Hat Text for body; the platform runs Red Hat Display. That is
+      a real difference, but a body-face swap changes row height and
+      truncation in every shared table and chip at once, and
+      docs/dev/web/design-system.md §4.2 records Coherence as the ONE app permitted
+      to make it. Gathering's identity comes from its display face, its
+      hexagons and its ink — not from re-litigating that.
+
+   Brand rules encoded here (style.md §Colour, §Type, §Layout):
+     · Olive #989B4B is the brand hue. Orange is not a second brand hue — it
+       is the "at most one per page" ticket accent (style.md's checklist).
+     · Two grounds, only two: warm canvas and deep forest green.
+     · Radii 4 / 8 / 12 / 16, pills and circles. Shadows green-tinted, never
+       black. Hairlines rgba(25,47,43,.12).
+     · Hexagon height = 1.1255 × width. Fixed, everywhere.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@layer tokens {
+  :root {
+    /* ── Supporting hues ─────────────────────────────────────────────
+       Verbatim from the kit's colors.css. The platform tier has no
+       equivalent, so they are introduced here as Gathering primitives and
+       referenced only from Gathering's own theme and components.
+
+       --tg-turquoise is the kit's link/"connect" hue. It is the same value as
+       the platform's --cat-steel-600, which Outreach uses as an accent; it is
+       restated under its brand name rather than borrowed, because a
+       categorical holon colour and a brand link colour are different things
+       that happen to agree today. */
+    --tg-turquoise:      #347a9d;
+    --tg-turquoise-soft: #a8daca;
+    --tg-clay:           #d4a36b;
+    --tg-earth-red:      #853b1d;
+    --tg-beige:          #eae1ca;
+
+    /* ── The primaries this file borrows ─────────────────────────────
+       Restating the palette is exactly what the header refuses to do, so
+       these are not copies: each names the platform token and carries the
+       kit's value only as a *fallback*. Wherever the platform tier is
+       loaded — every product page — the platform token wins and there is
+       one source of truth. An IRIS card is the one place it is not loaded:
+       it is a standalone document Playwright renders with this file inlined
+       and nothing else, so the fallback is what keeps the card correct
+       without retyping the palette into iris/cards/the-gathering (#332). */
+    --tg-green-900: var(--green-900, #192F2B);
+    --tg-canvas:    var(--cream, #F6F7EE);
+    --tg-olive-600: var(--olive-600, #989B4B);
+    /* The kit's card olive, a shade greener than the platform ramp's
+       --olive-400 (#b8bb78). The card pack is its only consumer, so it is
+       declared at the kit's value rather than moving the platform step. */
+    --tg-olive-400: #b9bb72;
+
+    /* ── Card-pack tints ─────────────────────────────────────────────
+       Retyped inside iris/cards/the-gathering until #332; declared here so
+       the cover images and the product read one file. Derived rather than
+       transcribed: each is the ink stepped towards the canvas, so they stay
+       correct if either ground moves. The card's old literals were
+       #2c443f / #2c4a42 / #4a5f5a / #b7c4bf / #d6ded9. */
+    --tg-ink-soft:  color-mix(in oklab, var(--tg-green-900) 90%, var(--tg-canvas));
+    --tg-ink-muted: color-mix(in oklab, var(--tg-green-900) 88%, var(--tg-canvas));
+    --tg-ink-faint: color-mix(in oklab, var(--tg-green-900) 76%, var(--tg-canvas));
+    --tg-sage-300:  color-mix(in oklab, var(--tg-green-900) 26%, var(--tg-canvas));
+    --tg-sage-200:  color-mix(in oklab, var(--tg-green-900) 13%, var(--tg-canvas));
+
+    /* ── Hexagon ─────────────────────────────────────────────────────
+       The brand's primary shape. The ratio is a brand constant — every hex in
+       the system is height = 1.1255 × width, so it is a token and not a
+       number typed into each rule.
+
+       --tg-hex-clip is the plain polygon, safe anywhere. The exact Figma
+       silhouette with softened corners is an SVG clipPath, which Chrome
+       cannot reference across files — it needs the <defs> block inlined into
+       the document (gathering/partials/_hex_defs.html). */
+    --tg-hex-ratio: 1.1255;
+    --tg-hex-clip: polygon(50% 0%, 100% 27.6%, 100% 72.1%, 50% 100%, 0% 71.9%, 0% 27.6%);
+    /* The same Figma silhouette as the SVG clipPath — rounded corners — as a
+       CSS `shape()`, which needs no <defs> inlined in the document. Converted
+       point for point from gathering/partials/_hex_defs.html (percentages of
+       the box, as its objectBoundingBox units are fractions of it).
+
+       Never use it bare. A browser without `shape()` (iOS before 18.4,
+       Firefox before 148) finds `clip-path: var(--tg-hex-clip-soft)` invalid at
+       computed-value time and drops the clip altogether — square photos, not
+       sharp hexagons. Swap it in for `--tg-hex-clip` inside
+       `@supports (clip-path: shape(...))`, so the fallback is the polygon. */
+    --tg-hex-clip-soft: shape(
+      from 49.37% 0.02%,
+      curve to 53.13% 0.59% with 50.64% -0.07% / 51.95% 0.14%,
+      line to 96.43% 22.64%,
+      curve to 100% 27.95% with 98.53% 23.82% / 99.91% 25.74%,
+      vline to 72.06%,
+      curve to 94.34% 78.31% with 99.69% 75.54% / 97.38% 76.68%,
+      curve to 53.41% 99.15% with 80.89% 85.51% / 66.87% 91.94%,
+      curve to 45.73% 98.7% with 50.48% 100.34% / 48.46% 99.92%,
+      curve to 3.45% 77.14% with 31.45% 92.25% / 17.69% 83.78%,
+      curve to 0% 71.89% with 1.27% 75.77% / 0.19% 74.27%,
+      vline to 27.61%,
+      curve to 3.45% 22.7% with 0.25% 25.46% / 1.49% 23.94%,
+      curve to 17.59% 15.44% with 7.42% 20.2% / 13.22% 17.69%,
+      curve to 46.87% 0.59% with 27.32% 10.45% / 37.15% 5.6%,
+      curve to 49.37% 0.02% with 47.63% 0.3% / 48.54% 0.08%,
+      close
+    );
+    /* Honeycomb rows overlap vertically by this fraction of a cell's height. */
+    --tg-hex-overlap: 0.189;
+
+    /* ── Editorial type scale ────────────────────────────────────────
+       The homepage's scale, trimmed to the steps something consumes. Adding
+       a step back is fine when a rule needs it; carrying nine unused ones is
+       how a token file stops being read. Used only by Gathering's own display
+       treatments; nothing shared consumes it. These are the desktop maxima;
+       the fluid steps built from them are just below. */
+    --tg-t-title:    80px;
+    --tg-t-title-sm: 56px;
+    --tg-t-intro:    28px;
+    --tg-t-body:     18px;
+
+    /* The design system's own named steps, added for the public brand page
+       (view:brand) which renders every one of them live. Two of them disagree
+       with the steps above and the disagreement is deliberate, not resolved
+       here: the system calls default body 16px where --tg-t-body is 18px, and
+       tracks the 80px title at -20/1000 where --tg-ls-title is -0.03em. The
+       page shows the system's numbers; the components still use the tokens
+       above until someone decides to move them. */
+    --tg-t-heading:     32px;
+    --tg-t-subheading:  24px;
+    --tg-t-body-lg:     20px;
+    --tg-t-body-default: 16px;
+    --tg-t-body-sm:     12px;
+    --tg-ls-display:    -0.02em;
+
+    /* The fluid steps live here rather than in theme.css because a fluid size
+       IS a token: one clamp() per role, named, so a rule asks for "the title
+       size" instead of restating three numbers. It also keeps the literals in
+       the primitive tier, which is what a primitive tier is for. */
+    --tg-fs-title:      clamp(1.75rem, 4.2vw, var(--tg-t-title-sm));
+    --tg-fs-title-hero: clamp(2.5rem, 5.6vw, var(--tg-t-title));
+    --tg-fs-intro:      clamp(1rem, 2.2vw, var(--tg-t-intro));
+
+    /* The big figure: a year beside an archive row, a count in a stat block,
+       the "Infos" heading. Between --tg-t-heading and --tg-t-title-sm, which
+       is where the front page's composition puts it (METIS-pub#390). */
+    --tg-t-numeral:  44px;
+    --tg-fs-numeral: clamp(2rem, 3.2vw, var(--tg-t-numeral));
+
+    --tg-lh-title: 1;
+    --tg-lh-intro: 1.32;
+    --tg-lh-body:  1.4;
+
+    /* Tracking. The title is set tight, the eyebrow open. The kit's button
+       tracking (+5%, caps) is used only by .tg-button and .tg-link on the
+       public site; inside the CRM, Gathering's buttons are the platform's six
+       treatments, unchanged — see theme.css. */
+    --tg-ls-title:   -0.03em;
+    --tg-ls-eyebrow: 0.08em;
+    --tg-ls-button:  0.05em;
+
+    --tg-w-light:    300;
+    --tg-w-regular:  400;
+    --tg-w-medium:   500;
+    --tg-w-semibold: 600;
+
+    /* ── Rules and grounds ───────────────────────────────────────────
+       The hairline is the kit's, expressed as a mix off the ink so it stays
+       correct if the ground moves. The olive tick that prefixes eyebrows,
+       caps-list items and lockups is the same line everywhere. */
+    --tg-hairline:      color-mix(in oklab, var(--green-900) 12%, transparent);
+    --tg-hairline-dark: color-mix(in oklab, var(--white) 16%, transparent);
+    --tg-rule:          var(--olive-400);
+
+    /* Deep-green protection gradient for text over photography. Copy stays
+       inside the left ~40%, which is where this is still opaque. */
+    --tg-photo-gradient: linear-gradient(90deg,
+      var(--green-900) 0%,
+      color-mix(in oklab, var(--green-900) 82%, transparent) 26%,
+      color-mix(in oklab, var(--green-900) 45%, transparent) 48%,
+      transparent 72%);
+
+    /* ── Ink ─────────────────────────────────────────────────────────
+       The hand-painted flourishes are photographs of ink on paper. They are
+       multiplied into the ground so the black reads as a stain rather than a
+       grey rectangle, at an opacity low enough to sit under content. Two
+       steps, because a corner motif and a full-bleed band want different
+       weights — not a scale to add to. */
+    --tg-ink-opacity:        0.07;
+    --tg-ink-opacity-subtle: 0.045;
+  }
+}
+
+
+/* ═══ gathering/css/theme.css ═══ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   THE GATHERING THEME — the `apps` and `components` cascade layers.
+
+   Lives with its app rather than in the platform's crm/css/tokens/apps.css
+   because it draws on Gathering-owned brand primitives (tokens/brand.css);
+   platform CSS referencing an app's tokens would point the dependency arrow
+   upward, against CLAUDE.md's layer rules. Same reasoning as Coherence.
+
+   Loaded only on Gathering routes (registered on AppBrand.theme, rendered by
+   shell/_tokens_css.html), keyed off the same app_slug that sets
+   <body data-app>.
+
+   Source: specs/the-gathering-style.zip.
+
+   ── What this theme deliberately does NOT do ──────────────────────────
+
+   The kit is a marketing homepage: 80px serif titles, 160px section rhythm,
+   pill buttons in caps, Red Hat Text as the body face. Gathering's screens in
+   METIS are dense operational CRM — camp lists, create forms, holon sections
+   that share every component with the rest of the product. Applying the
+   homepage wholesale would either wreck those screens or fork every shared
+   component to survive it.
+
+   So this theme takes the same restraint Coherence's did. It changes:
+     · the display face (Newsreader, with the one olive accent phrase);
+     · the ground (warm canvas, and the deep-green second ground as an opt-in
+       section treatment);
+     · the decorative system (hexagons, ink, the olive rule, the eyebrow).
+
+   It does not touch the shape or density of anything shared: buttons keep
+   their platform treatments and radii, chips keep theirs, tables keep their
+   row height. The kit's pill/caps button and its .tg-tag are NOT reproduced
+   here — a per-app button shape is a conversation about the component set
+   (docs/dev/web/design-system.md §4.4), not something a theme file decides. Where a
+   Gathering screen wants a tag, it uses `.chip--mono`, which already renders
+   as tracked mono caps.
+
+   ── The accent ────────────────────────────────────────────────────────
+
+   Gathering sets no --color-accent, on purpose, and that is not an omission.
+
+   Olive #989B4B is The Gathering's brand hue AND the platform's default
+   accent — the platform ramps were promoted out of this very brand. So
+   Gathering inherits exactly the right colour by doing nothing, and any
+   restatement here would be a second copy of one value waiting to drift.
+
+   This replaces an earlier [data-app="gathering"] block that set the accent
+   to --orange-500. Orange is not a second brand hue: style.md's own checklist
+   reads "at most one orange element on the page" and names it the ticket
+   accent — the single most important action, once. An app-wide orange accent
+   spent that budget on every chip, link and focus ring at once. It is
+   available as .tg-tickets for the one action that deserves it.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@layer apps {
+  /* ── Gathering's own content area ──────────────────────────────────
+     The brand serif for display text. Newsreader already ships in the
+     platform's font set (crm/css/tokens/primitives.css --font-serif, loaded
+     for every route from shell/_fonts_css.html), so unlike Coherence this
+     costs no extra font request and has no fallback flash. The place band
+     wearing Gathering takes it too (METIS-pub#884).
+     --color-decor stays the platform's --olive-300, this brand's olive. */
+  [data-app="gathering"] main,
+  [data-app="gathering"][data-app-content],
+  .place-band[data-app="gathering"] {
+    --font-display: var(--font-serif);
+  }
+}
+
+@layer components {
+  /* ── Ground ────────────────────────────────────────────────────────
+     "No pure-white page background" is on the kit's pre-flight checklist.
+     The platform's page ground is --stone-50, a warm near-white; the brand's
+     is --cream (#F6F7EE), the same idea one step further into olive. Surfaces
+     stay white so cards and tables still lift off the field. */
+  [data-app="gathering"] {
+    --color-bg: var(--cream);
+
+    /* The kit's hairline: rgba(25,47,43,.12), a green-tinted line rather than
+       the platform's warm grey. Set once here, so every shared surface that
+       draws a border — tables, cards, inputs, the panel — picks it up without
+       any of them being touched. */
+    --color-border:       var(--tg-hairline);
+    --color-border-light: color-mix(in oklab, var(--green-900) 7%, transparent);
+
+    /* The kit's link hue ("connect"), taken a step towards the ink so small
+       caps links hold contrast on the canvas. .tg-dark swaps it for olive. */
+    --tg-link: color-mix(in oklab, var(--tg-turquoise) 85%, var(--green-900));
+  }
+
+  /* ── Display type ──────────────────────────────────────────────────
+     Newsreader, regular, tight, sentence case — never uppercase, and never
+     bold. The scale clamps down fluidly; --tg-t-title is the desktop maximum.
+
+     Matched by CLASS, never by element. `h1, h2` used to be in here, and that
+     was wrong twice over. It reached into user-authored HTML — a description is
+     Quill output rendered verbatim, so headings people typed into their prose
+     came out in the serif at up to 56px. And it put the serif on every section
+     heading ("People", "Journeys"), which reads as a mistake rather than a
+     treatment: this brand's serif is for the big title at the top of a page,
+     not for the labels down it.
+
+     So the page title gets it — via .detail-header h1 and .header-name-field
+     in crm/css/detail.css, which consume --font-display directly — a page that
+     wants a block title asks for one with .tg-title, and nothing else is
+     touched.
+
+     Not scoped to <main>, and it does not need to be: the serif arrives via
+     --font-display, which the apps layer above declares only on the app's own
+     content area. Outside it — the place strip, the
+     hijack bar — var(--font-display) still resolves to the platform default, so the
+     shell keeps platform type without this selector having to say so.
+
+     Saying it here instead would break the styleguide, whose preview canvas
+     sits INSIDE the shell's own <main> and so can never match a `main`
+     descendant selector. That is the same reason [data-app-content] exists
+     (crm/css/tokens/apps.css). */
+  [data-app="gathering"] .tg-title {
+    font-family: var(--font-display);
+    font-weight: var(--tg-w-regular);
+    font-size: var(--tg-fs-title);
+    line-height: var(--tg-lh-title);
+    letter-spacing: var(--tg-ls-title);
+    text-wrap: balance;
+  }
+
+  /* The full 80px title is opt-in, for a page opener with room for it. A CRM
+     page header is not that; the hub and the styleguide are. */
+  [data-app="gathering"] .tg-title--hero {
+    font-size: var(--tg-fs-title-hero);
+  }
+
+  [data-app="gathering"] .tg-display {
+    font-family: var(--font-display);
+    font-weight: var(--tg-w-regular);
+    letter-spacing: var(--tg-ls-title);
+    line-height: var(--tg-lh-intro);
+  }
+
+  /* THE ONE FLOURISH. Every block title carries a single olive accent phrase,
+     with at most one italic word inside it. Nowhere else in the system — not
+     in body copy, not in labels, not twice in one title.
+
+       <h1 class="tg-title">The Gathering is a living experiment
+         <span class="tg-accent">in <em>regenerative</em> culture</span></h1>
+
+     Both resolve to the accent, which lifts to olive-400 on the dark ground
+     via .tg-dark below — so neither is ever hard-coded. */
+  [data-app="gathering"] :where(.tg-title, .tg-display) .tg-accent,
+  [data-app="gathering"] :where(.tg-title, .tg-display) em {
+    color: var(--color-accent);
+  }
+
+  [data-app="gathering"] :where(.tg-title, .tg-display) em {
+    font-style: italic;
+    font-weight: var(--tg-w-regular);
+  }
+
+  /* Intro paragraph — Red Hat Display at the brand's generous size, sitting
+     under a title. Measure is capped: the kit runs the intro at 538px and the
+     running body at 650px, and long serif titles need a short line under them
+     to read as a pair. */
+  [data-app="gathering"] .tg-intro {
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-regular);
+    font-size: var(--tg-fs-intro);
+    line-height: var(--tg-lh-intro);
+    max-width: 33.6rem;
+    margin: 0;
+  }
+
+  [data-app="gathering"] .tg-body {
+    font-family: var(--font-body);
+    font-size: var(--tg-t-body);
+    line-height: var(--tg-lh-body);
+    max-width: 40.6rem;
+  }
+
+  /* ── Page opener ───────────────────────────────────────────────────
+     Eyebrow, serif title, optional intro — the brand's way of starting a
+     page, and the only layout rule in this file. It is here rather than in a
+     per-page stylesheet because every Gathering-owned page starts the same
+     way; the partial that renders it is gathering/partials/_page_opener.html.
+
+     The measure is capped so a title never runs the full width of a wide
+     screen: a serif at this size needs a short line to read as a title
+     rather than as a paragraph. */
+  [data-app="gathering"] .tg-opener {
+    padding: var(--space-8) 0 var(--space-6);
+    max-width: 44rem;
+  }
+
+  [data-app="gathering"] .tg-opener .tg-title {
+    margin: var(--space-3) 0 0;
+  }
+
+  [data-app="gathering"] .tg-opener .tg-intro {
+    margin-top: var(--space-4);
+  }
+
+  /* ── Eyebrow ───────────────────────────────────────────────────────
+     Mono caps, tracked +8%, prefixed by the signature olive tick. A label,
+     never a sentence — if it needs a verb it is an intro, not an eyebrow. */
+  [data-app="gathering"] .tg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--tg-w-regular);
+    letter-spacing: var(--tg-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  [data-app="gathering"] .tg-eyebrow::before {
+    content: "";
+    width: var(--space-6);
+    height: 1px;
+    background: currentColor;
+    flex: none;
+  }
+
+  /* ── The olive rule ────────────────────────────────────────────────
+     A 1px olive vertical line with two lines of Red Hat Display beside it.
+     The brand's universal lockup: the logo, the slogan, the dates and the
+     location tags are all this same construction at different sizes. */
+  [data-app="gathering"] .tg-rule-item {
+    position: relative;
+    padding-left: var(--space-4);
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-regular);
+    font-size: var(--text-lg);
+    line-height: 1.25;
+  }
+
+  [data-app="gathering"] .tg-rule-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 1px;
+    background: var(--tg-rule);
+  }
+
+  [data-app="gathering"] .tg-rule-item__meta {
+    display: block;
+    font-weight: var(--tg-w-light);
+    color: var(--color-accent);
+  }
+
+  /* Caps list — the "Upcoming Gatherings" treatment. Name in regular, meta
+     line in light olive, each item prefixed by the same olive rule. Kept at a
+     CRM-sensible size rather than the homepage's 48px. */
+  [data-app="gathering"] .tg-caps-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-app="gathering"] .tg-caps-list > li {
+    position: relative;
+    padding-left: var(--space-4);
+  }
+
+  [data-app="gathering"] .tg-caps-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    bottom: 0.2em;
+    width: 1px;
+    background: var(--tg-rule);
+  }
+
+  [data-app="gathering"] .tg-caps-list .tg-caps-name {
+    display: block;
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-regular);
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  [data-app="gathering"] .tg-caps-list .tg-caps-meta {
+    display: block;
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-light);
+    font-size: var(--text-lg);
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* ── Hexagons ──────────────────────────────────────────────────────
+     The brand's primary shape, and the answer to "what shape is media in
+     this app". The ratio is a brand constant (tokens/brand.css).
+
+     .tg-hex alone is a plain polygon clip and is safe anywhere.
+     .tg-hex--soft is the exact Figma silhouette with softened corners. It
+     needs the <defs> block from crm/partials/_tg_hex_defs.html included once
+     per document — Chrome cannot reference an SVG clipPath across files, and
+     without the defs the element clips to NOTHING rather than falling back.
+     That failure is silent and total, which is why the defs partial exists
+     instead of a documented copy-paste. */
+  [data-app="gathering"] .tg-hex {
+    position: relative;
+    aspect-ratio: 1 / var(--tg-hex-ratio);
+    clip-path: var(--tg-hex-clip);
+    overflow: hidden;
+  }
+
+  [data-app="gathering"] .tg-hex--soft {
+    clip-path: url("#tg-hex-clip");
+  }
+
+  [data-app="gathering"] .tg-hex > :where(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Icon + label hexagon. White on the canvas ground, one step lighter than
+     the ground on green — a clip-path cannot carry a border, so the tile's
+     silhouette has to read from its fill alone. */
+  [data-app="gathering"] .tg-hex-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0 14%;
+    text-align: center;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background var(--transition-base), color var(--transition-base);
+  }
+
+  [data-app="gathering"] a.tg-hex-tile:hover {
+    background: var(--color-accent-soft);
+  }
+
+  [data-app="gathering"] .tg-hex-tile .tg-hex-label {
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-medium);
+    font-size: var(--text-lg);
+    line-height: 1.3;
+  }
+
+  [data-app="gathering"] .tg-hex-tile .tg-hex-text {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--tg-lh-body);
+    color: var(--color-text-muted);
+  }
+
+  [data-app="gathering"] .tg-hex-tile .tg-icon {
+    color: var(--color-accent);
+  }
+
+  /* Honeycomb — rows of hexes, alternate rows nudged half a cell across,
+     rows overlapping vertically so the cells interlock rather than stack. */
+  [data-app="gathering"] .tg-honeycomb {
+    --tg-hex-w: 13.5rem;
+    --tg-hex-gap: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  [data-app="gathering"] .tg-honeycomb-row {
+    display: flex;
+    gap: var(--tg-hex-gap);
+  }
+
+  [data-app="gathering"] .tg-honeycomb-row + .tg-honeycomb-row {
+    margin-top: calc(var(--tg-hex-w) * var(--tg-hex-ratio) * -1 * var(--tg-hex-overlap));
+  }
+
+  [data-app="gathering"] .tg-honeycomb-row--offset {
+    margin-left: calc((var(--tg-hex-w) + var(--tg-hex-gap)) / 2);
+  }
+
+  [data-app="gathering"] .tg-honeycomb .tg-hex {
+    width: var(--tg-hex-w);
+    flex: none;
+  }
+
+  @media (max-width: 720px) {
+    [data-app="gathering"] .tg-honeycomb { --tg-hex-w: 44vw; }
+  }
+
+  /* ── Icons ─────────────────────────────────────────────────────────
+     The brand icons are single-colour SVGs. They are tinted by masking a
+     coloured box, so `color` drives the hue and they inherit correctly on
+     both grounds. Never a filter: a filter cannot reach a token, so an icon
+     tinted that way silently stops following the accent.
+
+     Each icon sets its own mask-image, from img/icons/. Use a plain <img>
+     instead when the icon should keep its native colour. */
+  [data-app="gathering"] .tg-icon {
+    display: inline-block;
+    width: var(--space-16);
+    height: var(--space-16);
+    flex: none;
+    background: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+  }
+
+  [data-app="gathering"] .tg-icon--sm { width: var(--space-6); height: var(--space-6); }
+  [data-app="gathering"] .tg-icon--md { width: var(--space-12); height: var(--space-12); }
+
+  /* The amenity and programme marks, as classes rather than inline styles, so
+     a template names an icon instead of repeating a url() twice (the -webkit-
+     prefix is still required in Safari). Relative url() so
+     ManifestStaticFilesStorage rewrites them to hashed filenames. */
+  [data-app="gathering"] .tg-icon--forest    { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/forest.svg");    -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/forest.svg"); }
+  [data-app="gathering"] .tg-icon--camping   { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/camping.svg");   -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/camping.svg"); }
+  [data-app="gathering"] .tg-icon--spaces    { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/gathering-spaces.svg"); -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/gathering-spaces.svg"); }
+  [data-app="gathering"] .tg-icon--kitchens  { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/community-kitchens.svg"); -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/community-kitchens.svg"); }
+  [data-app="gathering"] .tg-icon--ticket    { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/ticket.svg");    -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/ticket.svg"); }
+  [data-app="gathering"] .tg-icon--circles   { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/program/circles.svg");   -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/program/circles.svg"); }
+  [data-app="gathering"] .tg-icon--workshops { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/program/workshops.svg"); -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/program/workshops.svg"); }
+  [data-app="gathering"] .tg-icon--dialogue  { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/program/dialogue.svg");  -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/program/dialogue.svg"); }
+  [data-app="gathering"] .tg-icon--weaving   { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/dna/weaving.svg");       -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/dna/weaving.svg"); }
+  [data-app="gathering"] .tg-icon--nature    { mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/dna/nature.svg");        -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/icons/dna/nature.svg"); }
+
+  /* ── The second ground ─────────────────────────────────────────────
+     The brand has exactly two grounds: warm canvas and deep forest green.
+     .tg-dark puts a section on the green one and remaps the semantic tokens
+     inside it, so every pattern in the subtree — titles, accents, rules,
+     cards, muted text — flips automatically.
+
+     Recolouring children by hand instead of using this is how a dark section
+     ends up with one component that never got the memo. */
+  [data-app="gathering"] .tg-dark {
+    background: var(--green-900);
+    color: var(--color-text);
+
+    --color-text:        var(--white);
+    --color-text-strong: var(--white);
+    --color-text-muted:  color-mix(in oklab, var(--white) 72%, transparent);
+    --color-text-faint:  color-mix(in oklab, var(--white) 45%, transparent);
+
+    /* Olive lifts on dark — 600 is too heavy against forest green. */
+    --color-accent:      var(--olive-400);
+    --color-accent-text: var(--green-900);
+    --color-decor:       var(--olive-400);
+
+    --color-bg:           var(--green-900);
+    --color-surface:      color-mix(in oklab, var(--white) 6%, transparent);
+    --color-surface-2:    color-mix(in oklab, var(--white) 10%, transparent);
+    --color-border:       var(--tg-hairline-dark);
+    --color-border-light: color-mix(in oklab, var(--white) 10%, transparent);
+
+    --tg-rule: var(--olive-400);
+    --tg-link: var(--olive-400);
+  }
+
+  /* On the green ground a hex tile lifts one step out of the ground rather
+     than dropping to white, which would punch a hole in the section. */
+  [data-app="gathering"] .tg-dark .tg-hex-tile {
+    background: var(--green-800);
+    color: var(--white);
+  }
+
+  [data-app="gathering"] .tg-dark a.tg-hex-tile:hover {
+    background: var(--green-700);
+  }
+
+  /* ── Ink ───────────────────────────────────────────────────────────
+     The brand's decorative system: photographs of hand-painted ink,
+     multiplied into the ground. Opt-in per page via .tg-flavour on a
+     positioned container — never app-wide, and never behind body copy: the
+     motif sits under the content's own surface layer
+     (docs/dev/web/design-system.md §4.6).
+
+     The motif file comes from --app-backdrop, which theme_context picks at
+     random per request from the app's registered backdrops. A page that wants
+     a specific motif sets --app-backdrop itself with one of the --ink-N
+     modifiers below. Placement variants exist so motifs vary down a page
+     instead of being stamped in the same corner. */
+  [data-app="gathering"] .tg-flavour {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-app="gathering"] .tg-flavour > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-app="gathering"] .tg-flavour::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    /* FULL-BLEED, not a corner blob. The kit is explicit that ink is "always
+       full-bleed (or wider), always behind content" — its own .tg-ink runs at
+       132% of its container. A motif boxed into a corner reads as a stamp
+       someone placed; a band reads as the paper the page is printed on, which
+       is the whole point of the material.
+
+       It fills its container, including behind the copy. That is a deliberate
+       departure from docs/dev/web/design-system.md §4.6 ("never place decorative art
+       directly behind body text"), made by the product owner and recorded here
+       so it is not read as an oversight and quietly "fixed" later. The ink is
+       held at 4.5–7% and multiplied, so it darkens text rather than veiling it.
+
+       Inset rather than sized, so it is the full width of whatever it is put
+       on at every window size, with no width to keep in sync. */
+    inset: 0;
+    background-image: var(--app-backdrop);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    /* Multiply so the ink reads through the paper as a stain rather than a
+       grey rectangle sitting on top of it. */
+    mix-blend-mode: multiply;
+    opacity: var(--tg-ink-opacity);
+    pointer-events: none;
+    user-select: none;
+    /* The ink files carry their own pale wash to the edge of the frame, so the
+       band is faded top and bottom — otherwise it shows a hard seam against the
+       canvas where the image stops. Straight from the kit's .tg-ink. */
+    mask-image: linear-gradient(to bottom, transparent 0, var(--black) 18%, var(--black) 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--black) 18%, var(--black) 82%, transparent 100%);
+  }
+
+  [data-app="gathering"] .tg-flavour--subtle::before { opacity: var(--tg-ink-opacity-subtle); }
+
+  /* The placement modifiers now anchor the band's crop rather than moving a
+     box around — same class names, same templates, but "edge-right" means the
+     right of the artwork is what you see, not that the artwork sits on the
+     right. Vary them down a page so adjacent sections do not show the same
+     crop of the same motif. */
+  [data-app="gathering"] .tg-flavour--edge-right::before { background-position: right center; }
+  [data-app="gathering"] .tg-flavour--edge-left::before  { background-position: left center; }
+  [data-app="gathering"] .tg-flavour--corner-bl::before  { background-position: left bottom; }
+
+  /* On the green ground, multiply would bury black ink in dark green. Screen
+     is its mirror: the ink lifts out of the ground instead of sinking into
+     it. Same asset, opposite blend — this is why the ground is a token remap
+     and not a hand-recolour. */
+  [data-app="gathering"] .tg-dark.tg-flavour::before,
+  [data-app="gathering"] .tg-dark .tg-flavour::before {
+    mix-blend-mode: screen;
+    opacity: var(--tg-ink-opacity-subtle);
+  }
+
+  /* Motif files. A page picks one; the class is the opt-in. */
+  [data-app="gathering"] .tg-flavour--ink-1 { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/ink-1.jpg"); }
+  [data-app="gathering"] .tg-flavour--ink-2 { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/ink-2.jpg"); }
+  [data-app="gathering"] .tg-flavour--ink-3 { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/ink-3.jpg"); }
+  [data-app="gathering"] .tg-flavour--ink-4 { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/ink-4.jpg"); }
+  [data-app="gathering"] .tg-flavour--ink-5 { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/ink-5.jpg"); }
+  [data-app="gathering"] .tg-flavour--ink-6 { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/ink-6.jpg"); }
+  [data-app="gathering"] .tg-flavour--wash  { --app-backdrop: url("https://view.the-gathering.earth/static/gathering/img/ink/green-wash.jpg"); }
+
+  /* ── The page motif, as a band ─────────────────────────────────────
+     The platform pins an app's registered motif to the bottom-left corner of
+     the content area at min(39vw, 494px) (crm/css/base.css). That is right for
+     Coherence, whose calligraphy marks are single gestures that read as a seal.
+     It is wrong for this brand, whose ink is a wash: cropped into a corner it
+     reads as a smudge.
+
+     So Gathering takes the same registered asset and runs it the full width of
+     the page instead, anchored to the bottom edge. Overriding rather than
+     changing the platform rule, because the corner placement is still correct
+     for the app it was built for.
+
+     One of six ink flourishes, picked at random per REQUEST by theme_context —
+     so a reload gives a different one and the decoration stays incidental
+     rather than becoming a landmark people navigate by. */
+  [data-app="gathering"][data-app-motif] .main::after {
+    --app-motif-size: min(38vh, 26rem);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: var(--app-motif-size);
+    background-position: center bottom;
+    background-size: cover;
+    /* Fade the top edge only — the bottom is the viewport edge, so there is no
+       seam to hide there. */
+    mask-image: linear-gradient(to bottom, transparent 0, var(--black) 60%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--black) 60%);
+    opacity: 0.12;
+    /* base.css hides the corner motif under 900px because a corner blob has
+       nowhere to go on a narrow window. A full-width band does — it is the one
+       shape that still works there — so Gathering keeps it. The components
+       layer beats base regardless of the media query that hid it. */
+    display: block;
+  }
+
+  /* The band spans the CONTENT column only. `right: 0` above is the window's
+     right edge, and a detail page puts a 320px notes/chat aside there — so the
+     band ran under the notes, which is not what it decorates. Inset by the
+     aside plus the grid gap, from the same --detail-aside-w the grid itself
+     uses, so the two cannot drift apart.
+
+     :has() rather than a blanket inset, because pages with no aside (the hub,
+     lists, create forms) should still run edge to edge. */
+  [data-app="gathering"][data-app-motif] .main:has(.detail-grid--chat-right)::after {
+    right: calc(var(--detail-aside-w) + var(--space-lg));
+  }
+
+  /* The mirrored layout puts the aside on the left instead. No template ships
+     it today, but the rule costs one line and the alternative is the band
+     silently reappearing under the aside if one ever does. */
+  [data-app="gathering"][data-app-motif] .main:has(.detail-grid--chat-left)::after {
+    left: calc(var(--detail-aside-w) + var(--space-lg));
+  }
+
+  /* ── Photo bands ───────────────────────────────────────────────────
+     A full-bleed image with the brand's cut-shape edge, and a left-to-right
+     deep-green protection gradient when text sits on it. Copy stays inside
+     the left 40%, which is where the gradient is still opaque enough to hold
+     a serif title. The masks carry preserveAspectRatio="none", so they
+     stretch to any box. */
+  [data-app="gathering"] .tg-photo-band {
+    position: relative;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+  }
+
+  [data-app="gathering"] .tg-photo-band > .tg-photo-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+  }
+
+  [data-app="gathering"] .tg-photo-band > .tg-photo-media > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-app="gathering"] .tg-photo-cut-top > .tg-photo-media {
+    mask-image: url("https://view.the-gathering.earth/static/gathering/img/masks/cut-mask-top.svg");
+    -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/masks/cut-mask-top.svg");
+  }
+
+  [data-app="gathering"] .tg-photo-cut-bottom > .tg-photo-media {
+    mask-image: url("https://view.the-gathering.earth/static/gathering/img/masks/cut-mask-bottom.svg");
+    -webkit-mask-image: url("https://view.the-gathering.earth/static/gathering/img/masks/cut-mask-bottom.svg");
+  }
+
+  [data-app="gathering"] .tg-photo-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--tg-photo-gradient);
+    pointer-events: none;
+  }
+
+  [data-app="gathering"] .tg-photo-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 34rem;
+    color: var(--white);
+  }
+
+  /* ── The ticket action ─────────────────────────────────────────────
+     DELIBERATE EXCEPTION to "never write a colour that is not the accent".
+     Orange is the one element on a page that must NOT follow the accent: the
+     kit's checklist reads "at most one orange element on the page", and its
+     whole job is to be the single thing louder than everything else. It is a
+     modifier on the platform .btn — same shape, same size, same padding —
+     because the treatment is a colour decision, not a new component.
+
+     If two of these appear on one screen, both are wrong. */
+  [data-app="gathering"] .btn.tg-tickets {
+    background: var(--orange-500);
+    border-color: var(--orange-500);
+    color: var(--white);
+  }
+
+  [data-app="gathering"] .btn.tg-tickets:hover {
+    background: color-mix(in oklab, var(--orange-500) 85%, var(--black));
+    border-color: color-mix(in oklab, var(--orange-500) 85%, var(--black));
+  }
+
+  /* ── Public buttons and links ──────────────────────────────────────
+     The kit's button: a pill, caps, +5% tracking. Only for the public site,
+     which does not load crm/css/base.css and so has no `.btn` shape at all —
+     inside the CRM, Gathering keeps the platform's six treatments (brand.css,
+     tracking). The ticket action is this shape in orange:
+     `class="btn tg-button tg-tickets"`. `--line` is the quiet outlined one,
+     and it follows the ground: ink on canvas, cream on forest green. */
+  [data-app="gathering"] .tg-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--space-12);
+    padding: 0 var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-semibold);
+    font-size: var(--text-md);
+    letter-spacing: var(--tg-ls-button);
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    --button-transition: background-color var(--dur-base) var(--ease-out),
+                         color var(--dur-base) var(--ease-out),
+                         transform var(--dur-fast) var(--ease-out);
+    transition: var(--button-transition);
+  }
+
+  [data-app="gathering"] .tg-button:active { transform: scale(0.97); }
+
+  /* A lifted button keeps its fill and press transitions and adds the lift's
+     (shared.css .lift): this layer's `transition` would otherwise replace it,
+     and the button would jump up instead of rising. */
+  [data-app="gathering"] .tg-button.lift {
+    transition: var(--button-transition), var(--lift-transition);
+  }
+
+  [data-app="gathering"] .tg-button > svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+  }
+
+  [data-app="gathering"] .tg-button--line {
+    background: transparent;
+    border-color: color-mix(in oklab, var(--color-text) 50%, transparent);
+    color: var(--color-text);
+  }
+
+  [data-app="gathering"] .tg-button--line:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* The caps "action" link: See México, Explore the camps, Follow. Quieter
+     than a button, louder than running text. */
+  [data-app="gathering"] .tg-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-weight: var(--tg-w-semibold);
+    font-size: var(--text-md);
+    letter-spacing: var(--tg-ls-button);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--tg-link);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  [data-app="gathering"] .tg-link:hover { color: var(--color-text); }
+
+  [data-app="gathering"] .tg-link > svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  /* ── Logo mark, tinted ─────────────────────────────────────────────
+     The hexagon mark as a mask over a coloured box, so `color` tints it — the
+     same mechanism as .tg-icon. The front page draws each gathering as the
+     mark in that gathering's country colour (METIS-pub#390); an <img> of the
+     SVG cannot take a colour. Give it a width at the call site; the height
+     follows the mark. */
+  [data-app="gathering"] .tg-logomark {
+    display: inline-block;
+    flex: none;
+    aspect-ratio: 1 / var(--tg-hex-ratio);
+    background: currentColor;
+    mask: url("https://view.the-gathering.earth/static/gathering/img/marks/logo-mark.svg") center / contain no-repeat;
+    -webkit-mask: url("https://view.the-gathering.earth/static/gathering/img/marks/logo-mark.svg") center / contain no-repeat;
+  }
+
+  /* ── Brand mark ────────────────────────────────────────────────────
+     The hexagon logo mark. Uses currentColor, so it takes the ink of
+     whatever it sits in; never recoloured by hand, never stretched — the
+     hexagon's ratio is the brand's. */
+  [data-app="gathering"] .tg-mark {
+    width: var(--space-8);
+    height: calc(var(--space-8) * var(--tg-hex-ratio));
+    flex-shrink: 0;
+  }
+
+  /* The public site's one hover is .lift in web/view/static/view/css/shared.css
+     (METIS-pub#469); the dead .tg-lift that was here is gone — do not add a second. */
+}

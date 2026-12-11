@@ -1,0 +1,34 @@
+{
+  "colors": {
+    "olive600": "#989B4B",
+    "olive400": "#B8BB78",
+    "green900": "#192F2B",
+    "cream": "#F6F7EE",
+    "orange500": "#F84C01",
+    "turquoise": "#347A9D",
+    "turquoiseSoft": "#A8DACA",
+    "clay": "#D4A36B",
+    "earthRed": "#853B1D",
+    "beige": "#EAE1CA"
+  },
+  "countryAccents": {
+    "Portugal": "#989B4B",
+    "Mexico": "#109367",
+    "USA": "#4240BF",
+    "Guatemala": "#347A9D",
+    "Czechia": "#1566BC",
+    "Pakistan": "#3F925B"
+  },
+  "fonts": {
+    "serif": "Newsreader",
+    "ui": "Red Hat Display",
+    "body": "Red Hat Text",
+    "mono": "Red Hat Mono"
+  },
+  "hexagon": {
+    "heightToWidth": 1.1255,
+    "rowOverlap": 0.189
+  },
+  "spacing": [4,8,12,16,24,32,48,64,96,128,160],
+  "radii": [4,8,12,16]
+}

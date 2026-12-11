@@ -33,5 +33,5 @@ project's `privacy-review` skill (`../The Gathering Global/.claude/skills/privac
 
 ## Brand
 
-Anything with a look follows The Gathering's brand: `brand/` and `style/README.md` here, and
+Anything with a look follows The Gathering's brand: start with `brand/README.md` (the full guide, the digital guide, the brand kit, logos and icons), then `style/README.md`, and
 `Documents/brand/README.md` in the parent project.

@@ -1,0 +1,1093 @@
+{
+  "source_note": "Exported from The Gathering Design System (Figma). The values below are the ones this site runs on: the palette and scales live in the platform token tier, the brand-only additions under a --tg- prefix, and every asset is served from the URL shown beside it.",
+  "logo": {
+    "mark_url": "/static/gathering/img/marks/logo-mark.fe1acefba037.svg",
+    "clearspace": "0.5× the hexagon's width, kept clear on every side.",
+    "min_width_print": "50mm",
+    "min_width_digital": "180px",
+    "donts": [
+      "Change the mark or wordmark colour — use the reversed white lockup on a dark ground instead. Only the divider and tagline take an accent colour, and only in the location lockups below.",
+      "Place the logo straight over a photo. Add a dark gradient behind it, or put it on a flat colour or on white.",
+      "Stretch the mark, or rearrange the mark / wordmark / tagline relationship."
+    ],
+    "lockups": [
+      {
+        "name": "Global",
+        "hex": "#989B4B",
+        "kind": "entity"
+      },
+      {
+        "name": "Connect for Action",
+        "hex": "#989B4B",
+        "kind": "entity"
+      },
+      {
+        "name": "LDA",
+        "hex": "#989B4B",
+        "kind": "entity",
+        "note": "The Gathering LDA — the Portuguese legal entity."
+      },
+      {
+        "name": "Portugal",
+        "hex": "#989B4B",
+        "kind": "location",
+        "note": "Olive green — the primary brand hue, reused."
+      },
+      {
+        "name": "Mexico",
+        "hex": "#109367",
+        "kind": "location",
+        "note": "Green, based on the flag."
+      },
+      {
+        "name": "USA",
+        "hex": "#4240BF",
+        "kind": "location"
+      },
+      {
+        "name": "Guatemala",
+        "hex": "#347A9D",
+        "kind": "location",
+        "note": "Blue, based on the flag."
+      },
+      {
+        "name": "Czechia",
+        "hex": "#1566BC",
+        "kind": "location"
+      },
+      {
+        "name": "Pakistan",
+        "hex": "#3F925B",
+        "kind": "location"
+      }
+    ]
+  },
+  "colour": {
+    "roles": [
+      {
+        "role": "Brand hue",
+        "token": "--olive-600",
+        "hex": "#989B4B",
+        "note": "Olive. The one brand colour; accents, rules, ticks, the invitational CTA."
+      },
+      {
+        "role": "Brand hue on dark",
+        "token": "--olive-400",
+        "hex": "#b8bb78",
+        "note": "The same hue lifted for the green ground."
+      },
+      {
+        "role": "Ground / ink",
+        "token": "--green-900",
+        "hex": "#192F2B",
+        "note": "Deep forest green. Body text on canvas, and the second ground."
+      },
+      {
+        "role": "Canvas (page background)",
+        "token": "--cream",
+        "hex": "#F6F7EE",
+        "note": "Warm off-white. No pure-white page backgrounds."
+      },
+      {
+        "role": "Accent — one per page",
+        "token": "--orange-500",
+        "hex": "#F84C01",
+        "note": "The single loudest element: tickets, and nothing else."
+      },
+      {
+        "role": "Link",
+        "token": "--tg-turquoise",
+        "hex": "#347a9d",
+        "note": "The kit's link / “connect” hue."
+      }
+    ],
+    "supporting": [
+      {
+        "token": "--tg-turquoise",
+        "hex": "#347a9d"
+      },
+      {
+        "token": "--tg-turquoise-soft",
+        "hex": "#a8daca"
+      },
+      {
+        "token": "--tg-clay",
+        "hex": "#d4a36b"
+      },
+      {
+        "token": "--tg-earth-red",
+        "hex": "#853b1d"
+      },
+      {
+        "token": "--tg-beige",
+        "hex": "#eae1ca"
+      }
+    ],
+    "countries": [
+      {
+        "name": "Portugal",
+        "hex": "#989B4B",
+        "kind": "location",
+        "note": "Olive green — the primary brand hue, reused."
+      },
+      {
+        "name": "Mexico",
+        "hex": "#109367",
+        "kind": "location",
+        "note": "Green, based on the flag."
+      },
+      {
+        "name": "USA",
+        "hex": "#4240BF",
+        "kind": "location"
+      },
+      {
+        "name": "Guatemala",
+        "hex": "#347A9D",
+        "kind": "location",
+        "note": "Blue, based on the flag."
+      },
+      {
+        "name": "Czechia",
+        "hex": "#1566BC",
+        "kind": "location"
+      },
+      {
+        "name": "Pakistan",
+        "hex": "#3F925B",
+        "kind": "location"
+      }
+    ]
+  },
+  "type": {
+    "families": [
+      {
+        "family": "Newsreader",
+        "token": "--font-serif",
+        "job": "Block titles. Sentence case, never caps.",
+        "weights": "300 · 400 · 500 · 600 · 700, italic 300 · 400",
+        "source": "https://fonts.google.com/specimen/Newsreader",
+        "value": "\"Newsreader\", Georgia, serif"
+      },
+      {
+        "family": "Red Hat Display",
+        "token": "--font-ui",
+        "job": "Intros, lockups, caps lists, buttons, icon labels — and all platform UI.",
+        "weights": "300 · 400 · 500 · 600 · 700 · 900",
+        "source": "https://fonts.google.com/specimen/Red+Hat+Display",
+        "value": "\"Red Hat Display\", system-ui, sans-serif"
+      },
+      {
+        "family": "Red Hat Text",
+        "token": "--font-body",
+        "job": "Body, nav, annotations. The kit wants it for body text; shared UI keeps Display.",
+        "weights": "300 · 400 · 500 · 700",
+        "source": "https://fonts.google.com/specimen/Red+Hat+Text",
+        "value": "\"Red Hat Text\", \"Red Hat Display\", system-ui, sans-serif"
+      },
+      {
+        "family": "Red Hat Mono",
+        "token": "--font-mono",
+        "job": "Eyebrows, tags, meta. Uppercase, +0.08em.",
+        "weights": "300 · 400 · 500 · 700",
+        "source": "https://fonts.google.com/specimen/Red+Hat+Mono",
+        "value": "\"Red Hat Mono\", ui-monospace, monospace"
+      }
+    ],
+    "scale": [
+      {
+        "style": "Title",
+        "family": "Newsreader",
+        "weight": "regular",
+        "detail": "line spacing 1 · letter spacing −20",
+        "css": "title-serif",
+        "sample": "The Gathering is a living experiment",
+        "size": "80px",
+        "size_token": "--tg-t-title",
+        "token": "--tg-fs-title-hero, --tg-ls-display",
+        "compare": [
+          {
+            "kit": "--tg-ls-display",
+            "kit_value": "-0.02em",
+            "live": "--tg-ls-title",
+            "live_value": "-0.03em",
+            "differs": true
+          }
+        ],
+        "flagged": true
+      },
+      {
+        "style": "Title",
+        "family": "Red Hat Display",
+        "weight": "light",
+        "detail": "line spacing 1 · letter spacing −20",
+        "css": "title-display",
+        "sample": "Connect for action",
+        "size": "80px",
+        "size_token": "--tg-t-title",
+        "token": "--tg-fs-title-hero, --tg-w-light, --tg-ls-display",
+        "compare": [
+          {
+            "kit": "--tg-ls-display",
+            "kit_value": "-0.02em",
+            "live": "--tg-ls-title",
+            "live_value": "-0.03em",
+            "differs": true
+          }
+        ],
+        "flagged": true
+      },
+      {
+        "style": "Heading",
+        "family": "Red Hat Display",
+        "weight": "regular",
+        "detail": "",
+        "css": "heading",
+        "sample": "No spectators",
+        "size": "32px",
+        "size_token": "--tg-t-heading",
+        "token": "--tg-t-heading",
+        "compare": [],
+        "flagged": false
+      },
+      {
+        "style": "Subheading",
+        "family": "Red Hat Display",
+        "weight": "regular",
+        "detail": "",
+        "css": "subheading",
+        "sample": "Each participant is a co-creator",
+        "size": "24px",
+        "size_token": "--tg-t-subheading",
+        "token": "--tg-t-subheading",
+        "compare": [],
+        "flagged": false
+      },
+      {
+        "style": "Body large",
+        "family": "Red Hat Text",
+        "weight": "regular",
+        "detail": "",
+        "css": "body-lg",
+        "sample": "Body large carries an opening paragraph, where the reading size should feel generous rather than dense.",
+        "size": "20px",
+        "size_token": "--tg-t-body-lg",
+        "token": "--tg-t-body-lg",
+        "compare": [],
+        "flagged": false
+      },
+      {
+        "style": "Body (default)",
+        "family": "Red Hat Text",
+        "weight": "regular",
+        "detail": "",
+        "css": "body",
+        "sample": "Default body copy sets in Red Hat Text at the default body size — the size most running text on a page should use.",
+        "size": "16px",
+        "size_token": "--tg-t-body-default",
+        "token": "--tg-t-body-default",
+        "compare": [
+          {
+            "kit": "--tg-t-body-default",
+            "kit_value": "16px",
+            "live": "--tg-t-body",
+            "live_value": "18px",
+            "differs": true
+          }
+        ],
+        "flagged": true
+      },
+      {
+        "style": "Body small",
+        "family": "Red Hat Text",
+        "weight": "regular",
+        "detail": "",
+        "css": "body-sm",
+        "sample": "Body small is for annotations, captions and fine print.",
+        "size": "12px",
+        "size_token": "--tg-t-body-sm",
+        "token": "--tg-t-body-sm",
+        "compare": [],
+        "flagged": false
+      }
+    ],
+    "loading": "All four families load from the Google Fonts CDN in one request (web/app/templates/shell/_fonts_css.html); the files are not hosted here.",
+    "specimen": "Aa Bb Cc 0123 — Connect for action",
+    "scale_note": "A flagged step is one where the system's value differs from the token shared Gathering components currently use. This page shows the system's values; the components have not been moved.",
+    "disagreements": [
+      {
+        "kit": "--tg-ls-display",
+        "kit_value": "-0.02em",
+        "live": "--tg-ls-title",
+        "live_value": "-0.03em",
+        "differs": true,
+        "styles": [
+          "Title (Newsreader)",
+          "Title (Red Hat Display)"
+        ]
+      },
+      {
+        "kit": "--tg-t-body-default",
+        "kit_value": "16px",
+        "live": "--tg-t-body",
+        "live_value": "18px",
+        "differs": true,
+        "styles": [
+          "Body (default) (Red Hat Text)"
+        ]
+      }
+    ],
+    "stylesheet_url": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Red+Hat+Display:wght@300;400;500;600;700;900&family=Red+Hat+Text:wght@300;400;500;700&family=Red+Hat+Mono:wght@300;400;500;700&display=swap",
+    "download": "Each family's specimen page has a “Get font” / download button — that is where the TTFs come from. All four are SIL OFL 1.1, so self-hosting them is allowed."
+  },
+  "shape": [
+    {
+      "fact": "Spacing scale",
+      "note": "The steps in use.",
+      "token": "--space-1, --space-2, --space-3, --space-4, --space-6, --space-8, --space-12, --space-16",
+      "value": "--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px"
+    },
+    {
+      "fact": "Radii",
+      "note": "Only these, plus pills and circles.",
+      "token": "--radius-sm, --radius-md, --radius-lg, --radius-full",
+      "value": "--radius-sm: 4px; --radius-md: 8px; --radius-lg: 14px; --radius-full: 999px"
+    },
+    {
+      "fact": "Hexagon",
+      "note": "height = ratio × width. Fixed, everywhere.",
+      "token": "--tg-hex-ratio, --tg-hex-clip",
+      "value": "--tg-hex-ratio: 1.1255; --tg-hex-clip: polygon(50% 0%, 100% 27.6%, 100% 72.1%, 50% 100%, 0% 71.9%, 0% 27.6%)"
+    },
+    {
+      "fact": "Honeycomb overlap",
+      "note": "Rows overlap vertically by this fraction of a cell.",
+      "token": "--tg-hex-overlap",
+      "value": "--tg-hex-overlap: 0.189"
+    },
+    {
+      "fact": "Hairline border",
+      "note": "The ink at 12%, never a grey (-dark on green).",
+      "token": "--tg-hairline, --tg-hairline-dark",
+      "value": "--tg-hairline: color-mix(in oklab, var(--green-900) 12%, transparent); --tg-hairline-dark: color-mix(in oklab, var(--white) 16%, transparent)"
+    },
+    {
+      "fact": "Shadows",
+      "note": "Soft and green-tinted, never black.",
+      "token": "--elev-0, --elev-1, --elev-2, --elev-3",
+      "value": "--elev-0: none; --elev-1: 0 1px 2px rgb(25 47 43 / .06); --elev-2: 0 2px 8px -2px rgb(25 47 43 / .10); --elev-3: 0 8px 24px -8px rgb(25 47 43 / .18)"
+    },
+    {
+      "fact": "Ink opacity",
+      "note": "The full step, or the subtle one for a band.",
+      "token": "--tg-ink-opacity, --tg-ink-opacity-subtle",
+      "value": "--tg-ink-opacity: 0.07; --tg-ink-opacity-subtle: 0.045"
+    },
+    {
+      "fact": "Photo protection gradient",
+      "note": "Left→right green; copy stays inside the left 40%.",
+      "token": "--tg-photo-gradient",
+      "value": "--tg-photo-gradient: linear-gradient(90deg, var(--green-900) 0%, color-mix(in oklab, var(--green-900) 82%, transparent) 26%, color-mix(in oklab, var(--green-900) 45%, transparent) 48%, transparent 72%)"
+    }
+  ],
+  "sprite": {
+    "note": "This is the set the site renders, and the set outside sites should use. It is one file — every page here inlines those same bytes — and each icon is also cut to a standalone SVG below it.",
+    "url": "https://view.the-gathering.earth/static/common/img/icons.svg",
+    "cross_origin_note": "A cross-origin <use href=\"…/icons.svg#icon-globe\"> renders nothing, in every browser, no matter what CORS headers the file carries — that is the SVG spec, not a server setting. Fetch the sprite once, inject it into your own document, then reference the symbols same-origin. /static/ sends Access-Control-Allow-Origin: * so the fetch is allowed.",
+    "fetch_snippet": "fetch(SPRITE_URL)\n  .then(r => r.text())\n  .then(svg => document.body.insertAdjacentHTML('afterbegin', svg));\n\n// then, anywhere in your page:\n// <svg width=\"24\" height=\"24\"><use href=\"#icon-globe\"></use></svg>",
+    "usage": "<svg class=\"icon\"><use href=\"#icon-linkedin\"></use></svg>",
+    "icons": [
+      {
+        "name": "asana",
+        "kind": "stand-in",
+        "url": "/static/common/img/icons/asana.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <circle cx=\"12\" cy=\"6.4\" r=\"3.4\"/><circle cx=\"5.6\" cy=\"16.6\" r=\"3.4\"/><circle cx=\"18.4\" cy=\"16.6\" r=\"3.4\"/>\n</svg>\n"
+      },
+      {
+        "name": "calendar",
+        "kind": "outline",
+        "url": "/static/common/img/icons/calendar.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/>\n</svg>\n"
+      },
+      {
+        "name": "chat",
+        "kind": "outline",
+        "url": "/static/common/img/icons/chat.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z\"/>\n</svg>\n"
+      },
+      {
+        "name": "circle",
+        "kind": "outline",
+        "url": "/static/common/img/icons/circle.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <circle cx=\"12\" cy=\"12\" r=\"5\"/>\n</svg>\n"
+      },
+      {
+        "name": "facebook",
+        "kind": "logo",
+        "url": "/static/common/img/icons/facebook.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z\"/>\n</svg>\n"
+      },
+      {
+        "name": "globe",
+        "kind": "outline",
+        "url": "/static/common/img/icons/globe.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/>\n</svg>\n"
+      },
+      {
+        "name": "google_drive",
+        "kind": "stand-in",
+        "url": "/static/common/img/icons/google_drive.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M12 3.5 2.5 20h19z\"/><path d=\"M12 14.5V3.5M12 14.5 3 20M12 14.5 21 20\"/>\n</svg>\n"
+      },
+      {
+        "name": "instagram",
+        "kind": "logo",
+        "url": "/static/common/img/icons/instagram.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z\"/>\n</svg>\n"
+      },
+      {
+        "name": "link",
+        "kind": "outline",
+        "url": "/static/common/img/icons/link.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>\n</svg>\n"
+      },
+      {
+        "name": "linkedin",
+        "kind": "logo",
+        "url": "/static/common/img/icons/linkedin.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z\"/>\n</svg>\n"
+      },
+      {
+        "name": "mail",
+        "kind": "outline",
+        "url": "/static/common/img/icons/mail.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>\n</svg>\n"
+      },
+      {
+        "name": "map-pin",
+        "kind": "outline",
+        "url": "/static/common/img/icons/map-pin.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>\n</svg>\n"
+      },
+      {
+        "name": "miro",
+        "kind": "stand-in",
+        "url": "/static/common/img/icons/miro.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M2 3 3.45 7 4.9 3 4.9 21 2 21Z M7.2 3 8.65 7 10.1 3 10.1 21 7.2 21Z M12.4 3 13.85 7 15.3 3 15.3 21 12.4 21Z M17.6 3 19.05 7 20.5 3 20.5 21 17.6 21Z\"/>\n</svg>\n"
+      },
+      {
+        "name": "phone",
+        "kind": "outline",
+        "url": "/static/common/img/icons/phone.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>\n</svg>\n"
+      },
+      {
+        "name": "tag",
+        "kind": "outline",
+        "url": "/static/common/img/icons/tag.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>\n</svg>\n"
+      },
+      {
+        "name": "telegram",
+        "kind": "logo",
+        "url": "/static/common/img/icons/telegram.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/>\n</svg>\n"
+      },
+      {
+        "name": "tent",
+        "kind": "outline",
+        "url": "/static/common/img/icons/tent.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M3.5 21 14 3\"/><path d=\"M20.5 21 10 3\"/><path d=\"M15.5 21 12 15l-3.5 6\"/><path d=\"M2 21h20\"/>\n</svg>\n"
+      },
+      {
+        "name": "twitter",
+        "kind": "logo",
+        "url": "/static/common/img/icons/twitter.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/>\n</svg>\n"
+      },
+      {
+        "name": "whatsapp",
+        "kind": "logo",
+        "url": "/static/common/img/icons/whatsapp.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z\"/>\n</svg>\n"
+      },
+      {
+        "name": "youtube",
+        "kind": "logo",
+        "url": "/static/common/img/icons/youtube.svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <!-- Generated from common/img/icons.svg by `manage.py build_icon_files` — do not edit. -->\n  <path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/>\n</svg>\n"
+      }
+    ],
+    "contact_icon_names": [
+      {
+        "key": "calendar",
+        "icon": "calendar"
+      },
+      {
+        "key": "chat",
+        "icon": "chat"
+      },
+      {
+        "key": "email",
+        "icon": "mail"
+      },
+      {
+        "key": "facebook",
+        "icon": "facebook"
+      },
+      {
+        "key": "instagram",
+        "icon": "instagram"
+      },
+      {
+        "key": "linkedin",
+        "icon": "linkedin"
+      },
+      {
+        "key": "phone",
+        "icon": "phone"
+      },
+      {
+        "key": "telegram",
+        "icon": "telegram"
+      },
+      {
+        "key": "twitter",
+        "icon": "twitter"
+      },
+      {
+        "key": "website",
+        "icon": "globe"
+      },
+      {
+        "key": "whatsapp",
+        "icon": "whatsapp"
+      },
+      {
+        "key": "youtube",
+        "icon": "youtube"
+      }
+    ],
+    "contact_icon_note": "These are the icon names the public API emits. Every contact link in /public/people/… and /public/gatherings/… carries one of them as its \"icon\" field, and each is a symbol id in the sprite above (prefix it with \"icon-\"). Anything unrecognised falls back to \"link\"."
+  },
+  "assets": [
+    {
+      "key": "marks",
+      "label": "Logo marks",
+      "note": "One mark, five files: the same hexagon path with a different fill. logo-mark.svg and brand-icon-white.svg are painted currentColor, so they take the colour of whatever they sit in (brand-icon-white is the small 35×40 cut, and its name is a misnomer — it is not a white file). The -dark, -olive and -white files have their fill baked in. The white mark doubles as the mask shape for lockups and solid hexagon marks.",
+      "display": "paint",
+      "snippet": true,
+      "path": "gathering/img/marks",
+      "assets": [
+        {
+          "name": "brand-icon-white",
+          "file": "brand-icon-white.svg",
+          "url": "/static/gathering/img/marks/brand-icon-white.0f8d941a58a6.svg",
+          "fill": "currentColor",
+          "mode": "tint",
+          "ground": "canvas"
+        },
+        {
+          "name": "logo-mark-dark",
+          "file": "logo-mark-dark.svg",
+          "url": "/static/gathering/img/marks/logo-mark-dark.11a1716891fb.svg",
+          "fill": "#192F2B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "logo-mark-olive",
+          "file": "logo-mark-olive.svg",
+          "url": "/static/gathering/img/marks/logo-mark-olive.07f3d53ccde1.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "logo-mark-white",
+          "file": "logo-mark-white.svg",
+          "url": "/static/gathering/img/marks/logo-mark-white.3638b47116ab.svg",
+          "fill": "#FFFFFF",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "logo-mark",
+          "file": "logo-mark.svg",
+          "url": "/static/gathering/img/marks/logo-mark.fe1acefba037.svg",
+          "fill": "currentColor",
+          "mode": "tint",
+          "ground": "canvas"
+        }
+      ]
+    },
+    {
+      "key": "amenities",
+      "label": "Amenity icons",
+      "note": "Site facilities. Thin, rounded, single-weight line work, drawn in olive-600.",
+      "display": "paint",
+      "snippet": true,
+      "path": "gathering/img/icons",
+      "assets": [
+        {
+          "name": "camping",
+          "file": "camping.svg",
+          "url": "/static/gathering/img/icons/camping.dc20eb20a634.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "community-kitchens",
+          "file": "community-kitchens.svg",
+          "url": "/static/gathering/img/icons/community-kitchens.3ced33ad75cd.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ellipse-ring",
+          "file": "ellipse-ring.svg",
+          "url": "/static/gathering/img/icons/ellipse-ring.5887a2033838.svg",
+          "fill": "currentColor",
+          "mode": "tint",
+          "ground": "canvas"
+        },
+        {
+          "name": "food-vendors",
+          "file": "food-vendors.svg",
+          "url": "/static/gathering/img/icons/food-vendors.ebc184cb18e3.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "forest",
+          "file": "forest.svg",
+          "url": "/static/gathering/img/icons/forest.0124cb4aaaad.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "gathering-spaces",
+          "file": "gathering-spaces.svg",
+          "url": "/static/gathering/img/icons/gathering-spaces.e50efb88dd0d.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "parking",
+          "file": "parking.svg",
+          "url": "/static/gathering/img/icons/parking.3cf9bceb7d00.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "power",
+          "file": "power.svg",
+          "url": "/static/gathering/img/icons/power.43048e4bf90b.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "showers",
+          "file": "showers.svg",
+          "url": "/static/gathering/img/icons/showers.ac9f272695c0.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ticket-16",
+          "file": "ticket-16.svg",
+          "url": "/static/gathering/img/icons/ticket-16.eeab1abe1f9f.svg",
+          "fill": "currentColor",
+          "mode": "tint",
+          "ground": "canvas"
+        },
+        {
+          "name": "ticket",
+          "file": "ticket.svg",
+          "url": "/static/gathering/img/icons/ticket.5c1912079c17.svg",
+          "fill": "white",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "toilets",
+          "file": "toilets.svg",
+          "url": "/static/gathering/img/icons/toilets.dde40dd5cc3a.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "wifi",
+          "file": "wifi.svg",
+          "url": "/static/gathering/img/icons/wifi.b69e9be6bb90.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "yingyang",
+          "file": "yingyang.svg",
+          "url": "/static/gathering/img/icons/yingyang.1f374ecb700a.svg",
+          "fill": "currentColor",
+          "mode": "tint",
+          "ground": "canvas"
+        }
+      ]
+    },
+    {
+      "key": "dna",
+      "label": "DNA marks",
+      "note": "The six DNA themes, each in two files — and the pair is a ground, not a weight: the -600 file is filled olive-600 for the canvas, the plain file olive-400 for the green ground. Shown here on the ground each one is for.",
+      "display": "paint",
+      "snippet": true,
+      "path": "gathering/img/icons/dna",
+      "assets": [
+        {
+          "name": "action-600",
+          "file": "action-600.svg",
+          "url": "/static/gathering/img/icons/dna/action-600.39bd757c6db1.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "action",
+          "file": "action.svg",
+          "url": "/static/gathering/img/icons/dna/action.e7b9db78dd19.svg",
+          "fill": "#B9BB72",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "belonging-600",
+          "file": "belonging-600.svg",
+          "url": "/static/gathering/img/icons/dna/belonging-600.a559774097cb.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "belonging",
+          "file": "belonging.svg",
+          "url": "/static/gathering/img/icons/dna/belonging.efb51fbdbcac.svg",
+          "fill": "#B9BB72",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "celebration-600",
+          "file": "celebration-600.svg",
+          "url": "/static/gathering/img/icons/dna/celebration-600.928a3239637a.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "celebration",
+          "file": "celebration.svg",
+          "url": "/static/gathering/img/icons/dna/celebration.5036f5b70d29.svg",
+          "fill": "#B9BB72",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "co-creation-600",
+          "file": "co-creation-600.svg",
+          "url": "/static/gathering/img/icons/dna/co-creation-600.8a094515f0ca.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "co-creation",
+          "file": "co-creation.svg",
+          "url": "/static/gathering/img/icons/dna/co-creation.3e05949bf147.svg",
+          "fill": "#B9BB72",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "nature-600",
+          "file": "nature-600.svg",
+          "url": "/static/gathering/img/icons/dna/nature-600.635479cba4e4.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "nature",
+          "file": "nature.svg",
+          "url": "/static/gathering/img/icons/dna/nature.89f79ab13916.svg",
+          "fill": "#B9BB72",
+          "mode": "image",
+          "ground": "dark"
+        },
+        {
+          "name": "weaving-600",
+          "file": "weaving-600.svg",
+          "url": "/static/gathering/img/icons/dna/weaving-600.19a07358ade4.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "weaving",
+          "file": "weaving.svg",
+          "url": "/static/gathering/img/icons/dna/weaving.45e0b39a9259.svg",
+          "fill": "#B9BB72",
+          "mode": "image",
+          "ground": "dark"
+        }
+      ]
+    },
+    {
+      "key": "program",
+      "label": "Programme marks",
+      "note": "Ten programme categories — the illustrative set, heavier than the amenity icons.",
+      "display": "paint",
+      "snippet": true,
+      "path": "gathering/img/icons/program",
+      "assets": [
+        {
+          "name": "art",
+          "file": "art.svg",
+          "url": "/static/gathering/img/icons/program/art.3f2d2e01951c.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "celebration",
+          "file": "celebration.svg",
+          "url": "/static/gathering/img/icons/program/celebration.0c4aa09fb0e1.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "circles",
+          "file": "circles.svg",
+          "url": "/static/gathering/img/icons/program/circles.e83c7578e703.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "dance",
+          "file": "dance.svg",
+          "url": "/static/gathering/img/icons/program/dance.d6f93be25a3b.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "dialogue",
+          "file": "dialogue.svg",
+          "url": "/static/gathering/img/icons/program/dialogue.1a7ab82ddcf6.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "networking",
+          "file": "networking.svg",
+          "url": "/static/gathering/img/icons/program/networking.14871bf19c02.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "presentations",
+          "file": "presentations.svg",
+          "url": "/static/gathering/img/icons/program/presentations.6e365fc30dcd.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "thinktank",
+          "file": "thinktank.svg",
+          "url": "/static/gathering/img/icons/program/thinktank.09278cdaeffb.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "wellness",
+          "file": "wellness.svg",
+          "url": "/static/gathering/img/icons/program/wellness.49786d66257c.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "workshops",
+          "file": "workshops.svg",
+          "url": "/static/gathering/img/icons/program/workshops.9d3c8e81e3b0.svg",
+          "fill": "#989B4B",
+          "mode": "image",
+          "ground": "canvas"
+        }
+      ]
+    },
+    {
+      "key": "masks",
+      "label": "Masks",
+      "note": "Band edges and section shapes, shown here as silhouettes stretched to a band — they are used as mask/clip shapes, not drawn, and all carry preserveAspectRatio=\"none\" so they stretch to any box.",
+      "display": "band",
+      "snippet": false,
+      "path": "gathering/img/masks",
+      "assets": [
+        {
+          "name": "cut-mask-bottom",
+          "file": "cut-mask-bottom.svg",
+          "url": "/static/gathering/img/masks/cut-mask-bottom.f974ae8e0424.svg",
+          "fill": "",
+          "mode": "band",
+          "ground": "canvas"
+        },
+        {
+          "name": "cut-mask-top",
+          "file": "cut-mask-top.svg",
+          "url": "/static/gathering/img/masks/cut-mask-top.e1a083787028.svg",
+          "fill": "",
+          "mode": "band",
+          "ground": "canvas"
+        },
+        {
+          "name": "dna-background",
+          "file": "dna-background.svg",
+          "url": "/static/gathering/img/masks/dna-background.f939f9188f5e.svg",
+          "fill": "",
+          "mode": "band",
+          "ground": "canvas"
+        },
+        {
+          "name": "dna-section-mask",
+          "file": "dna-section-mask.svg",
+          "url": "/static/gathering/img/masks/dna-section-mask.5ff72b097931.svg",
+          "fill": "",
+          "mode": "band",
+          "ground": "canvas"
+        },
+        {
+          "name": "mask-1",
+          "file": "mask-1.svg",
+          "url": "/static/gathering/img/masks/mask-1.d67d0b7bd765.svg",
+          "fill": "",
+          "mode": "band",
+          "ground": "canvas"
+        },
+        {
+          "name": "mask-2",
+          "file": "mask-2.svg",
+          "url": "/static/gathering/img/masks/mask-2.bf004460fa93.svg",
+          "fill": "",
+          "mode": "band",
+          "ground": "canvas"
+        }
+      ]
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "note": "Hand-painted flourishes, multiplied into the ground, always behind content and never over paragraphs.",
+      "display": "image",
+      "snippet": false,
+      "path": "gathering/img/ink",
+      "assets": [
+        {
+          "name": "green-wash",
+          "file": "green-wash.jpg",
+          "url": "/static/gathering/img/ink/green-wash.68cfb35d28dd.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ink-1",
+          "file": "ink-1.jpg",
+          "url": "/static/gathering/img/ink/ink-1.ab3a3a995cb0.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ink-2",
+          "file": "ink-2.jpg",
+          "url": "/static/gathering/img/ink/ink-2.b2966c57752f.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ink-3",
+          "file": "ink-3.jpg",
+          "url": "/static/gathering/img/ink/ink-3.51e7302136ef.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ink-4",
+          "file": "ink-4.jpg",
+          "url": "/static/gathering/img/ink/ink-4.2156832c3f4e.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ink-5",
+          "file": "ink-5.jpg",
+          "url": "/static/gathering/img/ink/ink-5.352e770bcd95.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        },
+        {
+          "name": "ink-6",
+          "file": "ink-6.jpg",
+          "url": "/static/gathering/img/ink/ink-6.d3913f8f0f45.jpg",
+          "fill": "",
+          "mode": "image",
+          "ground": "canvas"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Two grounds, only two: warm canvas (--cream) or deep forest green (--green-900). No pure-white page background.",
+    "Every block title carries exactly one olive accent phrase, with at most one italic word inside it. Nowhere else.",
+    "At most one orange element per page — that is the tickets action.",
+    "Media is hexagonal or a cut-edge band. Rectangles are for text cards.",
+    "Cards are either hairline-bordered on white or shadowed — never both.",
+    "Radii from 4 / 8 / 12 / 16 or a pill; shadows green-tinted, never black.",
+    "Buttons are pills, caps, +5% tracking, with invitational copy.",
+    "Ink sits behind content, never over paragraphs.",
+    "Icons are tinted by masking a coloured box so `color` drives the hue — never a filter. Use a plain <img> when the icon should keep its native dark colour.",
+    "Motion is 0.16–0.25s ease. Hover darkens, press is scale(0.97), focus is the olive ring. No bounces, no infinite loops, no parallax; prefers-reduced-motion is honoured.",
+    "Only the four brand families load; no fallback font should be visible.",
+    "No emoji."
+  ],
+  "voice": {
+    "tone": "Warm, visionary, communal. Collective “we/us”, turning to “you” for invitations.",
+    "phrases": [
+      "Connect for action",
+      "No spectators",
+      "Each participant is a co-creator",
+      "The DNA",
+      "Invitation to host"
+    ],
+    "casing": "Headlines sentence case, labels uppercase mono, buttons caps.",
+    "copy": "Invitational, not transactional: “Become a host”, “Read the DNA” — not “Buy now”, “Submit”."
+  }
+}
