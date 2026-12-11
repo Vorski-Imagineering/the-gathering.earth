@@ -28,6 +28,10 @@ slides each carousel has, and how ours differ from Canva. Everything with a look
 
 ## Changing a template
 
+To build templates from a new Canva design, or to match one to Canva again, use the
+`canva-to-template` skill.
+
+
 - Place things from the Canva original's numbers, not by eye: read the Canva design's element
   boxes (the Canva connector's read-design, with an editing transaction opened only to read, never
   committed) and copy their `left`, `top`, `width`, `height`, font sizes and image crops.

@@ -65,6 +65,7 @@ Brand graphics (washes, lockups, the country location renders) are not private a
 
 | Path | What it is |
 |---|---|
+| `compare.py` | Sets Canva's export beside our render, a row per slide (or one band at full size with `--zoom`); see the `canva-to-template` skill |
 | `render.py` | Fills each slide's template and screenshots it, as METIS does |
 | `cardtags.py` | Stand-ins for METIS's card tags (`brand_tokens`, `card_asset`, `card_wash`, `card_variant`) |
 | `templates/iris/cards/_fit_script.html`, `_hex_defs.html` | **From METIS, unchanged**: shrink-to-fit for long text, and the brand's softened hexagon |
