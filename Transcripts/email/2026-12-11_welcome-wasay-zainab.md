@@ -1,7 +1,7 @@
 From: Victor Vorski
 To: Abdul Wasay Farooqui, Zainab Abbasi
 Date: 11 December 2026
-Status: draft, to be sent by email
+Sent: 11 December 2026, by email from Victor's Gmail
 
 **Subject:** The new the-gathering.earth: our own website, and how to get started
 
