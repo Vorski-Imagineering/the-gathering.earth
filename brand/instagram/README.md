@@ -144,7 +144,7 @@ METIS renders single cards (thumbnail, LinkedIn header, quote card, answer card)
 
 ## Background
 
-- Wasay's email of 2026-12-11, "Canva to METIS templates: what's done, what we found, what's next", lists the 15 "For METIS" Canva files and the order to build them in.
+- The 15 Canva designs named "For METIS" are the ones to rebuild here, starting with the announcement carousels.
 - The raw list of Canva designs edited since 2025-11-01 is in the LDA Drive folder, under `Canva migration/`.
 
 ## Rendering with real photos
