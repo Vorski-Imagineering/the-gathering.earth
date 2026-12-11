@@ -113,8 +113,8 @@ Look at it yourself first, then show it to the person (SendUserFile, rendered). 
 
 Fix from the numbers (step 2), render, compare again. Keep going until the person says it matches.
 Where we choose to differ from Canva, write it in the README's "Where ours differs from Canva".
-The lockup and header are settled (always the shared ones); any other difference, ask the person,
-don't decide it silently.
+For the lockup and header, use a named pattern (see "Patterns" under the pitfalls); any other
+difference, ask the person, don't decide it silently.
 
 ## 6. Finish
 
@@ -145,10 +145,12 @@ don't decide it silently.
   of anything inside it.
 - **Canva cuts one logo into two pieces** (a turned figure and a wordmark, both cropped from the same
   image). Do the same: two fields (`logo`, `figure`) cut once from the partner's file in Drive.
-- **Canva's hand-made variations.** Canva's headers and lockups differ from design to design (a
-  bigger mark on a cover, the camp carousel's own header). We decided (11 Dec) not to copy them:
-  every slide uses the shared `_lockup.html` and `_header.html`, in the official logo's proportions.
-  Match everything else to Canva; when the only difference left is the lockup or header, it is done.
+- **Patterns, not one-offs, not one-size.** The lockup and header are shared elements
+  (`_lockup.html`, `_header.html`) in the official logo's proportions, used in a few named patterns
+  (the standard header; the camp header). Match a new design to an existing pattern. When several
+  templates share a new arrangement, add it as a named pattern of the shared piece. Don't copy a
+  one-off hand-made variation (the cover's enlarged mark), and don't force one pattern everywhere.
+  Ask the person when unsure which it is.
 - **Django scope.** `{% with %}` ends at `{% endwith %}`: anything set inside it (`as render_url`) is
   gone after it. Close the `with` after the last use.
 - **CSS order.** A later `<style>` block in the page wins at the same specificity; make the slide's

@@ -42,10 +42,10 @@ HOLON.data("artifacts/decision", [
 {
   "id": "gathering-earth:decision/one-lockup-and-header-on-every-slide-in-the-official-logo-s",
   "type": "decision",
-  "title": "One lockup and header on every slide, in the official logo's proportions",
+  "title": "Shared lockup and header, in a few named patterns",
   "state": "agreed",
   "band": "finished",
-  "body": "Every slide uses one lockup (_lockup.html) and one header (_header.html), built from the mark, one rule and live text, sized from the mark's height, in the official logo file's proportions (matched to the pixel). We don't copy Canva's hand-made variations from slide to slide: on the cover Canva enlarges the mark, and the camp carousel places its header differently. Why: Victor saw that the human-made Canva versions had slight mistakes and asked for one consistent element that can be reused for new patterns.",
+  "body": "The lockup (_lockup.html) and header (_header.html) are shared elements in the official logo's proportions, built from the mark, one rule and live text. They come in a few patterns that emerge as the templates are built: the standard header (the Gathering carousel) and the camp header (camp carousel: lockup further left, DATES / YEAR in the country colour, no rule). A new template uses an existing pattern or, when several templates share a new arrangement, adds a named one. We don't copy Canva's one-off hand-made variations (such as the cover's enlarged mark), and we don't force one pattern on every template. Clarified by Victor on 11 Dec: the one-header rule was meant for the follow-on slides, not for everything.",
   "files": [],
   "runs": [],
   "evidence": null,

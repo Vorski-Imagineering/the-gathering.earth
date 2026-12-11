@@ -56,11 +56,13 @@ Sizes: 4:5 renders at 1080 × 1350 (Instagram feed), 3:4 at 1080 × 1440, 9:16 a
 - [x] Background removal for cut-out photos (`cutout.py`, the `remove-background` skill)
 - [x] Side-by-side comparison with Canva (`compare.py`) and the `canva-to-template` skill
 - [ ] `render.py` takes the size from the template (3:4, 9:16, 16:9), not only 1080 × 1350
-- [x] One lockup and one header on every slide, in the official logo's proportions (decided
-      11 Dec: we don't copy Canva's hand-made variations, such as the cover's bigger mark or the
-      camp carousel's own header)
+- [x] Lockup and header as shared elements (`_lockup.html`, `_header.html`) in the official logo's
+      proportions, in a few named patterns: the standard header and the camp header so far
+- [ ] Name the patterns as they emerge across the 15 templates (headers, title blocks, photo
+      frames, hexagon layouts): one list in `brand/instagram/README.md`, each pattern a parameter
+      of its shared piece rather than per-slide overrides
 - [ ] Bring the README's "Where ours differs from Canva" up to date (washes, cover render and
-      partner logo are now as in Canva; the lockup and header differ on purpose)
+      partner logo are now as in Canva; the cover lockup keeps the official proportions)
 - [ ] Check Canva's Brand Kit for anything not yet in `brand/` (Wasay's email: not checked)
 - [ ] Country location renders: only Guatemala's is here (`assets/renders/`); find the others
 - [ ] Location symbols (Incas, Aztecs, Ndebele): find them in the brand kit or Canva
@@ -74,8 +76,8 @@ Copy this list under the template's heading below when you take it.
 - [ ] Images exported at full size: people and logos to Drive, brand graphics to `assets/`
 - [ ] Templates built on the shared pieces; README "The slides built so far" updated
 - [ ] `posts/<name>-example.json` (placeholders) and `posts/<name>-canva-images.json` (Canva's images)
-- [ ] Side-by-side with Canva shown; fixes made; the person says it matches (the lockup and
-      header are always the shared ones, even where Canva's differ)
+- [ ] Side-by-side with Canva shown; fixes made; the person says it matches (lockup and
+      header: an existing pattern, or a new named one if several templates share it)
 - [ ] Example renders committed; comparison sheet saved in Drive (`Canva migration/`)
 - [ ] One real post made from it and posted
 
@@ -102,7 +104,7 @@ Taken by: Victor. Slides: cover, camp leader, venue, activities, how to join, ca
 - [x] Header wash, join wash and announcement wash are Canva's own images at Canva's crop
 - [x] Partner logo in two pieces (figure and wordmark), as Canva has it
 - [x] Camp leader cut out of the photo (`"cutout": true`)
-- [x] Header: the shared one, as on every slide (decided 11 Dec), not Canva's camp variant
+- [x] Header: the camp pattern (lockup further left, dates in the country colour, no rule), as Canva has it
 - [ ] Matched: the person says it matches
 - [ ] One real camp announcement posted from it
 
