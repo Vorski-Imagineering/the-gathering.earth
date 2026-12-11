@@ -27,3 +27,19 @@ Choose images from the contact sheet and download their originals; get the 52 la
 ## What I need
 
 Whoever owns the 65 active-page images in another Canva account, to export them.
+
+---
+
+# Check-in: victor-vorski, 2026-12-11
+
+## What I did
+
+Checked what Canva serves against the uploads (own format, capped at ~2400 px); dropped the bulk download of Canva originals; looked at how Rao's librarian finds images
+
+## What's next
+
+Plan the image-finding skill over MEGA; decide where the archive mirror is backed up
+
+## What I need
+
+Space in MEGA or another place for the 1.7 GB archive mirror
