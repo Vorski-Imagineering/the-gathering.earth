@@ -11,3 +11,19 @@ Build the announcement post (2 versions), find the other countries' location ren
 ## What I need
 
 Nothing for now.
+
+---
+
+# Check-in: victor-vorski, 2026-12-11
+
+## What I did
+
+Got images out of Canva into the LDA Drive (Website/Canva images/): the 401 images the active pages use, the squiggles, icons and brand assets as originals, and a catalogue of all 2,212 uploads with a contact sheet. Rebuilt the photo frames as SVG clip shapes, wrote the canva-images skill, and moved the welcome email to The Gathering Global.
+
+## What's next
+
+Choose images from the contact sheet and download their originals; get the 52 larger originals; clean cut-outs of the squiggles.
+
+## What I need
+
+Whoever owns the 65 active-page images in another Canva account, to export them.

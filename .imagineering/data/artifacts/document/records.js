@@ -139,4 +139,38 @@ HOLON.data("artifacts/document", [
   "purpose": "The Gathering's Instagram carousels as HTML templates, rebuilt from the Canva originals and rendered to 1080 x 1350 PNGs; photos of people come from the LDA Drive (drive: paths), and cutout.py removes backgrounds (remove-background skill)",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:document/canva-images-skill",
+  "type": "document",
+  "title": "Canva images skill",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    ".claude/skills/canva-images/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "How to get images out of Canva at full size into the LDA Drive: by folder, by search, by page, or the full catalogue",
+  "owner": "victor-vorski"
+},
+{
+  "id": "gathering-earth:document/image-frames",
+  "type": "document",
+  "title": "Image frames",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "Documents/website-migration/frames/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The brand's wavy photo frames rebuilt as SVG clip shapes, with how to use them",
+  "owner": "victor-vorski"
+},
 ]);
