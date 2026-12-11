@@ -174,4 +174,18 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-11",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:to-do/plan-an-image-finding-skill-an-index-of-our-photos-in-mega-c",
+  "type": "to-do",
+  "title": "Plan an image-finding skill: an index of our photos in MEGA, classified the way Rao's librarian does it",
+  "state": "drafted",
+  "band": "not started",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "owner": "victor-vorski"
+},
 ]);
