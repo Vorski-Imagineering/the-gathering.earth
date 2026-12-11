@@ -8,6 +8,7 @@ HOLON.data("holon", [
   "children": [],
   "github": null,
   "types": [
+    "decision",
     "document"
   ],
   "plugin_version": "1.0.45",
