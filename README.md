@@ -15,6 +15,7 @@ finance files and anything private stay out (see `AGENTS.md`).
 | File | What it is |
 |---|---|
 | `index.html` | The home page. Change a sentence here. |
+| `home-figma.html`, `home-figma.css` | The home page as the designer drew it in Figma (The Gathering ReBrand, page UPDATE, frame Home), built next to `index.html` to compare. Its photos are in `images/figma/`. |
 | `gatherings.js` | The upcoming gatherings list, shown on every page. Each one disappears by itself after its last day. |
 | `site.css` | The few styles the pages need beyond the style kit. |
 | `style/` | The brand's style kit (fonts, colours, icons, hexagons). Read `style/README.md` before adding anything new; don't change it here. |

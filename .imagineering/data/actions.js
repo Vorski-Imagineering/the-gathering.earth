@@ -7,4 +7,5 @@ HOLON.data("actions", [
 {"when": "2026-12-11T13:36:16+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/logos"], "why": "Logo SVGs exported from the ReBrand Figma file for the website", "via": "assistant"},
 {"when": "2026-12-11T13:38:05+00:00", "who": "victor-vorski", "did": "added decision", "on": ["gathering-earth:decision/website-on-github-pages"], "why": "Victor asked to record how the repository and GitHub Pages are set up so future sessions know", "via": "assistant"},
 {"when": "2026-12-11T13:38:13+00:00", "who": "victor-vorski", "did": "changed by", "on": ["gathering-earth:decision/website-on-github-pages"], "why": "Victor made this decision", "via": "assistant", "change": {"by": [null, ["victor-vorski"]]}},
+{"when": "2026-12-11T13:44:54+00:00", "who": "victor-vorski", "did": "added document", "on": ["gathering-earth:document/home-page-figma"], "why": "Victor asked for the Figma home design built in HTML next to the current draft", "via": "assistant"},
 ]);

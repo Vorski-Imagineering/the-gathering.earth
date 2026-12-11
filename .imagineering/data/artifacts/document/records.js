@@ -50,4 +50,22 @@ HOLON.data("artifacts/document", [
   "updated": "2026-12-11",
   "purpose": "The logo lockups (core, slogan and each edition) on light and dark grounds, exported from the designer's Figma master"
 },
+{
+  "id": "gathering-earth:document/home-page-figma",
+  "type": "document",
+  "title": "Home page, Figma version",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "home-figma.html",
+    "home-figma.css",
+    "images/figma/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The home page built from the designer's Figma design, as an alternative to the first draft, to choose between them"
+},
 ]);
