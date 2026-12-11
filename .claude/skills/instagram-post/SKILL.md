@@ -19,7 +19,8 @@ slides each carousel has, and how ours differ from Canva. Everything with a look
 3. **Photos and partner logos come from Drive, never from this repository.** It is public. Ask the
    person where the photos are in The Gathering LDA Drive and use `drive:<path inside ✨ The
    Gathering LDA>`. Add the post's output folder to `brand/instagram/.gitignore` before rendering,
-   so renders with people in them are never committed.
+   so renders with people in them are never committed. A slide that wants the person without the
+   background (the camp leader) gets `"cutout": true`; see the `remove-background` skill.
 4. **Render** with `python3 render.py posts/<name>.json` (from `brand/instagram/`), then look at
    every PNG yourself before showing it: text running out of its box, a photo cropped through a
    face, a word alone on a line. Fix and render again.
