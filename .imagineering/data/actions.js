@@ -18,4 +18,5 @@ HOLON.data("actions", [
 {"when": "2026-12-11T14:24:31+00:00", "who": "victor-vorski", "did": "added to-do", "on": ["gathering-earth:to-do/add-the-missing-country-location-renders-and-symbols-for-the"], "why": "carry the Instagram template work into this project, where it now lives", "via": "assistant"},
 {"when": "2026-12-11T14:24:31+00:00", "who": "victor-vorski", "did": "added to-do", "on": ["gathering-earth:to-do/decide-the-cover-lockup-canva-s-bigger-mark-or-the-official"], "why": "carry the Instagram template work into this project, where it now lives", "via": "assistant"},
 {"when": "2026-12-11T14:24:32+00:00", "who": "victor-vorski", "did": "added to-do", "on": ["gathering-earth:to-do/delete-the-scratch-canva-design-used-to-export-images"], "why": "carry the Instagram template work into this project, where it now lives", "via": "assistant"},
+{"when": "2026-12-11T14:41:38+00:00", "who": "victor-vorski", "did": "added to-do", "on": ["gathering-earth:to-do/switch-the-gathering-earth-to-github-pages-when-the-move-fro"], "why": "agreed in this session: the domain stays on Canva until the new site is ready", "via": "assistant"},
 ]);

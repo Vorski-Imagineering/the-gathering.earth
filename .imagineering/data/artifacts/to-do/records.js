@@ -74,4 +74,18 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-11",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:to-do/switch-the-gathering-earth-to-github-pages-when-the-move-fro",
+  "type": "to-do",
+  "title": "Switch the-gathering.earth to GitHub Pages when the move from Canva is ready (CNAME, Cloudflare DNS, remove noindex)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "owner": "victor-vorski"
+},
 ]);
