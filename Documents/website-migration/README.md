@@ -124,8 +124,9 @@ shared between pages in `/_shared/`.
 **What we do:** re-encode the archive's photos (PNG without transparency) as WebP under their
 own file names, so Canva's runtime still finds them, then check each page renders as before.
 Expected: the site drops to about 300 MB, inside GitHub Pages with room for the Mexico pages, so
-no second host is needed. MEGA keeps the untouched full mirror (`website-archive/`, 1.7 GB) and
-the Canva originals as the backup; it cannot serve a website, so it is not the host. If WebP
+no second host is needed. The untouched full mirror (`website-archive/`, 1.7 GB) needs a backup
+place (MEGA is over quota); the photos' originals already live in MEGA, so the Canva originals are
+not downloaded. MEGA cannot serve a website, so it is not the host. If WebP
 under a `.png` name fails in a browser, fall back to Cloudflare R2 for the archive.
 
 ## Checklist
@@ -139,7 +140,8 @@ are listed in [inventory.csv](inventory.csv).
 - [x] The active pages' images in this repository, web size: [`images/pages/`](../../images/pages/)
       (177 images, 27 MB, WebP at most 2400 px wide; `index.csv` gives each one's page and Canva ID;
       the 10 Canva library images are left out and need replacing)
-- [ ] Back up the full archive mirror and the Canva originals to MEGA
+- [ ] Back up the full archive mirror (where: Victor decides, MEGA is over quota; the Canva
+      originals are not needed, the photos' originals are in MEGA)
 - [ ] Download each design in the inventory as a backup
 
 **1. Decide**
@@ -316,3 +318,11 @@ watch 404s for a few weeks.
   `_layout/site.json` by `scripts/build-layout.py`; the home page uses them. Checked at 1440,
   768 and 375 px. Wasay leads the website work; Victor finishes the home page. New action: make
   the site easy for agents to read.
+- 2026-12-11: What Canva serves compared with the uploads: the upload's own format, capped at
+  about 2400 px on the long edge (288 of our images in the archive checked). The heavy PNGs are
+  PNG uploads (screenshots, AI renders, pasted images), not JPEGs turned into PNG; only 5
+  WebP/AVIF uploads were re-encoded. The mirror lost resolution only on images over 2400 px. The
+  bulk download of the Canva originals is dropped: the photos' originals live in MEGA. The archive
+  mirror's copy to MEGA failed (over quota, nothing uploaded); where it goes is Victor's to-do.
+  New to-do: plan an image-finding skill, an index of our photos in MEGA built the way Rao's
+  librarian does it (local quality score, Claude descriptions, search, contact sheet).

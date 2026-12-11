@@ -188,4 +188,18 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-11",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:to-do/decide-where-the-website-archive-mirror-is-backed-up-mega-is",
+  "type": "to-do",
+  "title": "Decide where the website archive mirror is backed up (MEGA is over quota)",
+  "state": "drafted",
+  "band": "not started",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "owner": "victor-vorski"
+},
 ]);
