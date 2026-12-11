@@ -1,0 +1,51 @@
+/* The Gathering — Typography tokens
+   Newsreader for block titles (editorial serif), Red Hat Display for intros,
+   lockups & caps lists, Red Hat Text for body & UI, Red Hat Mono for tags/meta.
+   Scale extracted verbatim from the live homepage (templates/07-homepage). */
+
+:root {
+  /* Families */
+  --font-serif:   "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Red Hat Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-text:    "Red Hat Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    "Red Hat Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Weights */
+  --fw-extralight: 200; /* @kind other */
+  --fw-light:      300; /* @kind other */
+  --fw-regular:    400; /* @kind other */
+  --fw-medium:     500; /* @kind other */
+  --fw-semibold:   600; /* @kind other */
+  --fw-bold:       700; /* @kind other */
+
+  /* ---- Named styles (the real scale — use these) ---- */
+  /* Block title: Newsreader 400, one accent word/phrase in olive (600 light / 400 dark), italics for emphasis */
+  --fs-block-title: 80px;
+  --lh-block-title: 1.0;    /* @kind other */
+  --ls-block-title: -0.03em; /* @kind other */
+
+  /* Intro paragraph: Red Hat Display 400 */
+  --fs-intro: 28px;
+  --lh-intro: 1.32; /* @kind other */
+
+  /* Body: Red Hat Text 400 (compact 18/16 inside dense components) */
+  --fs-body-lg: 20px;
+  --fs-body:    18px;
+  --fs-body-sm: 16px;
+  --lh-body:    1.4; /* @kind other */
+
+  /* Caps list (Upcoming Gatherings): Red Hat Display, uppercase, name 400 / date 300 olive */
+  --fs-list-caps: 48px;
+  --lh-list-caps: 48px;
+
+  /* Lockup (logo, slogan, event details): Red Hat Display, logo 600 / others 400-500 */
+  --fs-lockup: 24px;
+  --lh-lockup: 24px;
+
+  /* Nav & annotations: Red Hat Text 400 */
+  --fs-nav: 16px;
+
+  /* Buttons: Red Hat Display 500, letter-spacing 5%, ALL CAPS (see Button component) */
+  --ls-button: 0.05em; /* @kind other */
+  --ls-eyebrow: 0.08em; /* @kind other */
+}

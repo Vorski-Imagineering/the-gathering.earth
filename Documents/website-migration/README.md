@@ -87,8 +87,10 @@ more work, and it would still lose the phone layout.
 
 **Size.** The two pages came to 660 and 836 files, 83 MB and 185 MB, and share only about 20 MB.
 The 54 pages will likely come to several GB and tens of thousands of files. That is too big for a
-Git repository and above Cloudflare Pages' file limit, so the archive's files should live in
-object storage (Cloudflare R2) served at the same paths, with only the active pages in Git.
+Git repository and above GitHub Pages' 1 GB site limit (the 20 historical pages alone came to
+1.7 GB and about 11,900 files), so the archive's files need a home outside this repository, served
+at the same paths: for example Cloudflare R2 behind a Worker that sends archive paths there and
+everything else to GitHub Pages. To decide.
 
 **One question.** Mirroring keeps Canva's own JavaScript running on our host. Check that Canva's
 terms allow that for our own published designs before going live; if not, the archive needs the
@@ -101,8 +103,8 @@ unpublished. (The page list is confirmed: done 11 Dec 2026.)
 
 **1. Decide the open rows** in the inventory (see Questions below). The site stays exactly where
 it is: same domain, same paths. Only what answers behind `the-gathering.earth` changes, from
-Canva to our own files. Proposed: a GitHub repository for the site under one of our orgs, served
-by Cloudflare (Workers static assets or Pages), since the domain's DNS is already on Cloudflare.
+Canva to our own files. The site lives in this repository (Vorski-Imagineering/the-gathering.earth),
+served by GitHub Pages; at the switch, a `CNAME` file and a Cloudflare DNS change point the domain here.
 
 **2. Archive the historical pages** by mirroring them (the pilot's choice, below): run
 [`scripts/mirror.py`](scripts/mirror.py) on each, keep each page at its own path with its
@@ -122,7 +124,8 @@ No single file is over 20 MB. Still to do in this step: the lapsed-domain links,
 pages and the banner.
 
 **3. Rewrite the active pages** as plain, maintainable HTML (or a small static-site generator) in
-The Gathering's brand (`Documents/brand/README.md`): one shared layout, header and footer, real
+The Gathering's brand (`Documents/brand/README.md` in The Gathering Global repository; the style
+kit is copied here in `style/`): one shared layout, header and footer, real
 navigation in place of `/sitemap`'s iframes, English and Portuguese versions side by side. Content
 is taken from the live pages; images are downloaded once and kept in the repository.
 
@@ -156,6 +159,9 @@ watch 404s for a few weeks.
 
 ## Log
 
+- 2026-12-11: Moved here from The Gathering Global repository, with the first draft of the home
+  page (`index.html`, built on the brand's style kit). All 20 historical pages mirrored on Victor's
+  computer, outside the repository (1.7 GB).
 - 2026-12-11: Audit of the live site (sitemap, every page, links, subdomains, DNS, Wayback
   Machine). Raw crawl kept outside the repository.
 - 2026-12-11: Canva connected; live pages matched to their designs (design IDs in the inventory).

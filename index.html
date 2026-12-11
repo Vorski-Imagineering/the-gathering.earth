@@ -1,39 +1,356 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Gathering</title>
-  <!-- Not the live site yet: the-gathering.earth still serves the Canva site. -->
-  <meta name="robots" content="noindex">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400&display=swap" rel="stylesheet">
-  <style>
-    :root { --forest: #192F2B; --olive: #989B4B; --canvas: #F6F7EE; }
-    * { box-sizing: border-box; margin: 0; }
-    body {
-      min-height: 100vh; display: grid; place-items: center; padding: 2rem;
-      background: var(--canvas); color: var(--forest);
-      font: 400 1.125rem/1.6 "Red Hat Text", system-ui, sans-serif;
-    }
-    main { max-width: 36rem; }
-    .eyebrow {
-      font: 500 .8rem/1 "Red Hat Display", system-ui, sans-serif;
-      letter-spacing: .14em; text-transform: uppercase;
-    }
-    .rule { width: 4rem; height: 2px; background: var(--olive); margin: 1.25rem 0; }
-    h1 { font: 400 clamp(2.5rem, 7vw, 4rem)/1.05 "Newsreader", Georgia, serif; }
-    p { margin-top: 1rem; }
-    a { color: inherit; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Draft: remove this line when the domain moves here from Canva. -->
+<meta name="robots" content="noindex">
+<title>The Gathering · Connect for action</title>
+<meta name="description" content="The Gathering is a co-created festival and conference that brings together companies, communities, villages, tribes and DAOs to connect for action and build ecosystems of collaboration.">
+<meta property="og:title" content="The Gathering · Connect for action">
+<meta property="og:description" content="A co-created festival and conference in nature, building ecosystems of collaboration.">
+<meta property="og:image" content="https://the-gathering.earth/images/crowd.jpg">
+<meta property="og:url" content="https://the-gathering.earth/">
+<link rel="icon" href="style/assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style/style.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <main>
-    <div class="eyebrow">The Gathering</div>
-    <div class="rule"></div>
-    <h1>A new home is being built.</h1>
-    <p>For now, visit <a href="https://the-gathering.earth">the-gathering.earth</a>.</p>
-  </main>
+<!--
+  The home page of the-gathering.earth.
+  To change a sentence, change it here. The upcoming gatherings list is in
+  gatherings.js. The look comes from style/ (the brand's style kit; read
+  style/README.md before adding anything new) and site.css.
+-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="tg-hex-clip" clipPathUnits="objectBoundingBox"><path d="M0.4937 0.0002 C0.5064 -0.0007 0.5195 0.0014 0.5313 0.0059 L0.9643 0.2264 C0.9853 0.2382 0.9991 0.2574 1.0 0.2795 V0.7206 C0.9969 0.7554 0.9738 0.7668 0.9434 0.7831 C0.8089 0.8551 0.6687 0.9194 0.5341 0.9915 C0.5048 1.0034 0.4846 0.9992 0.4573 0.9870 C0.3145 0.9225 0.1769 0.8378 0.0345 0.7714 C0.0127 0.7577 0.0019 0.7427 0.0 0.7189 V0.2761 C0.0025 0.2546 0.0149 0.2394 0.0345 0.2270 C0.0742 0.2020 0.1322 0.1769 0.1759 0.1544 C0.2732 0.1045 0.3715 0.0560 0.4687 0.0059 C0.4763 0.0030 0.4854 0.0008 0.4937 0.0002 Z"/></clipPath>
+</defs></svg>
+
+<!-- HEADER -->
+<div class="tg-container">
+  <header class="tg-header">
+    <a class="tg-lockup" href="/" aria-label="The Gathering, home">
+      <span class="tg-mark"></span>
+      <span class="tg-wordmark">The
+Gathering</span>
+    </a>
+    <p class="tg-rule-item" style="margin:0">Connect
+<span class="tg-accent">for action</span></p>
+    <nav class="tg-nav tg-spacer" aria-label="On this page">
+      <a href="#gatherings">Gatherings</a><a href="#why">Why</a><a href="#dna">DNA</a><a href="#nature">In nature</a>
+    </nav>
+    <a class="tg-btn tg-btn--outline tg-btn--sm header-host" href="/host-invite">Invitation to host</a>
+  </header>
+</div>
+
+<main>
+
+<!-- HERO -->
+<div>
+  <div class="tg-container">
+    <section class="tg-section tg-split hero">
+      <div>
+        <h1 class="tg-title">The Gathering invites us to <span class="tg-accent">connect for <em>action</em></span></h1>
+        <p class="tg-intro">A festival, a conference, a fair: a catalyst in building ecosystems of collaboration.</p>
+        <div class="hero-actions">
+          <a class="tg-btn tg-btn--action tg-btn--lg" href="#gatherings">Upcoming gatherings</a>
+          <a class="tg-btn tg-btn--outline tg-btn--lg" href="/host-invite">Invitation to host</a>
+        </div>
+      </div>
+      <div class="tg-hex tg-hex--soft"><img src="images/hands.jpg" alt="People holding hands in a circle at The Gathering"></div>
+    </section>
+  </div>
+</div>
+
+<div class="tg-ink-host ink-band" aria-hidden="true"><img class="tg-ink" src="style/assets/ink/ink-1.jpg" alt=""></div>
+
+<!-- UPCOMING GATHERINGS (the list itself is in gatherings.js) -->
+<div class="tg-container" id="gatherings">
+  <section class="tg-section tg-split">
+    <div>
+      <h2 class="tg-title">Upcoming <span class="tg-accent">gatherings</span></h2>
+      <p class="tg-intro">Each Gathering is hosted locally and shares the same DNA.</p>
+    </div>
+    <ul class="tg-caps-list" data-gatherings></ul>
+  </section>
+</div>
+
+<!-- WHY GATHER -->
+<div class="tg-container" id="why">
+  <section class="tg-section tg-split">
+    <div>
+      <span class="tg-eyebrow">Connect for action</span>
+      <h2 class="tg-title" style="margin-top:20px">Why <span class="tg-accent">gather</span></h2>
+      <p class="tg-intro">Humanity is in the depths of a meta-poly-meaning crisis; the only path forward is through a great transformation.</p>
+    </div>
+    <div>
+      <div class="tg-body">
+        <p>A wave of visionary people, organisations and movements is emerging to bring forth this transformation and to embrace the opportunities the challenges present.</p>
+        <p>Human ecosystems need gatherings to nourish them: we come together to build connection, relationships and collaborations. The Gathering is a festival, a conference, a fair, a university and an accelerator for companies, communities, villages, tribes and DAOs.</p>
+        <p>A coming together of every kind of organisation, formal and informal, dedicated to systems change, to building a better future for all, and to understanding what “better” means: taking humanity on a journey to becoming a wise species.</p>
+      </div>
+      <p class="tg-note">How do we gather to connect for action, to build ecosystems of collaboration?</p>
+    </div>
+  </section>
+</div>
+
+<!-- VISION -->
+<section class="tg-photo-band tg-photo-cut-top tg-photo-gradient">
+  <div class="tg-photo-media"><img src="images/crowd.jpg" alt=""></div>
+  <div class="tg-container">
+    <div class="tg-photo-copy">
+      <h2 class="tg-title" style="color:#fff">The <span style="color:var(--olive-green-400)">vision</span></h2>
+      <p class="tg-intro" style="color:#fff;margin-top:32px">Catalyse the emergence of ecosystems of collaboration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A NEW KIND OF EVENT -->
+<div class="tg-container">
+  <section class="tg-section tg-split">
+    <div>
+      <h2 class="tg-title">A new kind of event <span class="tg-accent">designed for a new era</span></h2>
+      <p class="tg-intro">A co-created conference and festival bringing together impact entrepreneurs, changemakers, activists and community builders across ecosystems.</p>
+      <div class="tg-body" style="margin-top:40px">
+        <p>We come together to connect for action and to celebrate organisations working to build a better future.</p>
+        <p>Join The Gathering to build your purpose-driven initiative, impact business, village or community. Learn, be inspired, dance, celebrate. Connect with potential team members, partners and collaborators to create change in the world.</p>
+      </div>
+    </div>
+    <div class="tg-honeycomb photo-comb">
+      <div class="tg-honeycomb-row">
+        <div class="tg-hex tg-hex--soft"><img src="images/circle.jpg" alt="A music circle under the trees"></div>
+        <div class="tg-hex tg-hex--soft"><img src="images/workshop.jpg" alt="A workshop around a table outdoors"></div>
+      </div>
+      <div class="tg-honeycomb-row tg-honeycomb-row--offset">
+        <div class="tg-hex tg-hex--soft"><img src="images/shade.jpg" alt="A group talking in the shade"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONNECTING ECOSYSTEMS -->
+<div>
+  <div class="tg-container">
+    <section class="tg-section">
+      <h2 class="tg-title tg-title--center">Connecting <span class="tg-accent">ecosystems</span></h2>
+      <p class="tg-intro section-lede">The Gathering brings together companies and communities from across the movements working for a better future.</p>
+      <ul class="topics">
+        <li class="tg-tag">Regenerative agriculture</li>
+        <li class="tg-tag">Regenerative villages, neighbourhoods and cities</li>
+        <li class="tg-tag">Impact investing</li>
+        <li class="tg-tag">Circular economy</li>
+        <li class="tg-tag">Biophilic design</li>
+        <li class="tg-tag">Regenerative tourism</li>
+        <li class="tg-tag">ReFi</li>
+        <li class="tg-tag">Wise AI</li>
+        <li class="tg-tag">Web3 & blockchain</li>
+        <li class="tg-tag">Doughnut economics</li>
+        <li class="tg-tag">Re-inventing education</li>
+        <li class="tg-tag">Self-directed learning</li>
+        <li class="tg-tag">Regenerative art</li>
+        <li class="tg-tag">Regenerative economics</li>
+        <li class="tg-tag">Bioregionalism</li>
+        <li class="tg-tag">Ecosystem restoration</li>
+        <li class="tg-tag">Regenerative leadership</li>
+        <li class="tg-tag">Inner development</li>
+        <li class="tg-tag">Indigenous wisdom</li>
+        <li class="tg-tag">Plant medicine</li>
+        <li class="tg-tag">Regenerative marketing</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="tg-ink-host ink-band ink-band--end" aria-hidden="true"><img class="tg-ink" src="style/assets/ink/ink-3.jpg" alt=""></div>
+
+<!-- DNA -->
+<div class="tg-dark" id="dna">
+  <div class="tg-container">
+    <section class="tg-section">
+      <div class="tg-split">
+        <div>
+          <h2 class="tg-title">The <span class="tg-accent">DNA</span></h2>
+          <p class="tg-intro">A Gathering is created by expressing each of the six interconnected patterns that form our DNA.</p>
+          <div class="tg-body" style="margin-top:40px">
+            <p>Codifying The Gathering as a DNA of patterns rather than rules lets every edition share a core essence while being a rich expression of local culture, answering local needs.</p>
+            <p>The Gathering is an action-learning prototype for “regenerative scaling”: a search for a model to spread regenerative events, projects, organisations and business models around the world.</p>
+          </div>
+          <p style="margin-top:40px"><a class="tg-btn tg-btn--action" href="/dna">Read the DNA</a></p>
+        </div>
+        <div class="tg-honeycomb dna-comb" aria-hidden="true">
+          <div class="tg-honeycomb-row"><div class="tg-hex tg-hex--soft tg-hex-tile"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Co-creation.svg);mask-image:url(style/assets/icons/dna/Co-creation.svg)"></span><span class="tg-hex-label">Co&#8209;creation</span></div><div class="tg-hex tg-hex--soft tg-hex-tile"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Action.svg);mask-image:url(style/assets/icons/dna/Action.svg)"></span><span class="tg-hex-label">Action</span></div></div>
+          <div class="tg-honeycomb-row tg-honeycomb-row--offset"><div class="tg-hex tg-hex--soft tg-hex-tile"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Nature.svg);mask-image:url(style/assets/icons/dna/Nature.svg)"></span><span class="tg-hex-label">Nature</span></div><div class="tg-hex tg-hex--soft tg-hex-tile"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Weaving.svg);mask-image:url(style/assets/icons/dna/Weaving.svg)"></span><span class="tg-hex-label">Weaving</span></div></div>
+          <div class="tg-honeycomb-row"><div class="tg-hex tg-hex--soft tg-hex-tile"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Celebration.svg);mask-image:url(style/assets/icons/dna/Celebration.svg)"></span><span class="tg-hex-label">Celebration</span></div><div class="tg-hex tg-hex--soft tg-hex-tile"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Belonging.svg);mask-image:url(style/assets/icons/dna/Belonging.svg)"></span><span class="tg-hex-label">Belonging</span></div></div>
+        </div>
+      </div>
+      <div class="tg-grid dna-cards">
+        <article class="tg-card">
+          <span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Co-creation.svg);mask-image:url(style/assets/icons/dna/Co-creation.svg)"></span>
+          <h3>Co-creation</h3>
+          <p>The Gathering is an invitation to contribute. Co-created by all participants, it is a space that nurtures creativity and welcomes contribution on a wide scale. A “no spectators” event: every participant puts intention into their presence and asks how they contribute to the event and to the ecosystem.</p>
+          <p class="tg-note">The Gathering invites no spectators</p>
+        </article>
+        <article class="tg-card">
+          <span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Action.svg);mask-image:url(style/assets/icons/dna/Action.svg)"></span>
+          <h3>Action</h3>
+          <p>The Gathering is a serendipity catalyst: a high-energy space to get inspired, to learn, and above all to build new relationships and find opportunities to collaborate, whether you are looking for teachers, community, a team or a project. It invites us to ask: “What’s the next best thing we can do together?”</p>
+          <p class="tg-note">The Gathering fosters a culture of connect-for-action</p>
+        </article>
+        <article class="tg-card">
+          <span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Nature.svg);mask-image:url(style/assets/icons/dna/Nature.svg)"></span>
+          <h3>Nature</h3>
+          <p>Rethinking and rebuilding our relationship with nature is at the core of regeneration. The Gathering is a festival of communal connection with nature, and invites nature as a primary participant. Outdoors we are calmer and more creative; conversation flows and deep connections are made with ease.</p>
+          <p class="tg-note">The Gathering invites nature as host and guide</p>
+        </article>
+        <article class="tg-card">
+          <span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Weaving.svg);mask-image:url(style/assets/icons/dna/Weaving.svg)"></span>
+          <h3>Weaving</h3>
+          <p>The Gathering brings together systems change movements, weaving the whole spectrum of organisations that seek to re-imagine and re-invent our societal systems: the movements re-thinking life, work, our fundamental beliefs and societal patterns.</p>
+          <p class="tg-note">The Gathering weaves systems change movements</p>
+        </article>
+        <article class="tg-card">
+          <span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Celebration.svg);mask-image:url(style/assets/icons/dna/Celebration.svg)"></span>
+          <h3>Celebration</h3>
+          <p>A healthy, regenerative experience and a path to deep, meaningful relationships needs a balance of being and doing. Celebration includes all the “being”: wellness, art, music, mindfulness, dancing, singing, circling.</p>
+          <p class="tg-note">The Gathering is a celebration</p>
+        </article>
+        <article class="tg-card">
+          <span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/dna/Belonging.svg);mask-image:url(style/assets/icons/dna/Belonging.svg)"></span>
+          <h3>Belonging</h3>
+          <p>The Gathering is an inquiry into belonging: who is my tribe, and which ecosystems am I contributing to? Organisations explore and strengthen their identity, and ask: “How are we nurtured, and how do we contribute to our ecosystem?”</p>
+          <p class="tg-note">The Gathering asks where you belong</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CO-CREATED PROGRAMME -->
+<div class="tg-container">
+  <section class="tg-section">
+    <div class="tg-split">
+      <div>
+        <h2 class="tg-title">A co-created <span class="tg-accent">programme</span></h2>
+        <p class="tg-intro">Each participant is a co-creator of The Gathering.</p>
+      </div>
+      <div class="tg-body">
+        <p>The Gathering invites you to think about what you want to contribute: to the world, to your bioregion and neighbourhood. Everything is welcome: workshops, music, dance, movement, questions, art, a shop. What do you think The Gathering needs, and where is your joy in contributing? Your imagination is the only limit.</p>
+        <p>Share anything that shows why, who, how and what your community, organisation, movement or tribe is about. Share questions as much as answers; ask for help as much as you offer it.</p>
+      </div>
+    </div>
+    <div class="tg-icon-row icon-row">
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Art.svg);mask-image:url(style/assets/icons/program/Art.svg)"></span><span>Art</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Dance.svg);mask-image:url(style/assets/icons/program/Dance.svg)"></span><span>Dance</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Circles.svg);mask-image:url(style/assets/icons/program/Circles.svg)"></span><span>Circles</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Celebration.svg);mask-image:url(style/assets/icons/program/Celebration.svg)"></span><span>Celebration</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Wellness.svg);mask-image:url(style/assets/icons/program/Wellness.svg)"></span><span>Wellness, mindfulness, fitness</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Dialogue.svg);mask-image:url(style/assets/icons/program/Dialogue.svg)"></span><span>Questions &amp; dialogue</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Networking.svg);mask-image:url(style/assets/icons/program/Networking.svg)"></span><span>Ecosystem building &amp; network weaving</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Workshops.svg);mask-image:url(style/assets/icons/program/Workshops.svg)"></span><span>Workshops &amp; case clinics</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Presentations.svg);mask-image:url(style/assets/icons/program/Presentations.svg)"></span><span>Project presentations</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/program/Thinktank.svg);mask-image:url(style/assets/icons/program/Thinktank.svg)"></span><span>Think tanks &amp; masterclasses</span></span>
+    </div>
+  </section>
+</div>
+
+<!-- IN NATURE -->
+<section class="tg-photo-band tg-photo-cut-top tg-photo-gradient" id="nature">
+  <div class="tg-photo-media"><img src="images/meadow.jpg" alt=""></div>
+  <div class="tg-container">
+    <div class="tg-photo-copy">
+      <h2 class="tg-title" style="color:#fff">In <span style="color:var(--olive-green-400)">nature</span></h2>
+      <p class="tg-intro" style="color:#fff;margin-top:32px">For 5–7 days we camp together, living in the dream society.</p>
+    </div>
+  </div>
+</section>
+<div class="tg-container">
+  <section class="tg-section tg-section--tight">
+    <div class="tg-split">
+      <p class="tg-intro">The Gathering brings us together in an immersive experience in nature.</p>
+      <div>
+        <p class="tg-body" style="margin:0">Amenities include parking, community kitchens, showers and bathrooms, drinking water, (limited) electricity, indoor spaces, a campsite and glamping (at extra cost). Often there is a lake to swim in, a forest to walk through and much to explore.</p>
+        <p class="tg-note">Details vary with local conditions.</p>
+      </div>
+    </div>
+    <div class="tg-icon-row icon-row">
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Forest.svg);mask-image:url(style/assets/icons/Forest.svg)"></span><span>Forest</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Parking.svg);mask-image:url(style/assets/icons/Parking.svg)"></span><span>Parking</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Camping.svg);mask-image:url(style/assets/icons/Camping.svg)"></span><span>Camping</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Showers.svg);mask-image:url(style/assets/icons/Showers.svg)"></span><span>Showers</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Food%20Vendors.svg);mask-image:url(style/assets/icons/Food%20Vendors.svg)"></span><span>Food vendors</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Community%20Kitchens.svg);mask-image:url(style/assets/icons/Community%20Kitchens.svg)"></span><span>Community kitchens</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Gathering%20Spaces.svg);mask-image:url(style/assets/icons/Gathering%20Spaces.svg)"></span><span>Gathering spaces</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Power.svg);mask-image:url(style/assets/icons/Power.svg)"></span><span>Power</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/WiFi.svg);mask-image:url(style/assets/icons/WiFi.svg)"></span><span>WiFi</span></span>
+          <span class="tg-icon-label"><span class="tg-icon" style="-webkit-mask-image:url(style/assets/icons/Toilets.svg);mask-image:url(style/assets/icons/Toilets.svg)"></span><span>Toilets</span></span>
+    </div>
+  </section>
+</div>
+
+<!-- INVITATION TO HOST -->
+<div class="tg-dark" id="host">
+  <div class="tg-container">
+    <section class="tg-section tg-split hero">
+      <div>
+        <h2 class="tg-title">Invitation <span class="tg-accent">to host</span></h2>
+        <p class="tg-intro">Want to foster regenerative communities? We’re looking for dedicated hosts to bring The Gathering to new regions.</p>
+        <p class="tg-body" style="margin-top:40px">If you’d like to organise an event that shares our mission, we’d love to collaborate. Read about hosting to learn more.</p>
+        <p style="margin-top:40px"><a class="tg-btn tg-btn--action tg-btn--lg" href="/host-invite">Invitation to host</a></p>
+      </div>
+      <div class="tg-hex tg-hex--soft"><img src="images/camp.jpg" alt="Tents and a gathering space in the forest"></div>
+    </section>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="tg-container">
+  <section class="tg-section">
+    <figure class="quote">
+      <blockquote>“At the heart of regeneration in all fields is the potential for us to heal the ongoing story of separation – between humans and nature, and humans and humans – which both pervades our world and manifests through our ongoing ecological, social and economic crisis.”</blockquote>
+      <figcaption class="tg-eyebrow">Jenny Andersson, The Power of Place</figcaption>
+    </figure>
+  </section>
+</div>
+
+<!-- YOUTUBE -->
+<div class="tg-container">
+  <section class="tg-section tg-split">
+    <div>
+      <h2 class="tg-title">Our YouTube <span class="tg-accent">&amp; playlists</span></h2>
+      <p class="tg-intro">Conversations, Q&amp;As and stories from The Gathering, where camp builders, global voices and regeneration come alive.</p>
+    </div>
+    <div>
+      <p class="tg-body" style="margin:0">We build in public on YouTube, with playlists like The Gathering Global Progress Updates, Post Gathering Interviews and the DNA of The Gathering. We document every step, the celebrations, the milestones and the open questions, so you can witness and shape the journey as it happens.</p>
+      <p style="margin-top:40px"><a class="tg-btn tg-btn--outline" href="https://www.youtube.com/channel/UCuWFpPOHQyVjzO04KAGjFKA" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<div class="tg-dark site-footer">
+  <div class="tg-container">
+    <footer class="tg-footer">
+      <a class="tg-lockup" href="/" aria-label="The Gathering, home">
+        <span class="tg-mark"></span>
+        <span class="tg-wordmark">The
+Gathering</span>
+      </a>
+      <p class="tg-rule-item" style="margin:0">Connect
+<span class="tg-accent">for action</span></p>
+      <nav class="tg-nav tg-spacer" aria-label="More">
+        <a href="/dna">DNA</a><a href="/host-invite">Host</a><a href="/partner">Partner</a><a href="/podcasts">Podcasts</a>
+      </nav>
+      <div class="tg-social">
+        <a href="https://www.youtube.com/channel/UCuWFpPOHQyVjzO04KAGjFKA" aria-label="YouTube" target="_blank" rel="noopener"><span class="tg-icon tg-icon--md" style="-webkit-mask-image:url(style/assets/icons/social/Youtube.svg);mask-image:url(style/assets/icons/social/Youtube.svg)"></span></a>
+      </div>
+      <p class="fine">The Gathering · the-gathering.earth</p>
+    </footer>
+  </div>
+</div>
+
+<script src="gatherings.js"></script>
 </body>
 </html>

@@ -1,0 +1,102 @@
+/* The Gathering — Color system
+   Three brand ramps (olive-green, dark-green, orange) drawn directly from the
+   Figma "Color" sheet, plus semantic aliases. Olive-green is the signature
+   brand hue; dark-green is the deep ground/ink; orange is the warm accent. */
+
+:root {
+  /* ---- Olive green (primary brand) ---- */
+  --olive-green-50:  #f6f7ee;
+  --olive-green-100: #e7e8cf;
+  --olive-green-200: #d8d9b0;
+  --olive-green-300: #c8ca91;
+  --olive-green-400: #b9bb72;
+  --olive-green-500: #a9ac53;
+  --olive-green-600: #989b4b; /* core brand olive */
+  --olive-green-700: #6c6e35;
+  --olive-green-800: #4e4f26;
+  --olive-green-900: #2f3017;
+  --olive-green-950: #111108;
+
+  /* ---- Dark green (deep ground / ink) ---- */
+  --dark-green-50:  #eef6f5;
+  --dark-green-100: #d0e6e2;
+  --dark-green-200: #b2d7d0;
+  --dark-green-300: #94c7bd;
+  --dark-green-400: #76b7ab;
+  --dark-green-500: #58a799;
+  --dark-green-600: #4f9689;
+  --dark-green-700: #386b62;
+  --dark-green-800: #284d46;
+  --dark-green-900: #192f2b; /* core brand dark green */
+  --dark-green-950: #09110f;
+
+  /* ---- Orange (warm accent) ---- */
+  --orange-50:  #ffede6;
+  --orange-100: #ffcdb8;
+  --orange-200: #fead8a;
+  --orange-300: #fe8d5d;
+  --orange-400: #fe6d2f;
+  --orange-500: #f84c01; /* core accent orange */
+  --orange-600: #d03f01;
+  --orange-700: #a23101;
+  --orange-800: #752301;
+  --orange-900: #471600;
+  --orange-950: #190800;
+
+  /* ---- Supporting hues (from brand variables) ---- */
+  --turquoise:   #347a9d; /* link / connect accent */
+  --turquoise-soft: #a8daca;
+  --clay:        #d4a36b;
+  --earth-red:   #853b1d;
+  --beige:       #eae1ca;
+
+  /* ---- Neutrals ---- */
+  --white: #ffffff;
+  --black: #0a0a0a;
+
+  /* ========================================================= */
+  /* Semantic aliases — reference these in components & layouts */
+  /* ========================================================= */
+
+  /* Surfaces */
+  --surface-page:        var(--white);
+  --surface-canvas:      var(--olive-green-50);   /* warm off-white field */
+  --surface-card:        var(--white);
+  --surface-raised:      var(--olive-green-50);
+  --surface-inverse:     var(--dark-green-900);   /* deep green sections */
+  --surface-inverse-2:   var(--dark-green-800);
+  --surface-accent:      var(--olive-green-600);
+
+  /* Text */
+  --text-primary:        var(--dark-green-900);
+  --text-secondary:      var(--olive-green-800);
+  --text-muted:          rgba(25, 47, 43, 0.62);
+  --text-on-dark:        var(--white);
+  --text-on-dark-muted:  rgba(255, 255, 255, 0.72);
+  --text-accent:         var(--olive-green-600);
+  --text-link:           var(--turquoise);
+
+  /* Borders & lines */
+  --border-subtle:       rgba(25, 47, 43, 0.12);
+  --border-default:      rgba(25, 47, 43, 0.22);
+  --border-strong:       var(--dark-green-900);
+  --border-on-dark:      rgba(255, 255, 255, 0.28);
+  --rule-accent:         var(--olive-green-400); /* the signature olive tick/divider */
+
+  /* Brand actions */
+  --brand:               var(--dark-green-900);
+  --brand-hover:         var(--dark-green-800);
+  --accent:              var(--olive-green-600);
+  --accent-hover:        var(--olive-green-700);
+  --highlight:           var(--orange-500);
+  --highlight-hover:     var(--orange-600);
+
+  /* Status (kept within the earthy family) */
+  --status-positive:     var(--dark-green-600);
+  --status-warning:      var(--orange-500);
+  --status-danger:       #d93326;
+  --status-info:         var(--turquoise);
+
+  /* Focus ring */
+  --focus-ring:          var(--olive-green-600);
+}

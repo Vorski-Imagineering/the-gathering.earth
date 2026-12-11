@@ -15,4 +15,23 @@ HOLON.data("artifacts/document", [
   "updated": "2026-12-11",
   "purpose": "The audit of the Canva website, the page inventory, the plan for moving the-gathering.earth to our own pages, and the script that mirrors the old pages"
 },
+{
+  "id": "gathering-earth:document/home-page",
+  "type": "document",
+  "title": "Home page",
+  "state": "drafted",
+  "band": "active",
+  "files": [
+    "index.html",
+    "gatherings.js",
+    "site.css",
+    "images/"
+  ],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "purpose": "The new home page of the-gathering.earth, rebuilt from the Canva design in the brand's style kit so the team can edit it"
+},
 ]);

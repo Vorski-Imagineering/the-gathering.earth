@@ -1,0 +1,43 @@
+/* The Gathering — Spacing, radius, shadow & layout tokens
+   The brand leans on generous editorial whitespace, hairline rules and an
+   organic hexagon/pill geometry. Shadows are soft and earthy, never harsh. */
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+
+  /* Radii — sm 4 / md 8 / lg 12. Pills & circles are full-round. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --radius-card: 12px; /* alias of lg, kept for legibility on cards */
+
+  /* Borders */
+  --border-hairline: 1px;
+  --border-thin: 1.5px;
+  --border-thick: 2px;
+
+  /* Shadows — soft, low, green-tinted */
+  --shadow-xs: 0 1px 2px rgba(25, 47, 43, 0.06);
+  --shadow-sm: 0 2px 8px rgba(25, 47, 43, 0.08);
+  --shadow-md: 0 10px 30px rgba(25, 47, 43, 0.10);
+  --shadow-lg: 0 24px 60px rgba(25, 47, 43, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(152, 155, 75, 0.35);
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-pad: 60px;   /* matches the Figma 60px page gutter */
+  --section-y: 120px;      /* vertical rhythm between sections */
+}

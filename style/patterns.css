@@ -1,0 +1,493 @@
+/* The Gathering — pattern layer
+   Every signature move in the brand, as a class. Compose these; only invent
+   new CSS when nothing here fits. Prefix is `tg-`.
+
+   Contents
+     1. Grounds & layout        .tg-canvas .tg-dark .tg-section .tg-container .tg-split
+     2. Type                    .tg-title .tg-intro .tg-body .tg-note .tg-caps-list
+     3. Marks                   .tg-eyebrow .tg-rule-item .tg-lockup
+     4. Actions                 .tg-btn (+ variants/sizes)
+     5. Tags & badges           .tg-tag .tg-badge
+     6. Cards                   .tg-card
+     7. Hexagons                .tg-hex .tg-hex-tile .tg-honeycomb
+     8. Icons                   .tg-icon
+     9. Photography             .tg-photo-band .tg-photo-cut-top/-bottom .tg-photo-gradient
+    10. Ink                     .tg-ink
+    11. Header & footer         .tg-header .tg-footer .tg-nav
+    12. Forms                   .tg-field .tg-input .tg-select .tg-check .tg-switch
+    13. Utilities                                                              */
+
+
+/* ============================================================ 1. GROUNDS */
+
+/* The brand has exactly two grounds. Put .tg-dark on any section that sits on
+   deep forest green: it remaps the semantic tokens, so every pattern inside
+   (titles, accents, rules, buttons, cards) flips automatically. */
+.tg-canvas { background: var(--surface-canvas); color: var(--text-primary); }
+
+.tg-dark {
+  background: var(--surface-inverse);
+  --text-primary: var(--white);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: var(--text-on-dark-muted);
+  --accent: var(--olive-green-400);       /* olive lifts on dark */
+  --accent-hover: var(--olive-green-300);
+  --rule-accent: var(--olive-green-400);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-default: rgba(255, 255, 255, 0.28);
+  --surface-card: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.tg-container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--container-pad) * 2);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.2vw, var(--container-pad));
+}
+
+/* 160px between blocks on the Figma canvas; fluid down to 64px on phones. */
+.tg-section { padding-block: clamp(64px, 11vw, var(--section-y)); }
+.tg-section + .tg-section { padding-top: 0; }
+.tg-section--tight { padding-block: clamp(40px, 6vw, 72px); }
+
+/* The canonical block: serif title + intro on the left (5 cols), running body
+   on the right (6 cols). Collapses to one column under 900px. */
+.tg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 538px) minmax(0, 650px);
+  gap: clamp(32px, 6vw, 132px);
+  align-items: start;
+}
+@media (max-width: 900px) { .tg-split { grid-template-columns: 1fr; } }
+
+.tg-stack   { display: flex; flex-direction: column; gap: var(--space-5); }
+.tg-stack-lg{ display: flex; flex-direction: column; gap: var(--space-7); }
+
+
+/* ================================================================ 2. TYPE */
+
+/* Block title — Newsreader 80/100%/−3%. One accent phrase in olive, and at
+   most one italic word inside it. Sentence case. Never uppercase. */
+.tg-title {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-regular);
+  font-size: clamp(40px, 5.6vw, var(--fs-block-title));
+  line-height: var(--lh-block-title);
+  letter-spacing: var(--ls-block-title);
+  color: var(--text-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+.tg-title--sm { font-size: clamp(32px, 3.8vw, 56px); }
+.tg-title--center { text-align: center; }
+.tg-title .tg-accent, .tg-accent { color: var(--accent); }
+.tg-title em { font-style: italic; color: var(--accent); }
+
+/* Intro paragraph — Red Hat Display 28/1.32. Sits 36px under the title. */
+.tg-intro {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: clamp(20px, 2.2vw, var(--fs-intro));
+  line-height: var(--lh-intro);
+  color: var(--text-primary);
+  margin: 0;
+  max-width: 538px;
+}
+.tg-title + .tg-intro { margin-top: var(--space-6); }        /* 36px ≈ 32 */
+
+/* Running body — Red Hat Text 20/1.4. */
+.tg-body {
+  font-family: var(--font-text);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+  max-width: 650px;
+}
+.tg-body--sm { font-size: var(--fs-body); }
+.tg-intro + .tg-body, .tg-body + .tg-btn { margin-top: var(--space-7); }
+
+/* Annotation / aside — 16px, olive. Used for caveats and question lines. */
+.tg-note {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-sm);
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+/* Caps list (Upcoming Gatherings): name 400, meta line 300 olive, each item
+   prefixed by a 1px olive vertical rule. */
+.tg-caps-list { display: flex; flex-direction: column; gap: var(--space-7); margin: 0; padding: 0; list-style: none; }
+.tg-caps-list li { position: relative; padding-left: 31px; }
+.tg-caps-list li::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: var(--border-hairline); background: var(--rule-accent);
+}
+.tg-caps-list b, .tg-caps-list .tg-caps-name {
+  display: block;
+  font-family: var(--font-display); font-weight: var(--fw-regular);
+  font-size: clamp(28px, 3.4vw, var(--fs-list-caps));
+  line-height: 1; text-transform: uppercase; color: var(--text-primary);
+}
+.tg-caps-list span, .tg-caps-list .tg-caps-meta {
+  display: block;
+  font-family: var(--font-display); font-weight: var(--fw-light);
+  font-size: clamp(28px, 3.4vw, var(--fs-list-caps));
+  line-height: 1.05; text-transform: uppercase; color: var(--accent);
+}
+
+
+/* =============================================================== 3. MARKS */
+
+/* Eyebrow — uppercase mono, tracked, with the signature olive tick. */
+.tg-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-weight: var(--fw-regular);
+  font-size: 14px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--accent);
+}
+.tg-eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; flex: none; }
+
+/* Vertical olive rule + two-line text. The brand's universal lockup: used for
+   the logo, the slogan, dates, and location tags alike. */
+.tg-rule-item {
+  position: relative; padding-left: 15px;
+  font-family: var(--font-display); font-weight: var(--fw-regular);
+  font-size: var(--fs-lockup); line-height: var(--lh-lockup);
+  color: var(--text-primary);
+}
+.tg-rule-item::before {
+  content: ""; position: absolute; left: 0; top: 2px;
+  width: var(--border-hairline); height: 40px; background: var(--rule-accent);
+}
+
+/* Logo lockup: hexagon mark · olive rule · stacked wordmark (600). */
+.tg-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-primary); }
+.tg-lockup:hover { text-decoration: none; }
+.tg-lockup .tg-mark {
+  width: 35px; height: 40px; flex: none;
+  background: currentColor;
+  -webkit-mask-image: url("./assets/logo-mark-white.svg"); mask-image: url("./assets/logo-mark-white.svg");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.tg-lockup .tg-wordmark {
+  font-family: var(--font-display); font-weight: var(--fw-semibold);
+  font-size: var(--fs-lockup); line-height: var(--lh-lockup);
+  text-transform: uppercase; white-space: pre-line;
+  padding-left: 14px; border-left: var(--border-hairline) solid var(--rule-accent);
+}
+
+
+/* ============================================================= 4. ACTIONS */
+
+/* Pill, Red Hat Display 500, ALL CAPS, +5% tracking. Five variants:
+     primary  dark green   — the default page action
+     action   olive        — the brand's invitational CTA (most common)
+     outline  hairline     — secondary, fills in on hover
+     tickets  orange       — ONE per page, the single most important action
+     ghost    bare         — tertiary / in-card                                */
+.tg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 50px; padding-inline: var(--space-6);
+  border: none; border-radius: var(--radius-pill);
+  background: var(--dark-green-900); color: var(--white);
+  font-family: var(--font-display); font-weight: var(--fw-medium);
+  font-size: var(--fs-body-sm); letter-spacing: var(--ls-button); text-transform: uppercase;
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.tg-btn:hover { background: var(--dark-green-800); text-decoration: none; }
+.tg-btn:active { transform: scale(0.97); }
+.tg-btn[disabled], .tg-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
+
+.tg-btn--action  { background: var(--olive-green-600); }
+.tg-btn--action:hover { background: var(--olive-green-700); }
+.tg-btn--tickets { background: var(--orange-500); }
+.tg-btn--tickets:hover { background: var(--orange-600); }
+.tg-btn--outline {
+  background: transparent; color: var(--text-primary);
+  border: var(--border-hairline) solid currentColor;
+}
+.tg-btn--outline:hover { background: var(--dark-green-900); color: var(--white); border-color: var(--dark-green-900); }
+.tg-dark .tg-btn--outline:hover { background: var(--white); color: var(--dark-green-900); border-color: var(--white); }
+.tg-btn--ghost { background: transparent; color: var(--text-primary); }
+.tg-btn--ghost:hover { background: var(--olive-green-50); }
+.tg-dark .tg-btn--ghost:hover { background: rgba(255,255,255,.10); }
+
+.tg-btn--sm { height: 40px; padding-inline: var(--space-5); font-size: 14px; }
+.tg-btn--lg { height: 60px; padding-inline: var(--space-7); font-size: 18px; }
+
+/* Circular icon button (nav arrows, close, play). */
+.tg-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--radius-pill);
+  background: transparent; color: var(--text-primary);
+  border: var(--border-hairline) solid var(--border-default);
+  cursor: pointer; transition: background .18s ease, color .18s ease;
+}
+.tg-icon-btn:hover { background: var(--dark-green-900); color: var(--white); border-color: var(--dark-green-900); }
+
+
+/* ====================================================== 5. TAGS & BADGES */
+
+.tg-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--border-subtle);
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.tg-dark .tg-tag { color: var(--text-on-dark-muted); }
+
+.tg-badge {
+  display: inline-flex; align-items: center;
+  height: 24px; padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--olive-green-600); color: var(--white);
+  font-family: var(--font-display); font-weight: var(--fw-medium);
+  font-size: 12px; letter-spacing: var(--ls-button); text-transform: uppercase;
+}
+.tg-badge--highlight { background: var(--orange-500); }
+.tg-badge--quiet { background: var(--olive-green-100); color: var(--olive-green-800); }
+
+
+/* ============================================================== 6. CARDS */
+
+/* A card is EITHER hairline-bordered on white OR soft-shadowed — not both. */
+.tg-card {
+  background: var(--surface-card); color: var(--text-primary);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.tg-card--raised { border-color: transparent; box-shadow: var(--shadow-sm); }
+.tg-card--canvas { background: var(--surface-canvas); }
+.tg-card--inverse { background: var(--surface-inverse); color: var(--text-on-dark); border-color: rgba(255,255,255,.16); }
+.tg-card--olive { background: var(--olive-green-600); color: var(--white); border-color: rgba(255,255,255,.16); }
+.tg-card--hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.tg-card--hover:hover .tg-card-media img { transform: scale(1.04); }
+
+.tg-card-media { overflow: hidden; border-radius: var(--radius-lg); }
+.tg-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+
+.tg-grid {
+  display: grid; gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+
+/* =========================================================== 7. HEXAGONS */
+
+/* The brand's primary shape. Ratio is fixed: height = 1.1255 × width.
+   `.tg-hex` alone is safe anywhere — a plain polygon clip.
+   Add `.tg-hex--soft` for the exact Figma silhouette with softened corners;
+   it requires the <svg> defs block from style.md pasted once per document
+   (an SVG clipPath cannot be referenced across files in Chrome — without the
+   defs the element clips to nothing). */
+.tg-hex {
+  position: relative;
+  aspect-ratio: 1 / 1.1255;
+  clip-path: polygon(50% 0%, 100% 27.6%, 100% 72.1%, 50% 100%, 0% 71.9%, 0% 27.6%);
+  overflow: hidden;
+}
+.tg-hex--soft { clip-path: url(#tg-hex-clip); }
+.tg-hex > img, .tg-hex > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Icon + label hexagon: white on light grounds, deep green on dark ones. */
+.tg-hex-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 0 14%; text-align: center;
+  background: var(--white); color: var(--dark-green-900);
+}
+/* On the green ground the tile lifts one step so its silhouette reads (a
+   clip-path can't carry a border). Over a photo, use --dark-green-900. */
+.tg-dark .tg-hex-tile { background: var(--dark-green-800); color: var(--white); }
+.tg-hex-tile .tg-hex-label {
+  font-family: var(--font-display); font-weight: var(--fw-medium);
+  font-size: var(--fs-body-lg); line-height: 1.3;
+}
+.tg-hex-tile .tg-hex-text {
+  font-family: var(--font-text); font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.tg-hex-tile .tg-icon { color: var(--olive-green-600); }
+.tg-dark .tg-hex-tile .tg-icon { color: var(--olive-green-400); }
+
+/* Honeycomb: rows of hexes, alternate rows nudged half a cell across, rows
+   overlapping vertically by ~19% of a cell's height. */
+.tg-honeycomb { --tg-hex-w: 252px; --tg-hex-gap: 15px; display: flex; flex-direction: column; align-items: center; }
+.tg-honeycomb-row { display: flex; gap: var(--tg-hex-gap); }
+.tg-honeycomb-row + .tg-honeycomb-row { margin-top: calc(var(--tg-hex-w) * 1.1255 * -0.189); }
+.tg-honeycomb-row--offset { margin-left: calc((var(--tg-hex-w) + var(--tg-hex-gap)) / 2); }
+.tg-honeycomb .tg-hex { width: var(--tg-hex-w); flex: none; }
+@media (max-width: 720px) {
+  .tg-honeycomb { --tg-hex-w: 44vw; }
+}
+
+
+/* ============================================================== 8. ICONS */
+
+/* Brand icons are single-colour SVGs. Tint them by masking a coloured box —
+   never recolour with a filter. `color` drives the tint. */
+.tg-icon {
+  display: inline-block; width: 64px; height: 64px; flex: none;
+  background: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.tg-icon--sm { width: 20px; height: 20px; }
+.tg-icon--md { width: 40px; height: 40px; }
+.tg-icon--lg { width: 70px; height: 70px; }
+/* Usage: <span class="tg-icon" style="-webkit-mask-image:url(/style/assets/icons/Forest.svg);
+                                               mask-image:url(/style/assets/icons/Forest.svg)"></span> */
+
+.tg-icon-label { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.tg-icon-label span {
+  font-family: var(--font-display); font-weight: var(--fw-medium);
+  font-size: var(--fs-body-lg); line-height: 1.3;
+}
+.tg-icon-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); row-gap: 30px; justify-items: center; }
+
+
+/* ======================================================== 9. PHOTOGRAPHY */
+
+/* Full-bleed image band with the brand's cut-shape edge. Text sits on the
+   left 4–5 columns, inside the dark-green protection gradient. */
+.tg-photo-band {
+  position: relative;
+  width: 100%;
+  min-height: clamp(420px, 60vw, 1040px);
+  display: grid; align-items: center;
+  isolation: isolate;
+}
+.tg-photo-band > .tg-photo-media {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.tg-photo-cut-top    > .tg-photo-media { -webkit-mask-image: url("./assets/masks/cut-mask-top.svg");    mask-image: url("./assets/masks/cut-mask-top.svg"); }
+.tg-photo-cut-bottom > .tg-photo-media { -webkit-mask-image: url("./assets/masks/cut-mask-bottom.svg"); mask-image: url("./assets/masks/cut-mask-bottom.svg"); }
+.tg-photo-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Protection gradient — left→right deep green, so serif titles stay legible.
+   Figma's ramp is subtle because its photos are dark on the left; this one is
+   weighted for arbitrary photography. Keep copy inside the first ~40%. */
+.tg-photo-gradient::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    rgb(25,47,43) 0%, rgba(25,47,43,.82) 26%, rgba(25,47,43,.45) 48%, rgba(25,47,43,0) 72%);
+}
+.tg-photo-band .tg-photo-copy { position: relative; z-index: 1; max-width: 540px; color: var(--white); }
+
+/* Bottom-up gradient for photo cards with a serif title on top. */
+.tg-photo-scrim::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(25,47,43,.85) 0%, rgba(25,47,43,0) 60%);
+}
+
+
+/* ================================================================ 10. INK */
+
+/* Hand-painted flourishes. Always full-bleed (or wider), always behind
+   content, always multiplied into the ground. Never on top of body copy. */
+.tg-ink {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 132%; max-width: none;
+  pointer-events: none; user-select: none; z-index: 0;
+  mix-blend-mode: multiply;
+  /* The ink files carry their own pale wash to the edge of the frame; fade the
+     top and bottom so the band never shows a seam against the canvas. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+.tg-ink-host { position: relative; overflow-x: clip; }
+.tg-ink-host > *:not(.tg-ink) { position: relative; z-index: 1; }
+
+
+/* ================================================== 11. HEADER & FOOTER */
+
+.tg-header {
+  display: flex; align-items: center; gap: clamp(20px, 4vw, 60px);
+  min-height: 100px;
+  color: var(--text-primary);
+}
+.tg-header--sticky {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(25, 47, 43, .72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  color: var(--white);
+}
+.tg-header .tg-spacer, .tg-footer .tg-spacer { margin-left: auto; }
+
+.tg-nav { display: flex; gap: clamp(16px, 2.6vw, 40px); }
+.tg-nav a {
+  font-family: var(--font-text); font-size: var(--fs-nav);
+  color: inherit; text-decoration: none; transition: color .18s ease;
+}
+.tg-nav a:hover, .tg-nav a[aria-current="page"] { color: var(--accent); text-decoration: none; }
+
+/* Footer = header inverted: lockup + slogan left, social icons right. */
+.tg-footer { display: flex; align-items: center; gap: clamp(20px, 4vw, 60px); min-height: 100px; }
+.tg-social { display: flex; gap: clamp(16px, 2.4vw, 35px); }
+.tg-social a { width: 40px; height: 40px; color: currentColor; }
+.tg-social a:hover { color: var(--olive-green-400); }
+
+
+/* ============================================================== 12. FORMS */
+
+.tg-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.tg-label {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.tg-input, .tg-select, .tg-textarea {
+  width: 100%; min-height: 50px; padding: 12px var(--space-4);
+  font-family: var(--font-text); font-size: var(--fs-body);
+  color: var(--text-primary); background: var(--white);
+  border: var(--border-hairline) solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.tg-textarea { min-height: 120px; resize: vertical; }
+.tg-input::placeholder, .tg-textarea::placeholder { color: var(--text-muted); }
+.tg-input:focus, .tg-select:focus, .tg-textarea:focus {
+  outline: none; border-color: var(--olive-green-600); box-shadow: var(--shadow-focus);
+}
+.tg-input[aria-invalid="true"] { border-color: var(--status-danger); }
+.tg-help { font-size: var(--fs-body-sm); color: var(--text-muted); }
+
+.tg-check { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; }
+.tg-check input { accent-color: var(--olive-green-600); width: 20px; height: 20px; }
+
+.tg-switch { position: relative; display: inline-flex; align-items: center; width: 48px; height: 28px; }
+.tg-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.tg-switch span {
+  position: absolute; inset: 0; border-radius: var(--radius-pill);
+  background: var(--olive-green-200); transition: background .18s ease;
+}
+.tg-switch span::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--white); box-shadow: var(--shadow-xs);
+  transition: transform .18s ease;
+}
+.tg-switch input:checked + span { background: var(--olive-green-600); }
+.tg-switch input:checked + span::after { transform: translateX(20px); }
+.tg-switch input:focus-visible + span { box-shadow: var(--shadow-focus); }
+
+
+/* =========================================================== 13. UTILITIES */
+
+.tg-bleed { width: 100vw; margin-left: 50%; transform: translateX(-50%); }
+.tg-center { text-align: center; margin-inline: auto; }
+.tg-muted { color: var(--text-muted); }
+.tg-mono { font-family: var(--font-mono); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
+.tg-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

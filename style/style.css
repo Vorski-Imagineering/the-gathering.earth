@@ -1,0 +1,13 @@
+/* The Gathering — style entry point.
+   Link this ONE file:  <link rel="stylesheet" href="/style/style.css">
+
+   Load order matters: fonts → tokens → base (element defaults) → patterns
+   (the .tg-* class layer). Everything below is plain CSS custom properties
+   and classes — no build step, no framework. */
+
+@import "./tokens/fonts.css";
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./base.css";
+@import "./patterns.css";

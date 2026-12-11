@@ -1,0 +1,84 @@
+/* The Gathering website: the few things the style kit (style/) doesn't have.
+   Everything else on the pages is the kit's .tg-* classes. */
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface-canvas); }
+[id] { scroll-margin-top: 24px; }
+
+/* Header: the nav folds away on phones; the host button stays. */
+@media (max-width: 900px) {
+  .tg-header .tg-rule-item { display: none; }
+  .tg-header .tg-nav { display: none; }
+  .tg-header .tg-btn { margin-left: auto; }
+}
+
+/* Hero */
+.hero { align-items: center; }
+.hero .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: 40px; }
+.hero .tg-hex { width: min(100%, 520px); justify-self: center; }
+
+/* Upcoming gatherings: whole entries are links. */
+.tg-caps-list a { color: inherit; text-decoration: none; display: block; transition: opacity .18s ease; }
+.tg-caps-list a:hover { opacity: .75; }
+.tg-caps-list a:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
+
+/* Paragraph rhythm inside running text. */
+.tg-body p { margin: 0; }
+.tg-body p + p { margin-top: 1em; }
+.tg-body + .tg-note, .tg-body + p > .tg-btn { margin-top: var(--space-6); }
+.tg-note { margin: var(--space-6) 0 0; }
+
+/* Photo clusters: a small honeycomb of photos beside a text block. */
+.photo-comb { --tg-hex-w: clamp(150px, 17vw, 250px); }
+@media (max-width: 900px) { .photo-comb { --tg-hex-w: 40vw; margin-top: var(--space-6); } }
+
+/* Topics: larger tags, centred under the title. */
+.topics { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin: var(--space-8) auto 0; padding: 0; list-style: none; max-width: 1100px; }
+.topics .tg-tag { height: 40px; padding-inline: var(--space-5); font-size: 14px; color: var(--text-primary); border-color: var(--border-default); background: var(--white); }
+.section-lede { margin: var(--space-6) auto 0; text-align: center; }
+
+/* DNA: honeycomb of the six marks, then one card per pattern. */
+.dna-comb { --tg-hex-w: clamp(130px, 13vw, 190px); }
+.dna-comb .tg-hex-label { font-size: var(--fs-body); }
+.dna-comb .tg-icon { width: 44px; height: 44px; }
+.dna-cards { margin-top: var(--space-9); }
+.dna-cards .tg-card { display: flex; flex-direction: column; gap: var(--space-3); }
+.dna-cards .tg-icon { width: 40px; height: 40px; color: var(--accent); }
+.dna-cards h3 { font-family: var(--font-display); font-weight: var(--fw-medium); font-size: 24px; margin: 0; }
+.dna-cards p { margin: 0; font-family: var(--font-text); font-size: var(--fs-body-sm); line-height: 1.5; color: var(--text-secondary); }
+.dna-cards .tg-note { margin-top: auto; padding-top: var(--space-3); }
+
+/* Icon rows (programme, amenities): brand icons tinted olive by mask. */
+.icon-row { margin-top: var(--space-8); }
+.icon-row .tg-icon { color: var(--olive-green-600); width: 64px; height: 64px; }
+.icon-row .tg-icon-label span:last-child { font-size: var(--fs-body-sm); max-width: 140px; }
+
+/* Quote */
+.quote { max-width: 980px; margin: 0 auto; text-align: center; }
+.quote blockquote { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: clamp(26px, 3vw, 40px); line-height: 1.25; letter-spacing: -0.01em; color: var(--text-primary); text-wrap: balance; }
+.quote figcaption { margin-top: var(--space-6); }
+
+/* Footer */
+.site-footer .tg-footer { flex-wrap: wrap; padding-block: var(--space-8) var(--space-6); }
+.site-footer .tg-nav a { color: var(--text-secondary); }
+.site-footer .fine { width: 100%; margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+
+/* ---- Fixes from the first review ---- */
+.tg-nav a { white-space: nowrap; }
+@media (max-width: 600px) { .tg-header .header-host { display: none; } }
+
+/* Ink gets its own band between sections, so it never sits behind text. */
+.ink-band { height: clamp(110px, 16vw, 260px); margin-block: calc(clamp(64px, 11vw, 160px) * -0.5); }
+.ink-band .tg-ink { top: 50%; transform: translate(-50%, -50%); width: 110%; }
+
+@media (max-width: 600px) {
+  .topics { gap: var(--space-2); }
+  .topics .tg-tag { height: auto; min-height: 32px; padding: 6px var(--space-3); font-size: 12px; text-align: center; }
+}
+
+.dna-cards p.tg-note { color: var(--accent); }
+.dna-comb .tg-hex-tile { padding: 0 8%; gap: 8px; }
+.dna-comb .tg-hex-label { font-size: 16px; hyphens: none; }
+.tg-ink-host { overflow: clip; }
+@media (max-width: 600px) { .dna-comb .tg-hex-label { font-size: 14px; } }
+.ink-band--end { margin-bottom: 0; }

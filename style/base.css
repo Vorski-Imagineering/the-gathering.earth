@@ -1,0 +1,88 @@
+/* The Gathering — base layer
+   Element defaults only. Everything opinionated lives in patterns.css.
+   The canonical desktop scale (80px titles, 60px gutters) comes from the
+   Figma 1440px canvas; here it is expressed fluidly with clamp() so the
+   same markup survives a phone. The clamp maximum is always the token. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-text);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings default to the editorial serif. Sentence case, never all-caps. */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-block-title);
+  line-height: var(--lh-block-title);
+  color: inherit;
+}
+h1, h2 { font-size: clamp(40px, 5.6vw, var(--fs-block-title)); }
+h3     { font-size: clamp(30px, 3.4vw, 48px); }
+h4     { font-size: clamp(24px, 2.4vw, 32px); }
+
+/* Emphasis inside a title is the brand's one flourish: an italic serif word
+   in olive. Write it as <em> and it styles itself. */
+h1 em, h2 em, h3 em, .tg-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+p { margin: 0 0 var(--space-4); }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img, svg, video { max-width: 100%; }
+img { display: block; }
+
+strong, b { font-weight: var(--fw-semibold); }
+
+hr {
+  border: 0;
+  border-top: var(--border-hairline) solid var(--border-subtle);
+  margin: var(--space-7) 0;
+}
+
+blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, var(--fs-intro));
+  line-height: var(--lh-intro);
+}
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+::selection { background: var(--olive-green-200); color: var(--dark-green-900); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* Restraint is a brand rule — honour the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
