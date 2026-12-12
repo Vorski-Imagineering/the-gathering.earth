@@ -1,3 +1,6 @@
+# Side-by-side comparisons with Canva (they show people): scripts/compare-page.py
+.compare/
+
 # imagineering:start (written by the Imagineering plugin; the project's own rules go above)
 # Personal settings stay on each person's computer.
 .imagineering/settings/*
@@ -16,6 +19,3 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 # imagineering:end
-
-# Side-by-side comparisons with Canva (they show people): scripts/compare-page.py
-.compare/
