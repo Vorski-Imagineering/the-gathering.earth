@@ -12,7 +12,7 @@ HOLON.data("holon", [
     "document",
     "to-do"
   ],
-  "plugin_version": "1.0.45",
+  "plugin_version": "1.0.70",
   "schema_version": 3,
   "migrations": [
     "2026-12-06-compact-layout",

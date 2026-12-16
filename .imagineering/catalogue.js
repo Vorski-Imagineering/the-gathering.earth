@@ -385,7 +385,7 @@ HOLON.data("catalogue", [
         "kind": "person",
         "ref": "starter"
       },
-      "gives": "the invitation, the questions and the factual baseline",
+      "gives": "the invitation, the questions and the baseline from the year's record",
       "uses": [
         "document",
         "decision",
@@ -433,7 +433,8 @@ HOLON.data("catalogue", [
         "document"
       ],
       "makes": [
-        "document"
+        "document",
+        "summary"
       ],
       "skill": "state-of-the-nation"
     },
@@ -565,6 +566,12 @@ HOLON.data("catalogue", [
 },
 {
   "kind": "skill",
+  "id": "create-voice",
+  "name": "create-voice",
+  "purpose": "Build the project's voice (who we are, who we serve, our story this year, how we sound, the words we use and avoid, a checklist) from its website, published writing and vision documents, and record it on the person's yes, so every assistant writing for the project sounds the same."
+},
+{
+  "kind": "skill",
   "id": "do-research",
   "name": "do-research",
   "purpose": "Carry out an approved research plan one phase at a time, possibly over several days: search, write case studies, organisation profiles or briefings in their templates, mark every claim, update the index and links, push to main, and record what is next; then bring it together.",
@@ -670,8 +677,14 @@ HOLON.data("catalogue", [
   "kind": "skill",
   "id": "plan-workshop",
   "name": "plan-workshop",
-  "purpose": "Build the page for a live workshop, one slide per step with a question for everyone, and have it approved before the day.",
+  "purpose": "Build the page for a live workshop, one slide per step with a question for everyone, walking the person through framing, readiness, questions, page, walkthrough and approval, and have it approved before the day.",
   "process": "workshop"
+},
+{
+  "kind": "skill",
+  "id": "publish-dashboard",
+  "name": "publish-dashboard",
+  "purpose": "Put the project's dashboard online for its team, on Cloudflare Pages behind one shared password, rebuilt on every push to main. The one deliberate, opt-in way to host the dashboard."
 },
 {
   "kind": "skill",
@@ -733,7 +746,7 @@ HOLON.data("catalogue", [
   "kind": "skill",
   "id": "summarise-meeting",
   "name": "summarise-meeting",
-  "purpose": "Sum up a long meeting that covered several topics and documents as a sectioned summary, in two passes over the whole transcript (one for the discussion, topic by topic; one for the decisions and actions, each with a timestamp and a quote), then merged, checked and kept beside the transcript with its page.",
+  "purpose": "Sum up a meeting from its transcript, in the summary that fits the kind of meeting it was (an exploration, a planning meeting, a round of updates, an interview, or a long meeting over many topics), with every point labelled decided, proposed, idea, view, report or question and whose it is. Two independent readings of the whole transcript, merged and checked, never from a recording service's summary, kept beside the transcript with its page and naming the prompt it followed.",
   "process": "meeting"
 },
 {

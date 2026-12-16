@@ -1,3 +1,46 @@
+## This repository: the-gathering.earth
+
+The Gathering's website and the work around it. It is an Imagineering project (short name
+`gathering-earth`), a sub-project of The Gathering Global (`gathering-global`), whose repository
+sits next to this one, at `../The Gathering Global`. The two never share commits; that project
+holds only a link named `the-gathering.earth` pointing here, which its Git ignores.
+
+## GitHub and the website
+
+- **Repository:** https://github.com/Vorski-Imagineering/the-gathering.earth, **public**.
+  Everything pushed here can be read by anyone, including `.imagineering/` and the history.
+- **GitHub Pages:** serves `main` from the repository root ("deploy from a branch", no build step,
+  no Actions workflow). `.nojekyll` makes GitHub serve the files as they are. A push to `main` is
+  live about a minute later.
+- **Address now:** https://vorski-imagineering.github.io/the-gathering.earth/. The pages carry
+  `<meta name="robots" content="noindex">` while they are a draft.
+- **The domain the-gathering.earth** still serves the Canva site. Its DNS is in Cloudflare
+  (nameservers `amir` and `brenna.ns.cloudflare.com`). Switch it only when the person says the move
+  from Canva is ready: add a `CNAME` file containing `the-gathering.earth`, point the apex and `www`
+  at GitHub Pages in Cloudflare, set the custom domain in the Pages settings, enforce HTTPS and
+  remove the `noindex` lines. audax.earth and coherence.tv (TheCoherenceCompany) are set up this way.
+- The plan for the move and the list of Canva pages are in `Documents/website-migration/`.
+
+## Before every push
+
+This repository is public, and a push to `main` is live on GitHub Pages a minute later. Run the
+`public-review` skill (`.claude/skills/public-review/`) before any `git push`, and push only after
+a clean review and the person's yes. Contact details, finance files, buyer lists, emails, keys,
+unannounced plans, and photos or logos we have no right to publish belong in The Gathering LDA
+Drive (see the parent project's AGENTS.md) or in The Gathering Global, never here.
+
+## What lives here
+
+The website, and everything The Gathering makes that has a look: the brand guide, logos and
+icons (`brand/`), the style kit (`style/`) and the Instagram templates (`brand/instagram/`).
+New web and Instagram templates go here too. The Word and spreadsheet templates stay in The
+Gathering Global (`Documents/brand/`), with the team work (finance, reconciliation, members,
+decisions).
+
+## Brand
+
+Anything with a look follows The Gathering's brand: start with `brand/README.md` (the full guide, the digital guide, the brand kit, logos and icons), then `style/README.md`.
+
 <!-- imagineering:start -->
 ## Imagineering
 
@@ -11,11 +54,15 @@ This repository is the working home of a project, kept with the Imagineering plu
 
 **Upgrades:** when `doctor` says an Imagineering update is available, tell the person in a line what it brings and ask before upgrading; never upgrade without their say-so. `python3 .imagineering/holon version` shows the release this project needs and the installed plugin's. Upgrade with `python3 .imagineering/holon upgrade --why "..."`; never edit version or migration fields by hand, nor `.imagineering/release.json`.
 
+**These instructions:** `CLAUDE.md` is a link to this file, so Claude, Codex and Hermes read the same rules. Write any rule for this project here, above the Imagineering block, never in a separate `CLAUDE.md`; `doctor` names lines that only Claude would see.
+
 **Sensitive information** never goes into the repository: no contact details, bank or card numbers, credentials or keys. Contact details go in `.imagineering/settings/contacts.md`, which Git ignores. A pre-commit check refuses commits that contain them.
 
 **Words people see:** use METIS's words, as the pages do (Flows, Documents, History, Help): a process definition is a **journey**, each time one is started (a run) is a **flow**, its participants are **members**, the person who leads it is its **lead (responsible)**, and an artifact is a **document**. The data, the tools and the command names keep `process`, `run`, `participants` and `artifact`.
 
-**Shared prompts:** `python3 .imagineering/holon prompt` lists the plugin's standard prompts (`team-emails`: how we write emails to teammates; `start`: the prompts a member pastes to start and to follow up; `team-update`: a member's update as an email, a Slack post or a short message; `transcript-summary`: the ways to sum up a transcript; `build-in-public`: public posts about the project, with what never goes in them). Read `python3 .imagineering/holon prompt team-emails` before drafting any email to a teammate, `team-update` before any team update, `transcript-summary` before summing up a transcript, and `build-in-public` before drafting anything public. Each lives in this project, in `.imagineering/project/prompts/<name>.md`, copied from the plugin when the project is set up or upgraded; edit it there. When the plugin has a newer version, `doctor` says so; take it only on the person's yes (`python3 .imagineering/holon prompt <name> --update`).
+**Shared prompts:** `python3 .imagineering/holon prompt` lists the plugin's standard prompts (`team-emails`: how we write emails to teammates; `start`: the prompts a member pastes to start and to follow up; `team-update`: a member's update as an email, a Slack post or a short message; `transcript-summary`: the ways to sum up a transcript; `build-in-public`: public posts about the project, with what never goes in them; `linkedin-article`: a long LinkedIn article in the author's voice; `voice`: the project's own voice; `writing`: the rules every piece of writing shares; `writing-article`, `writing-report-section`, `writing-one-pager`, `writing-social-post`: one per format). Read `python3 .imagineering/holon prompt team-emails` before drafting any email to a teammate, `team-update` before any team update, `transcript-summary` before summing up a transcript, and `build-in-public` before drafting anything public. Each lives in this project, in `.imagineering/project/prompts/<name>.md`, copied from the plugin when the project is set up or upgraded; edit it there. When the plugin has a newer version, `doctor` says so; take it only on the person's yes (`python3 .imagineering/holon prompt <name> --update`).
+
+**Writing for the project:** anything written for the project or in its name (an article, a report or a section of one, a one-pager, a social post, a LinkedIn article, a build-in-public post, a team update or email) starts from the project's voice. Before drafting, read `python3 .imagineering/holon prompt voice`, then `python3 .imagineering/holon prompt writing`, then the prompt for the format or the channel. A journey or skill that writes (a weekly article, the State of the Nation report) loads them the same way, before its own steps. The voice is the project's own: who we are, who we serve, our story this year, how we sound and our words; update the story there, not in the prompts. If its front matter still says `status: template`, the project has no voice yet: offer once to build it with the `create-voice` skill.
 
 **Sub-projects:** if this project is made of other repositories (`python3 .imagineering/holon sub-projects`), "what's waiting on me" covers them too (`python3 .imagineering/holon waiting --person <me> --sub-projects`). Someone can work on any of them from this session: say which one you are in, run its tools on its own folder (`python3 .imagineering/holon <command> --root "<its path>" ...`), and commit and push in its own repository (the `sub-projects` skill, "Work on a sub-project from here").
 
