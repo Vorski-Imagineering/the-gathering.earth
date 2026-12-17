@@ -32,7 +32,7 @@ CARDS = HERE / "templates" / "iris" / "cards"
 PACK = CARDS / "the-gathering"
 GALLERY = HERE / "gallery"
 REPO = "https://github.com/Vorski-Imagineering/the-gathering.earth/blob/main/brand/instagram/"
-STATUSES = ["planned", "building", "matching", "matched", "in use"]
+STATUSES = ["planned", "building", "matching", "matched", "in use", "dropped"]
 REF = re.compile(r'{%\s*(?:extends|include)\s+"([^"]+)"')
 
 
@@ -137,7 +137,7 @@ def gallery():
     names = {t["id"]: t["name"] for t in cat["templates"]}
     e = html.escape
     built = [t for t in cat["templates"] if t.get("slides")]
-    planned = [t for t in cat["templates"] if not t.get("slides")]
+    planned = [t for t in cat["templates"] if not t.get("slides") and t["status"] != "dropped"]
 
     def canva(t):
         return f'<a href="https://www.canva.com/design/{e(t["canva"])}/view">Canva {e(t["canva"])}</a>' if t.get("canva") else ""

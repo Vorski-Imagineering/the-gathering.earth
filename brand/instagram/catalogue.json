@@ -139,10 +139,11 @@
       "id": "venue-carousel",
       "name": "Venue carousel",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "dropped",
       "canva": "DAHdbENeAnE",
       "canva_source": "DAHBH6hedq4",
-      "slides": []
+      "slides": [],
+      "note": "Dropped 17 Dec 2026: not named in the post-types list or the tracking sheet"
     },
     {
       "id": "testimonial-quote",
@@ -151,7 +152,8 @@
       "status": "planned",
       "canva": "DAHdbEiNeG8",
       "canva_source": "DAHBH6hedq4",
-      "slides": []
+      "slides": [],
+      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)"
     },
     {
       "id": "interview-post",
@@ -169,7 +171,8 @@
       "status": "planned",
       "canva": "DAHda075ZC8",
       "canva_source": "DAG4l_oOhxU",
-      "slides": []
+      "slides": [],
+      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)"
     },
     {
       "id": "photo-carousel",
@@ -178,7 +181,8 @@
       "status": "planned",
       "canva": "DAHdbOdNGlo",
       "canva_source": "DAG4mFtQMNs",
-      "slides": []
+      "slides": [],
+      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)"
     },
     {
       "id": "info-card",
@@ -193,19 +197,21 @@
       "id": "question-card",
       "name": "Question card",
       "size": "1080x1440",
-      "status": "planned",
+      "status": "dropped",
       "canva": "DAHdbP5boW8",
       "canva_source": "DAHda4KGydo",
-      "slides": []
+      "slides": [],
+      "note": "Dropped 17 Dec 2026: not named in the post-types list or the tracking sheet"
     },
     {
       "id": "ask-for-testimonials",
       "name": "Ask for testimonials",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "dropped",
       "canva": "DAHdbIvAnTM",
       "canva_source": "DAHUuP3QVcc",
-      "slides": []
+      "slides": [],
+      "note": "Dropped 17 Dec 2026: not named in the post-types list or the tracking sheet"
     },
     {
       "id": "camp-lead-interview-cover",
@@ -214,16 +220,18 @@
       "status": "planned",
       "canva": "DAHdbC2HLmU",
       "canva_source": "DAG4mCnL0qY",
-      "slides": []
+      "slides": [],
+      "note": "Also the local reel cover for camp and gathering leader interviews (agreed 17 Dec 2026)"
     },
     {
       "id": "video-cover-wide",
       "name": "Wide video covers (8 layouts)",
       "size": "1920x1080",
-      "status": "planned",
+      "status": "dropped",
       "canva": "DAHdbKrrpHU",
       "canva_source": "DAG4k9UWqRs",
-      "slides": []
+      "slides": [],
+      "note": "Dropped 17 Dec 2026: wide video covers are left to YouTube"
     },
     {
       "id": "video-cover-tall",
@@ -238,10 +246,11 @@
       "id": "values-stories",
       "name": "Values stories (7 cards)",
       "size": "1080x1920",
-      "status": "planned",
+      "status": "dropped",
       "canva": "DAHdbB_v3NY",
       "canva_source": "DAHF70OGh3M",
-      "slides": []
+      "slides": [],
+      "note": "Dropped 17 Dec 2026: not named in the post-types list or the tracking sheet"
     }
   ],
   "components": [
