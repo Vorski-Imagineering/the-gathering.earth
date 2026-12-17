@@ -87,6 +87,20 @@ body { margin: 0; background: var(--surface-canvas); }
   -webkit-mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
           mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
 }
+/* Below the wide layout the section is many times taller than the mask's own proportions, so
+   stretching it to fit pulls the top edge into a tall peak. Instead: the mask's top and bottom
+   edges at their natural size (width 100%, height in proportion), solid between them. */
+@media (max-width: 1099.98px) {
+  .dna-bg {
+    -webkit-mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% auto no-repeat,
+                  url(style/assets/masks/dna-section-mask.svg) 0 100% / 100% auto no-repeat,
+                  linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
+            mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% auto no-repeat,
+                  url(style/assets/masks/dna-section-mask.svg) 0 100% / 100% auto no-repeat,
+                  linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+}
 .dna-bg::after { content: ""; position: absolute; inset: 0; background: rgba(25, 47, 43, .9); }
 .dna-stage { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; container-type: inline-size;
   padding-block: clamp(96px, 11vw, 160px); }
