@@ -11,8 +11,11 @@ Problems found while testing, one line each, under the page. How to test and how
 
 - [ ] later — The "Invitation to host" buttons go to `../host-invite/`, which is not built yet (Canva's
       went to invite.the-gathering.earth) — Host section and header — found by Claude, 11 Dec 2026
-- [ ] later — On a phone the DNA section's top edge is a tall dark peak (the home page's mask) — DNA
-      section at 390 px — found by Claude, 11 Dec 2026
+- [ ] must fix — On a phone the DNA section's top edge is a tall dark peak (the home page's mask) — DNA
+      section at 390 px; confirmed upright on Vivo V27e, Firefox (fine sideways) — found by Claude, 11 Dec 2026; confirmed by Zainab, 2026-12-17
+- [ ] must fix — The hexagons in the DNA section show only the icon and name (e.g. "Belonging"); the text
+      of each sits outside the hexagon, in the gap between it and the next one — DNA section (phone
+      upright, Vivo V27e, Firefox; fine sideways) — found by Zainab, 2026-12-17
 
 ## `/host-invite`
 
