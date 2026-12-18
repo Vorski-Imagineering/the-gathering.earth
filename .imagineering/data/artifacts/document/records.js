@@ -250,4 +250,20 @@ HOLON.data("artifacts/document", [
   "purpose": "what we learned about running several sessions in one repository",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:document/learned-new-members-skip-the-claude-github-app-and-work-in-a",
+  "type": "document",
+  "title": "Learned: new members skip the Claude GitHub App and work in a local session",
+  "state": "drafted",
+  "band": "active",
+  "body": "New members start in a local Claude Code session and skip the Claude GitHub App; the only GitHub sign-in they need is gh in the browser. Numbered lists break in email when code blocks sit between items, so the start steps are labelled Step 1 to Step 7. Fixed in this project's start prompt and in the plugin (Vorski-Imagineering/imagineering PR 44).",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-18",
+  "updated": "2026-12-18",
+  "purpose": "what we learned about onboarding new members",
+  "owner": "victor-vorski"
+},
 ]);
