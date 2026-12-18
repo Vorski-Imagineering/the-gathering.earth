@@ -232,4 +232,18 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-11",
   "owner": "abdul-wasay-farooqui"
 },
+{
+  "id": "gathering-earth:to-do/fold-index-md-index-py-into-the-template-catalogue-so-catalo",
+  "type": "to-do",
+  "title": "Fold INDEX.md (index.py) into the template catalogue, so catalogue.py writes INDEX.md and there is one list",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-18",
+  "updated": "2026-12-18",
+  "owner": "victor-vorski"
+},
 ]);
