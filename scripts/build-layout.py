@@ -5,9 +5,10 @@ The menu, the footer links and the site map all come from one file, _layout/site
 Each page marks where they go with comments, and this script fills in what is between them:
 
     <!-- site-header --> ... <!-- /site-header -->            the header with the menu
-    <!-- site-header over-hero --> ... <!-- /site-header -->  the same, laid over a hero image
+    <!-- site-header over-hero --> ... <!-- /site-header -->  the homepage lockup and host link
     <!-- site-footer --> ... <!-- /site-footer -->            the footer
     <!-- site-map --> ... <!-- /site-map -->                  the full list of pages (/sitemap/)
+    <!-- site-dna --> ... <!-- /site-dna -->                  the shared DNA section
 
 The result is plain HTML in each page, so people, search engines and agents read the menu
 without running any code. Links are relative to the page, so the site works both on the
@@ -31,7 +32,7 @@ SKIP_DIRS = {".git", ".imagineering", ".claude", "_shared", "_layout", "brand", 
              "Documents", "Research", "Transcripts", "scripts", "images", "node_modules"}
 ARCHIVE = {p["path"].strip("/") for g in SITE["groups"] if g["title"] == "Archive" for p in g["pages"]}
 
-MARK = re.compile(r"(<!-- (site-header|site-footer|site-map)((?: [a-z-]+)*) -->)(.*?)(<!-- /\2 -->)", re.S)
+MARK = re.compile(r"(<!-- (site-header|site-footer|site-map|site-dna)((?: [a-z-]+)*) -->)(.*?)(<!-- /\2 -->)", re.S)
 
 e = html.escape
 
@@ -49,13 +50,22 @@ def link(root, here, path, label, cls=""):
 
 
 def header(root, here, options):
-    over = " site-head--over" if "over-hero" in options else ""
-    items = "\n".join(f"        <li>{link(root, here, m['path'], m['label'])}</li>" for m in SITE["menu"])
     cta = SITE["cta"]
-    return f"""
-<header class="site-head{over}">
+    logo = f'<a class="site-logo" href="{e(root) or "./"}" aria-label="The Gathering, connect for action, home"><img src="{e(root)}brand/logos/the-gathering-connect-for-action--on-light.svg" alt="" width="263" height="85"></a>'
+    if "over-hero" in options:
+        return f"""
+<header class="site-head site-head--over">
   <div class="site-head-in">
-    <a class="site-logo" href="{e(root) or './'}" aria-label="The Gathering, connect for action, home"><img src="{e(root)}brand/logos/the-gathering-connect-for-action--on-light.svg" alt="" width="263" height="85"></a>
+    {logo}
+    {link(root, here, cta['path'], cta['label'], 'tg-btn tg-btn--tickets site-cta')}
+  </div>
+</header>
+"""
+    items = "\n".join(f"        <li>{link(root, here, m['path'], m['label'])}</li>" for m in SITE["menu"])
+    return f"""
+<header class="site-head">
+  <div class="site-head-in">
+    {logo}
     <a class="site-menu-btn" href="{e(root)}sitemap/" aria-controls="site-nav" aria-expanded="false">Menu</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
@@ -131,7 +141,13 @@ def sitemap(root, here, options):
     return "\n" + "\n".join(out) + "\n"
 
 
-BUILD = {"site-header": header, "site-footer": footer, "site-map": sitemap}
+def dna(root, here, _options):
+    template = (ROOT / "_layout" / "dna.html").read_text(encoding="utf-8")
+    page_attributes = ' data-canva-page="5"' if here == "dna/" else ' data-canva-page="8"'
+    return "\n" + template.replace("{{root}}", root).replace("{{page_attributes}}", page_attributes)
+
+
+BUILD = {"site-header": header, "site-footer": footer, "site-map": sitemap, "site-dna": dna}
 
 
 def pages():

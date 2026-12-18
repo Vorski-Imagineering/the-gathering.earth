@@ -81,27 +81,46 @@ body { margin: 0; background: var(--surface-canvas); }
 .dna { position: relative; overflow: hidden; background: none; isolation: isolate; }
 /* The ground, as in the Figma home page: the texture in luminosity under 90% forest green */
 .dna-bg {
+  --dna-frame-mask: url(style/assets/masks/dna-section-mask.svg);
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: var(--dark-green-900) url(images/figma/dna-texture.jpg) center / cover no-repeat;
   background-blend-mode: luminosity;
-  -webkit-mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
-          mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--dna-frame-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--dna-frame-mask) 0 0 / 100% 100% no-repeat;
 }
 /* Below the wide layout the section is many times taller than the mask's own proportions, so
    stretching it to fit pulls the top edge into a tall peak. Instead: the mask's top and bottom
    edges at their natural size (width 100%, height in proportion), solid between them. */
 @media (max-width: 1099.98px) {
   .dna-bg {
-    -webkit-mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% auto no-repeat,
-                  url(style/assets/masks/dna-section-mask.svg) 0 100% / 100% auto no-repeat,
+    -webkit-mask: var(--dna-frame-mask) 0 0 / 100% auto no-repeat,
+                  var(--dna-frame-mask) 0 100% / 100% auto no-repeat,
                   linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
-            mask: url(style/assets/masks/dna-section-mask.svg) 0 0 / 100% auto no-repeat,
-                  url(style/assets/masks/dna-section-mask.svg) 0 100% / 100% auto no-repeat,
+            mask: var(--dna-frame-mask) 0 0 / 100% auto no-repeat,
+                  var(--dna-frame-mask) 0 100% / 100% auto no-repeat,
                   linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
     -webkit-mask-composite: source-over; mask-composite: add;
   }
 }
 .dna-bg::after { content: ""; position: absolute; inset: 0; background: rgba(25, 47, 43, .9); }
+.dna.dna--ink {
+  container-type: inline-size;
+  background: linear-gradient(var(--white) 0 50%, var(--surface-canvas) 50%);
+}
+.dna--ink .dna-bg {
+  --dna-frame-mask: url(style/assets/masks/dna-live-frame.svg);
+  background: #060a09 url(images/pages/home/MAG5_nPvFdE.webp) 5.4% top / 452% auto no-repeat;
+  background-blend-mode: normal;
+}
+.dna--ink .dna-bg::after { content: none; }
+.dna.dna--ink .tg-title { color: var(--cv-olive); }
+.dna-mark {
+  position: absolute; top: clamp(22px, 7vw, 92px); right: 0;
+  width: clamp(78px, 16vw, 268px); aspect-ratio: 268 / 556;
+  pointer-events: none; background: var(--dark-green-900);
+  -webkit-mask: url(style/assets/dna-section-mark.svg) left center / auto 100% no-repeat;
+          mask: url(style/assets/dna-section-mark.svg) left center / auto 100% no-repeat;
+}
 .dna-stage { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; container-type: inline-size;
   padding-block: clamp(96px, 11vw, 160px); }
 .dna-comb:not(.is-design) { margin-inline: clamp(20px, 4vw, 60px); }
@@ -115,6 +134,7 @@ body { margin: 0; background: var(--surface-canvas); }
 
 /* The hexagons, as in the Figma home page: translucent, the text centred, the tagline at the foot */
 .dna-comb .tg-hx { --hx-fill: rgba(40, 77, 70, .45); }
+.dna--ink .dna-comb .tg-hx { --hx-fill: rgba(28, 47, 43, .92); }
 .dna-comb:not(.is-stacked) .tg-hx {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: calc(var(--hx-w) * .116) calc(var(--hx-w) * .077) 0;
@@ -129,6 +149,16 @@ body { margin: 0; background: var(--surface-canvas); }
 .dna-comb:not(.is-stacked) .tg-hx-foot { position: absolute; left: 0; right: 0; bottom: 12.5%; margin: 0;
   font-family: var(--font-display); font-size: calc(var(--hx-w) * .0262); line-height: 1.35; color: var(--olive-green-400); }
 .dna-comb .tg-hx-foot b { font-weight: var(--fw-medium); }
+.dna--ink .dna-intro { position: relative; }
+.dna--ink .dna-comb:not(.is-stacked) .tg-hx { padding: calc(var(--hx-w) * .043) calc(var(--hx-w) * .097) 0; }
+.dna--ink .dna-comb:not(.is-stacked) .tg-hx-body {
+  text-align: left; font-size: calc(var(--hx-w) * .0326);
+}
+.dna--ink .dna-comb:not(.is-stacked) .tg-hx-body p { margin-bottom: calc(var(--hx-w) * .043); }
+.dna--ink .dna-comb:not(.is-stacked) .tg-hx-foot {
+  bottom: 10%; font-family: var(--font-text); font-size: calc(var(--hx-w) * .0326); color: #d8d9b0;
+}
+.dna--ink .dna-comb .tg-hx-foot b { font-weight: 700; }
 
 /* Wide screens: the Figma layout, a 1320 box inside 1440, scaled */
 .dna-stage:has(.dna-comb.is-design) { --u: calc(100cqw / 1440); padding: calc(var(--u) * 160) 0; }
@@ -140,6 +170,30 @@ body { margin: 0; background: var(--surface-canvas); }
 .dna-stage:has(.dna-comb.is-design) .dna-lead { margin-top: calc(var(--u) * 40); font-size: calc(var(--u) * 28); }
 .dna-stage:has(.dna-comb.is-design) .dna-intro .dna-text { margin-top: calc(var(--u) * 40); font-size: calc(var(--u) * 18); }
 .dna-stage:has(.dna-comb.is-design) .dna-outro .dna-text { font-size: calc(var(--u) * 24); }
+
+/* The mark starts alongside the first tile at full tile height.
+   Its 268px window shows the left side of the logo artwork. */
+.dna--ink .dna-stage:has(.dna-comb.is-design) {
+  --u: calc(100cqw / 1366);
+  min-height: calc(var(--u) * 2235);
+  padding-block: calc(var(--u) * 123) calc(var(--u) * 205);
+}
+.dna--ink .dna-stage:has(.dna-comb.is-design) .dna-mark {
+  top: calc(var(--u) * 123); left: calc(var(--u) * 1093); right: auto;
+  width: calc(var(--u) * 268);
+}
+.dna--ink .dna-stage:has(.dna-comb.is-design) .dna-intro {
+  top: calc(var(--u) * 188); left: calc(var(--u) * 56); width: calc(var(--u) * 421);
+}
+.dna--ink .dna-stage:has(.dna-comb.is-design) .dna-intro .dna-lead {
+  margin-top: calc(var(--u) * 46); font-size: calc(var(--u) * 32);
+}
+.dna--ink .dna-stage:has(.dna-comb.is-design) .dna-intro .dna-text {
+  margin-top: calc(var(--u) * 34); font-size: calc(var(--u) * 20);
+}
+.dna--ink .dna-stage:has(.dna-comb.is-design) .dna-outro {
+  top: calc(var(--u) * 1748); left: calc(var(--u) * 896); width: calc(var(--u) * 456);
+}
 
 /* ---------- Co-created Programme ---------- */
 .programme { position: relative; overflow: hidden; container-type: inline-size; isolation: isolate; }
@@ -240,7 +294,7 @@ body { margin: 0; background: var(--surface-canvas); }
 /* Why: the green swoosh under the text */
 .cv-why { padding: calc(var(--s) * 105) 0 calc(var(--s) * 470); }
 .cv-why .cv-col--l { padding-top: calc(var(--s) * 10); }
-.cv-why-ink { position: absolute; z-index: 0; left: 50%; bottom: calc(var(--s) * -10); width: max(700px, calc(var(--s) * 1380)); transform: translateX(-50%); pointer-events: none; }
+.cv-why-ink { position: absolute; z-index: 0; inset-inline: 0; bottom: 0; display: block; width: 100%; pointer-events: none; }
 .cv-why .cv-tag { width: calc(var(--s) * 300); margin: calc(var(--s) * -8) 0 0 auto; margin-right: 0; }
 
 /* Upcoming gatherings: the title left, the list in olive boxes right */
@@ -264,6 +318,10 @@ body { margin: 0; background: var(--surface-canvas); }
 .cv-band-media { position: absolute; inset: 0;
   -webkit-mask: url(style/assets/masks/photo-frame.svg) 0 0 / 100% 100% no-repeat; mask: url(style/assets/masks/photo-frame.svg) 0 0 / 100% 100% no-repeat; }
 .cv-band-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv-band--plain .cv-band-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, var(--above, var(--white)), transparent 18% 83%, var(--below, var(--white)));
+}
 .cv-band--shade .cv-band-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(25, 47, 43, .95) 0%, rgba(25, 47, 43, .72) 30%, rgba(25, 47, 43, .3) 58%, rgba(25, 47, 43, 0) 80%); }
 .cv-band-copy { position: relative; z-index: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 max(20px, calc(var(--s) * 130)) calc(var(--s) * 120); }
