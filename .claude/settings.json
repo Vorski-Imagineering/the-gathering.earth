@@ -4,7 +4,8 @@
       "source": {
         "source": "github",
         "repo": "Vorski-Imagineering/imagineering"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
