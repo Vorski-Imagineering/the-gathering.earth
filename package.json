@@ -1,0 +1,24 @@
+{
+  "name": "the-gathering-earth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/tokens-css.mjs",
+    "dev": "npm run tokens && astro dev",
+    "build:site": "npm run tokens && astro build",
+    "build": "npm run build:site && node scripts/copy-static.mjs",
+    "preview": "astro preview",
+    "check": "npm run tokens && astro check",
+    "check:site": "node scripts/check-site.mjs --dist dist --site https://the-gathering.earth",
+    "check:static": "node scripts/copy-static.mjs --verify"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.2",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.50.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {}
+}

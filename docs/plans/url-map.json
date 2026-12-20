@@ -1,0 +1,509 @@
+{
+ "canvaSitemap": "docs/plans/canva-sitemap-2026-12-20.txt",
+ "rows": [
+  {
+   "old": "/podcasts",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/2024-participants-guide",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-participants-guide/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-partnership-invitation",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-partnership-invitation/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-portugal",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-portugal/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-portugal-camp-build",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-portugal-camp-build/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-portugal-choose-camp",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-portugal-choose-camp/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/2024-top",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/2024-top/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/coherence-mvp",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/coherence-mvp/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/connect-for-action",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/connect-for-action/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/guatemala-esp",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/guatemala-esp/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/czechia-2025-choose-camp",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/czechia-2025-choose-camp/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/czechia2025-coherence-studio",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/czechia2025-coherence-studio/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/guatemala",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/guatemala/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/archived-top-page",
+   "inSitemap": true,
+   "kind": "archive",
+   "new": "/archived-top-page/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/nft",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/invitacion-camp-leaders",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/czechia",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/brand",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/portugal-camp-landing",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "rewrite?"
+  },
+  {
+   "old": "/tgp26-crowdfunding",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/partnership-camp-invitation-template",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "drop?"
+  },
+  {
+   "old": "/portugal",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/portugal-pt",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/",
+   "inSitemap": true,
+   "kind": "built",
+   "new": "/",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/dna",
+   "inSitemap": true,
+   "kind": "built",
+   "new": "/dna/",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/host-invite",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/partner",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/sitemap",
+   "inSitemap": true,
+   "kind": "built",
+   "new": "/sitemap/",
+   "inventory": "active",
+   "treatment": "rewrite"
+  },
+  {
+   "old": "/mexico",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/mexico-esp",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/que-es-the-gathering-mx",
+   "inSitemap": true,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/about-the-gathering-mx-eng-live",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "drop?"
+  },
+  {
+   "old": "/collaborator-webpage-portugal",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "rewrite?"
+  },
+  {
+   "old": "/czechia-pop-up",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/glamping-guide",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "rewrite?"
+  },
+  {
+   "old": "/mexico-2026-crowdfunding",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/mexico-media-kit",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/mexico-website-v3-esp-draft",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "drop?"
+  },
+  {
+   "old": "/mx-2026-artizen",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive?"
+  },
+  {
+   "old": "/pt-partnership-camp-invitation-the-gathering-portugal-2027",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "rewrite?"
+  },
+  {
+   "old": "/summit",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive? or move to coherence.tv"
+  },
+  {
+   "old": "/tgp26-role-artist-and-media-hub-lead",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive? or rewrite"
+  },
+  {
+   "old": "/tgp26-role-camps-lead",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive? or rewrite"
+  },
+  {
+   "old": "/tgp26-role-production-lead",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive? or rewrite"
+  },
+  {
+   "old": "/tgp26-role-volunteer-coordinator-and-collaborator-weaver",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "archive? or rewrite"
+  },
+  {
+   "old": "/tgp27-collaborator-roles",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "decide",
+   "treatment": "rewrite?"
+  },
+  {
+   "old": "/choose-camp",
+   "inSitemap": false,
+   "kind": "forwarded",
+   "new": "/2024-portugal-choose-camp/",
+   "inventory": "historical",
+   "treatment": "restore from Wayback?"
+  },
+  {
+   "old": "/es",
+   "inSitemap": false,
+   "kind": "forwarded",
+   "new": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+   "inventory": "historical",
+   "treatment": "restore from Wayback?"
+  },
+  {
+   "old": "/eternalforest",
+   "inSitemap": false,
+   "kind": "forwarded",
+   "new": "/2024-portugal-choose-camp/",
+   "inventory": "historical",
+   "treatment": "restore from Wayback?"
+  },
+  {
+   "old": "/fifth-fire-pilgrimage-2025",
+   "inSitemap": false,
+   "kind": "archive",
+   "new": "/fifth-fire-pilgrimage-2025/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/gatherers-guide",
+   "inSitemap": false,
+   "kind": "forwarded",
+   "new": "/2024-participants-guide/",
+   "inventory": "historical",
+   "treatment": "restore from Wayback?"
+  },
+  {
+   "old": "/grandmother-circle-san-marcos",
+   "inSitemap": false,
+   "kind": "archive",
+   "new": "/grandmother-circle-san-marcos/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/live-the-gathering-website-rebrand-2025",
+   "inSitemap": false,
+   "kind": "archive",
+   "new": "/live-the-gathering-website-rebrand-2025/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/project-guide-coherence-2025-mvp",
+   "inSitemap": false,
+   "kind": "archive",
+   "new": "/project-guide-coherence-2025-mvp/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/pt",
+   "inSitemap": false,
+   "kind": "forwarded",
+   "new": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+   "inventory": "historical",
+   "treatment": "restore from Wayback?"
+  },
+  {
+   "old": "/regenaissancecamp",
+   "inSitemap": false,
+   "kind": "forwarded",
+   "new": "/2024-portugal-choose-camp/",
+   "inventory": "historical",
+   "treatment": "restore from Wayback?"
+  },
+  {
+   "old": "/website-coherence-2025-mvp-website",
+   "inSitemap": false,
+   "kind": "archive",
+   "new": "/website-coherence-2025-mvp-website/",
+   "inventory": "historical",
+   "treatment": "archive as-is"
+  },
+  {
+   "old": "/partner-invitation",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "broken link",
+   "treatment": "fix the link"
+  },
+  {
+   "old": "/portugal-tickets",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "broken link",
+   "treatment": "fix the link"
+  },
+  {
+   "old": "/tgp26-collaborator-roles",
+   "inSitemap": false,
+   "kind": "GAP",
+   "new": "",
+   "inventory": "broken link",
+   "treatment": "redirect to /tgp27-collaborator-roles"
+  }
+ ]
+}

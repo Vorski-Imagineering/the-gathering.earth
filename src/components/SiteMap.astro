@@ -1,0 +1,19 @@
+---
+/* The site map: every page of the site in plain links, grouped as in _layout/site.json. */
+import { layout, linkTo } from '../lib/layout';
+interface Props { here: string }
+const { here } = Astro.props;
+const to = (path: string) => linkTo(here, path);
+const idOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+{layout.groups.map((g) => (
+  <section class="sm-group" id={idOf(g.title)} aria-labelledby={`${idOf(g.title)}-h`}>
+    <h2 id={`${idOf(g.title)}-h`}>{g.title}</h2>
+    {g.about && <p class="sm-about">{g.about}</p>}
+    <ul class="sm-list">
+      {g.pages.map((p) => (
+        <li><a href={to(p.path)} aria-current={p.path === here ? 'page' : undefined}>{p.label}</a>{p.about && <Fragment> <span>{p.about}</span></Fragment>}</li>
+      ))}
+    </ul>
+  </section>
+))}

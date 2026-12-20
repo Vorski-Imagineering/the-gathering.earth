@@ -1,0 +1,40 @@
+# Build once and publish only dist/ to GitHub Pages. HELD: this workflow never runs by itself.
+#
+# While Pages still publishes the old files from the main branch (Settings > Pages > "Deploy
+# from a branch"), and the domain still points at Canva, nothing here may publish. So there is
+# no push trigger, and the job only runs when the repository variable PAGES_FROM_ACTIONS is
+# 'true'. The switch (docs/astro-migration-status.md, "Going live"):
+#   1. after public-review and the owner's yes, merge to main;
+#   2. gh api -X PUT repos/Vorski-Imagineering/the-gathering.earth/pages -f build_type=workflow
+#   3. gh variable set PAGES_FROM_ACTIONS --body true
+#   4. gh workflow run deploy.yml   (and add the `push` trigger below)
+# Rollback: gh api -X PUT repos/Vorski-Imagineering/the-gathering.earth/pages \
+#             -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/'
+name: Deploy
+
+on:
+  # push:
+  #   branches: [main]       # add at the switch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    uses: Vorski-Imagineering/calliope-vox/.github/workflows/astro-deploy.yml@v1
+    with:
+      site: https://the-gathering.earth
+      build-command: npm run build
+      # The shared checker would fail on the archive's Canva pages (no h1, no share tags), so
+      # the pull-request workflow checks the build and the deploy only builds and publishes.
+      check: false
+      extra-check: node scripts/copy-static.mjs --verify
+      # cname: true   # at the switch, together with public/CNAME

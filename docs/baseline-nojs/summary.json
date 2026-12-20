@@ -1,0 +1,42 @@
+{
+  "base": "http://127.0.0.1:8200",
+  "side": "old",
+  "reducedMotion": true,
+  "javaScript": false,
+  "capturedAt": "2026-12-20T09:46:20.466Z",
+  "pages": [
+    {
+      "key": "home",
+      "url": "http://127.0.0.1:8200/",
+      "status": 200,
+      "rawBytes": 31847,
+      "desktopHeight": 12939,
+      "title": "The Gathering · Connect for action",
+      "textChars": 8914,
+      "h1": 0,
+      "mobileHeight": 10537
+    },
+    {
+      "key": "dna",
+      "url": "http://127.0.0.1:8200/dna/",
+      "status": 200,
+      "rawBytes": 19079,
+      "desktopHeight": 5488,
+      "title": "Our DNA · The Gathering",
+      "textChars": 5468,
+      "h1": 1,
+      "mobileHeight": 4524
+    },
+    {
+      "key": "sitemap",
+      "url": "http://127.0.0.1:8200/sitemap/",
+      "status": 200,
+      "rawBytes": 9199,
+      "desktopHeight": 2221,
+      "title": "Site map · The Gathering",
+      "textChars": 1532,
+      "h1": 1,
+      "mobileHeight": 2746
+    }
+  ]
+}

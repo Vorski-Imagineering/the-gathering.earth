@@ -1,0 +1,262 @@
+{
+  "base": "http://127.0.0.1:8200",
+  "side": "old",
+  "reducedMotion": true,
+  "javaScript": true,
+  "capturedAt": "2026-12-20T09:38:59.531Z",
+  "pages": [
+    {
+      "key": "home",
+      "url": "http://127.0.0.1:8200/",
+      "status": 200,
+      "rawBytes": 31847,
+      "desktopHeight": 16195,
+      "title": "The Gathering · Connect for action",
+      "textChars": 8990,
+      "h1": 0,
+      "mobileHeight": 16856
+    },
+    {
+      "key": "dna",
+      "url": "http://127.0.0.1:8200/dna/",
+      "status": 200,
+      "rawBytes": 19079,
+      "desktopHeight": 7762,
+      "title": "Our DNA · The Gathering",
+      "textChars": 5468,
+      "h1": 1,
+      "mobileHeight": 9344
+    },
+    {
+      "key": "sitemap",
+      "url": "http://127.0.0.1:8200/sitemap/",
+      "status": 200,
+      "rawBytes": 9199,
+      "desktopHeight": 2221,
+      "title": "Site map · The Gathering",
+      "textChars": 1532,
+      "h1": 1,
+      "mobileHeight": 2746
+    },
+    {
+      "key": "2024-portugal",
+      "url": "http://127.0.0.1:8200/2024-portugal/",
+      "status": 200,
+      "rawBytes": 302612,
+      "desktopHeight": 900,
+      "title": "GoT 24 Website",
+      "textChars": 10448,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal",
+      "url": "http://127.0.0.1:8200/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+      "status": 200,
+      "rawBytes": 311983,
+      "desktopHeight": 900,
+      "title": "2024 PT Gathering of Tribes 2024 : 11-15 September 2024 Portugal",
+      "textChars": 10708,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal",
+      "url": "http://127.0.0.1:8200/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+      "status": 200,
+      "rawBytes": 355266,
+      "desktopHeight": 900,
+      "title": "2024 ES Gathering of Tribes 2024 : 11-15 September 2024, Portugal",
+      "textChars": 11260,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-top",
+      "url": "http://127.0.0.1:8200/2024-top/",
+      "status": 200,
+      "rawBytes": 287296,
+      "desktopHeight": 900,
+      "title": "<LIVE> The Gathering Portugal 2024 Website",
+      "textChars": 9951,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-participants-guide",
+      "url": "http://127.0.0.1:8200/2024-participants-guide/",
+      "status": 200,
+      "rawBytes": 408593,
+      "desktopHeight": 900,
+      "title": "2024 Participants Guide",
+      "textChars": 11458,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-portugal-choose-camp",
+      "url": "http://127.0.0.1:8200/2024-portugal-choose-camp/",
+      "status": 200,
+      "rawBytes": 93565,
+      "desktopHeight": 900,
+      "title": "2024 Choose your camp",
+      "textChars": 2169,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-portugal-camp-build",
+      "url": "http://127.0.0.1:8200/2024-portugal-camp-build/",
+      "status": 200,
+      "rawBytes": 358108,
+      "desktopHeight": 900,
+      "title": "2024 🎪Camp Builders' Guide - Gathering of Tribes",
+      "textChars": 10867,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "2024-partnership-invitation",
+      "url": "http://127.0.0.1:8200/2024-partnership-invitation/",
+      "status": 200,
+      "rawBytes": 210775,
+      "desktopHeight": 900,
+      "title": "2024 Partnership Invitation - Gathering Of Tribes 2024",
+      "textChars": 8121,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "guatemala",
+      "url": "http://127.0.0.1:8200/guatemala/",
+      "status": 200,
+      "rawBytes": 791978,
+      "desktopHeight": 900,
+      "title": "The Gathering Guatemala 2025",
+      "textChars": 25955,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "guatemala-esp",
+      "url": "http://127.0.0.1:8200/guatemala-esp/",
+      "status": 200,
+      "rawBytes": 331793,
+      "desktopHeight": 900,
+      "title": "[ES] The Gathering Guatemala",
+      "textChars": 10977,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "grandmother-circle-san-marcos",
+      "url": "http://127.0.0.1:8200/grandmother-circle-san-marcos/",
+      "status": 200,
+      "rawBytes": 40792,
+      "desktopHeight": 900,
+      "title": "Grandmother Circle",
+      "textChars": 3618,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "fifth-fire-pilgrimage-2025",
+      "url": "http://127.0.0.1:8200/fifth-fire-pilgrimage-2025/",
+      "status": 200,
+      "rawBytes": 31810,
+      "desktopHeight": 900,
+      "title": "A Pilgrimage to the Fifth Fire : Into The Heart of the World",
+      "textChars": 1343,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "czechia-2025-choose-camp",
+      "url": "http://127.0.0.1:8200/czechia-2025-choose-camp/",
+      "status": 200,
+      "rawBytes": 95057,
+      "desktopHeight": 900,
+      "title": "Camp Selection - Czechia 2025 - The Gathering",
+      "textChars": 4296,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "czechia2025-coherence-studio",
+      "url": "http://127.0.0.1:8200/czechia2025-coherence-studio/",
+      "status": 200,
+      "rawBytes": 37876,
+      "desktopHeight": 900,
+      "title": "Coherence Studio",
+      "textChars": 1497,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "coherence-mvp",
+      "url": "http://127.0.0.1:8200/coherence-mvp/",
+      "status": 200,
+      "rawBytes": 208775,
+      "desktopHeight": 900,
+      "title": "Website COHERENCE 2025 MVP",
+      "textChars": 2523,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "website-coherence-2025-mvp-website",
+      "url": "http://127.0.0.1:8200/website-coherence-2025-mvp-website/",
+      "status": 200,
+      "rawBytes": 215976,
+      "desktopHeight": 900,
+      "title": "Website COHERENCE 2025 MVP (Website)",
+      "textChars": 168,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "project-guide-coherence-2025-mvp",
+      "url": "http://127.0.0.1:8200/project-guide-coherence-2025-mvp/",
+      "status": 200,
+      "rawBytes": 200721,
+      "desktopHeight": 900,
+      "title": "Participating Project's Guide - COHERENCE 2025 MVP",
+      "textChars": 387,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "connect-for-action",
+      "url": "http://127.0.0.1:8200/connect-for-action/",
+      "status": 200,
+      "rawBytes": 193968,
+      "desktopHeight": 900,
+      "title": "Connect For Action by The Gathering",
+      "textChars": 7352,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "archived-top-page",
+      "url": "http://127.0.0.1:8200/archived-top-page/",
+      "status": 200,
+      "rawBytes": 360320,
+      "desktopHeight": 900,
+      "title": "[ARCHIVE] ⬢ The Gathering",
+      "textChars": 9764,
+      "h1": 0,
+      "mobileHeight": 844
+    },
+    {
+      "key": "live-the-gathering-website-rebrand-2025",
+      "url": "http://127.0.0.1:8200/live-the-gathering-website-rebrand-2025/",
+      "status": 200,
+      "rawBytes": 232425,
+      "desktopHeight": 900,
+      "title": "Connect",
+      "textChars": 7039,
+      "h1": 0,
+      "mobileHeight": 844
+    }
+  ]
+}

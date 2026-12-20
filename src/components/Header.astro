@@ -1,0 +1,23 @@
+---
+/* The site header and menu. Real links; the Menu button is a link to /sitemap/ that a small
+   script turns into a toggle, so the menu works without JavaScript too. */
+import { layout, rootOf, linkTo } from '../lib/layout';
+interface Props { here: string; over?: boolean }
+const { here, over = false } = Astro.props;
+const root = rootOf(here);
+const to = (path: string) => linkTo(here, path);
+const cur = (path: string) => (path === here ? 'page' : undefined);
+---
+<header class:list={['site-head', { 'site-head--over': over }]}>
+  <div class="site-head-in">
+    <a class="site-logo" href={to('')} aria-label="The Gathering, connect for action, home"><img src={`${root}brand/logos/the-gathering-connect-for-action--on-light.svg`} alt="" width="263" height="85"></a>
+    <a class="site-menu-btn" href={to('sitemap/')} aria-controls="site-nav" aria-expanded="false">Menu</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {layout.menu.map((m) => <li><a href={to(m.path)} aria-current={cur(m.path)}>{m.label}</a></li>)}
+        <li class="site-cta-item"><a class="tg-btn tg-btn--tickets site-cta" href={to(layout.cta.path)} aria-current={cur(layout.cta.path)}>{layout.cta.label}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script is:inline>(function(){var b=document.querySelector('.site-menu-btn');if(!b)return;var h=b.closest('.site-head');b.addEventListener('click',function(ev){ev.preventDefault();var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu';});})();</script>

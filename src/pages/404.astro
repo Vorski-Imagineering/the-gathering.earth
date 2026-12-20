@@ -1,0 +1,17 @@
+---
+/* Branded not-found page. GitHub Pages serves dist/404.html with status 404 for any path
+   that does not exist. Not indexed, not in the sitemap. */
+import Page from '../layouts/Page.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site.config';
+---
+<Page title={`Page not found · ${site.name}`} description={`This page does not exist on ${site.name}.`} noindex>
+  <Header here="" />
+  <main class="sm-page">
+    <h1>This page is not here</h1>
+    <p class="sm-lead">It may have moved, or the address may be mistyped.</p>
+    <p><a href="/">Back to the home page</a> or see the <a href="/sitemap/">site map</a>.</p>
+  </main>
+  <Footer here="" />
+</Page>

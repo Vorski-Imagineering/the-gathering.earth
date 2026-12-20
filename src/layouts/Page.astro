@@ -1,0 +1,48 @@
+---
+/* A page's document: the shared head (title, description, canonical, Open Graph and Twitter
+   tags, JSON-LD) and the page's own markup, which draws its own header and footer with
+   <Header> and <Footer>. The pages keep the old site's markup and class names; the look
+   comes from the old stylesheets, imported once here. While `site.draft` is true every page
+   is noindex. */
+import '../styles/tokens.css';
+import '../../style/style.css';
+import '../../layout.css';
+import '../../site.css';
+import Head from '../components/Head.astro';
+import { site } from '../site.config';
+import { route, href, HOME, type RouteKey } from '../lib/routes';
+import { organization, website } from '../lib/structured-data';
+
+interface Props {
+  page?: RouteKey;
+  title?: string;
+  description?: string;
+  /** Not indexed even when the site is no longer a draft (404, forwarders). */
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+const { page, noindex = false } = Astro.props;
+const r = page ? route(page) : undefined;
+const title = Astro.props.title ?? r?.title ?? site.name;
+const description = Astro.props.description ?? r?.description ?? site.description;
+const jsonLd = [...(page === HOME ? [organization(), website()] : []), ...(Astro.props.jsonLd ?? [])];
+---
+<!doctype html>
+<html lang={site.lang}>
+<head>
+  <Head
+    title={title}
+    description={description}
+    socialDescription={r?.socialDescription}
+    path={page ? href(page) : undefined}
+    image={r?.image}
+    imageAlt={r?.imageAlt}
+    noindex={noindex || site.draft}
+    jsonLd={jsonLd}
+  />
+  <slot name="head" />
+</head>
+<body>
+  <slot />
+</body>
+</html>

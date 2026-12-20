@@ -19,3 +19,21 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 # imagineering:end
+
+# Astro
+node_modules/
+dist/
+.astro/
+docs/baseline/screenshots/
+docs/compare/
+docs/compare/
+# Baseline of the old site: keep the summaries and the text of the three Astro pages. The archive
+# pages' text (and raw HTML, DOM, screenshots) quote contact details the old pages show.
+docs/baseline*/screenshots/
+docs/baseline*/dom/
+docs/baseline*/raw/
+docs/baseline/text/*
+!docs/baseline/text/home.txt
+!docs/baseline/text/dna.txt
+!docs/baseline/text/sitemap.txt
+docs/baseline-nojs/text/

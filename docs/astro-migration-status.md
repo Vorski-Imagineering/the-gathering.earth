@@ -1,0 +1,143 @@
+# Astro migration: status (2026-12-20)
+
+Branch `claude/astro-migration-3bf7a2`, local commits only. Nothing was pushed, no pull request was
+opened, and Pages, DNS and the Canva domain are untouched. The old hand-written site is still in
+place at the repository root and is still what GitHub Pages publishes.
+
+## What is done
+
+- **Astro stack from the calliope-vox starter**, beside the old files (`astro.config.mjs`,
+  `package.json`, `src/`, `scripts/`, `public/`). Static output, one folder per page, trailing
+  slashes. `.nojekyll` is at the root and in `public/`.
+- **Three pages ported, identical to the old ones**: `/` (home), `/dna/`, `/sitemap/`, plus a branded
+  `404`. Same markup, same classes, same stylesheets (`style/`, `layout.css`, `site.css`,
+  `dna/page.css`, imported as they are). The header, menu, footer and site map are now components
+  reading `_layout/site.json` (so `scripts/build-layout.py` is no longer needed for them).
+- **The 20 archive pages are not rebuilt.** They are frozen Canva copies with their own `_assets/`
+  (5,468 files). `scripts/copy-static.mjs` copies an explicit list into `dist/` after the Astro build:
+  the archive folders, `_shared/`, `images/`, `style/`, `brand/logos/`, `gatherings.js`.
+- **Brand tokens**: `brand/tokens.json` in the calliope-vox contract, generated from the live
+  stylesheets `style/tokens/*.css` by `scripts/css-to-tokens.py` (the stylesheets stay the source of
+  truth; `tokens.py check` passes). The build turns it into `src/styles/tokens.css` for new code; the
+  old pages still use the old CSS.
+- **Head and structured data** from the starter's `Head.astro`: title, description, self canonical,
+  Open Graph and Twitter tags with real 1200×630 share cards (`public/og/home.jpg`, `dna.jpg`),
+  Organization and WebSite JSON-LD on the home page, `robots.txt`, `sitemap.xml`, `llms.txt`.
+- **Draft kept**: `site.draft = true` in `src/site.config.ts` puts `noindex` on every Astro page
+  and (in `dist/` only) on every archive page; `sitemap.xml` is a valid empty list.
+- **Forwards**: `/es/`, `/pt/`, `/choose-camp/`, `/eternalforest/`, `/regenaissancecamp/`,
+  `/gatherers-guide/` are Astro redirect pages (meta refresh, noindex, canonical to the archive page),
+  the same targets the old stub files had.
+- **es / pt / hreflang**: the three Portugal 2024 pages (English, Portuguese, Spanish) get
+  `hreflang` `en`, `pt`, `es` and `x-default` links in `dist/` (the source files stay frozen).
+- **URL map**: [plans/url-map.md](plans/url-map.md) (and `.json`), made by `python3 scripts/url-map.py`
+  from the 33 addresses of the live Canva sitemap (read 2026-12-20, kept in
+  [plans/canva-sitemap-2026-12-20.txt](plans/canva-sitemap-2026-12-20.txt)) and the inventory.
+- **CI**: `.github/workflows/quality.yml` calls calliope-vox `astro-quality.yml@v1` on pull requests
+  (`astro check`, the full build, the shared site checker, then `copy-static --verify`, `url-map --check`,
+  `css-to-tokens --check`). `.github/workflows/deploy.yml` calls `astro-deploy.yml@v1` but is **held**:
+  no `push` trigger, and the job only runs when the repository variable `PAGES_FROM_ACTIONS` is `true`.
+- `AGENTS.md` (which `CLAUDE.md` links to) has a new section on the Astro workflow.
+
+## Parity numbers
+
+Full table in [plans/astro-verification.md](plans/astro-verification.md).
+
+- `/`, `/dna/`, `/sitemap/`: same visible text, same page height, **0 % of pixels different**, on
+  desktop (1440) and mobile (390), with JavaScript on and off.
+- 20 archive pages: every file byte-identical to its source except `index.html` (only the injected
+  `noindex` and, on three pages, `hreflang`). Screenshots: same text on all 40 views; 0 % different on
+  32, at most 0.161 % on 7, 3.345 % on `archived-top-page` mobile (Canva intro animation).
+- `astro check`: 0 errors, 0 warnings, 0 hints. Shared checker on the full `dist/`: 0 errors.
+- `dist/` is 608 MiB in 7,036 files (Pages limit 1 GB).
+
+## Open problems
+
+1. **15 of the 33 Canva sitemap addresses have no page here yet** (see the gap list below). Until
+   they are rebuilt, the menu and footer links to them (`portugal/`, `czechia/`, `podcasts/`,
+   `host-invite/`, `partner/`, `brand/`, `portugal-pt/`) are written as full
+   `https://the-gathering.earth/...` addresses, so they keep working while Canva serves the domain
+   and break (404) the moment the domain points at this site. **Do not move the domain before these
+   pages exist** (or a decision is taken to forward them). When a page is built, add its path to
+   `BUILT_PAGES` in `src/lib/layout.ts`; its links become relative by themselves. The 21 Canva pages
+   outside the sitemap are listed in the URL map too.
+2. **Archive pages and the draft flag.** The archive pages are Canva pages with no `<h1>`, no share
+   tags and no canonical. While the site is a draft they are `noindex` and the checker passes. When
+   `draft` is turned off they become indexable and the shared checker will fail on them. Decide then:
+   keep them indexed (they are 15 of the 33 sitemap addresses, so they carry the old search standing)
+   and give the checker an archive exemption in calliope-vox, or keep them `noindex`. The
+   `sitemap.xml` does not list them yet either.
+3. **Canva's terms**: the archive keeps Canva's runtime JavaScript running on our host. The
+   migration README says to check that Canva's terms allow it before going live (decided 2026-12-11 to
+   keep mirroring); not checked here.
+4. **No Lighthouse run** (see the verification file), and the redirect pages were checked in HTML, not clicked in a
+   browser.
+5. **Home page `<h1>`**: the first heading was changed from `<h2>` to `<h1>` (no visual change).
+   `og:description` is kept as the old pages had it (shorter than the meta description).
+6. **Not published any more** (a change in what Pages serves, because `dist/` holds only the list in
+   `scripts/copy-static.mjs`): `home-figma.html` (the designer's alternative home page, still in the
+   repository for the team to choose; port it with the same converter if it wins),
+   `brand/instagram/` (gallery and card templates), `Documents/`, `Research/`, `Transcripts/`,
+   `.imagineering/`, `Dashboard.html` and the other repository files. Today Pages publishes the whole
+   repository, so this is a narrowing; say if anything in the list should stay public.
+7. **Old files to delete after the switch** (not before: they are the rollback): root `index.html`,
+   `dna/`, `sitemap/` pages, the six stub folders, `scripts/build-layout.py`, `scripts/check-site.py`
+   (check what it still does), `_layout/` stays (the site reads it).
+8. The mirrors' photos were not re-encoded as WebP (the plan in `Documents/website-migration/README.md`);
+   the build is 608 MiB, inside the 1 GB limit, with room for the Mexico pages only if they stay small.
+9. Not done from the calliope-vox handover: Dependabot for tag bumps; `og:image:alt` is set on the
+   two pages that have a card. The Imagineering plugin and the project's pre-commit hook are older
+   than the installed plugin (a session-start note); not upgraded here.
+
+## URL-map gaps (sitemap addresses with no page in this repository)
+
+`/podcasts`, `/nft`, `/invitacion-camp-leaders`, `/czechia`, `/brand`, `/portugal-camp-landing`,
+`/tgp26-crowdfunding`, `/partnership-camp-invitation-template`, `/portugal`, `/portugal-pt`,
+`/host-invite`, `/partner`, `/mexico`, `/mexico-esp`, `/que-es-the-gathering-mx`.
+
+The inventory marks `/podcasts`, `/czechia`, `/brand`, `/portugal`, `/portugal-pt`, `/host-invite` and
+`/partner` as **active: rewrite** (these are the pages the menu links to); the other eight as
+"decide" (archive, rewrite or drop). The 33 addresses map as: 3 built, 15 archive (same address), 15 gaps.
+
+## Going live: what Victor must do
+
+Nothing below has been done. In this order:
+
+1. **Rebuild the active pages first** (open problem 1), or decide to move the domain with those
+   addresses forwarded elsewhere. This is the one blocker that is not mechanical.
+2. **Review and push.** Run the `public-review` skill on the branch diff (it was run on this one; its
+   result is in the last commit message and below), then push the branch and open a pull request. The
+   quality workflow runs on it; merge when green. **This repository is public**: a push to `main` is
+   live on the old Pages site a minute later, but the old files are untouched, so nothing visible changes.
+3. **Choose the archive indexing** (open problem 2) and check Canva's terms (open problem 3).
+4. **Preview before the domain (optional).** Build with `BASE_PATH=/the-gathering.earth` and
+   `SITE_URL=https://vorski-imagineering.github.io` to see the site at the github.io address.
+5. **Switch Pages to Actions** (the Pages source). After the merge:
+
+   ```bash
+   gh api -X PUT repos/Vorski-Imagineering/the-gathering.earth/pages -f build_type=workflow
+   gh variable set PAGES_FROM_ACTIONS --body true --repo Vorski-Imagineering/the-gathering.earth
+   gh workflow run deploy.yml --repo Vorski-Imagineering/the-gathering.earth
+   ```
+
+   Then add the `push` trigger back in `deploy.yml`. Until the custom domain is set (step 6) the
+   site would sit under `/the-gathering.earth/`, where Astro's own assets need the `BASE_PATH` build
+   (step 4); so do steps 5 and 6 together.
+6. **Move the domain from Canva** (as in `AGENTS.md`): add `public/CNAME` containing
+   `the-gathering.earth`; set `cname: true` in both workflows; in Cloudflare point the apex and `www`
+   at GitHub Pages (DNS is in the Vorski.com Cloudflare account; subdomains `invite.`, `view.`, `app.`,
+   `cfa.` stay as they are); set the custom domain in the Pages settings and enforce HTTPS; set
+   `draft: false` in `src/site.config.ts` (this removes the `noindex` from the pages, the archive pages
+   and lists the pages in `sitemap.xml`).
+7. **Check live**: every address in the URL map answers 200 with real HTML, one `<h1>`, a self canonical
+   and the right share card; `robots.txt`, `sitemap.xml`, `llms.txt` 200; an unknown path gives the
+   branded 404 with status 404; the six forwards in a browser; capture and compare against
+   `docs/baseline` on the live origin.
+8. **Rollback**:
+
+   ```bash
+   gh api -X PUT repos/Vorski-Imagineering/the-gathering.earth/pages -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/'
+   ```
+
+   and point DNS back at Canva (A record `103.169.142.0`) if the domain had moved. The old files are
+   still on `main`, which is why they stay until the new site has been live for a while.

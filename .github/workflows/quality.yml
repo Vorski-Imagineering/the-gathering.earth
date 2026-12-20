@@ -1,0 +1,29 @@
+# Quality checks on every pull request: astro check, the full build (Astro pages plus the
+# archive copied in by scripts/copy-static.mjs), and the built site read the way a crawler
+# without JavaScript reads it. All logic lives in calliope-vox; this file only says which
+# site to check. `site` is the production origin (same as src/site.config.ts).
+name: Quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    uses: Vorski-Imagineering/calliope-vox/.github/workflows/astro-quality.yml@v1
+    with:
+      site: https://the-gathering.earth
+      # npm run build = astro build + scripts/copy-static.mjs (archive, images, style, logos).
+      build-command: npm run build
+      # The archive's frozen Canva pages carry no h1 or share tags; while the site is a draft
+      # they are noindex, so the shared check only reads their links. See
+      # docs/astro-migration-status.md before turning the draft off.
+      extra-check: node scripts/copy-static.mjs --verify && python3 scripts/url-map.py --check && python3 scripts/css-to-tokens.py --check
+      # cname: true   # at the switch, together with public/CNAME

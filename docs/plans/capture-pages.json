@@ -1,0 +1,94 @@
+{
+ "home": {
+  "old": "/",
+  "new": "/"
+ },
+ "dna": {
+  "old": "/dna/",
+  "new": "/dna/"
+ },
+ "sitemap": {
+  "old": "/sitemap/",
+  "new": "/sitemap/"
+ },
+ "2024-portugal": {
+  "old": "/2024-portugal/",
+  "new": "/2024-portugal/"
+ },
+ "2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal": {
+  "old": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+  "new": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/"
+ },
+ "2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal": {
+  "old": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
+  "new": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/"
+ },
+ "2024-top": {
+  "old": "/2024-top/",
+  "new": "/2024-top/"
+ },
+ "2024-participants-guide": {
+  "old": "/2024-participants-guide/",
+  "new": "/2024-participants-guide/"
+ },
+ "2024-portugal-choose-camp": {
+  "old": "/2024-portugal-choose-camp/",
+  "new": "/2024-portugal-choose-camp/"
+ },
+ "2024-portugal-camp-build": {
+  "old": "/2024-portugal-camp-build/",
+  "new": "/2024-portugal-camp-build/"
+ },
+ "2024-partnership-invitation": {
+  "old": "/2024-partnership-invitation/",
+  "new": "/2024-partnership-invitation/"
+ },
+ "guatemala": {
+  "old": "/guatemala/",
+  "new": "/guatemala/"
+ },
+ "guatemala-esp": {
+  "old": "/guatemala-esp/",
+  "new": "/guatemala-esp/"
+ },
+ "grandmother-circle-san-marcos": {
+  "old": "/grandmother-circle-san-marcos/",
+  "new": "/grandmother-circle-san-marcos/"
+ },
+ "fifth-fire-pilgrimage-2025": {
+  "old": "/fifth-fire-pilgrimage-2025/",
+  "new": "/fifth-fire-pilgrimage-2025/"
+ },
+ "czechia-2025-choose-camp": {
+  "old": "/czechia-2025-choose-camp/",
+  "new": "/czechia-2025-choose-camp/"
+ },
+ "czechia2025-coherence-studio": {
+  "old": "/czechia2025-coherence-studio/",
+  "new": "/czechia2025-coherence-studio/"
+ },
+ "coherence-mvp": {
+  "old": "/coherence-mvp/",
+  "new": "/coherence-mvp/"
+ },
+ "website-coherence-2025-mvp-website": {
+  "old": "/website-coherence-2025-mvp-website/",
+  "new": "/website-coherence-2025-mvp-website/"
+ },
+ "project-guide-coherence-2025-mvp": {
+  "old": "/project-guide-coherence-2025-mvp/",
+  "new": "/project-guide-coherence-2025-mvp/"
+ },
+ "connect-for-action": {
+  "old": "/connect-for-action/",
+  "new": "/connect-for-action/"
+ },
+ "archived-top-page": {
+  "old": "/archived-top-page/",
+  "new": "/archived-top-page/"
+ },
+ "live-the-gathering-website-rebrand-2025": {
+  "old": "/live-the-gathering-website-rebrand-2025/",
+  "new": "/live-the-gathering-website-rebrand-2025/"
+ }
+}

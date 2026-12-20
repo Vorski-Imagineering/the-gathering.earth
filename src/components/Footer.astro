@@ -1,0 +1,42 @@
+---
+/* The shared footer: the site's links (all but the archive), the social links and the logo. */
+import { layout, rootOf, linkTo } from '../lib/layout';
+interface Props { here: string }
+const { here } = Astro.props;
+const root = rootOf(here);
+const to = (path: string) => linkTo(here, path);
+const cur = (path: string) => (path === here ? 'page' : undefined);
+const columns = layout.groups.filter((g) => g.title !== 'Archive');
+---
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <nav class="site-foot-links" aria-label="All pages">
+      {columns.map((g) => (
+        <div>
+          <h2>{g.title}</h2>
+          <ul>
+            {g.pages.map((p) => <li><a href={to(p.path)} aria-current={cur(p.path)}>{p.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href={to('sitemap/')} aria-current={cur('sitemap/')}>Site map</a></li>
+          <li><a href={`${root}sitemap/#archive`}>Past Gatherings</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="site-foot-base">
+      <a class="site-foot-logo" href={to('')} aria-label="The Gathering, home"><img src={`${root}brand/logos/the-gathering--on-dark.svg`} alt="" width="600" height="160"></a>
+      <div class="site-foot-r">
+        <p>Connect For Action</p>
+        <nav class="site-social" aria-label="The Gathering elsewhere">
+          {layout.social.map((s) => (
+            <a href={s.url} aria-label={s.label} target="_blank" rel="noopener"><span class:list={['tg-icon', { 'site-social-wide': s.wide }]} style={`-webkit-mask-image:url(${root}style/assets/icons/social/${s.icon}.svg);mask-image:url(${root}style/assets/icons/social/${s.icon}.svg)`}></span></a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>

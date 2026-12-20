@@ -1,0 +1,24 @@
+---
+/*
+  The site map: every page of the site, in plain links, in place of the Canva page that showed
+  other pages in frames. The list comes from _layout/site.json, like the menu and the footer:
+  change it there (the build reads it; no script to run).
+  (Ported from sitemap/index.html by the Astro migration; the header, menu and footer come from
+  src/components/ and _layout/site.json.)
+*/
+import Page from '../../layouts/Page.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SiteMap from '../../components/SiteMap.astro';
+---
+<Page page="sitemap">
+<Header here="sitemap/" />
+
+<main class="sm-page">
+  <h1>Site map</h1>
+  <p class="sm-lead">Every page of the-gathering.earth, in one place.</p>
+<SiteMap here="sitemap/" />
+</main>
+
+<Footer here="sitemap/" />
+</Page>
