@@ -105,8 +105,7 @@ Nothing below has been done. In this order:
 
 1. **Rebuild the active pages first** (open problem 1), or decide to move the domain with those
    addresses forwarded elsewhere. This is the one blocker that is not mechanical.
-2. **Review and push.** Run the `public-review` skill on the branch diff (it was run on this one; its
-   result is in the last commit message and below), then push the branch and open a pull request. The
+2. **Review and push.** Run the `public-review` skill on the branch diff (it was run on this one; result below), then push the branch and open a pull request. The
    quality workflow runs on it; merge when green. **This repository is public**: a push to `main` is
    live on the old Pages site a minute later, but the old files are untouched, so nothing visible changes.
 3. **Choose the archive indexing** (open problem 2) and check Canva's terms (open problem 3).
@@ -141,3 +140,14 @@ Nothing below has been done. In this order:
 
    and point DNS back at Canva (A record `103.169.142.0`) if the domain had moved. The old files are
    still on `main`, which is why they stay until the new site has been live for a while.
+
+## public-review result (2026-12-20, `main..HEAD`, one commit, 47 files)
+
+- `holon guard scan-all`: 0 possible sensitive items. `guard scan-text` on the diff: clean.
+- Own greps over the added lines (addresses, phone numbers, keys, Drive/Docs/Canva share links):
+  only false positives (the words "token" and `id-token` in workflow permissions).
+- The photo share cards (`public/og/*.jpg`) are crops of two images already on the home and DNA pages;
+  no GPS data. The committed baseline text is that of the three Astro pages only (the archive pages'
+  text quotes contact details the old pages show, so it is git-ignored). The Cloudflare and DNS facts in
+  these notes are the ones already in `Documents/website-migration/README.md`.
+- Verdict: **clean, nothing to remove or reword.** The person's yes is still needed before any push.
