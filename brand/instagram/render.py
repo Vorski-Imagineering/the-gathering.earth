@@ -36,7 +36,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 BIN = "Scripts/python.exe" if os.name == "nt" else "bin/python"
 PYTHONS = [HERE / ".venv" / BIN, HERE.parents[2] / "METIS-control" / "METIS" / ".venv" / BIN]
 FILE_FIELDS = {"photo", "photos", "logo", "logos", "figure",
-               "person", "person_left", "person_middle", "person_right", "hex_photos"}  # the interview posts
+               "person", "person_left", "person_middle", "person_right", "hex_photos", "ornament"}  # the interview posts
 HEX_SLOTS = 14  # the camps honeycomb has this many cells
 
 try:

@@ -1,0 +1,16 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "global", "country_name": "Connect for action", "accent": "olive"},
+  "slides": [
+    {"card": "carousel_cover", "photo": "drive:Canva migration/images/carousel-photo-1.png",
+     "photo_crop": [0, -37.92, 1212.67, 806.98]},
+    {"card": "carousel_photo_top", "photo": "drive:Canva migration/images/carousel-photo-2.png",
+     "photo_crop": [-182.1, 0, 1643.6, 1093.7]},
+    {"card": "carousel_photo_bottom", "photo": "drive:Canva migration/images/carousel-photo-3.png",
+     "photo_crop": [0, -414.5, 1279.5, 1922.7]},
+    {"card": "carousel_closing", "title": "come gather\nwith\nus.",
+     "ornament": "drive:Canva migration/images/carousel-calligraphy.png",
+     "hex_photos": ["drive:Canva migration/images/carousel-hex-1.png", "drive:Canva migration/images/carousel-hex-2.png", "drive:Canva migration/images/carousel-hex-3.png"],
+     "hex_crops": [[0, -442.59, 492.25, 1091.69], [-177.39, 0, 605.07, 282.73], [-175.06, 0, 600.39, 282.73]]}
+  ]
+}

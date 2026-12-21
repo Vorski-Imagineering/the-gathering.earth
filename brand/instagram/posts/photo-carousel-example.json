@@ -1,0 +1,22 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "global",
+    "country_name": "Connect for action",
+    "accent": "olive"
+  },
+  "slides": [
+    {
+      "card": "carousel_cover"
+    },
+    {
+      "card": "carousel_photo_top"
+    },
+    {
+      "card": "carousel_photo_bottom"
+    },
+    {
+      "card": "carousel_closing"
+    }
+  ]
+}

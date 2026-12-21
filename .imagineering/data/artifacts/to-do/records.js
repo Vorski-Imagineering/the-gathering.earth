@@ -326,4 +326,46 @@ HOLON.data("artifacts/to-do", [
   "created": "2026-12-21",
   "updated": "2026-12-21"
 },
+{
+  "id": "gathering-earth:to-do/copy-the-template-7-photo-carousel-images-6-photos-calligrap",
+  "type": "to-do",
+  "title": "Copy the template 7 photo carousel images (6 photos, calligraphy ornament) and comparison sheet from LDA-staging to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "owner": "zainab-abbasi"
+},
+{
+  "id": "gathering-earth:to-do/delete-the-scratch-canva-design-daheyofkrc8-image-export-cop",
+  "type": "to-do",
+  "title": "Delete the scratch Canva design DAHeYOfkrC8 (image export copy for the photo carousel; still titled For METIS – Photo Carousel)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "owner": "zainab-abbasi"
+},
+{
+  "id": "gathering-earth:to-do/ask-the-team-whether-the-calligraphy-ornament-canva-file-coh",
+  "type": "to-do",
+  "title": "Ask the team whether the calligraphy ornament (Canva file coherence.png) is ours to publish, or The Coherence Company's",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "owner": "zainab-abbasi"
+},
 ]);

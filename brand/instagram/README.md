@@ -164,7 +164,18 @@ Single photo, from Canva "For METIS – Single Photo" (`DAHda075ZC8`). One slide
 
 To match Canva's crop of its own photo: `photo_left` -541.99, `photo_top` 0, `photo_w` 2048.28, `photo_h` 1350.
 
-**Next:** the photo carousel (`DAHdbOdNGlo`).
+Photo carousel, from Canva "For METIS – Photo Carousel" (`DAHdbOdNGlo`), four slides on `_carousel_slide.html`: a white page, Canva's own watercolour wash ("green 4-inst", the camp carousel's file) at one or two edges, and the ink lockup. Every position, wash crop and photo crop is Canva's own, read from its geometry. Global and local are one template: with `"accent": "olive"` (global) the wash and the rule are olive and the lockup's third line is Canva's small "CONNECT FOR ACTION"; with a country, the wash, rule and closing title take its colour.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `carousel_cover` | `title`, `photo`, `photo_crop` |
+| 2 | `carousel_photo_top` | `photo`, `photo_crop` (header on top) |
+| 3 | `carousel_photo_bottom` | `photo`, `photo_crop` (header at the bottom) |
+| 4 | `carousel_closing` | `title` (default "come gather with us."), `hex_photos` (3: large right, lower right, middle), `hex_crops`, `ornament` (the calligraphy image, multiplied onto the page) |
+
+Crops to match Canva's photos are in `posts/photo-carousel-canva-images.json`. The calligraphy ornament is a field, not a fixed brand file: Canva names it "coherence.png", so it may belong to The Coherence Company; it stays in the Drive until the team says it is ours to publish.
+
+**Next:** the info card (4 layouts).
 
 ## Countries
 
@@ -184,6 +195,7 @@ Washes are tinted the way the brand guide says Canva's Duotone does it (highligh
 - **The camps slide uses a pale turquoise tint**, as Canva does. The guide's grounds are canvas and forest; this needs a decision.
 - **Interview post, hexagons:** the four photo hexagons on the cover use Canva's own outline (`#cv-hex-clip`); the logo plates on pages 3 and 4 use Canva's 55 × 64 hexagon with its corners rounded by us (`#iv-plate-clip`), so the corner radius is judged against Canva's export, not read from it.
 - **Interview post, big faint hexagons:** pages 2 and 4 use Canva's hexagon image as a mask in the country's light colour (page 4: 20%; page 2: white at 13%), so they follow the country; Canva hard-codes the blue and the olive.
+- **Photo carousel:** the title is Red Hat Text, as on the camp carousel, 3px lower than Canva's box; Canva's font for it (and for "come gather with us.", set in Red Hat Display) is not named in its data, so the cut of the letters is judged against its export.
 - **No photos or partner logos yet.** They are placeholders until we have the files.
 
 ## Merging with METIS

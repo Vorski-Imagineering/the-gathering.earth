@@ -1,0 +1,19 @@
+{% extends "iris/cards/the-gathering/_carousel_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Photo carousel, slide 1, the cover (Canva: For METIS – Photo Carousel, page 1): the
+lockup at the top left, a wide photo across the middle, the carousel title at the
+bottom right between two washes.
+Fields: title, photo (+ photo_crop), shared country / country_name / accent.
+Canva's numbers: top wash 1044.9 x 280.8 at 363.8,0 (image box -35.1,0, 1080 wide); photo
+1212.7 x 731.1 at -101.4,263.7 (crop -0,-37.9 1212.7 x 807); lockup mark at 36.44,69.06,
+148.74 tall; bottom wash 1044.9 x 309.3 at -364.3,1040.7 (flipped both ways, image box
+-91.6,0 1189.6 wide); title 763.2 x 303.9 at 288.9,1011.9 (drawn 3px lower: Canva's text box has extra space above the caps), 92.2px / 1.06, right-aligned.
+{% endcomment %}
+{% block slide %}
+<div class="cw" style="left:363.83px; top:0; width:1044.92px; height:280.8px;"><img class="" src="{% card_asset "the-gathering" "washes/canva-wash-header.png" %}" alt="" style="left:-35.08px; top:0; width:1080px; height:460.57px;"></div>
+<div class="cp" style="left:-101.42px; top:263.69px; width:1212.67px; height:731.15px;">{% if photo %}<img src="{{ photo }}" alt="" {% if photo_crop %}style="left:{{ photo_crop.0 }}px; top:{{ photo_crop.1 }}px; width:{{ photo_crop.2 }}px; height:{{ photo_crop.3 }}px"{% else %}class="cover"{% endif %}>{% endif %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=36.44 y=69.06 h=148.74 %}
+<div class="cw" style="left:-364.32px; top:1040.72px; width:1044.92px; height:309.28px;"><div style="position:absolute; inset:0; transform:scale(-1,-1);"><img src="{% card_asset "the-gathering" "washes/canva-wash-header.png" %}" alt="" style="left:-91.63px; top:0; width:1189.55px; height:507.29px;"></div></div>
+<p class="c-title" style="left:288.9px; top:1015px; width:763.2px; text-align:right;">{{ title|default:"Carousel Title Goes Here" }}</p>
+{% endblock %}

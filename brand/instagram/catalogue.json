@@ -294,11 +294,49 @@
       "id": "photo-carousel",
       "name": "Photo carousel",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "matched",
+      "taken_by": "Zainab",
       "canva": "DAHdbOdNGlo",
       "canva_source": "DAG4mFtQMNs",
-      "slides": [],
-      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)"
+      "slides": [
+        {
+          "card": "carousel_cover",
+          "name": "Cover",
+          "fields": [
+            "title",
+            "photo",
+            "photo_crop"
+          ]
+        },
+        {
+          "card": "carousel_photo_top",
+          "name": "Photo, header on top",
+          "fields": [
+            "photo",
+            "photo_crop"
+          ]
+        },
+        {
+          "card": "carousel_photo_bottom",
+          "name": "Photo, header at the bottom",
+          "fields": [
+            "photo",
+            "photo_crop"
+          ]
+        },
+        {
+          "card": "carousel_closing",
+          "name": "Closing, come gather with us",
+          "fields": [
+            "title",
+            "hex_photos (3)",
+            "hex_crops",
+            "ornament"
+          ]
+        }
+      ],
+      "note": "One template for global and local: accent \"olive\" shows Canva's olive wash and rule; a country tints both (agreed 17 Dec 2026)",
+      "example": "posts/photo-carousel-example.json"
     },
     {
       "id": "info-card",
@@ -402,6 +440,26 @@
       "preview": {
         "post": "camp-announcement-example",
         "slide": 3,
+        "box": [
+          0,
+          0,
+          1080,
+          300
+        ]
+      }
+    },
+    {
+      "id": "carousel-slide",
+      "name": "Photo carousel slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_carousel_slide.html",
+      "what": "The photo carousel's base: white page, Canva's header wash at one or two edges (olive as Canva has it, or duotoned to the country colour), photo boxes at Canva's crops, and the ink lockup.",
+      "detect": [
+        "_carousel_slide\\.html"
+      ],
+      "preview": {
+        "post": "photo-carousel-example",
+        "slide": 1,
         "box": [
           0,
           0,
