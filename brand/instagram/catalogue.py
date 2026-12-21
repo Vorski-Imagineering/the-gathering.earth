@@ -98,7 +98,7 @@ def check(cat=None, quiet=False) -> list[str]:
         if not (HERE / c["file"]).exists():
             errors.append(f"component {c['id']}: file {c['file']} is missing")
     for f in sorted(list(PACK.glob("_*.html")) + list(CARDS.glob("_*.html"))):
-        if str(f.relative_to(HERE)) not in files:
+        if f.relative_to(HERE).as_posix() not in files:
             errors.append(f"{f.relative_to(HERE)} is a shared piece but no component in catalogue.json is that file")
     for cid, users in uses(cat).items():
         if not users:

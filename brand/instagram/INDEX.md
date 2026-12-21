@@ -18,6 +18,12 @@ Used by: `camp_announcement`, `camps`, `event`, `venue`
 
 Used by: `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`
 
+### Announcement post band
+
+`_post_slide.html`: a dark band 278px tall (the accent at 14% lightness) with the white lockup (mark 150 tall at 36.4,57) and DATES / YEAR in the accent colour at the right, white below. From the Gathering announcement post.
+
+Used by: `announcement_details`, `announcement_news`
+
 ### Cover lockup, no header
 
 No header band; the lockup large in the page (`_lockup.html` with `with_dates=True`): the dates as a fourth line. From the Gathering announcement cover.
@@ -34,21 +40,24 @@ Used by: `venue_reasons`
 
 - **Camp announcement** (`posts/camp-announcement-example.json`): 1. `camp_cover`, 2. `camp_leader`, 3. `camp_venue`, 4. `camp_activities`, 5. `camp_join`, 6. `camp_announcement`
 - **Gathering announcement** (`posts/gathering-announcement-example.json`): 1. `announcement_cover`, 2. `venue`, 3. `venue_reasons`, 4. `event`, 5. `camps`
+- **Gathering announcement post** (`posts/gathering-announcement-post-example.json`): 1. `announcement_news`, 2. `announcement_details`
 
 ## Templates
 
 | Template | In | Header | Shared pieces | Brand graphics | Fields |
 |---|---|---|---|---|---|
-| `announcement_cover` | gathering announcement, slide 1 | Cover lockup, no header | `_slide.html`, `_base_card.html`, `_lockup.html` | `renders/<country>.png`, `washes/*.jpg (an ink wash, when there is no render)`, `marks/logo-mark-dark.svg` | country, country_name, dates, year |
-| `camp_activities` | camp announcement, slide 4 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "Activities"), text, photos (up to 7) |
-| `camp_announcement` | camp announcement, slide 6 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-ink-render.png`, `marks/logo-mark-dark.svg` | shared fields, camp_name, line (optional), logo (the wordmark), figure (optional: the partner's mark, set large and turned, as Canva does) |
-| `camp_cover` | camp announcement, slide 1 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, camp_name, photo, logo |
-| `camp_join` | camp announcement, slide 5 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-bottom.png`, `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "How to join"), text, logo |
-| `camp_leader` | camp announcement, slide 2 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "Camp leader"), text, photo |
-| `camp_venue` | camp announcement, slide 3 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "Venue"), text, photo |
-| `camps` | gathering announcement, slide 5 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `marks/logo-mark-dark.svg` | shared fields, camp_count, theme_count, hex_cells (14 entries, logo data URLs then blanks; the renderer pads `logos` to that) |
-| `event` | gathering announcement, slide 4 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `marks/logo-mark-dark.svg` | shared fields, city, event_name, date_line, photo. Set accent "olive" |
-| `venue` | gathering announcement, slide 2 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `marks/logo-mark-dark.svg` | shared fields, title (first line, ink), title_accent (second line, accent colour), photo |
+| `announcement_cover` | gathering announcement, slide 1 | Cover lockup, no header | `_slide.html`, `_base_card.html`, `_lockup.html` | `renders/<country>.png`, `washes/*.jpg (an ink wash, when there is no render)` | country, country_name, dates, year |
+| `announcement_details` | gathering announcement post, slide 2 | Announcement post band | `_post_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `symbols/canva-location-symbol.png` | — |
+| `announcement_news` | gathering announcement post, slide 1 | Announcement post band | `_post_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `marks/canva-squiggle.png` | — |
+| `camp_activities` | camp announcement, slide 4 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Activities"), text, photos (up to 7) |
+| `camp_announcement` | camp announcement, slide 6 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-ink-render.png` | shared fields, camp_name, line (optional), logo (the wordmark), figure (optional: the partner's mark, set large and turned, as Canva does) |
+| `camp_cover` | camp announcement, slide 1 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, camp_name, photo, logo |
+| `camp_join` | camp announcement, slide 5 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-bottom.png`, `washes/canva-wash-header.png` | shared fields, title (default "How to join"), text, logo |
+| `camp_leader` | camp announcement, slide 2 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Camp leader"), text, photo |
+| `camp_venue` | camp announcement, slide 3 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Venue"), text, photo |
+| `camps` | gathering announcement, slide 5 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, camp_count, theme_count, hex_cells (14 entries, logo data URLs then blanks; the renderer pads `logos` to that) |
+| `event` | gathering announcement, slide 4 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, city, event_name, date_line, photo. Set accent "olive" |
+| `venue` | gathering announcement, slide 2 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, title (first line, ink), title_accent (second line, accent colour), photo |
 | `venue_reasons` | gathering announcement, slide 3 | No header | `_slide.html`, `_base_card.html` | `marks/logo-mark-deep-olive.svg` | shared fields, venue_name, town, reasons (list), photos (up to 3) |
 
 ## Shared pieces, and what uses them
@@ -57,11 +66,12 @@ A change to one of these changes every template listed beside it: render all of 
 
 | Piece | Used by |
 |---|---|
-| `_base_card.html` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue`, `venue_reasons` |
+| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue`, `venue_reasons` |
 | `_camp_slide.html` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
 | `_header.html` | `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
-| `_lockup.html` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
-| `_slide.html` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue`, `venue_reasons` |
+| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
+| `_post_slide.html` | `announcement_details`, `announcement_news` |
+| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue`, `venue_reasons` |
 
 ## Brand graphics, and what uses them
 
@@ -69,9 +79,10 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 
 | Graphic (in `assets/`) | Used by |
 |---|---|
-| `marks/logo-mark-dark.svg` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
+| `marks/canva-squiggle.png` | `announcement_news` |
 | `marks/logo-mark-deep-olive.svg` | `venue_reasons` |
 | `renders/<country>.png` | `announcement_cover` |
+| `symbols/canva-location-symbol.png` | `announcement_details` |
 | `washes/*.jpg (an ink wash, when there is no render)` | `announcement_cover` |
 | `washes/canva-wash-bottom.png` | `camp_join` |
 | `washes/canva-wash-header.png` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |

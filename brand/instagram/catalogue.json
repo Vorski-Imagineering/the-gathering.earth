@@ -130,10 +130,33 @@
       "id": "gathering-announcement-post",
       "name": "Gathering announcement post (2 versions)",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "matched",
       "canva": "DAHdbFIFfX8",
       "canva_source": "DAG4mO7-cd8",
-      "slides": []
+      "slides": [
+        {
+          "card": "announcement_news",
+          "name": "News post",
+          "fields": [
+            "dates (month)",
+            "year",
+            "title",
+            "body (**bold**, blank line = paragraph)"
+          ]
+        },
+        {
+          "card": "announcement_details",
+          "name": "Headline and symbol",
+          "fields": [
+            "dates",
+            "year",
+            "title",
+            "details"
+          ]
+        }
+      ],
+      "taken_by": "Zainab",
+      "example": "posts/gathering-announcement-post-example.json"
     },
     {
       "id": "venue-carousel",
@@ -546,6 +569,26 @@
       "detect": [
         "_fit_script\\.html"
       ]
+    },
+    {
+      "id": "post-slide",
+      "name": "Announcement post slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_post_slide.html",
+      "what": "The announcement post's base: a dark band (the accent at 14% lightness) with the lockup in white and DATES / YEAR in the accent colour, white below. Both versions of the post use it.",
+      "detect": [
+        "_post_slide\\.html"
+      ],
+      "preview": {
+        "post": "gathering-announcement-post-example",
+        "slide": 1,
+        "box": [
+          0,
+          0,
+          1080,
+          300
+        ]
+      }
     }
   ]
 }

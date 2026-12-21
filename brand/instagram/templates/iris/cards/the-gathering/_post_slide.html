@@ -1,0 +1,33 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The Gathering announcement POST's shared base (Canva: For METIS – Gathering
+Announcement Post, DAHdbFIFfX8, both pages): a dark band across the top, 278px
+tall, with the lockup in white, DATES / YEAR in the accent colour at the right,
+and white below. The band is the accent colour at 14% lightness (#2f3017 for
+olive, #122a36 for Guatemala); the lockup's country word and rule are the same
+colour at 60% lightness (#b9bb72, #62a8cb). Positions are Canva's own: mark at
+36.4,57 and 150.4 tall.
+Context: shared fields (country, country_name, dates, year), accent ("olive").
+Each page sets the dates' position in {% block dates_pos %}.
+{% endcomment %}
+{% block card_class %} post-card{% endblock %}
+{% block band %}
+<style>
+.card.post-card { background: hsl(from var(--accent) h s 14%); --light: hsl(from var(--accent) h s 60%); }
+.post-white { position: absolute; left: 0; top: 277.8px; width: 1080px; height: 1072.2px; background: #fff; z-index: 0; }
+.post-card .tg-name { color: #fff; }
+.post-card .tg-country { color: var(--light); }
+.post-card .tg-lockup .tg-rule { background: var(--light); }
+.post-dates { position: absolute; z-index: 4; margin: 0; font-family: var(--display); font-size: 54.33px; line-height: .99;
+  color: var(--accent); text-transform: uppercase; white-space: nowrap; }
+.post-dates b { display: block; font-weight: 700; }
+.post-dates span { display: block; font-weight: 400; }
+.p-title { position: absolute; z-index: 2; margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.4; text-align: center; }
+.p-text { position: absolute; z-index: 2; margin: 0; }
+.multiply { mix-blend-mode: multiply; filter: brightness(1.02); }
+</style>
+<div class="post-white"></div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=36.4 y=57 h=150.35 mark="marks/logo-mark-white.svg" %}
+<p class="post-dates" style="{% block dates_pos %}{% endblock %}"><b>{{ dates }}</b><span>{{ year }}</span></p>
+{% endblock %}

@@ -70,3 +70,16 @@ def duotone_filter(filter_id: str, color: str) -> str:
         '<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  '
         '0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>'
         f'<feComponentTransfer>{funcs}</feComponentTransfer></filter>')
+
+
+@register.filter
+def richtext(value) -> str:
+    """Plain text with two small marks: a blank line starts a new paragraph, and
+    **words** come out bold. Used for the announcement post's body, where Canva
+    bolds the key figure. Everything else is escaped."""
+    import html
+    import re
+    text = html.escape(str(value or "")).strip()
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    out = [re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p).replace("\n", "<br>") for p in paras]
+    return mark_safe("".join(f"<p>{p}</p>" for p in out))

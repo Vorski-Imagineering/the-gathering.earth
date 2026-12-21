@@ -1,0 +1,24 @@
+{% extends "iris/cards/the-gathering/_post_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Gathering announcement post, version 1: a news post. Canva: For METIS –
+Gathering Announcement Post (DAHdbFIFfX8), page 1.
+Fields: the shared ones (country, country_name; "dates" is the month and "year"
+the year), title, body (a blank line starts a new paragraph; **words** are
+bold). Set "accent": "olive" as Canva does. The green squiggle is fixed.
+All positions are Canva's own.
+{% endcomment %}
+{% block dates_pos %}left:707.7px; top:50px;{% endblock %}
+{% block slide_style %}<style>
+.pn-title { left: 22.8px; top: 362.7px; width: 1008.7px; font-size: 82.12px; color: #2f3017; }
+.pn-squiggle { position: absolute; z-index: 2; left: 358.5px; top: 483.3px; width: 383.35px; height: 383.35px; }
+.pn-body { left: 66.1px; top: 884.4px; width: 947.8px; font-family: var(--display); font-size: 36.1px; line-height: 1.4;
+  text-align: justify; color: #2f3017; }
+.pn-body p { margin: 0 0 1.31em; }
+.pn-body strong { font-weight: 700; }
+</style>{% endblock %}
+{% block slide %}
+<h1 class="p-title pn-title">{{ title|default:"Announcement Title" }}</h1>
+<img class="pn-squiggle multiply" src="{% card_asset "the-gathering" "marks/canva-squiggle.png" %}" alt="">
+<div class="p-text pn-body">{% if body %}{{ body|richtext }}{% else %}<p>Open with the news in a sentence or two, and add <strong>the key figure</strong> if there is one. Then say what this means for The Gathering Country Year, why it matters right now, and what people can already do, such as booking tickets or joining in.</p><p>Close with what happens next and where to find out more. More info in our link in bio!</p>{% endif %}</div>
+{% endblock %}

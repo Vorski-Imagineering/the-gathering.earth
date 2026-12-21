@@ -29,12 +29,16 @@ PATTERNS = {
              "`_camp_slide.html` → `_header.html` at x 36.4, y 65.2, h 150.4, dates at 734,69 in the country "
              "colour (DATES semibold, YEAR regular, 54.3px), no rule; white ground and Canva's header wash, "
              "duotoned to the country colour. From the camp announcement carousel, slides 1–5."),
+    "post": ("Announcement post band",
+             "`_post_slide.html`: a dark band 278px tall (the accent at 14% lightness) with the white lockup "
+             "(mark 150 tall at 36.4,57) and DATES / YEAR in the accent colour at the right, white below. "
+             "From the Gathering announcement post."),
     "cover": ("Cover lockup, no header",
               "No header band; the lockup large in the page (`_lockup.html` with `with_dates=True`): the "
               "dates as a fourth line. From the Gathering announcement cover."),
     "none": ("No header", "No header band and no lockup; the slide carries the brand some other way."),
 }
-BASE_PATTERN = {"_slide.html": "standard", "_camp_slide.html": "camp"}
+BASE_PATTERN = {"_slide.html": "standard", "_camp_slide.html": "camp", "_post_slide.html": "post"}
 
 
 def read(name):

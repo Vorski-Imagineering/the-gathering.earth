@@ -116,6 +116,13 @@ Gathering announcement carousel, from Canva "For METIS – Gathering Announcemen
 | 4 | `event` | `city`, `event_name`, `date_line`, `photo`; `"accent": "olive"` |
 | 5 | `camps` | `camp_count`, `theme_count`, `logos` (up to 14) |
 
+Gathering announcement post (2 versions), from Canva "For METIS – Gathering Announcement Post" (`DAHdbFIFfX8`). Both slides share `_post_slide.html` (a dark band, the accent at 14% lightness, with the white lockup and DATES / YEAR). Only brand graphics are used, so its Canva wording needs no photos and the example post is also the Canva-matching post. Matched by Zainab on 21 Dec 2026.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `announcement_news` | `dates` (month), `year`, `title`, `body` (`**bold**`, blank line = paragraph); `"accent": "olive"` |
+| 2 | `announcement_details` | `dates`, `year`, `title` (shown in capitals), `details` |
+
 Camp announcement carousel, from Canva "For METIS – Camp Announcement Carousel" (`DAHdbPD5pm0`); `camp-announcement-compare-with-canva.png` in `Canva migration/` on Drive sets Canva beside ours. Slides 1–5 share `_camp_slide.html` (its own header: lockup further left, dates in the country colour, a country-tinted wash).
 
 | # | Template | Fields |
@@ -138,6 +145,8 @@ Every position is Canva's own, read from the design's geometry (Canva's read-des
 Washes are tinted the way the brand guide says Canva's Duotone does it (highlights white, shadows the country colour, intensity 100): the `duotone_filter` tag in `cardtags.py`, used with `class="duo"`.
 
 ## Where ours differs from Canva, on purpose or for now
+
+- **Announcement post:** the dates text is about 3 px narrower than Canva's, and the symbol's ink is 75% of the country colour, close to but not exactly Canva's teal. Olive has no Canva original for the symbol.
 
 - **The country word in the logo is the country's own colour**, from the official lockup files, unchanged (the guide says not to recolour the logo). Canva's templates show a "COUNTRY" placeholder in turquoise; the examples use Guatemala, whose colour that is.
 - **The washes are ours, not Canva's exact images.** The camp carousel uses "green 4-inst.png" and "green 8-li.png" from Canva, and its last slide a Midjourney ink render; Canva's connector only gives 200px previews, so ours use the same family of ink washes (`assets/washes/`), tinted the same way.

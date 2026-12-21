@@ -16,7 +16,7 @@ measured in units of the mark's height h: mark 0.883h wide; rule at 1.097h,
 1.332h, Red Hat Display at 0.357h on solid leading — THE GATHERING semibold in
 forest, the country light in the country colour. Styles: .tg-* in _slide.html.
 {% endcomment %}<div class="tg-lockup{% if with_dates %} tg-with-dates{% endif %}" style="--x:{{ x }}px; --y:{{ y }}px; --h:{{ h }}px">
-  <img class="tg-mark" src="{% card_asset "the-gathering" "marks/logo-mark-dark.svg" %}" alt="">
+  <img class="tg-mark" src="{% card_asset "the-gathering" mark|default:"marks/logo-mark-dark.svg" %}" alt="">
   <span class="tg-rule"></span>
   <span class="tg-words"><span class="tg-l tg-name">The</span><span class="tg-l tg-name">Gathering</span><span class="tg-l tg-country">{{ country_name }}</span>{% if with_dates %}<span class="tg-l tg-when">{{ dates }}, {{ year }}</span>{% endif %}</span>
 </div>
