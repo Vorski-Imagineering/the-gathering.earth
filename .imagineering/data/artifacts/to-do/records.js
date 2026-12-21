@@ -300,4 +300,30 @@ HOLON.data("artifacts/to-do", [
   "created": "2026-12-21",
   "updated": "2026-12-21"
 },
+{
+  "id": "gathering-earth:to-do/delete-the-scratch-canva-design-daheyeszhka-template-6-image",
+  "type": "to-do",
+  "title": "Delete the scratch Canva design DAHeYESzhKA (template 6 image export copy)",
+  "state": "open",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
+{
+  "id": "gathering-earth:to-do/copy-the-template-6-photo-single-photo-png-to-the-lda-drive",
+  "type": "to-do",
+  "title": "Copy the template 6 photo (single-photo.png) to the LDA Drive, Canva migration/images",
+  "state": "open",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
 ]);

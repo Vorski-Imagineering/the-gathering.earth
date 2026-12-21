@@ -33,7 +33,7 @@ Canva and said it matches.
 | 3 | Gathering announcement post (2 versions) | 4:5 | matched | Zainab |
 | 4 | Testimonial and quote (2 versions), global and local | 4:5 | matched | Zainab |
 | 5 | Interview post (4 versions) | 4:5 | matched | Zainab |
-| 6 | Single photo, global and local | 4:5 | planned | |
+| 6 | Single photo, global and local | 4:5 | matched | Zainab |
 | 7 | Photo carousel, global and local | 4:5 | planned | |
 | 8 | Info card (4 layouts) | 4:5 | planned | |
 | 9 | Camp lead interview cover (also the local reel cover) | 9:16 | planned | |

@@ -38,7 +38,7 @@ Used by: `venue_reasons`
 
 ### Its own header (not a named pattern yet)
 
-Used by: `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`
+Used by: `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`
 
 ## Carousels
 
@@ -46,6 +46,7 @@ Used by: `interview_cover`, `interview_question`, `interview_testimonials`, `int
 - **Gathering announcement** (`posts/gathering-announcement-example.json`): 1. `announcement_cover`, 2. `venue`, 3. `venue_reasons`, 4. `event`, 5. `camps`
 - **Gathering announcement post** (`posts/gathering-announcement-post-example.json`): 1. `announcement_news`, 2. `announcement_details`
 - **Interview** (`posts/interview-example.json`): 1. `interview_cover`, 2. `interview_testimonials`, 3. `interview_topic`, 4. `interview_question`
+- **Single photo** (`posts/single-photo-example.json`): 1. `photo_single`, 2. `photo_single`
 - **Testimonial quote** (`posts/testimonial-quote-example.json`): 1. `quote_short`, 2. `quote_long`
 
 ## Templates
@@ -67,6 +68,7 @@ Used by: `interview_cover`, `interview_question`, `interview_testimonials`, `int
 | `interview_question` | interview, slide 4 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
 | `interview_testimonials` | interview, slide 2 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
 | `interview_topic` | interview, slide 3 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | — | — |
+| `photo_single` | single photo, slide 1<br>single photo, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
 | `quote_long` | testimonial quote, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-quote-wash.png` | — |
 | `quote_short` | testimonial quote, slide 1 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
 | `venue` | gathering announcement, slide 2 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, title (first line, ink), title_accent (second line, accent colour), photo |
@@ -78,15 +80,15 @@ A change to one of these changes every template listed beside it: render all of 
 
 | Piece | Used by |
 |---|---|
-| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
+| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
 | `_camp_slide.html` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
 | `_header.html` | `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
 | `_interview_slide.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
 | `_iv_img.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
-| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`, `venue` |
+| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue` |
 | `_post_slide.html` | `announcement_details`, `announcement_news` |
-| `_quote_slide.html` | `quote_long`, `quote_short` |
-| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
+| `_quote_slide.html` | `photo_single`, `quote_long`, `quote_short` |
+| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
 
 ## Brand graphics, and what uses them
 

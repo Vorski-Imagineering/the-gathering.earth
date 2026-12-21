@@ -156,7 +156,15 @@ To match Canva's crop of particular photos: `hex_crops` (four `[left, top, width
 
 Every position is Canva's own, read from the design's geometry (Canva's read-design), not judged by eye. The hexagons use Canva's own hexagon outline (`#cv-hex-clip` in `_slide.html`), sized 306.4 × 346.2 and set evenly, so the gaps match on every side.
 
-**Next:** the announcement post (2 versions, `DAHdbFIFfX8`).
+Single photo, from Canva "For METIS – Single Photo" (`DAHda075ZC8`). One slide on `_quote_slide.html` (a full-bleed photo and the same dark fade as the quote slides). The lockup is white at Canva's own place (mark 133.39 tall at 58.14, 75) with the country word, the lockup rule and YEAR in the country's light colour, so global and local are the one template. DATES / YEAR sit at the right beside their own rule; leave both out and the block is not drawn. Photos stay in the Drive: `single-photo-canva-images.json` uses one, its renders stay out of Git.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `photo_single` | `photo`, `dates` (optional), `year` (optional) |
+
+To match Canva's crop of its own photo: `photo_left` -541.99, `photo_top` 0, `photo_w` 2048.28, `photo_h` 1350.
+
+**Next:** the photo carousel (`DAHdbOdNGlo`).
 
 ## Countries
 

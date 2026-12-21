@@ -265,11 +265,30 @@
       "id": "single-photo",
       "name": "Single photo",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "matched",
       "canva": "DAHda075ZC8",
       "canva_source": "DAG4l_oOhxU",
-      "slides": [],
-      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)"
+      "slides": [
+        {
+          "card": "photo_single",
+          "name": "Single photo",
+          "fields": [
+            "photo",
+            "dates (optional)",
+            "year (optional)"
+          ]
+        },
+        {
+          "card": "photo_single",
+          "name": "Single photo, without dates",
+          "fields": [
+            "photo"
+          ]
+        }
+      ],
+      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)",
+      "taken_by": "Zainab",
+      "example": "posts/single-photo-example.json"
     },
     {
       "id": "photo-carousel",

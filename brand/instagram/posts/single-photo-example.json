@@ -1,0 +1,13 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year"
+  },
+  "slides": [
+    {"card": "photo_single"},
+    {"card": "photo_single", "dates": "", "year": ""}
+  ]
+}
