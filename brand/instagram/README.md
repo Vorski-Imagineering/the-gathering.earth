@@ -190,6 +190,15 @@ Camp lead interview cover, also the local reel cover for camp and gathering lead
 
 To match Canva's crop of its own images: `person_crop` and `logo_crop` ([left, top, width, height] in px). The logo's own file is a padded square, so its default crop is the box 307.3 px square at 703.2, 428.2.
 
+Tall video covers, the reel covers for global videos, from Canva "For METIS – Video Cover Tall" (`DAHdbKUP2Zo`): three 9:16 pages (1080 × 1920), one layout in cream, olive and dark green, on a shared base `_tall_cover.html`. Geometry is Canva's own (read from the design; checked against its export to within 1–3 px). The lockup is the quote pattern (global, no country word); the title has its last words in the accent colour; the speaker is cut out with `"cutout": ["person"]` and clipped at y 1640 where Canva hides the rest behind a band; the partner's logo sits in a softly rounded hexagon (Canva's 55 × 64 hexagon, rounding fitted by eye). Photos stay in the Drive: `tall-cover-canva-images.json` uses them, its renders stay out of Git.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `tall_cover_cream` | `title`, `title_accent`, `name`, `organisation`, `person` (cut-out), `logo` |
+| 2 | `tall_cover_olive` | same |
+| 3 | `tall_cover_dark` | same |
+
+
 **Next:** the tall video covers.
 
 ## Countries

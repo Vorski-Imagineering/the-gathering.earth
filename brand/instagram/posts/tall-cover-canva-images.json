@@ -1,0 +1,18 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "global", "country_name": "Global"},
+  "slides": [
+    {"card": "tall_cover_cream", "title": "Video Title Goes", "title_accent": "Here",
+     "name": "Speaker Name", "organisation": "Organisation",
+     "person": "drive:Canva migration/images/video-cover-person.png", "cutout": ["person"],
+     "logo": "drive:Canva migration/images/video-cover-logo.png"},
+    {"card": "tall_cover_olive", "title": "Video Title Goes", "title_accent": "Here",
+     "name": "Speaker Name", "organisation": "Organisation",
+     "person": "drive:Canva migration/images/video-cover-person.png", "cutout": ["person"],
+     "logo": "drive:Canva migration/images/video-cover-logo.png"},
+    {"card": "tall_cover_dark", "title": "Video Title Goes", "title_accent": "Here",
+     "name": "Speaker Name", "organisation": "Organisation",
+     "person": "drive:Canva migration/images/video-cover-person.png", "cutout": ["person"],
+     "logo": "drive:Canva migration/images/video-cover-logo.png"}
+  ]
+}

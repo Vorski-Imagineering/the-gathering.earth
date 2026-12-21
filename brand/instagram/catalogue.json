@@ -432,10 +432,50 @@
       "id": "video-cover-tall",
       "name": "Tall video covers (3 colours)",
       "size": "1080x1920",
-      "status": "planned",
+      "status": "matching",
       "canva": "DAHdbKUP2Zo",
       "canva_source": "DAG4kzgk8dc",
-      "slides": []
+      "slides": [
+        {
+          "card": "tall_cover_cream",
+          "name": "Tall video cover, cream",
+          "fields": [
+            "title",
+            "title_accent",
+            "name",
+            "organisation",
+            "person (cut out)",
+            "logo"
+          ]
+        },
+        {
+          "card": "tall_cover_olive",
+          "name": "Tall video cover, olive",
+          "fields": [
+            "title",
+            "title_accent",
+            "name",
+            "organisation",
+            "person (cut out)",
+            "logo"
+          ]
+        },
+        {
+          "card": "tall_cover_dark",
+          "name": "Tall video cover, dark",
+          "fields": [
+            "title",
+            "title_accent",
+            "name",
+            "organisation",
+            "person (cut out)",
+            "logo"
+          ]
+        }
+      ],
+      "example": "posts/tall-cover-example.json",
+      "taken_by": "Zainab",
+      "note": "Reel covers for global videos; one layout in three colours (cream, olive, dark green). Speaker cut out, partner logo in a hexagon."
     },
     {
       "id": "values-stories",
@@ -883,6 +923,26 @@
           700,
           1080,
           1350
+        ]
+      }
+    },
+    {
+      "id": "tall-cover-slide",
+      "name": "Tall video cover base",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_tall_cover.html",
+      "what": "What the three tall video covers share: the 1080 x 1920 page in cream, olive or dark green, the quote lockup (global, no country word), the title with its last words in the accent colour, the speaker's name and organisation, the cut-out speaker clipped at y 1640 and the partner's logo in a softly rounded hexagon.",
+      "detect": [
+        "_tall_cover\\.html"
+      ],
+      "preview": {
+        "post": "tall-cover-example",
+        "slide": 1,
+        "box": [
+          0,
+          300,
+          1080,
+          1500
         ]
       }
     }

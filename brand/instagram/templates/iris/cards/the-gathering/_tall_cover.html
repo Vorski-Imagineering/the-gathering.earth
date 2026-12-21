@@ -1,0 +1,55 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The tall video covers' shared base (Canva: For METIS – Video Cover Tall, DAHdbKUP2Zo, three pages,
+1080 x 1920, 9:16: the reel covers for global videos). The three pages are one layout in three
+colours: cream (tall_cover_cream), olive (tall_cover_olive) and dark green (tall_cover_dark).
+
+Layout, all from Canva's own numbers: the quote lockup (_lockup.html with quote=True, global, so
+no country word) at 108,413.7 with the mark 104.7 tall; the title (Newsreader 121.54px, line
+1.1, tracking -0.003em, box 1093.9 wide from x 95.3, top 653.3) with its last words in the
+accent colour; the speaker's name (Red Hat Display bold 52.49px, line 1.4) and their
+organisation under it, from x 95.3, top 1101.1; the speaker cut out, in a 676.03 square at
+513.1,1029.4, cut by the page edge on the right and at y 1640.3 (Canva hides the rest behind a
+band in the page colour); the partner's logo in a hexagon, 234.52 x 272.89 at 108,1351.05, its
+own image 264.26 square at -14.87,4.32 inside it.
+
+Fields: title, title_accent, name, organisation, person (cut-out: add "cutout": ["person"]),
+logo; optional person_crop and logo_crop ([left, top, width, height] of the image inside its
+box, px). country is "global" (shared field).
+{% endcomment %}
+{% block card_class %} tc-card {% block tc_colour %}{% endblock %}{% endblock %}
+{% block band %}{% endblock %}
+{% block slide %}
+<style>
+html, body { height: 1920px; }
+.card.tc-card { height: 1920px; overflow: hidden; background: var(--tc-bg); }
+.card.tc-cream { --tc-bg: #f6f7ee; --tc-ink: #192f2b; --tc-accent: #989b4b; --tc-rule: #989b4b; }
+.card.tc-olive { --tc-bg: #989b4b; --tc-ink: #fff;    --tc-accent: #192f2b; --tc-rule: #192f2b; }
+.card.tc-dark  { --tc-bg: #192f2b; --tc-ink: #fff;    --tc-accent: #989b4b; --tc-rule: #989b4b; }
+.tc-abs { position: absolute; margin: 0; }
+/* The speaker: Canva's 676.03 square at 513.14,1029.42, hidden below y 1640.33 */
+.tc-person { left: 513.14px; top: 1029.42px; width: 676.03px; height: 610.91px; overflow: hidden; z-index: 1; }
+.tc-person img { position: absolute; display: block; max-width: none; left: 0; top: 0; width: 676.03px; height: 676.03px; }
+.tc-person.ph { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); opacity: .55; left: 620px; width: 420px; top: 1100px; height: 540px; }
+/* The partner's hexagon: Canva's 55 x 64 hexagon, softly rounded, at 234.52 x 272.89 */
+.tc-hex { left: 108px; top: 1351.05px; width: 234.52px; height: 272.89px; z-index: 2; overflow: hidden; background: #fff;
+  clip-path: path("M92.19 14.58Q117.26 0.00 142.33 14.58L209.45 53.64Q234.52 68.22 234.52 97.22L234.52 175.67Q234.52 204.67 209.45 219.25L142.33 258.31Q117.26 272.89 92.19 258.31L25.07 219.25Q0.00 204.67 0.00 175.67L0.00 97.22Q0.00 68.22 25.07 53.64Z"); }
+.tc-hex img { position: absolute; display: block; max-width: none; left: -14.87px; top: 4.32px; width: 264.26px; height: 264.26px; }
+.tc-hex.ph { background: color-mix(in oklab, var(--tc-ink) 18%, var(--tc-bg)); }
+.tc-title { left: 95.31px; top: 657.25px; width: 1093.86px; font-family: var(--serif); font-size: 121.54px; line-height: 1.1; font-weight: 400; letter-spacing: -0.003em; color: var(--tc-ink); z-index: 3; }
+.tc-title span { color: var(--tc-accent); }
+.tc-who { left: 95.31px; top: 1095.6px; width: 767.43px; font-family: var(--display); font-size: 52.49px; line-height: 1.4; font-weight: 400; color: var(--tc-ink); z-index: 3; }
+.tc-who b { font-weight: 700; display: block; }
+/* The quote lockup in Canva's size here: mark 104.69, words 0.571 x that, rule 2.56px, in the page's ink */
+.tc-card .tg-lockup.tg-quote { --fs: calc(var(--h) * 0.571); --cap: calc(var(--h) * -0.0667); letter-spacing: 0; z-index: 4; }
+.tc-card .tg-quote .tg-rule { left: calc(var(--h) * 1.2346); width: 2.56px; background: var(--tc-rule); }
+.tc-card .tg-quote .tg-words { left: calc(var(--h) * 1.5843); }
+.tc-card .tg-quote .tg-name { color: var(--tc-ink); font-weight: 600; }
+</style>
+<div class="tc-abs tc-person{% if not person %} ph{% endif %}">{% if person %}<img {% if person_crop %}style="left:{{ person_crop.0 }}px; top:{{ person_crop.1 }}px; width:{{ person_crop.2 }}px; height:{{ person_crop.3 }}px"{% endif %} src="{{ person }}" alt="">{% endif %}</div>
+<div class="tc-abs tc-hex{% if not logo %} ph{% endif %}">{% if logo %}<img {% if logo_crop %}style="left:{{ logo_crop.0 }}px; top:{{ logo_crop.1 }}px; width:{{ logo_crop.2 }}px; height:{{ logo_crop.3 }}px"{% endif %} src="{{ logo }}" alt="">{% endif %}</div>
+<p class="tc-abs tc-title">{{ title|default:"Video Title Goes" }} <span>{{ title_accent|default:"Here" }}</span></p>
+<p class="tc-abs tc-who"><b>{{ name|default:"Speaker Name" }}</b>{{ organisation|default:"Organisation" }}</p>
+{% block lockup %}{% endblock %}
+{% endblock %}

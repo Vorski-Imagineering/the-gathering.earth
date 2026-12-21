@@ -1,0 +1,12 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "global", "country_name": "Global"},
+  "slides": [
+    {"card": "tall_cover_cream", "title": "Video Title Goes", "title_accent": "Here",
+     "name": "Speaker Name", "organisation": "Organisation", "person": null, "logo": null},
+    {"card": "tall_cover_olive", "title": "Video Title Goes", "title_accent": "Here",
+     "name": "Speaker Name", "organisation": "Organisation", "person": null, "logo": null},
+    {"card": "tall_cover_dark", "title": "Video Title Goes", "title_accent": "Here",
+     "name": "Speaker Name", "organisation": "Organisation", "person": null, "logo": null}
+  ]
+}

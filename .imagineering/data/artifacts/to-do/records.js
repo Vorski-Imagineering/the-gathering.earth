@@ -407,4 +407,30 @@ HOLON.data("artifacts/to-do", [
   "created": "2026-12-21",
   "updated": "2026-12-21"
 },
+{
+  "id": "gathering-earth:to-do/copy-the-template-10-tall-video-cover-images-speaker-photo-i",
+  "type": "to-do",
+  "title": "Copy the template 10 tall video cover images (speaker photo, its cut-out, partner logo) and comparison sheet from LDA-staging to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
+{
+  "id": "gathering-earth:to-do/delete-the-scratch-canva-design-daheypjevly-image-export-cop",
+  "type": "to-do",
+  "title": "Delete the scratch Canva design DAHeYpJEVLY (image export copy for the tall video covers)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
 ]);

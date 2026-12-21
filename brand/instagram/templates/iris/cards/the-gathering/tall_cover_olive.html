@@ -1,0 +1,10 @@
+{% extends "iris/cards/the-gathering/_tall_cover.html" %}
+{% comment %}
+Tall video cover, olive (Canva: For METIS – Video Cover Tall, DAHdbKUP2Zo, page 2, 1080 x 1920).
+The reel cover for a global video: the quote lockup, the title with its last words in the accent
+colour, the speaker's name and organisation, the speaker cut out at the right, the partner's logo
+in a hexagon. Everything is in _tall_cover.html; this page sets the colour and the lockup's mark.
+Fields: title, title_accent, name, organisation, person (cut-out), logo.
+{% endcomment %}
+{% block tc_colour %}tc-olive{% endblock %}
+{% block lockup %}{% include "iris/cards/the-gathering/_lockup.html" with x=108 y=413.7 h=104.69 quote=True mark="marks/logo-mark-white.svg" %}{% endblock %}
