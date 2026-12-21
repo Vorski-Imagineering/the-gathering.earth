@@ -18,6 +18,7 @@
 | Learned: new members skip the Claude GitHub App and work in a local session | what we learned about onboarding new members |  | Victor Vorski | drafted |
 | Learned: parallel sessions push each other's commits | what we learned about running several sessions in one repository |  | Victor Vorski | drafted |
 | Learned: rebuild Canva designs from their exact positions, not by eye | what we learned about turning Canva designs into templates |  |  | drafted |
+| Learned: template 4 build (offline Chrome, Windows encoding) | what we learned about building Canva templates on Windows |  |  | drafted |
 | Learned: working notes go to The Gathering Global, not the public repository | what we learned about what belongs in this public repository |  | Victor Vorski | drafted |
 
 The project's pages show the same documents with the processes that worked on them (.imagineering/viewer/documents.html). Meeting notes, decisions and to-dos have pages of their own: [Conversations](../.imagineering/viewer/conversations.html), [Decisions](../.imagineering/viewer/decisions.html) and [To-dos](../.imagineering/viewer/todos.html).

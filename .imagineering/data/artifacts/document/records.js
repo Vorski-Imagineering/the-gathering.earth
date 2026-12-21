@@ -266,4 +266,19 @@ HOLON.data("artifacts/document", [
   "purpose": "what we learned about onboarding new members",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:document/learned-template-4-build-offline-chrome-windows-encoding",
+  "type": "document",
+  "title": "Learned: template 4 build (offline Chrome, Windows encoding)",
+  "state": "drafted",
+  "band": "active",
+  "body": "If the Chrome extension is offline, canva-images cannot download: copy the design, add one page per image and export the pages instead. On Windows, set PYTHONUTF8=1 or reading JSON with curly quotes fails in render.py and the commit check.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "purpose": "what we learned about building Canva templates on Windows"
+},
 ]);

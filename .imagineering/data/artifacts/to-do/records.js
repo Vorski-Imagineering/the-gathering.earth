@@ -246,4 +246,32 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-18",
   "owner": "victor-vorski"
 },
+{
+  "id": "gathering-earth:to-do/copy-the-template-4-quote-photos-and-comparison-sheet-to-the",
+  "type": "to-do",
+  "title": "Copy the template 4 quote photos and comparison sheet to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "owner": "zainab-abbasi"
+},
+{
+  "id": "gathering-earth:to-do/delete-the-scratch-canva-design-dahev7e-79u-image-export-cop",
+  "type": "to-do",
+  "title": "Delete the scratch Canva design DAHeV7E-79U (image export copy)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "owner": "zainab-abbasi"
+},
 ]);

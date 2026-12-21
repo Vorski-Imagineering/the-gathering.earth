@@ -93,4 +93,22 @@ HOLON.data("artifacts/decision", [
   ],
   "decided_on": "2026-12-11"
 },
+{
+  "id": "gathering-earth:decision/quote-slides-the-country-shows-in-the-lockup-only",
+  "type": "decision",
+  "title": "Quote slides: the country shows in the lockup only",
+  "state": "agreed",
+  "band": "finished",
+  "body": "For the testimonial and quote template (global and local), the country colour goes in the lockup only (its country word under GATHERING); no country tint on the fades or elsewhere. Global shows no country word.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "by": [
+    "zainab-abbasi"
+  ],
+  "decided_on": "2026-12-21"
+},
 ]);
