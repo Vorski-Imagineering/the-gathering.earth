@@ -34,6 +34,14 @@
       ]
     },
     {
+      "title": "Other pages",
+      "about": "Pages from earlier campaigns, still online.",
+      "inFooter": false,
+      "pages": [
+        { "label": "Portugal 2026: the Genesis Pass (NFT)", "path": "nft/", "about": "A limited NFT festival pass for The Gathering Portugal 2026." }
+      ]
+    },
+    {
       "title": "Archive",
       "about": "Pages from past Gatherings, kept as they were.",
       "pages": [

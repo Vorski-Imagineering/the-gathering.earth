@@ -32,6 +32,20 @@ cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
 redirects = {a.strip("/"): b.strip("/") for a, b in re.findall(r"'(/[^']*)':\s*'(/[^']*)'", cfg)}
 
 
+EMAIL = "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
+HELD = {
+    "czechia": EMAIL,
+    "mexico": EMAIL,
+    "mexico-esp": EMAIL,
+    "que-es-the-gathering-mx": EMAIL,
+    "portugal-camp-landing": EMAIL,
+    "invitacion-camp-leaders": EMAIL + "; also an invitation to camp leaders that may not be meant to be public",
+    "tgp26-crowdfunding": EMAIL + "; also embeds a Canva page and is a past crowdfunding",
+    "brand": "carries Canva edit links and MEGA and Google Drive folder links with sharing keys (public-review: stay out); the plan says /brand stays off until the team decides it is public",
+    "partnership-camp-invitation-template": "a template (the inventory: probably should not be public)",
+}
+
+
 def where(p):
     if p in built:
         return "built", "/" + p + ("/" if p else "")
@@ -39,6 +53,8 @@ def where(p):
         return "archive", "/" + p + "/"
     if p in redirects:
         return "forwarded", "/" + redirects[p] + "/"
+    if p in HELD:
+        return "held", ""
     return "GAP", ""
 
 
@@ -46,12 +62,12 @@ rows = []
 for p in canva:
     kind, new = where(p)
     r = inv.get(p, {})
-    rows.append({"old": "/" + p, "inSitemap": True, "kind": kind, "new": new, "inventory": r.get("status", ""), "treatment": r.get("proposed treatment", "")})
+    rows.append({"old": "/" + p, "inSitemap": True, "kind": kind, "new": new, "inventory": r.get("status", ""), "treatment": r.get("proposed treatment", ""), "why": HELD.get(p, "")})
 for p, r in inv.items():
     if p in canva:
         continue
     kind, new = where(p)
-    rows.append({"old": "/" + p, "inSitemap": False, "kind": kind, "new": new, "inventory": r["status"], "treatment": r["proposed treatment"]})
+    rows.append({"old": "/" + p, "inSitemap": False, "kind": kind, "new": new, "inventory": r["status"], "treatment": r["proposed treatment"], "why": HELD.get(p, "")})
 
 sm = [r for r in rows if r["inSitemap"]]
 count = lambda rs, k: sum(1 for r in rs if r["kind"] == k)
@@ -62,21 +78,21 @@ lines = [
     f"{len(sm)} addresses. Inventory: {len(rows)} known Canva paths in all ([inventory](../../Documents/website-migration/inventory.csv)).",
     "",
     f"Of the {len(sm)} sitemap addresses: **{count(sm, 'built')} built** (Astro), **{count(sm, 'archive')} archive** (frozen copy at the same address), "
-    f"**{count(sm, 'forwarded')} forwarded**, **{count(sm, 'GAP')} gaps** (no page in this repository yet).",
+    f"**{count(sm, 'forwarded')} forwarded**, **{count(sm, 'held')} held back** (built, not committed; reason in the last column), **{count(sm, 'GAP')} gaps** (no page, nothing built).",
     "",
     "Kinds: **built** = an Astro page at the same path; **archive** = the frozen Canva copy, same path; "
-    "**forwarded** = a redirect page to the archive page; **GAP** = nothing here yet, so after the domain moves this address would return 404 "
+    "**forwarded** = a redirect page to the archive page; **held** = the page is rebuilt (docs/held/, git-ignored) but not in the build, for the reason given; **GAP** = nothing here yet, so after the domain moves this address would return 404 "
     "until the page is rebuilt (or a forward is added). Canva's addresses have no trailing slash; GitHub Pages redirects `/dna` to `/dna/`.",
     "",
     "## The 33 addresses of the live Canva sitemap",
     "",
-    "| Canva address | Kind | New address | Canva status | Proposed treatment |",
-    "|---|---|---|---|---|",
+    "| Canva address | Kind | New address | Canva status | Proposed treatment | Why held |",
+    "|---|---|---|---|---|---|",
 ]
-fmt = lambda r: f"| `{r['old']}` | {r['kind']} | {('`' + r['new'] + '`') if r['new'] else ''} | {r['inventory']} | {r['treatment']} |"
+fmt = lambda r: f"| `{r['old']}` | {r['kind']} | {('`' + r['new'] + '`') if r['new'] else ''} | {r['inventory']} | {r['treatment']} | {r['why']} |"
 lines += [fmt(r) for r in sm]
 lines += ["", "## The other Canva pages (live, but not in the sitemap)", "",
-          "| Canva address | Kind | New address | Canva status | Proposed treatment |", "|---|---|---|---|---|"]
+          "| Canva address | Kind | New address | Canva status | Proposed treatment | Why held |", "|---|---|---|---|---|---|"]
 lines += [fmt(r) for r in rows if not r["inSitemap"]]
 gaps = [r for r in rows if r["kind"] == "GAP"]
 lines += ["", "## Gaps by what the inventory says to do", ""]
@@ -94,4 +110,4 @@ if "--check" in sys.argv:
 else:
     out_md.write_text(md, encoding="utf-8")
     out_js.write_text(js, encoding="utf-8")
-    print(f"{len(sm)} sitemap addresses: " + ", ".join(f"{count(sm, k)} {k}" for k in ('built', 'archive', 'forwarded', 'GAP')) + f"; {len(rows)} paths in all")
+    print(f"{len(sm)} sitemap addresses: " + ", ".join(f"{count(sm, k)} {k}" for k in ('built', 'archive', 'forwarded', 'held', 'GAP')) + f"; {len(rows)} paths in all")

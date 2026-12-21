@@ -10,6 +10,10 @@ export interface Route {
   title: string;
   description: string;
   socialDescription?: string;
+  /** Page language when it differs from the site's. */
+  lang?: string;
+  /** The same page in other languages: [hreflang, route key]. Each page of a pair lists the other. */
+  alternates?: [string, string][];
   group?: string;
   image?: string;
   imageAlt?: string;
@@ -40,6 +44,39 @@ export const ROUTES = {
     title: 'Site map · The Gathering',
     description:
       'Every page of the-gathering.earth: The Gathering, the gatherings coming up, how to host or partner, and the pages of past Gatherings.',
+  },
+  podcasts: {
+    group: 'The Gathering',
+    title: "Podcasts · The Gathering",
+    description: "The Gathering's podcasts: listen to systems change ecosystem weavers and event organisers.",
+  },
+  portugal: {
+    group: 'Gatherings',
+    title: 'The Gathering Portugal 2027 · 10 to 16 May 2027',
+    description: 'A seven-day temporary village in nature in Portugal, 10 to 16 May 2027: The Gathering of Tribes welcomes change makers, communities and organisations.',
+    alternates: [['en', 'portugal'], ['pt', 'portugal-pt']],
+  },
+  'portugal-pt': {
+    group: 'Gatherings',
+    title: 'The Gathering Portugal 2027 · em português',
+    description: 'Um catalisador de mudança em Portugal: The Gathering reúne mudadores, comunidades e organizações numa aldeia temporária de sete dias na natureza.',
+    lang: 'pt',
+    alternates: [['en', 'portugal'], ['pt', 'portugal-pt']],
+  },
+  'host-invite': {
+    group: 'Get involved',
+    title: 'Invitation to host a Gathering · The Gathering',
+    description: 'An invitation to event organisers, weavers and manifestors to bring The Gathering to your region or country.',
+  },
+  partner: {
+    group: 'Get involved',
+    title: 'Partnership invitation · The Gathering',
+    description: 'Partner up as a camp leader in The Gathering: an invitation to organisations working on a better future for humanity.',
+  },
+  nft: {
+    group: 'Other pages',
+    title: 'Genesis Pass: The Gathering Portugal 2026 NFT',
+    description: 'A limited NFT pass, sold on OpenSea and capped at 54, for those who wish to steward the emergence of The Gathering in Portugal in 2026.',
   },
 } satisfies Record<string, Route>;
 

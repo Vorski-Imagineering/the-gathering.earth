@@ -53,13 +53,12 @@ Full table in [plans/astro-verification.md](plans/astro-verification.md).
 
 ## Open problems
 
-1. **15 of the 33 Canva sitemap addresses have no page here yet** (see the gap list below). Until
-   they are rebuilt, the menu and footer links to them (`portugal/`, `czechia/`, `podcasts/`,
-   `host-invite/`, `partner/`, `brand/`, `portugal-pt/`) are written as full
-   `https://the-gathering.earth/...` addresses, so they keep working while Canva serves the domain
-   and break (404) the moment the domain points at this site. **Do not move the domain before these
-   pages exist** (or a decision is taken to forward them). When a page is built, add its path to
-   `BUILT_PAGES` in `src/lib/layout.ts`; its links become relative by themselves. The 21 Canva pages
+1. **9 of the 33 Canva sitemap addresses are still without a page** (held back, list and reasons
+   below). Six more were built in the second round (below). The menu and footer links to the held
+   ones (`czechia/`, `brand/`, `mexico/`) stay full `https://the-gathering.earth/...` addresses, so they
+   work while Canva serves the domain and break (404) the moment the domain points here. **Do not
+   move the domain before a decision on the nine** (release them, or forward them). Built pages are
+   listed in `BUILT_PAGES` in `src/lib/layout.ts`; their links are relative. The 21 Canva pages
    outside the sitemap are listed in the URL map too.
 2. **Archive pages and the draft flag.** The archive pages are Canva pages with no `<h1>`, no share
    tags and no canonical. While the site is a draft they are `noindex` and the checker passes. When
@@ -89,15 +88,44 @@ Full table in [plans/astro-verification.md](plans/astro-verification.md).
    two pages that have a card. The Imagineering plugin and the project's pre-commit hook are older
    than the installed plugin (a session-start note); not upgraded here.
 
-## URL-map gaps (sitemap addresses with no page in this repository)
+## Second round: the 15 sitemap addresses without a page (2026-12-21)
 
-`/podcasts`, `/nft`, `/invitacion-camp-leaders`, `/czechia`, `/brand`, `/portugal-camp-landing`,
-`/tgp26-crowdfunding`, `/partnership-camp-invitation-template`, `/portugal`, `/portugal-pt`,
-`/host-invite`, `/partner`, `/mexico`, `/mexico-esp`, `/que-es-the-gathering-mx`.
+Source: the live public Canva pages, read with `scripts/read-live.mjs` (text, order, sizes, links,
+pictures), turned into pages by `scripts/port-live.py`, and checked with `scripts/check-live-text.mjs`.
+Text is ported word for word; nothing was rewritten. Pictures are used only when they match (by image
+hash) one of our own curated copies in `images/pages/`; the other live pictures are left out because
+they may be Canva stock we may not use. `alt` is empty on all of them: **alt text still has to be
+written**. The layout is faithful in content and order, not pixel for pixel (Canva positions every
+line by hand; the new pages use one column or an automatic grid).
 
-The inventory marks `/podcasts`, `/czechia`, `/brand`, `/portugal`, `/portugal-pt`, `/host-invite` and
-`/partner` as **active: rewrite** (these are the pages the menu links to); the other eight as
-"decide" (archive, rewrite or drop). The 33 addresses map as: 3 built, 15 archive (same address), 15 gaps.
+**Built (6), in `src/pages/`:** `podcasts/`, `nft/`, `portugal/` (English) + `portugal-pt/`
+(Portuguese; the pair carries `hreflang` en / pt / x-default), `host-invite/`, `partner/`.
+Parity against live: every live paragraph is in the page and the page has no other paragraph
+(`check-live-text.mjs`: 0 missing, 0 extra; 16, 73, 172, 152, 119 and 110 paragraphs).
+`astro check` 0 errors / 0 warnings / 0 hints; shared checker 0 errors (draft on); with the draft flag
+off the only errors are still the six redirect pages whose targets are not in the Astro-only build.
+Menu and footer links to these pages are now relative. The site map page gets one new group,
+"Other pages" (the nft page, which is in no menu); it is kept out of the footer. So the site map page
+differs from the old one on purpose (text and height).
+
+**Stale facts copied faithfully (decide, then change the text):** `nft` still speaks of September 2026;
+`portugal-pt` says "Setembro 2027" where `portugal` says 10 to 16 May 2027; the live meta descriptions
+were stale, so descriptions were written from the page text.
+
+**Held back (9), generated into `docs/held/` (git-ignored), not in the build:**
+
+| Address | Why held |
+|---|---|
+| `/czechia`, `/mexico`, `/mexico-esp`, `/que-es-the-gathering-mx`, `/portugal-camp-landing` | print an organisation role email address; the repository guard refuses it, and allowing it is Victor's decision (the 2026-12-11 allowance covers only the archive copies) |
+| `/invitacion-camp-leaders` | the same, and an invitation that may not be meant to be public |
+| `/tgp26-crowdfunding` | the same, plus a Canva embed; a past crowdfunding |
+| `/brand` | Canva edit links and MEGA / Drive folder links with sharing keys; stays off until the team decides it is public |
+| `/partnership-camp-invitation-template` | a template; the inventory says it probably should not be public |
+
+Release path for the first group: Victor says yes, the four role addresses go into
+`.imagineering/guard-allow.txt`, then `python3 scripts/port-live.py <page> ...`, add the paths to
+`BUILT_PAGES` and `src/lib/routes.ts`, rebuild, run `check-live-text.mjs`. The URL map
+(`docs/plans/url-map.md`) lists all 33 addresses: 9 built, 15 archive, 9 held, none unmapped, none dropped.
 
 ## Going live: what Victor must do
 

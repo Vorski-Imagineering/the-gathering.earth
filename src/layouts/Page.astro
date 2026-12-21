@@ -28,7 +28,7 @@ const description = Astro.props.description ?? r?.description ?? site.descriptio
 const jsonLd = [...(page === HOME ? [organization(), website()] : []), ...(Astro.props.jsonLd ?? [])];
 ---
 <!doctype html>
-<html lang={site.lang}>
+<html lang={r?.lang ?? site.lang}>
 <head>
   <Head
     title={title}
@@ -37,6 +37,8 @@ const jsonLd = [...(page === HOME ? [organization(), website()] : []), ...(Astro
     path={page ? href(page) : undefined}
     image={r?.image}
     imageAlt={r?.imageAlt}
+    lang={r?.lang}
+    alternates={r?.alternates?.map(([l, k]) => [l, href(k as RouteKey)])}
     noindex={noindex || site.draft}
     jsonLd={jsonLd}
   />

@@ -4,7 +4,7 @@
 import data from '../../_layout/site.json';
 
 export interface PageLink { label: string; path: string; about?: string }
-export interface Group { title: string; about?: string; pages: PageLink[] }
+export interface Group { title: string; about?: string; inFooter?: boolean; pages: PageLink[] }
 export interface Social { label: string; icon: string; url: string; wide?: boolean }
 
 export const layout = data as unknown as {
@@ -26,7 +26,7 @@ export const rel = (here: string, path: string) => rootOf(here) + path || './';
    its link points at the full address on the domain, so it keeps working while Canva serves
    that domain and shows up as the gap it is in docs/plans/url-map.md. When a page is built,
    add it to BUILT_PAGES and the link becomes relative again. */
-export const BUILT_PAGES = ['', 'dna/', 'sitemap/'];
+export const BUILT_PAGES = ['', 'dna/', 'sitemap/', 'podcasts/', 'portugal/', 'portugal-pt/', 'host-invite/', 'partner/', 'nft/'];
 const archive = new Set(layout.groups.filter((g) => g.title === 'Archive').flatMap((g) => g.pages.map((p) => p.path)));
 export const isBuilt = (path: string) => BUILT_PAGES.includes(path) || archive.has(path);
 

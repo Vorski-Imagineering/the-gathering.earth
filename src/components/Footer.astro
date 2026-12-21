@@ -6,7 +6,7 @@ const { here } = Astro.props;
 const root = rootOf(here);
 const to = (path: string) => linkTo(here, path);
 const cur = (path: string) => (path === here ? 'page' : undefined);
-const columns = layout.groups.filter((g) => g.title !== 'Archive');
+const columns = layout.groups.filter((g) => g.title !== 'Archive' && g.inFooter !== false);
 ---
 <footer class="site-foot">
   <div class="site-foot-in">

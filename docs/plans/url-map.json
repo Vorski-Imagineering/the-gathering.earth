@@ -4,10 +4,11 @@
   {
    "old": "/podcasts",
    "inSitemap": true,
-   "kind": "GAP",
-   "new": "",
+   "kind": "built",
+   "new": "/podcasts/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/2024-participants-guide",
@@ -15,7 +16,8 @@
    "kind": "archive",
    "new": "/2024-participants-guide/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-partnership-invitation",
@@ -23,7 +25,8 @@
    "kind": "archive",
    "new": "/2024-partnership-invitation/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-portugal",
@@ -31,7 +34,8 @@
    "kind": "archive",
    "new": "/2024-portugal/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-portugal-camp-build",
@@ -39,7 +43,8 @@
    "kind": "archive",
    "new": "/2024-portugal-camp-build/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-portugal-choose-camp",
@@ -47,7 +52,8 @@
    "kind": "archive",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal",
@@ -55,7 +61,8 @@
    "kind": "archive",
    "new": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal",
@@ -63,7 +70,8 @@
    "kind": "archive",
    "new": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/2024-top",
@@ -71,7 +79,8 @@
    "kind": "archive",
    "new": "/2024-top/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/coherence-mvp",
@@ -79,7 +88,8 @@
    "kind": "archive",
    "new": "/coherence-mvp/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/connect-for-action",
@@ -87,7 +97,8 @@
    "kind": "archive",
    "new": "/connect-for-action/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/guatemala-esp",
@@ -95,7 +106,8 @@
    "kind": "archive",
    "new": "/guatemala-esp/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/czechia-2025-choose-camp",
@@ -103,7 +115,8 @@
    "kind": "archive",
    "new": "/czechia-2025-choose-camp/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/czechia2025-coherence-studio",
@@ -111,7 +124,8 @@
    "kind": "archive",
    "new": "/czechia2025-coherence-studio/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/guatemala",
@@ -119,7 +133,8 @@
    "kind": "archive",
    "new": "/guatemala/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/archived-top-page",
@@ -127,79 +142,89 @@
    "kind": "archive",
    "new": "/archived-top-page/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/nft",
    "inSitemap": true,
-   "kind": "GAP",
-   "new": "",
+   "kind": "built",
+   "new": "/nft/",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": ""
   },
   {
    "old": "/invitacion-camp-leaders",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it; also an invitation to camp leaders that may not be meant to be public"
   },
   {
    "old": "/czechia",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
   },
   {
    "old": "/brand",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": "carries Canva edit links and MEGA and Google Drive folder links with sharing keys (public-review: stay out); the plan says /brand stays off until the team decides it is public"
   },
   {
    "old": "/portugal-camp-landing",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "rewrite?"
+   "treatment": "rewrite?",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
   },
   {
    "old": "/tgp26-crowdfunding",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it; also embeds a Canva page and is a past crowdfunding"
   },
   {
    "old": "/partnership-camp-invitation-template",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "drop?"
+   "treatment": "drop?",
+   "why": "a template (the inventory: probably should not be public)"
   },
   {
    "old": "/portugal",
    "inSitemap": true,
-   "kind": "GAP",
-   "new": "",
+   "kind": "built",
+   "new": "/portugal/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/portugal-pt",
    "inSitemap": true,
-   "kind": "GAP",
-   "new": "",
+   "kind": "built",
+   "new": "/portugal-pt/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/",
@@ -207,7 +232,8 @@
    "kind": "built",
    "new": "/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/dna",
@@ -215,23 +241,26 @@
    "kind": "built",
    "new": "/dna/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/host-invite",
    "inSitemap": true,
-   "kind": "GAP",
-   "new": "",
+   "kind": "built",
+   "new": "/host-invite/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/partner",
    "inSitemap": true,
-   "kind": "GAP",
-   "new": "",
+   "kind": "built",
+   "new": "/partner/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/sitemap",
@@ -239,31 +268,35 @@
    "kind": "built",
    "new": "/sitemap/",
    "inventory": "active",
-   "treatment": "rewrite"
+   "treatment": "rewrite",
+   "why": ""
   },
   {
    "old": "/mexico",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
   },
   {
    "old": "/mexico-esp",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
   },
   {
    "old": "/que-es-the-gathering-mx",
    "inSitemap": true,
-   "kind": "GAP",
+   "kind": "held",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
   },
   {
    "old": "/about-the-gathering-mx-eng-live",
@@ -271,7 +304,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": ""
   },
   {
    "old": "/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style",
@@ -279,7 +313,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "drop?"
+   "treatment": "drop?",
+   "why": ""
   },
   {
    "old": "/collaborator-webpage-portugal",
@@ -287,7 +322,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "rewrite?"
+   "treatment": "rewrite?",
+   "why": ""
   },
   {
    "old": "/czechia-pop-up",
@@ -295,7 +331,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": ""
   },
   {
    "old": "/glamping-guide",
@@ -303,7 +340,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "rewrite?"
+   "treatment": "rewrite?",
+   "why": ""
   },
   {
    "old": "/mexico-2026-crowdfunding",
@@ -311,7 +349,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": ""
   },
   {
    "old": "/mexico-media-kit",
@@ -319,7 +358,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": ""
   },
   {
    "old": "/mexico-website-v3-esp-draft",
@@ -327,7 +367,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "drop?"
+   "treatment": "drop?",
+   "why": ""
   },
   {
    "old": "/mx-2026-artizen",
@@ -335,7 +376,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive?"
+   "treatment": "archive?",
+   "why": ""
   },
   {
    "old": "/pt-partnership-camp-invitation-the-gathering-portugal-2027",
@@ -343,7 +385,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "rewrite?"
+   "treatment": "rewrite?",
+   "why": ""
   },
   {
    "old": "/summit",
@@ -351,7 +394,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive? or move to coherence.tv"
+   "treatment": "archive? or move to coherence.tv",
+   "why": ""
   },
   {
    "old": "/tgp26-role-artist-and-media-hub-lead",
@@ -359,7 +403,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive? or rewrite"
+   "treatment": "archive? or rewrite",
+   "why": ""
   },
   {
    "old": "/tgp26-role-camps-lead",
@@ -367,7 +412,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive? or rewrite"
+   "treatment": "archive? or rewrite",
+   "why": ""
   },
   {
    "old": "/tgp26-role-production-lead",
@@ -375,7 +421,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive? or rewrite"
+   "treatment": "archive? or rewrite",
+   "why": ""
   },
   {
    "old": "/tgp26-role-volunteer-coordinator-and-collaborator-weaver",
@@ -383,7 +430,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "archive? or rewrite"
+   "treatment": "archive? or rewrite",
+   "why": ""
   },
   {
    "old": "/tgp27-collaborator-roles",
@@ -391,7 +439,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "decide",
-   "treatment": "rewrite?"
+   "treatment": "rewrite?",
+   "why": ""
   },
   {
    "old": "/choose-camp",
@@ -399,7 +448,8 @@
    "kind": "forwarded",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?"
+   "treatment": "restore from Wayback?",
+   "why": ""
   },
   {
    "old": "/es",
@@ -407,7 +457,8 @@
    "kind": "forwarded",
    "new": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?"
+   "treatment": "restore from Wayback?",
+   "why": ""
   },
   {
    "old": "/eternalforest",
@@ -415,7 +466,8 @@
    "kind": "forwarded",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?"
+   "treatment": "restore from Wayback?",
+   "why": ""
   },
   {
    "old": "/fifth-fire-pilgrimage-2025",
@@ -423,7 +475,8 @@
    "kind": "archive",
    "new": "/fifth-fire-pilgrimage-2025/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/gatherers-guide",
@@ -431,7 +484,8 @@
    "kind": "forwarded",
    "new": "/2024-participants-guide/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?"
+   "treatment": "restore from Wayback?",
+   "why": ""
   },
   {
    "old": "/grandmother-circle-san-marcos",
@@ -439,7 +493,8 @@
    "kind": "archive",
    "new": "/grandmother-circle-san-marcos/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/live-the-gathering-website-rebrand-2025",
@@ -447,7 +502,8 @@
    "kind": "archive",
    "new": "/live-the-gathering-website-rebrand-2025/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/project-guide-coherence-2025-mvp",
@@ -455,7 +511,8 @@
    "kind": "archive",
    "new": "/project-guide-coherence-2025-mvp/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/pt",
@@ -463,7 +520,8 @@
    "kind": "forwarded",
    "new": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?"
+   "treatment": "restore from Wayback?",
+   "why": ""
   },
   {
    "old": "/regenaissancecamp",
@@ -471,7 +529,8 @@
    "kind": "forwarded",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?"
+   "treatment": "restore from Wayback?",
+   "why": ""
   },
   {
    "old": "/website-coherence-2025-mvp-website",
@@ -479,7 +538,8 @@
    "kind": "archive",
    "new": "/website-coherence-2025-mvp-website/",
    "inventory": "historical",
-   "treatment": "archive as-is"
+   "treatment": "archive as-is",
+   "why": ""
   },
   {
    "old": "/partner-invitation",
@@ -487,7 +547,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "broken link",
-   "treatment": "fix the link"
+   "treatment": "fix the link",
+   "why": ""
   },
   {
    "old": "/portugal-tickets",
@@ -495,7 +556,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "broken link",
-   "treatment": "fix the link"
+   "treatment": "fix the link",
+   "why": ""
   },
   {
    "old": "/tgp26-collaborator-roles",
@@ -503,7 +565,8 @@
    "kind": "GAP",
    "new": "",
    "inventory": "broken link",
-   "treatment": "redirect to /tgp27-collaborator-roles"
+   "treatment": "redirect to /tgp27-collaborator-roles",
+   "why": ""
   }
  ]
 }
