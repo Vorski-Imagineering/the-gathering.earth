@@ -36,7 +36,7 @@ Canva and said it matches.
 | 6 | Single photo, global and local | 4:5 | matched | Zainab |
 | 7 | Photo carousel, global and local | 4:5 | matched | Zainab |
 | 8 | Info card (2 layouts; Canva page 4 dropped) | 4:5 | matched | Zainab |
-| 9 | Camp lead interview cover (also the local reel cover) | 9:16 | matching | Zainab |
+| 9 | Camp lead interview cover (also the local reel cover) | 9:16 | matched | Zainab |
 | 10 | Tall video covers (3 colours): reel covers for global videos | 9:16 | planned | |
 
 Numbers here are new; the catalogue ids are the stable names.
