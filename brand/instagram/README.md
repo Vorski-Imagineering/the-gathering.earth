@@ -134,6 +134,15 @@ Camp announcement carousel, from Canva "For METIS – Camp Announcement Carousel
 | 5 | `camp_join` | `text`, `logo`, `title` |
 | 6 | `camp_announcement` | `camp_name` or `line`, `logo`; `"accent": "olive"` |
 
+Testimonial and quote (2 versions), from Canva "For METIS – Testimonial and Quote" (`DAHdbEiNeG8`). Both slides share `_quote_slide.html` (a full-bleed photo, a dark fade, white type, and the quote lockup: `_lockup.html` with `quote=True`, a larger wordmark and a thin rule). The country shows in the lockup only: for a country other than global its word sits under GATHERING. A long quote shrinks to fit. Photos stay in the Drive: `testimonial-quote-canva-images.json` uses them, its renders stay out of Git.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `quote_short` | `photo`, `quote` (with its quotation marks), `name` |
+| 2 | `quote_long` | `photo`, `quote`, `source`, `author` |
+
+To match Canva's crop of one particular photo, give `photo_left`, `photo_top`, `photo_w`, `photo_h` (px); without them the photo is centred and cropped to fill.
+
 Every position is Canva's own, read from the design's geometry (Canva's read-design), not judged by eye. The hexagons use Canva's own hexagon outline (`#cv-hex-clip` in `_slide.html`), sized 306.4 × 346.2 and set evenly, so the gaps match on every side.
 
 **Next:** the announcement post (2 versions, `DAHdbFIFfX8`).
@@ -148,6 +157,7 @@ Washes are tinted the way the brand guide says Canva's Duotone does it (highligh
 
 - **Announcement post:** the dates text is about 3 px narrower than Canva's, and the symbol's ink is 75% of the country colour, close to but not exactly Canva's teal. Olive has no Canva original for the symbol.
 
+- **Quote slides:** the lockup's rule is the light tint of the country colour on both slides (Canva's first slide has a near-invisible dark rule, its second an olive one). The wordmark is larger than the official lockup's, as Canva draws it on these two slides.
 - **The country word in the logo is the country's own colour**, from the official lockup files, unchanged (the guide says not to recolour the logo). Canva's templates show a "COUNTRY" placeholder in turquoise; the examples use Guatemala, whose colour that is.
 - **The washes are ours, not Canva's exact images.** The camp carousel uses "green 4-inst.png" and "green 8-li.png" from Canva, and its last slide a Midjourney ink render; Canva's connector only gives 200px previews, so ours use the same family of ink washes (`assets/washes/`), tinted the same way.
 - **The camp announcement's partner logo goes in one box.** Canva crops the Fractal logo twice by hand (figure and wordmark).

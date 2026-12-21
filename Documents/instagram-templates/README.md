@@ -31,7 +31,7 @@ Canva and said it matches.
 | 1 | Gathering announcement carousel | 4:5 | matching | Victor |
 | 2 | Camp announcement carousel | 4:5 | matching | Victor |
 | 3 | Gathering announcement post (2 versions) | 4:5 | matched | Zainab |
-| 4 | Testimonial and quote (2 versions), global and local | 4:5 | planned | |
+| 4 | Testimonial and quote (2 versions), global and local | 4:5 | matched | Zainab |
 | 5 | Interview post (4 versions) | 4:5 | planned | |
 | 6 | Single photo, global and local | 4:5 | planned | |
 | 7 | Photo carousel, global and local | 4:5 | planned | |

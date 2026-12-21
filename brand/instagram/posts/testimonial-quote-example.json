@@ -1,0 +1,9 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "global", "country_name": "Global"},
+  "slides": [
+    {"card": "quote_short", "quote": "“Short quote goes here, in one or two lines.”", "name": "Person Name"},
+    {"card": "quote_long", "quote": "“Longer quote goes here. Use it for a few sentences someone has said or written about The Gathering: what they experienced, why it mattered to them, and what they hope it leads to. Keep it to about this length so the layout holds.”",
+     "source": "Source Title", "author": "Author Name"}
+  ]
+}

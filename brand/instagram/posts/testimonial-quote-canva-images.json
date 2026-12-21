@@ -1,0 +1,12 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "global", "country_name": "Global"},
+  "slides": [
+    {"card": "quote_short", "photo": "drive:Canva migration/images/quote-hands.png",
+     "photo_left": -794.36, "photo_top": 0, "photo_w": 2895.76, "photo_h": 1927.65,
+     "quote": "“Short quote goes here, in one or two lines.”", "name": "Person Name"},
+    {"card": "quote_long", "photo": "drive:Canva migration/images/quote-olive-grove.png",
+     "quote": "“Longer quote goes here. Use it for a few sentences someone has said or written about The Gathering: what they experienced, why it mattered to them, and what they hope it leads to. Keep it to about this length so the layout holds.”",
+     "source": "Source Title", "author": "Author Name"}
+  ]
+}

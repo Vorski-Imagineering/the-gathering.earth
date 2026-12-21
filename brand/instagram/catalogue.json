@@ -172,11 +172,33 @@
       "id": "testimonial-quote",
       "name": "Testimonial and quote (2 versions)",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "matched",
       "canva": "DAHdbEiNeG8",
       "canva_source": "DAHBH6hedq4",
-      "slides": [],
-      "note": "One template for global and local: the country setting changes colours and logo (agreed 17 Dec 2026)"
+      "slides": [
+        {
+          "card": "quote_short",
+          "name": "Short quote",
+          "fields": [
+            "photo",
+            "quote (with its quotation marks)",
+            "name"
+          ]
+        },
+        {
+          "card": "quote_long",
+          "name": "Long quote",
+          "fields": [
+            "photo",
+            "quote (with its quotation marks)",
+            "source",
+            "author"
+          ]
+        }
+      ],
+      "note": "One template for global and local: the country shows in the lockup only (its word under GATHERING); agreed 21 Dec 2026",
+      "taken_by": "Zainab",
+      "example": "posts/testimonial-quote-example.json"
     },
     {
       "id": "interview-post",
@@ -331,6 +353,10 @@
         {
           "name": "cover",
           "how": "With the dates as a fourth line, mark 230 tall (Gathering cover)."
+        },
+        {
+          "name": "quote",
+          "how": "quote=True: white, a larger wordmark (0.571 x the mark's height) and a thin rule; mark 90 tall (the quote slides)."
         }
       ],
       "detect": [
@@ -587,6 +613,26 @@
           0,
           1080,
           300
+        ]
+      }
+    },
+    {
+      "id": "quote-slide",
+      "name": "Quote slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_quote_slide.html",
+      "what": "The quote slides' base: a full-bleed photo (or a labelled placeholder), a dark fade, white type, and the quote lockup. Both versions of the testimonial and quote use it.",
+      "detect": [
+        "_quote_slide\\.html"
+      ],
+      "preview": {
+        "post": "testimonial-quote-example",
+        "slide": 1,
+        "box": [
+          0,
+          0,
+          1080,
+          330
         ]
       }
     }

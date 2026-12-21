@@ -7,6 +7,8 @@ built from live parts so it scales cleanly and can take a fourth line.
 
 x, y  where the mark's top-left corner goes (px)
 h     the mark's height (px); everything else follows from it
+quote       the quote lockup (Canva's quote slides): a larger wordmark, a thin rule,
+            in white; set the styles in _quote_slide.html
 with_dates  add "DATES, YEAR" (bold, country colour) as a fourth line; the
             rule then runs down past it
 
@@ -15,8 +17,8 @@ measured in units of the mark's height h: mark 0.883h wide; rule at 1.097h,
 0.0153h thick, the full height of the mark, in the country colour; words from
 1.332h, Red Hat Display at 0.357h on solid leading — THE GATHERING semibold in
 forest, the country light in the country colour. Styles: .tg-* in _slide.html.
-{% endcomment %}<div class="tg-lockup{% if with_dates %} tg-with-dates{% endif %}" style="--x:{{ x }}px; --y:{{ y }}px; --h:{{ h }}px">
+{% endcomment %}<div class="tg-lockup{% if with_dates %} tg-with-dates{% endif %}{% if quote %} tg-quote{% endif %}" style="--x:{{ x }}px; --y:{{ y }}px; --h:{{ h }}px">
   <img class="tg-mark" src="{% card_asset "the-gathering" mark|default:"marks/logo-mark-dark.svg" %}" alt="">
   <span class="tg-rule"></span>
-  <span class="tg-words"><span class="tg-l tg-name">The</span><span class="tg-l tg-name">Gathering</span><span class="tg-l tg-country">{{ country_name }}</span>{% if with_dates %}<span class="tg-l tg-when">{{ dates }}, {{ year }}</span>{% endif %}</span>
+  <span class="tg-words"><span class="tg-l tg-name">The</span><span class="tg-l tg-name">Gathering</span>{% if not quote or country != "global" %}<span class="tg-l tg-country">{{ country_name }}</span>{% endif %}{% if with_dates %}<span class="tg-l tg-when">{{ dates }}, {{ year }}</span>{% endif %}</span>
 </div>
