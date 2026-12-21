@@ -179,3 +179,10 @@ Nothing below has been done. In this order:
   text quotes contact details the old pages show, so it is git-ignored). The Cloudflare and DNS facts in
   these notes are the ones already in `Documents/website-migration/README.md`.
 - Verdict: **clean, nothing to remove or reword.** The person's yes is still needed before any push.
+
+## public-review result, second round (2026-12-21, commit 58e23d3)
+
+`guard scan-all`: 0 items. `guard scan-text` on the staged diff: clean. Greps of the new pages for
+emails, phone numbers and MEGA / Drive / Docs / Canva links: none (the public OpenSea and Discord links
+on the nft page are intended). The held pages are in `docs/held/` and `docs/live/`, both git-ignored.
+Nothing was pushed.
