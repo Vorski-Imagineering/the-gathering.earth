@@ -1,0 +1,48 @@
+{% extends "iris/cards/the-gathering/_interview_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Interview post, page 1, the cover (Canva: For METIS – Interview Post, page 1,
+DAHdbEiyCaY): a white ground with a green ink wash along the bottom, the lockup in ink at
+the top left, four hexagon photos at the right (two cut off by the page edge) round one
+cream brand hexagon, a kicker, the interview title, the person's name and their photo
+cut out at the bottom left.
+Fields: kicker, title, name, person (cut-out; "cutout": ["person"] cuts it from a photo),
+hex_photos (4 photos: top left, top right, bottom left, bottom right),
+optional hex_crops (4 x [left, top, width, height, flip]) and person_crop to match Canva's crop.
+Positions are Canva's: wash 1909.56 x 832.98 at -423.42,517.02 (flipped both ways, image box
+-43.7,0 1953.26 wide); lockup mark at 79.26,73.25 (106.88 tall); hexagons 355.37 x 406.74 at
+(646.45 | 1027.32, 173.07 | 814.07); cream hexagon 355.37 x 402.17 at 836.63,495.67 (#e7e8cf);
+person 720 x 720 at -114.18,675; kicker 79.26,352.16 (474.62 wide, Red Hat Mono 24.51px,
++0.1em, #989b4b); title 79.26,434.73 (517.24 wide, Newsreader 85.78px / 0.96); name at
+79.26,783.12 (Red Hat Display 40px).
+{% endcomment %}
+{% block iv_body %}
+<style>
+.card.iv-card { background: #fff; }
+.iv-wash { left: -423.42px; top: 517.02px; width: 1909.56px; height: 832.98px; z-index: 0; }
+.iv-wash img { left: -43.7px; top: 0; width: 1953.26px; height: 832.98px; transform: scale(-1, -1); }
+.ic-hex { width: 355.37px; height: 406.74px; clip-path: url(#cv-hex-clip); z-index: 1; }
+.ic-hex.photo { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.ic-cream { left: 836.63px; top: 495.67px; width: 355.37px; height: 402.17px; z-index: 2; background: #e7e8cf;
+  -webkit-mask: url({% card_asset "the-gathering" "marks/logo-mark-dark.svg" %}) 0 0 / 100% 100% no-repeat;
+          mask: url({% card_asset "the-gathering" "marks/logo-mark-dark.svg" %}) 0 0 / 100% 100% no-repeat; }
+.ic-person { left: -114.18px; top: 675px; width: 720px; height: 720px; z-index: 3; }
+.ic-person.photo { left: 79.26px; top: 880px; width: 470px; height: 470px; }
+.ic-kicker { left: 79.26px; top: 239.14px; width: 474.62px; z-index: 4; font-family: var(--mono); font-weight: 500; font-size: 24.51px;
+  line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; text-align: justify; color: #989b4b; }
+.ic-title { left: 79.26px; top: 332.71px; width: 517.24px; height: 348.39px; z-index: 4; font-size: 85.78px; line-height: 0.96;
+  letter-spacing: -0.002em; color: #192f2b; }
+.ic-name { left: 79.26px; top: 673.10px; width: 773.14px; z-index: 4; font-size: 40px; line-height: 1.2; color: #192f2b; }
+</style>
+<div class="iv-fill iv-wash"><img src="{% card_asset "the-gathering" "washes/canva-interview-wash.png" %}" alt=""></div>
+<div class="iv-fill ic-hex{% if not hex_photos.0 %} photo{% endif %}" style="left:646.45px; top:173.07px">{% include "iris/cards/the-gathering/_iv_img.html" with src=hex_photos.0 crop=hex_crops.0 %}</div>
+<div class="iv-fill ic-hex{% if not hex_photos.1 %} photo{% endif %}" style="left:1027.32px; top:173.07px">{% include "iris/cards/the-gathering/_iv_img.html" with src=hex_photos.1 crop=hex_crops.1 %}</div>
+<div class="iv-fill ic-hex{% if not hex_photos.2 %} photo{% endif %}" style="left:646.45px; top:814.07px">{% include "iris/cards/the-gathering/_iv_img.html" with src=hex_photos.2 crop=hex_crops.2 %}</div>
+<div class="iv-fill ic-hex{% if not hex_photos.3 %} photo{% endif %}" style="left:1027.32px; top:814.07px">{% include "iris/cards/the-gathering/_iv_img.html" with src=hex_photos.3 crop=hex_crops.3 %}</div>
+<div class="iv-abs ic-cream"></div>
+<div class="iv-fill ic-person{% if not person %} photo{% endif %}">{% include "iris/cards/the-gathering/_iv_img.html" with src=person crop=person_crop cls="contain" %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=79.26 y=73.25 h=106.88 quote=True country="global" %}
+<p class="iv-abs ic-kicker">{{ kicker|default:"Conversations with existing hosts" }}</p>
+<h1 class="iv-serif ic-title" data-fit>{{ title|default:"Interview Title: The Main Question" }}</h1>
+<p class="iv-sans ic-name">{{ name|default:"Person Name" }}</p>
+{% endblock %}

@@ -35,7 +35,8 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 BIN = "Scripts/python.exe" if os.name == "nt" else "bin/python"
 PYTHONS = [HERE / ".venv" / BIN, HERE.parents[2] / "METIS-control" / "METIS" / ".venv" / BIN]
-FILE_FIELDS = {"photo", "photos", "logo", "logos", "figure"}
+FILE_FIELDS = {"photo", "photos", "logo", "logos", "figure",
+               "person", "person_left", "person_middle", "person_right", "hex_photos"}  # the interview posts
 HEX_SLOTS = 14  # the camps honeycomb has this many cells
 
 try:
@@ -110,7 +111,8 @@ def inline_files(fields: dict, base: pathlib.Path) -> dict:
             out[key] = [cardtags.data_url(resolve(v, base)) if v else "" for v in value]
         else:
             path = resolve(value, base)
-            if key == "photo" and fields.get("cutout"):
+            cut = fields.get("cutout")  # true: the "photo"; or a list of field names (the interview posts)
+            if (key == "photo" and cut is True) or (isinstance(cut, list) and key in cut):
                 path = cut_out(path)
             out[key] = cardtags.data_url(path)
     return out

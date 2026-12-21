@@ -143,6 +143,17 @@ Testimonial and quote (2 versions), from Canva "For METIS – Testimonial and Qu
 
 To match Canva's crop of one particular photo, give `photo_left`, `photo_top`, `photo_w`, `photo_h` (px); without them the photo is centred and cropped to fill.
 
+Interview post (4 versions), from Canva "For METIS – Interview Post" (`DAHdbEiyCaY`). All four share `_interview_slide.html` (the quote-style lockup in ink, the name and organisation block, the hexagon logo plate, a title that shrinks to fit). Pages 2 and 4 take the country colour (page 2's ground is the accent at 14% lightness, page 4's the accent at 95%); pages 1 and 3 keep the olive rule. People who are cut out of a photo take `"cutout": ["person"]` (a list of field names), which makes `<name>-cutout.png` beside the photo in the Drive. Photos stay in the Drive: `interview-canva-images.json` uses them, its renders stay out of Git.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `interview_cover` | `kicker`, `title`, `name`, `person` (cut-out), `hex_photos` (4: top left, top right, bottom left, bottom right) |
+| 2 | `interview_testimonials` | `country`, `title_accent` (a line break is kept), `title_white`, `names`, `person_left`, `person_middle`, `person_right` (cut-outs) |
+| 3 | `interview_topic` | `topic`, `topic_accent`, `name`, `organisation`, `person` (cut-out), `logo` |
+| 4 | `interview_question` | `country`, `dates`, `year`, `question`, `name`, `organisation`, `person` (cut-out), `logo` |
+
+To match Canva's crop of particular photos: `hex_crops` (four `[left, top, width, height, flip]`), `person_crop`, `person_left_crop`, `person_middle_crop`, `logo_crop` (px, the image's box inside its frame).
+
 Every position is Canva's own, read from the design's geometry (Canva's read-design), not judged by eye. The hexagons use Canva's own hexagon outline (`#cv-hex-clip` in `_slide.html`), sized 306.4 × 346.2 and set evenly, so the gaps match on every side.
 
 **Next:** the announcement post (2 versions, `DAHdbFIFfX8`).
@@ -163,6 +174,8 @@ Washes are tinted the way the brand guide says Canva's Duotone does it (highligh
 - **The camp announcement's partner logo goes in one box.** Canva crops the Fractal logo twice by hand (figure and wordmark).
 - **The cover's background is the brand's ink wash.** The Canva cover uses a misty mountain illustration that isn't in our files yet.
 - **The camps slide uses a pale turquoise tint**, as Canva does. The guide's grounds are canvas and forest; this needs a decision.
+- **Interview post, hexagons:** the four photo hexagons on the cover use Canva's own outline (`#cv-hex-clip`); the logo plates on pages 3 and 4 use Canva's 55 × 64 hexagon with its corners rounded by us (`#iv-plate-clip`), so the corner radius is judged against Canva's export, not read from it.
+- **Interview post, big faint hexagons:** pages 2 and 4 use Canva's hexagon image as a mask in the country's light colour (page 4: 20%; page 2: white at 13%), so they follow the country; Canva hard-codes the blue and the olive.
 - **No photos or partner logos yet.** They are placeholders until we have the files.
 
 ## Merging with METIS

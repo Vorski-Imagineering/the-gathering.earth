@@ -1,0 +1,58 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The interview posts' shared base (Canva: For METIS – Interview Post, DAHdbEiyCaY,
+four pages). Each page sets its own ground, header and layout in {% block iv_body %};
+this base holds what they share: the quote-style lockup in ink (pages 1 and 3: the
+mark, a thin olive rule and a larger wordmark, 0.571 x the mark's height, no country),
+the name / organisation block (pages 3 and 4), the partner-logo hexagon plate
+(pages 3 and 4) and the shrink-to-fit script. The standard lockup (pages 2 and 4)
+comes from _lockup.html as it is.
+
+Fields shared: country, country_name (pages 2 and 4 show the country in the lockup).
+Positions are Canva's; each page's comment names its element boxes.
+{% endcomment %}
+{% block card_class %} iv-card{% endblock %}
+{% block band %}{% endblock %}
+{% block slide %}
+<style>
+.card.iv-card { overflow: hidden; --light: hsl(from var(--accent) h s 60%); }
+.iv-abs { position: absolute; margin: 0; }
+/* A photo, cut-out or logo at Canva's crop: the box clips, the image sits at Canva's imageBox. */
+.iv-fill { position: absolute; overflow: hidden; }
+.iv-fill img { position: absolute; display: block; max-width: none; }
+.iv-fill img.cover { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.iv-fill img.contain { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.iv-serif { position: absolute; margin: 0; font-family: var(--serif); font-weight: 400; overflow: hidden; }
+.iv-nokern { font-kerning: none; } /* the two titles Canva sets at -0.003em come out without pair kerning */
+.iv-sans  { position: absolute; margin: 0; font-family: var(--display); font-weight: 400; }
+/* Quote-style lockup in ink (units of the mark's height h; Canva: h 106.88, words 61.03px,
+   rule 2.615px at 133.2px right of the mark (1.2346h), words at 169.3px right of it (1.5843h), first line 13.25px above the mark's top). */
+.iv-card .tg-lockup.tg-quote { --fs: calc(var(--h) * 0.571); --cap: calc(var(--h) * -0.068); letter-spacing: 0; }
+.iv-card .tg-quote .tg-rule { left: calc(var(--h) * 1.2346); width: calc(var(--h) * 0.0245); background: var(--tg-olive-600); }
+.iv-card .tg-quote .tg-words { left: calc(var(--h) * 1.5843); }
+/* Name and organisation (Canva: 42px / 1.4, name bold) */
+.iv-who { left: 83.34px; top: 694.92px; width: 526.56px; font-size: 42px; line-height: 1.4; color: #192f2b; }
+.iv-who b { display: block; font-weight: 700; }
+.iv-who span { display: block; font-weight: 400; }
+/* Partner logo on Canva's hexagon plate: the logo sits at Canva's imageBox inside the plate. */
+.iv-plate { position: absolute; overflow: hidden; background: #fff; clip-path: url(#iv-plate-clip); }
+.iv-plate img { position: absolute; display: block; max-width: none; }
+.iv-plate.photo { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="iv-plate-clip" clipPathUnits="objectBoundingBox"><path transform="scale(0.0181818 0.015625)" d="M23.178 2.514Q27.5 0 31.822 2.514L50.678 13.486Q55 16 55.000 21.000L55.000 43.000Q55 48 50.678 50.514L31.822 61.486Q27.5 64 23.178 61.486L4.322 50.514Q0 48 0.000 43.000L0.000 21.000Q0 16 4.322 13.486Z"/></clipPath>
+</defs></svg>
+{% block iv_body %}{% endblock %}
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (el) {
+      var size = parseFloat(getComputedStyle(el).fontSize), floor = size * 0.55;
+      while (el.scrollHeight > el.clientHeight + 1 && size > floor) { size -= 1; el.style.fontSize = size + 'px'; }
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+})();
+</script>
+{% endblock %}

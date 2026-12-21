@@ -1,0 +1,32 @@
+{% extends "iris/cards/the-gathering/_interview_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Interview post, page 3, the interview topic (Canva: For METIS – Interview Post, page 3,
+DAHdbEiyCaY): a cream ground, the lockup in ink at the top left, a two-colour title (the
+topic in ink, its last words in olive), the person's name (bold) and organisation, the
+person cut out at the bottom right and their organisation's logo on a hexagon plate at the
+bottom left.
+Fields: topic, topic_accent, name, organisation, person (cut-out), logo (square, on white),
+optional person_crop and logo_crop ([left, top, width, height] of the image in its box).
+Positions are Canva's: lockup mark at 83.34,74.8 (106.88 tall); title 83.34,398.81 (603.06
+wide, Newsreader 81.96px / 1.1, -0.003em); name and organisation 83.34,698.92 (42px / 1.4);
+plate 234.52 x 272.89 at 83.34,1009.16 (logo image box -14.87,4.32, 264.26 square);
+person 676.03 square at 403.97,675.
+{% endcomment %}
+{% block iv_body %}
+<style>
+.card.iv-card { background: #f6f7ee; }
+.i3-title { left: 83.34px; top: 325.49px; width: 603.06px; height: 276.19px; z-index: 2; font-size: 81.96px; line-height: 1.1; letter-spacing: -0.003em; color: #192f2b; }
+.i3-title b { font-weight: 400; color: #989b4b; }
+.i3-plate { left: 83.34px; top: 1009.16px; width: 234.52px; height: 272.89px; z-index: 1; }
+.i3-person { left: 403.97px; top: 675px; width: 676.03px; height: 676.03px; z-index: 3; }
+.i3-person.photo { left: 600px; top: 800px; width: 400px; height: 550px; }
+.i3-person.photo { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.iv-who { z-index: 2; top: 616.6px; }
+</style>
+<p class="iv-abs iv-sans iv-who"><b>{{ name|default:"Person Name" }}</b><span>{{ organisation|default:"Organisation Name" }}</span></p>
+<div class="iv-plate i3-plate{% if not logo %} photo{% endif %}">{% if logo %}<img {% if logo_crop %}style="left:{{ logo_crop.0 }}px; top:{{ logo_crop.1 }}px; width:{{ logo_crop.2 }}px; height:{{ logo_crop.3 }}px"{% else %}style="left:-14.87px; top:4.32px; width:264.26px; height:264.26px"{% endif %} src="{{ logo }}" alt="">{% endif %}</div>
+<h1 class="iv-serif iv-nokern i3-title" data-fit>{{ topic|default:"The Gathering’s Interview Topic" }} <b>{{ topic_accent|default:"Title" }}</b></h1>
+<div class="iv-fill i3-person{% if not person %} photo{% endif %}">{% include "iris/cards/the-gathering/_iv_img.html" with src=person crop=person_crop cls="contain" %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=83.34 y=74.8 h=106.88 quote=True country="global" %}
+{% endblock %}

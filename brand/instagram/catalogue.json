@@ -204,10 +204,62 @@
       "id": "interview-post",
       "name": "Interview post (4 versions)",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "matched",
       "canva": "DAHdbEiyCaY",
       "canva_source": "DAG4mfo_xPA",
-      "slides": []
+      "slides": [
+        {
+          "card": "interview_cover",
+          "name": "Cover",
+          "fields": [
+            "kicker",
+            "title",
+            "name",
+            "person (cut-out)",
+            "hex_photos (4)"
+          ]
+        },
+        {
+          "card": "interview_testimonials",
+          "name": "Testimonials",
+          "fields": [
+            "country",
+            "title_accent",
+            "title_white",
+            "names",
+            "person_left, person_middle, person_right (cut-outs)"
+          ]
+        },
+        {
+          "card": "interview_topic",
+          "name": "Interview topic",
+          "fields": [
+            "topic",
+            "topic_accent",
+            "name",
+            "organisation",
+            "person (cut-out)",
+            "logo"
+          ]
+        },
+        {
+          "card": "interview_question",
+          "name": "Question",
+          "fields": [
+            "country",
+            "dates",
+            "year",
+            "question",
+            "name",
+            "organisation",
+            "person (cut-out)",
+            "logo"
+          ]
+        }
+      ],
+      "taken_by": "Zainab",
+      "example": "posts/interview-example.json",
+      "note": "Country-driven: pages 2 and 4 take the country colour (olive for Portugal, blue for Guatemala); pages 1 and 3 keep the olive rule"
     },
     {
       "id": "single-photo",
@@ -633,6 +685,66 @@
           0,
           1080,
           330
+        ]
+      }
+    },
+    {
+      "id": "interview-slide",
+      "name": "Interview slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_interview_slide.html",
+      "what": "The interview posts' base: the quote-style lockup in ink, the name and organisation block, the hexagon logo plate and the shrink-to-fit title.",
+      "detect": [
+        "_interview_slide\\.html"
+      ],
+      "preview": {
+        "post": "interview-example",
+        "slide": 3,
+        "box": [
+          0,
+          0,
+          1080,
+          330
+        ]
+      }
+    },
+    {
+      "id": "hexagon-logo-plate",
+      "name": "Hexagon logo plate",
+      "kind": "image",
+      "file": "templates/iris/cards/the-gathering/_interview_slide.html",
+      "what": "A partner's logo on a white hexagon plate (Canva's 55 x 64 hexagon with softened corners). Class iv-plate.",
+      "detect": [
+        "class=\"[^\"]*\\biv-plate\\b"
+      ],
+      "preview": {
+        "post": "interview-example",
+        "slide": 3,
+        "box": [
+          0,
+          980,
+          540,
+          1350
+        ]
+      }
+    },
+    {
+      "id": "crop-image",
+      "name": "Image at Canva's crop",
+      "kind": "image",
+      "file": "templates/iris/cards/the-gathering/_iv_img.html",
+      "what": "An image placed at Canva's imageBox (left, top, width, height, optional flip) inside a clipping box, or filling the box when no crop is given.",
+      "detect": [
+        "_iv_img\\.html"
+      ],
+      "preview": {
+        "post": "interview-example",
+        "slide": 2,
+        "box": [
+          0,
+          700,
+          1080,
+          1350
         ]
       }
     }

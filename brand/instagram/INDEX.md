@@ -38,13 +38,14 @@ Used by: `venue_reasons`
 
 ### Its own header (not a named pattern yet)
 
-Used by: `quote_long`, `quote_short`
+Used by: `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`
 
 ## Carousels
 
 - **Camp announcement** (`posts/camp-announcement-example.json`): 1. `camp_cover`, 2. `camp_leader`, 3. `camp_venue`, 4. `camp_activities`, 5. `camp_join`, 6. `camp_announcement`
 - **Gathering announcement** (`posts/gathering-announcement-example.json`): 1. `announcement_cover`, 2. `venue`, 3. `venue_reasons`, 4. `event`, 5. `camps`
 - **Gathering announcement post** (`posts/gathering-announcement-post-example.json`): 1. `announcement_news`, 2. `announcement_details`
+- **Interview** (`posts/interview-example.json`): 1. `interview_cover`, 2. `interview_testimonials`, 3. `interview_topic`, 4. `interview_question`
 - **Testimonial quote** (`posts/testimonial-quote-example.json`): 1. `quote_short`, 2. `quote_long`
 
 ## Templates
@@ -62,6 +63,10 @@ Used by: `quote_long`, `quote_short`
 | `camp_venue` | camp announcement, slide 3 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Venue"), text, photo |
 | `camps` | gathering announcement, slide 5 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, camp_count, theme_count, hex_cells (14 entries, logo data URLs then blanks; the renderer pads `logos` to that) |
 | `event` | gathering announcement, slide 4 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, city, event_name, date_line, photo. Set accent "olive" |
+| `interview_cover` | interview, slide 1 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/logo-mark-dark.svg`, `washes/canva-interview-wash.png` | — |
+| `interview_question` | interview, slide 4 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
+| `interview_testimonials` | interview, slide 2 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
+| `interview_topic` | interview, slide 3 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | — | — |
 | `quote_long` | testimonial quote, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-quote-wash.png` | — |
 | `quote_short` | testimonial quote, slide 1 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
 | `venue` | gathering announcement, slide 2 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, title (first line, ink), title_accent (second line, accent colour), photo |
@@ -73,13 +78,15 @@ A change to one of these changes every template listed beside it: render all of 
 
 | Piece | Used by |
 |---|---|
-| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
+| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
 | `_camp_slide.html` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
 | `_header.html` | `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
-| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `quote_long`, `quote_short`, `venue` |
+| `_interview_slide.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
+| `_iv_img.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
+| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`, `venue` |
 | `_post_slide.html` | `announcement_details`, `announcement_news` |
 | `_quote_slide.html` | `quote_long`, `quote_short` |
-| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
+| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
 
 ## Brand graphics, and what uses them
 
@@ -87,11 +94,14 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 
 | Graphic (in `assets/`) | Used by |
 |---|---|
+| `marks/canva-interview-hexagon.png` | `interview_question`, `interview_testimonials` |
 | `marks/canva-squiggle.png` | `announcement_news` |
+| `marks/logo-mark-dark.svg` | `interview_cover` |
 | `marks/logo-mark-deep-olive.svg` | `venue_reasons` |
 | `renders/<country>.png` | `announcement_cover` |
 | `symbols/canva-location-symbol.png` | `announcement_details` |
 | `washes/*.jpg (an ink wash, when there is no render)` | `announcement_cover` |
+| `washes/canva-interview-wash.png` | `interview_cover` |
 | `washes/canva-quote-wash.png` | `quote_long` |
 | `washes/canva-wash-bottom.png` | `camp_join` |
 | `washes/canva-wash-header.png` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |

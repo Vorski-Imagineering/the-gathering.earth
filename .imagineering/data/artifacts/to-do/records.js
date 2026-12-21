@@ -274,4 +274,30 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-21",
   "owner": "zainab-abbasi"
 },
+{
+  "id": "gathering-earth:to-do/copy-the-interview-post-photos-cut-outs-and-comparison-sheet",
+  "type": "to-do",
+  "title": "Copy the Interview post photos, cut-outs and comparison sheet to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
+{
+  "id": "gathering-earth:to-do/delete-the-scratch-canva-design-dahewzjqb2u-interview-post-i",
+  "type": "to-do",
+  "title": "Delete the scratch Canva design DAHeWZJQb2U (Interview Post image export copy)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
 ]);
