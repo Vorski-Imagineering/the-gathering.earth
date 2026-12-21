@@ -38,13 +38,14 @@ Used by: `venue_reasons`
 
 ### Its own header (not a named pattern yet)
 
-Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`
+Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`
 
 ## Carousels
 
 - **Camp announcement** (`posts/camp-announcement-example.json`): 1. `camp_cover`, 2. `camp_leader`, 3. `camp_venue`, 4. `camp_activities`, 5. `camp_join`, 6. `camp_announcement`
 - **Gathering announcement** (`posts/gathering-announcement-example.json`): 1. `announcement_cover`, 2. `venue`, 3. `venue_reasons`, 4. `event`, 5. `camps`
 - **Gathering announcement post** (`posts/gathering-announcement-post-example.json`): 1. `announcement_news`, 2. `announcement_details`
+- **Info card** (`posts/info-card-example.json`): 1. `info_plain`, 2. `info_list`
 - **Interview** (`posts/interview-example.json`): 1. `interview_cover`, 2. `interview_testimonials`, 3. `interview_topic`, 4. `interview_question`
 - **Photo carousel** (`posts/photo-carousel-example.json`): 1. `carousel_cover`, 2. `carousel_photo_top`, 3. `carousel_photo_bottom`, 4. `carousel_closing`
 - **Single photo** (`posts/single-photo-example.json`): 1. `photo_single`, 2. `photo_single`
@@ -69,6 +70,8 @@ Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carouse
 | `carousel_photo_bottom` | photo carousel, slide 3 | Its own | `_carousel_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-header.png` | — |
 | `carousel_photo_top` | photo carousel, slide 2 | Its own | `_carousel_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-header.png` | — |
 | `event` | gathering announcement, slide 4 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, city, event_name, date_line, photo. Set accent "olive" |
+| `info_list` | info card, slide 2 | Its own | `_info_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-info.png` | — |
+| `info_plain` | info card, slide 1 | Its own | `_info_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `marks/logo-mark-white.svg`, `washes/canva-wash-info.png` | — |
 | `interview_cover` | interview, slide 1 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/logo-mark-dark.svg`, `washes/canva-interview-wash.png` | — |
 | `interview_question` | interview, slide 4 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
 | `interview_testimonials` | interview, slide 2 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
@@ -85,16 +88,17 @@ A change to one of these changes every template listed beside it: render all of 
 
 | Piece | Used by |
 |---|---|
-| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
+| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
 | `_camp_slide.html` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
 | `_carousel_slide.html` | `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top` |
 | `_header.html` | `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
+| `_info_slide.html` | `info_list`, `info_plain` |
 | `_interview_slide.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
 | `_iv_img.html` | `carousel_closing`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
-| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue` |
+| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue` |
 | `_post_slide.html` | `announcement_details`, `announcement_news` |
 | `_quote_slide.html` | `photo_single`, `quote_long`, `quote_short` |
-| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
+| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `venue`, `venue_reasons` |
 
 ## Brand graphics, and what uses them
 
@@ -106,6 +110,7 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 | `marks/canva-squiggle.png` | `announcement_news` |
 | `marks/logo-mark-dark.svg` | `interview_cover` |
 | `marks/logo-mark-deep-olive.svg` | `venue_reasons` |
+| `marks/logo-mark-white.svg` | `info_plain` |
 | `renders/<country>.png` | `announcement_cover` |
 | `symbols/canva-location-symbol.png` | `announcement_details` |
 | `washes/*.jpg (an ink wash, when there is no render)` | `announcement_cover` |
@@ -113,4 +118,5 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 | `washes/canva-quote-wash.png` | `quote_long` |
 | `washes/canva-wash-bottom.png` | `camp_join` |
 | `washes/canva-wash-header.png` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top` |
+| `washes/canva-wash-info.png` | `info_list`, `info_plain` |
 | `washes/canva-wash-ink-render.png` | `camp_announcement` |

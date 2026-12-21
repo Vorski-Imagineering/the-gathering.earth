@@ -175,7 +175,14 @@ Photo carousel, from Canva "For METIS – Photo Carousel" (`DAHdbOdNGlo`), four 
 
 Crops to match Canva's photos are in `posts/photo-carousel-canva-images.json`. The calligraphy ornament is a field, not a fixed brand file: Canva names it "coherence.png", so it may belong to The Coherence Company; it stays in the Drive until the team says it is ours to publish.
 
-**Next:** the info card (4 layouts).
+Info card, from Canva "For METIS – Info Card" (`DAHdbASjgcQ`), two templates on `_info_slide.html`: a white page, a dark band (#192f2b, 269.3px) across the top with the white lockup, Canva's own watercolour wash ("green 6.png") along the bottom, and Red Hat type. Canva's pages 1 and 2 differ only in their words, so they are one template (`info_plain`). Every position is Canva's own, read from its geometry. The wash is tinted with the mint and dark teal Canva shows (the same on every country), a filter built from Canva's own export, so the wash matches it. Canva's page 4 (a photo layout) is dropped, so the info card has no photos and its Canva-matching post needs nothing from the Drive.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `info_plain` | `title`, `lines` (optional list; `""` is a blank line), `closing` (optional bold last line). Canva's plain header: no country, no dates |
+| 2 | `info_list` | `country`, `dates`, `year`, `title`, `lines`, `closing`. The camp header |
+
+**Next:** the camp lead interview cover (9:16) and the tall video covers.
 
 ## Countries
 
@@ -196,6 +203,7 @@ Washes are tinted the way the brand guide says Canva's Duotone does it (highligh
 - **Interview post, hexagons:** the four photo hexagons on the cover use Canva's own outline (`#cv-hex-clip`); the logo plates on pages 3 and 4 use Canva's 55 × 64 hexagon with its corners rounded by us (`#iv-plate-clip`), so the corner radius is judged against Canva's export, not read from it.
 - **Interview post, big faint hexagons:** pages 2 and 4 use Canva's hexagon image as a mask in the country's light colour (page 4: 20%; page 2: white at 13%), so they follow the country; Canva hard-codes the blue and the olive.
 - **Photo carousel:** the title is Red Hat Text, as on the camp carousel, 3px lower than Canva's box; Canva's font for it (and for "come gather with us.", set in Red Hat Display) is not named in its data, so the cut of the letters is judged against its export.
+- **Info card:** pages 1 and 2 are one template; Canva sets its page 2 text 60px right of centre, and we centre it. The ✅ and ❌ are the computer's own emoji, so they look slightly different from Canva's. The camp header's wordmark (51.6px) and country (53px light) are Canva's sizes, a little off the official lockup's proportions.
 - **No photos or partner logos yet.** They are placeholders until we have the files.
 
 ## Merging with METIS

@@ -368,4 +368,30 @@ HOLON.data("artifacts/to-do", [
   "updated": "2026-12-21",
   "owner": "zainab-abbasi"
 },
+{
+  "id": "gathering-earth:to-do/delete-the-scratch-canva-design-daheyfnryd8-image-export-cop",
+  "type": "to-do",
+  "title": "Delete the scratch Canva design DAHeYfNRyd8 (image export copy for the info card; still titled For METIS – Info Card)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
+{
+  "id": "gathering-earth:to-do/copy-the-template-8-info-card-comparison-sheet-from-lda-stag",
+  "type": "to-do",
+  "title": "Copy the template 8 info card comparison sheet from LDA-staging to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
 ]);

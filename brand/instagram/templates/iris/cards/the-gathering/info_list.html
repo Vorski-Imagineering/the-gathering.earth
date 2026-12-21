@@ -1,0 +1,15 @@
+{% extends "iris/cards/the-gathering/_info_slide.html" %}
+{% comment %}
+Info card, layout 2 (Canva: For METIS – Info Card, DAHdbASjgcQ, page 3): the camp
+header with the country and DATES / YEAR, an olive title, a list of short lines
+(each may start with an emoji) and a bold closing line.
+Fields: shared ones (country, country_name, dates, year), title, lines (list; ""
+is a blank line), closing.
+{% endcomment %}
+{% block slide_style %}<style>
+.il-title { left: 108px; top: 334.65px; width: 864px; font-size: 77.13px; }
+</style>{% endblock %}
+{% block slide %}
+<h1 class="i-title il-title">{{ title|default:"Title" }}</h1>
+<div class="i-body">{% for l in lines %}<div class="i-line">{{ l }}</div>{% endfor %}{% if closing %}{% if lines %}<div class="i-line"></div>{% endif %}<div class="i-line i-closing">{{ closing }}</div>{% endif %}</div>
+{% endblock %}

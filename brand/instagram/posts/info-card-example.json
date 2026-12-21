@@ -1,0 +1,27 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year"
+  },
+  "slides": [
+    {
+      "card": "info_plain",
+      "title": "Info Goes Here"
+    },
+    {
+      "card": "info_list",
+      "title": "Title",
+      "lines": [
+        "✅ Something we do",
+        "",
+        "❌ Something we don't",
+        "❌ Something else we don't",
+        ""
+      ],
+      "closing": "One line to remember."
+    }
+  ]
+}

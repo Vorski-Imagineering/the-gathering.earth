@@ -340,12 +340,37 @@
     },
     {
       "id": "info-card",
-      "name": "Info card (4 layouts)",
+      "name": "Info card (2 layouts)",
       "size": "1080x1350",
-      "status": "planned",
+      "status": "matched",
       "canva": "DAHdbASjgcQ",
       "canva_source": "DAG4mN_BxVs",
-      "slides": []
+      "slides": [
+        {
+          "card": "info_plain",
+          "name": "Plain (Canva pages 1 and 2)",
+          "fields": [
+            "title",
+            "lines (optional)",
+            "closing (optional)"
+          ]
+        },
+        {
+          "card": "info_list",
+          "name": "List (Canva page 3)",
+          "fields": [
+            "country",
+            "dates",
+            "year",
+            "title",
+            "lines (list, \"\" = blank line)",
+            "closing"
+          ]
+        }
+      ],
+      "taken_by": "Zainab",
+      "example": "posts/info-card-example.json",
+      "note": "Canva pages 1 and 2 differ only in their words (page 2 sets its text 60px off centre), so they are one template. Header patterns: plain (pages 1 and 2) and camp (page 3). Canva page 4 (photo layout) is dropped."
     },
     {
       "id": "question-card",
@@ -737,6 +762,26 @@
       "preview": {
         "post": "gathering-announcement-post-example",
         "slide": 1,
+        "box": [
+          0,
+          0,
+          1080,
+          300
+        ]
+      }
+    },
+    {
+      "id": "info-slide",
+      "name": "Info card slide",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_info_slide.html",
+      "what": "The info card's base: a dark band (#192f2b) with the white lockup, Canva's own 'green 6' wash along the bottom in a fixed dark-ink duotone, and Red Hat type. Two header patterns: plain (olive rule, big wordmark) and camp (country and DATES / YEAR in the country colour).",
+      "detect": [
+        "_info_slide\\.html"
+      ],
+      "preview": {
+        "post": "info-card-example",
+        "slide": 2,
         "box": [
           0,
           0,
