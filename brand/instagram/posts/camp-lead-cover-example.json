@@ -1,0 +1,8 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "guatemala"},
+  "slides": [
+    {"card": "camp_lead_cover", "kicker": "Camp Lead", "kicker_accent": "Interview",
+     "name": "Person Name", "organisation": "Camp Name, Guatemala", "person": null, "logo": null}
+  ]
+}

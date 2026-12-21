@@ -182,7 +182,15 @@ Info card, from Canva "For METIS – Info Card" (`DAHdbASjgcQ`), two templates o
 | 1 | `info_plain` | `title`, `lines` (optional list; `""` is a blank line), `closing` (optional bold last line). Canva's plain header: no country, no dates |
 | 2 | `info_list` | `country`, `dates`, `year`, `title`, `lines`, `closing`. The camp header |
 
-**Next:** the camp lead interview cover (9:16) and the tall video covers.
+Camp lead interview cover, also the local reel cover for camp and gathering leader interviews, from Canva "For METIS – Camp Lead Interview Cover" (`DAHdbC2HLmU`), one 9:16 page (1080 × 1920) on `_slide.html` (the page height is set by the template; `render.py` reads each card's size from `catalogue.json`). A white page with the standard lockup (the country word in the country colour), a rule beside the two-line label, the partner's logo, the name in ink and the camp in the country colour, the person cut out at the right edge, and Canva's own blue watercolour wash along the bottom. **Canva's connector reports this page as "unsupported", so its geometry could not be read:** every position was measured from Canva's own 1080 × 1920 PNG export (text and logo to within 1 px, the wash fitted to Canva's export with a mean error of 1 level), and the speaker's photo and the wash were downloaded from the design with Canva's "Download selection". The person is cut out with `"cutout": ["person"]`; photos stay in the Drive: `camp-lead-cover-canva-images.json` uses them, its renders stay out of Git.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `camp_lead_cover` | `country`, `kicker` ("Camp Lead"), `kicker_accent` ("Interview"), `name`, `organisation`, `person` (cut-out), `logo` |
+
+To match Canva's crop of its own images: `person_crop` and `logo_crop` ([left, top, width, height] in px). The logo's own file is a padded square, so its default crop is the box 307.3 px square at 703.2, 428.2.
+
+**Next:** the tall video covers.
 
 ## Countries
 
@@ -204,6 +212,7 @@ Washes are tinted the way the brand guide says Canva's Duotone does it (highligh
 - **Interview post, big faint hexagons:** pages 2 and 4 use Canva's hexagon image as a mask in the country's light colour (page 4: 20%; page 2: white at 13%), so they follow the country; Canva hard-codes the blue and the olive.
 - **Photo carousel:** the title is Red Hat Text, as on the camp carousel, 3px lower than Canva's box; Canva's font for it (and for "come gather with us.", set in Red Hat Display) is not named in its data, so the cut of the letters is judged against its export.
 - **Info card:** pages 1 and 2 are one template; Canva sets its page 2 text 60px right of centre, and we centre it. The ✅ and ❌ are the computer's own emoji, so they look slightly different from Canva's. The camp header's wordmark (51.6px) and country (53px light) are Canva's sizes, a little off the official lockup's proportions.
+- **Camp lead cover:** the wash is Canva's own blue crop, the same on every country (like the info card's), not tinted to the country. The legs of the cut-out are clipped at y 1445, where Canva's wash covers them. The label and name type are Red Hat Display (label, 65px) and Red Hat Text (name, 77.13px / 1.4), sized to Canva's export; Canva's font for them is not named in its data.
 - **No photos or partner logos yet.** They are placeholders until we have the files.
 
 ## Merging with METIS

@@ -394,4 +394,17 @@ HOLON.data("artifacts/to-do", [
   "created": "2026-12-21",
   "updated": "2026-12-21"
 },
+{
+  "id": "gathering-earth:to-do/copy-the-template-9-camp-lead-cover-images-speaker-photo-and",
+  "type": "to-do",
+  "title": "Copy the template 9 camp lead cover images (speaker photo and its cut-out, camp-lead-person.png and camp-lead-person-cutout.png) and comparison sheet from LDA-staging to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21"
+},
 ]);

@@ -396,11 +396,27 @@
       "id": "camp-lead-interview-cover",
       "name": "Camp lead interview cover",
       "size": "1080x1920",
-      "status": "planned",
+      "status": "matching",
       "canva": "DAHdbC2HLmU",
       "canva_source": "DAG4mCnL0qY",
-      "slides": [],
-      "note": "Also the local reel cover for camp and gathering leader interviews (agreed 17 Dec 2026)"
+      "slides": [
+        {
+          "card": "camp_lead_cover",
+          "name": "Camp lead interview cover",
+          "fields": [
+            "country",
+            "kicker",
+            "kicker_accent",
+            "name",
+            "organisation",
+            "person (cut out)",
+            "logo"
+          ]
+        }
+      ],
+      "note": "Also the local reel cover for camp and gathering leader interviews (agreed 17 Dec 2026)",
+      "taken_by": "Zainab",
+      "example": "posts/camp-lead-cover-example.json"
     },
     {
       "id": "video-cover-wide",

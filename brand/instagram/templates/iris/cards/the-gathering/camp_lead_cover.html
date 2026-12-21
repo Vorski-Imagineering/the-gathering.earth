@@ -1,0 +1,50 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Camp lead interview cover, also the local reel cover for camp and gathering leader interviews
+(Canva: For METIS – Camp Lead Interview Cover, DAHdbC2HLmU, one page, 1080 x 1920, 9:16).
+A white page: the standard lockup with the country at the top left, a thin rule beside a
+two-line label ("Camp Lead" in ink, "Interview" in the country colour), the partner's logo at
+the right, the person's name in ink and their camp in the country colour, the person cut out
+at the right edge, and Canva's own watercolour wash ("canva-lead-wash.png", its own crop, exported from the page)
+along the bottom (already tinted blue, the same on every country, as on the info card).
+
+Fields: country (+ country_name), kicker ("Camp Lead"), kicker_accent ("Interview"),
+name, organisation, person (cut-out: add "cutout": ["person"]), logo; optional
+person_crop and logo_crop ([left, top, width, height] of the image inside its box, px).
+
+Canva's geometry for this page is not readable (its connector reports the page as
+"unsupported"), so every position below is measured from Canva's own 1080 x 1920 PNG export
+with a script, then checked with compare.py.
+Measured: lockup mark h 243.9 at 92,127.8; label rule x 81-85, y 486-684; label text from
+x 141, 65px, lines 78px apart; logo content 277 x 194 at 718,477 (its image 307.3 square at 702.2,428.2); name from x 82, 80px, lines 108px apart; person
+image 1677 x 1068 at -69,582 (its box, clipped by the page); wash 1126 x 560 at -1,1293 (found by matching Canva's export; mean error 1 level).
+{% endcomment %}
+{% block card_class %} cl-card{% endblock %}
+{% block band %}{% endblock %}
+{% block slide %}
+<style>
+html, body { height: 1920px; }
+.card.cl-card { height: 1920px; background: #fff; overflow: hidden; }
+.cl-abs { position: absolute; margin: 0; }
+.cl-wash { position: absolute; z-index: 0; left: -1px; top: 1293px; width: 1126px; height: 560px; max-width: none; mix-blend-mode: multiply; filter: brightness(1.02); }
+.cl-rule { left: 81px; top: 486px; width: 4px; height: 198px; background: var(--accent); }
+.cl-kicker { left: 139px; top: 502px; font-family: var(--display); font-size: 65px; line-height: 1.2; font-weight: 500; color: #192f2b; white-space: nowrap; z-index: 2; }
+.cl-kicker span { display: block; font-weight: 400; color: var(--accent); }
+.cl-logo { left: 703.2px; top: 428.2px; width: 307.3px; height: 307.3px; z-index: 2; overflow: hidden; }  /* the logo's own file is a padded square: its mark and wordmark span 277 x 194 at 718,477, as in Canva */
+.cl-logo img { position: absolute; display: block; max-width: none; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.cl-logo.ph, .cl-person.ph { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.cl-who { left: 81px; top: 772px; width: 540px; font-family: var(--text); font-size: 77.13px; line-height: 1.4; font-weight: 400; color: #192f2b; z-index: 2; }
+.cl-who span { color: var(--accent); }
+.cl-person { left: 0; top: 579px; width: 1080px; height: 866px; overflow: hidden; z-index: 1; }
+.cl-person img { position: absolute; display: block; max-width: none; left: -69px; top: 3px; width: 1677px; height: 1068px; }
+.cl-person.ph { left: 600px; top: 760px; width: 420px; height: 685px; }
+</style>
+<img class="cl-wash" src="{% card_asset "the-gathering" "washes/canva-lead-wash.png" %}" alt="">
+<span class="cl-abs cl-rule"></span>
+<p class="cl-abs cl-kicker">{{ kicker|default:"Camp Lead" }}<span>{{ kicker_accent|default:"Interview" }}</span></p>
+<div class="cl-abs cl-logo{% if not logo %} ph{% endif %}">{% if logo %}<img {% if logo_crop %}style="left:{{ logo_crop.0 }}px; top:{{ logo_crop.1 }}px; width:{{ logo_crop.2 }}px; height:{{ logo_crop.3 }}px"{% endif %} src="{{ logo }}" alt="">{% endif %}</div>
+<p class="cl-abs cl-who">{{ name|default:"Person Name" }}<br><span>{{ organisation|default:"Camp Name, Country" }}</span></p>
+<div class="cl-abs cl-person{% if not person %} ph{% endif %}">{% if person %}<img {% if person_crop %}style="left:{{ person_crop.0 }}px; top:{{ person_crop.1 }}px; width:{{ person_crop.2 }}px; height:{{ person_crop.3 }}px"{% endif %} src="{{ person }}" alt="">{% endif %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=92 y=127.8 h=243.9 %}
+{% endblock %}

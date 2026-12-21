@@ -1,0 +1,10 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "guatemala"},
+  "slides": [
+    {"card": "camp_lead_cover", "kicker": "Camp Lead", "kicker_accent": "Interview",
+     "name": "Person Name", "organisation": "Camp Name, Guatemala",
+     "person": "drive:Canva migration/images/camp-lead-person.png", "cutout": ["person"],
+     "logo": "drive:Canva migration/images/logo-gaianet.png"}
+  ]
+}
