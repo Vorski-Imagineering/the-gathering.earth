@@ -16,6 +16,7 @@
 | [Hexagon kit](<../style/hex.js>) | The one brand hexagon (height = 1.1297 x width, traced from the live site) as files, CSS and a honeycomb script that re-flows from the designer's layout to a phone, with a check script and a skill |  | Victor Vorski | drafted |
 | Learned: copy the designer's own shapes, not lookalikes | what we learned about rebuilding Canva pages |  |  | drafted |
 | Learned: new members skip the Claude GitHub App and work in a local session | what we learned about onboarding new members |  | Victor Vorski | drafted |
+| Learned: onboarding a Canva template on Windows | what we learned about rendering, the Drive path, scratch designs and placeholders while onboarding template 10 |  | Zainab Abbasi | drafted |
 | Learned: parallel sessions push each other's commits | what we learned about running several sessions in one repository |  | Victor Vorski | drafted |
 | Learned: rebuild Canva designs from their exact positions, not by eye | what we learned about turning Canva designs into templates |  |  | drafted |
 | Learned: template 4 build (offline Chrome, Windows encoding) | what we learned about building Canva templates on Windows |  |  | drafted |

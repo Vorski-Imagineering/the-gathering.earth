@@ -281,4 +281,20 @@ HOLON.data("artifacts/document", [
   "updated": "2026-12-21",
   "purpose": "what we learned about building Canva templates on Windows"
 },
+{
+  "id": "gathering-earth:document/learned-onboarding-a-canva-template-on-windows",
+  "type": "document",
+  "title": "Learned: onboarding a Canva template on Windows",
+  "state": "drafted",
+  "band": "active",
+  "body": "On this computer render.py only works with the project's own .venv Python (plain python3 cannot find Chromium). The LDA Drive path with the sparkle needs PYTHONUTF8=1. Canva's connector cannot delete designs: trash scratch copies in the browser (File, Move to trash). A copied Canva design keeps the original's title, so check the id or page count first. Committed -canva-images posts use placeholders, never real speaker or partner names.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "purpose": "what we learned about rendering, the Drive path, scratch designs and placeholders while onboarding template 10",
+  "owner": "zainab-abbasi"
+},
 ]);
