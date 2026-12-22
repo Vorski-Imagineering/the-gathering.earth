@@ -103,7 +103,7 @@ full size:
 python3 compare.py <scratchpad>/canva/<design> posts/<name>-canva-images/ --zoom 0,0,1080,260
 ```
 
-Look at it yourself first, then show it to the person (SendUserFile, rendered). Check, slide by slide:
+Look at it yourself first, then show it to the person (SendUserFile, rendered). Do send it in the chat as soon as the first one is made (a path is not showing it), and say plainly where it still differs before asking whether it is accepted. Check, slide by slide:
 
 - edges and alignments: does each text start at the same x, the same top, wrap at the same word?
 - type: same size, weight, colour, letter spacing, and the same *cut* of the font (see pitfalls);

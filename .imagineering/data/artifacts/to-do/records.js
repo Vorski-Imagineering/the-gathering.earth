@@ -444,6 +444,7 @@ HOLON.data("artifacts/to-do", [
   "evidence": null,
   "approved": null,
   "created": "2026-12-22",
-  "updated": "2026-12-22"
+  "updated": "2026-12-22",
+  "owner": "zainab-abbasi"
 },
 ]);

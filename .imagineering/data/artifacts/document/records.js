@@ -297,4 +297,36 @@ HOLON.data("artifacts/document", [
   "purpose": "what we learned about rendering, the Drive path, scratch designs and placeholders while onboarding template 10",
   "owner": "zainab-abbasi"
 },
+{
+  "id": "gathering-earth:document/learned-the-profile-cover-template-12",
+  "type": "document",
+  "title": "Learned: the profile cover (template 12)",
+  "state": "drafted",
+  "band": "active",
+  "body": "Canva design reads are cut off on big pages: read them page by page. Parallel reads on one editing transaction collide. Canva's country pages are coloured by hand, so fit tone curves from its own export instead of a generic tint (a generic curve gets within about 5 percent; per-page curves get much closer). Cells missing from a truncated read can be placed by fitting a hexagon outline to the export. On this Windows computer, rendering needs PYTHONUTF8=1 and TG_LDA_DRIVE set to the LDA-staging folder; font loading sometimes times out, so retry; guard scan-all over the whole repository hangs (apparently the .venv), so scan the changed files.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-22",
+  "updated": "2026-12-22",
+  "purpose": "what we learned onboarding the LinkedIn profile cover from Canva",
+  "owner": "zainab-abbasi"
+},
+{
+  "id": "gathering-earth:document/learned-show-the-canva-side-by-side-in-the-chat",
+  "type": "document",
+  "title": "Learned: show the Canva side-by-side in the chat",
+  "state": "drafted",
+  "band": "active",
+  "body": "The canva-to-template skill says to show the side-by-side to the person. Send the comparison sheet in the chat (SendUserFile) as soon as the first one is made, not only a path to it, and say plainly where it still differs before asking whether it is accepted.",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-22",
+  "updated": "2026-12-22",
+  "purpose": "what we learned about showing the comparison",
+  "owner": "zainab-abbasi"
+},
 ]);
