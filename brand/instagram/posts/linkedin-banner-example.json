@@ -1,0 +1,37 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "global",
+    "country_name": "Global",
+    "accent": "olive"
+  },
+  "slides": [
+    {
+      "card": "linkedin_banner"
+    },
+    {
+      "card": "linkedin_banner_large"
+    },
+    {
+      "card": "linkedin_banner_dark"
+    },
+    {
+      "card": "linkedin_banner",
+      "country": "mexico",
+      "country_name": "Mexico",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_banner_large",
+      "country": "mexico",
+      "country_name": "Mexico",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_banner_dark",
+      "country": "mexico",
+      "country_name": "Mexico",
+      "accent": ""
+    }
+  ]
+}

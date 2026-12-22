@@ -1,0 +1,21 @@
+{
+  "pack": "the-gathering",
+  "shared": {},
+  "slides": [
+    {
+      "card": "linkedin_banner",
+      "country": "portugal",
+      "country_name": "Portugal"
+    },
+    {
+      "card": "linkedin_banner_large",
+      "country": "guatemala",
+      "country_name": "Guatemala"
+    },
+    {
+      "card": "linkedin_banner_dark",
+      "country": "czechia",
+      "country_name": "Czechia"
+    }
+  ]
+}

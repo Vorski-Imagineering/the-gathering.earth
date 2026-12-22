@@ -199,7 +199,17 @@ Tall video covers, the reel covers for global videos, from Canva "For METIS – 
 | 3 | `tall_cover_dark` | same |
 
 
-**Next:** the tall video covers.
+LinkedIn banner (matched by Zainab on 22 Dec 2026), from Canva "LinkedIn Company Banner - ReBrand 2025" (`DAG4ks-2xfE`), 1584 x 396 (LinkedIn's company cover size), three layouts on `_banner_slide.html` and the lockup `_banner_lockup.html`: compact (the wash low on the left; Canva pages 1 and 3), large (the wash the full height; page 2) and dark (a forest ground, white lockup; page 6). **The canon designs have no dates**, so none of the templates has a dates line (Canva's pages 4 and 5, which add one, are not built as such). **The country's colour is a field:** with `"country": "global"` and `"accent": "olive"` the lockup is THE GATHERING in two big lines with an olive rule (the company banner); with a country (`"country": "mexico", "country_name": "Mexico"`) it is three smaller lines, and the rule and the country word take the country's colour (the event cover). All six variations (3 layouts x global / country) are in `posts/linkedin-banner-example.json`. The wash is Canva's own, the same on every country. Every position is Canva's own, read from its geometry; text is within 1 px of Canva's export. Only brand graphics are used, so the example post is also the Canva-matching post. Page 7 (a partner banner with The Coherence Company's logo) is not ours and is not built.
+
+| # | Template | Fields |
+|---|---|---|
+| 1 | `linkedin_banner` | `country`, `country_name`, `accent` |
+| 2 | `linkedin_banner_large` | same |
+| 3 | `linkedin_banner_dark` | same |
+
+`posts/linkedin-banner-countries.json` shows the country field with Portugal, Guatemala and Czechia.
+
+**Next:** nothing planned yet.
 
 ## Countries
 
@@ -222,6 +232,7 @@ Washes are tinted the way the brand guide says Canva's Duotone does it (highligh
 - **Photo carousel:** the title is Red Hat Text, as on the camp carousel, 3px lower than Canva's box; Canva's font for it (and for "come gather with us.", set in Red Hat Display) is not named in its data, so the cut of the letters is judged against its export.
 - **Info card:** pages 1 and 2 are one template; Canva sets its page 2 text 60px right of centre, and we centre it. The ✅ and ❌ are the computer's own emoji, so they look slightly different from Canva's. The camp header's wordmark (51.6px) and country (53px light) are Canva's sizes, a little off the official lockup's proportions.
 - **Camp lead cover (matched by Zainab on 21 Dec 2026):** the wash is Canva's own blue crop, the same on every country (like the info card's), not tinted to the country. The legs of the cut-out are clipped at y 1445, where Canva's wash covers them. The label and name type are Red Hat Display (label, 65px) and Red Hat Text (name, 77.13px / 1.4), sized to Canva's export; Canva's font for them is not named in its data.
+- **LinkedIn banner:** Canva has no country version of the large and dark layouts without dates. The large event cover is Canva's page 5 lockup (sizes and spacing) moved down to the page's vertical centre, as the dark page has it; the dark event cover uses the same lockup. Both are ours, not matched to a Canva original. The country lockup's name lines are 3% narrower than the global one's proportions, as Canva has them.
 - **No photos or partner logos yet.** They are placeholders until we have the files.
 
 ## Merging with METIS

@@ -1,0 +1,20 @@
+{% load iris_card_tags %}{% comment %}
+The LinkedIn banner's lockup (Canva: LinkedIn Company Banner - ReBrand 2025, DAG4ks-2xfE). It is
+not the official lockup's proportions: Canva sets the mark, a wider gap to the rule, and the words
+in its own sizes, so every number is passed in from the page (px, all Canva's own):
+
+  x, y      mark's top-left      h        mark's height (its width is 0.8836 h)
+  rule_cx   the rule's centre x (page px)     rule_w   its thickness
+  wx, wy    words box left (page px) and top offset from the mark's top
+  nfs, nlh  the name lines' font size and line height when they differ from fs (default fs, 1)
+  fs        the words' font size  (global: two big lines; with a country: three small ones)
+  cy        with a country: how far under the name lines the country word starts (page px offset from wy)
+  mark      "marks/logo-mark-dark.svg" (default) or the white one
+
+With country "global" the words are THE / GATHERING at fs, semibold. With a country they are
+THE / GATHERING / COUNTRY (the country word light, in the country colour).
+{% endcomment %}<div class="bn-lock" style="left:{{ x }}px; top:{{ y }}px; height:{{ h }}px; --fs:{{ fs }}px; --nfs:{{ nfs|default:fs }}px; --nlh:{{ nlh|default:1 }}">
+  <img class="bn-mark" src="{% card_asset "the-gathering" mark|default:"marks/logo-mark-dark.svg" %}" alt="" style="height:{{ h }}px">
+  <span class="bn-rule" style="left:{{ rule_cx }}px; width:{{ rule_w }}px; height:{{ h }}px"></span>
+  <span class="bn-words" style="left:{{ wx }}px; top:{{ wy }}px"><span class="bn-l bn-name">The</span><span class="bn-l bn-name">Gathering</span>{% if country != "global" %}<span class="bn-l bn-country" style="top:{{ cy }}px">{{ country_name }}</span>{% endif %}</span>
+</div>

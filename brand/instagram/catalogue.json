@@ -486,6 +486,73 @@
       "canva_source": "DAHF70OGh3M",
       "slides": [],
       "note": "Dropped 17 Dec 2026: not named in the post-types list or the tracking sheet"
+    },
+    {
+      "id": "linkedin-banner",
+      "name": "LinkedIn banner (company cover and event covers)",
+      "size": "1584x396",
+      "status": "matched",
+      "canva": "DAG4ks-2xfE",
+      "canva_source": "DAG4ks-2xfE",
+      "slides": [
+        {
+          "card": "linkedin_banner",
+          "name": "Compact, global (Canva page 1)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent"
+          ]
+        },
+        {
+          "card": "linkedin_banner_large",
+          "name": "Large, global (page 2)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent"
+          ]
+        },
+        {
+          "card": "linkedin_banner_dark",
+          "name": "Dark, global (page 6)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent"
+          ]
+        },
+        {
+          "card": "linkedin_banner",
+          "name": "Compact, event cover (page 3)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent"
+          ]
+        },
+        {
+          "card": "linkedin_banner_large",
+          "name": "Large, event cover (ours, from page 5 without dates)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent"
+          ]
+        },
+        {
+          "card": "linkedin_banner_dark",
+          "name": "Dark, event cover (ours)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent"
+          ]
+        }
+      ],
+      "example": "posts/linkedin-banner-example.json",
+      "taken_by": "Zainab",
+      "note": "Canva pages 1, 2, 3 and 6 are the canon (no dates); page 4 and 5's dates line is dropped. Global, or a country for event covers (the country's colour on the rule and the country word). Page 7 (the Coherence Company's banner) is not ours and not built."
     }
   ],
   "components": [
@@ -943,6 +1010,46 @@
           300,
           1080,
           1500
+        ]
+      }
+    },
+    {
+      "id": "banner-slide",
+      "name": "LinkedIn banner base",
+      "kind": "base",
+      "file": "templates/iris/cards/the-gathering/_banner_slide.html",
+      "what": "The LinkedIn banner's base: the 1584 x 396 page, the wash box (flipped), the cover rectangle that hides the wash's lower edge and the lockup styles; grounds cream, white or forest.",
+      "detect": [
+        "_banner_slide\\.html"
+      ],
+      "preview": {
+        "post": "linkedin-banner-example",
+        "slide": 4,
+        "box": [
+          0,
+          0,
+          1584,
+          396
+        ]
+      }
+    },
+    {
+      "id": "banner-lockup",
+      "name": "LinkedIn banner lockup",
+      "kind": "piece",
+      "file": "templates/iris/cards/the-gathering/_banner_lockup.html",
+      "what": "The lockup as Canva draws it on the LinkedIn banner (mark, a wider gap, a thin rule, THE GATHERING, with a country the country word under it), every position passed in from Canva's numbers.",
+      "detect": [
+        "_banner_lockup\\.html"
+      ],
+      "preview": {
+        "post": "linkedin-banner-example",
+        "slide": 3,
+        "box": [
+          860,
+          40,
+          1584,
+          330
         ]
       }
     }

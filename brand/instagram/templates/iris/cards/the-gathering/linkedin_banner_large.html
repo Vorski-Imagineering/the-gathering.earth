@@ -1,0 +1,22 @@
+{% extends "iris/cards/the-gathering/_banner_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+LinkedIn banner, large (Canva: LinkedIn Company Banner - ReBrand 2025, DAG4ks-2xfE, pages 2 and 5;
+1584 x 396). A white page, the wash the full height on the left, a larger lockup. Global: two big
+lines and an olive rule. With a country (event covers): three small lines, the country word, the rule
+and the country word in the country colour.
+Fields: country, country_name, accent ("olive" for global).
+Canva's numbers: wash 928.58 x 396 at 0,0 (flipped). Global (page 2): mark 117.06 x 132.48 at
+898.65,144.85, rule centre x 1063.69, words 75.64px at x 1108.5. Country (page 5): mark 145.63 x
+164.8 at 883.89,65.91, rule centre x 1089.21, words 61.2px at x 1146. Page 5 has a dates line and sits higher to make room; without dates (the canon) we centre the lockup at y 114.93, as the dark page does.
+{% endcomment %}
+{% block bn_colour %}bn-large{% endblock %}
+{% block banner %}
+<style>.card.bn-large { --bn-bg: #fff; }</style>
+<div class="bn-wash" style="left:0; top:0; width:928.58px; height:396px"><img src="{% card_asset "the-gathering" "washes/canva-wash-header.png" %}" alt="" style="width:928.58px; height:396px"></div>
+{% if country == "global" %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=898.65 y=144.85 h=132.48 rule_cx=164.8 rule_w=3.4 wx=209.89 wy=-8.1 fs=75.64 %}
+{% else %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=883.89 y=114.93 h=164.8 rule_cx=205.32 rule_w=4 wx=262.1 wy=-9.5 fs=61.2 nfs=59.4 nlh=0.977 cy=118.9 %}
+{% endif %}
+{% endblock %}
