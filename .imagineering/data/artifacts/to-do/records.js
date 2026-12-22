@@ -433,4 +433,17 @@ HOLON.data("artifacts/to-do", [
   "created": "2026-12-21",
   "updated": "2026-12-21"
 },
+{
+  "id": "gathering-earth:to-do/copy-the-profile-cover-s-24-honeycomb-photos-and-comparison",
+  "type": "to-do",
+  "title": "Copy the profile cover's 24 honeycomb photos and comparison sheet from LDA-staging to the LDA Drive (Canva migration)",
+  "state": "drafted",
+  "band": "active",
+  "files": [],
+  "runs": [],
+  "evidence": null,
+  "approved": null,
+  "created": "2026-12-22",
+  "updated": "2026-12-22"
+},
 ]);

@@ -72,6 +72,32 @@ def duotone_filter(filter_id: str, color: str) -> str:
         f'<feComponentTransfer>{funcs}</feComponentTransfer></filter>')
 
 
+@register.simple_tag
+def duotone_wash(filter_id: str, color: str) -> str:
+    """The country tint of the profile cover's wash, fitted to Canva's own export (Mexico and USA).
+    Canva keeps the wash's hue and deepens its mid-tones, so a straight two-colour ramp comes out
+    too pale. The wash's brightness is mapped along four stops: a dark shade of the country colour
+    (darks), the colour itself (mid), half way to white (light) and white (the paper). Use it with
+    mix-blend-mode: multiply on a pale ground."""
+    h = color.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    stops = [(0.0, [v * 0.3 for v in c]), (0.19, [v * 0.55 for v in c]), (0.47, c),
+             (0.69, [v + (1 - v) * 0.5 for v in c]), (0.94, [1, 1, 1]), (1.0, [1, 1, 1])]
+    def at(x, ch):
+        for (x0, c0), (x1, c1) in zip(stops, stops[1:]):
+            if x <= x1:
+                return c0[ch] + (c1[ch] - c0[ch]) * (x - x0) / (x1 - x0)
+        return 1.0
+    funcs = "".join(
+        f'<feFunc{n} type="table" tableValues="{" ".join(f"{at(k / 16, i):.4f}" for k in range(17))}"/>'
+        for i, n in enumerate("RGB"))
+    return mark_safe(
+        f'<filter id="{filter_id}" color-interpolation-filters="sRGB">'
+        '<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  '
+        '0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>'
+        f'<feComponentTransfer>{funcs}</feComponentTransfer></filter>')
+
+
 @register.filter
 def richtext(value) -> str:
     """Plain text with two small marks: a blank line starts a new paragraph, and

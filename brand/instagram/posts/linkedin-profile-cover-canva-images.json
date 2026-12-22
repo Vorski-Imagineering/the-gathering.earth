@@ -1,0 +1,63 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "global",
+    "country_name": "Global",
+    "accent": "olive"
+  },
+  "slides": [
+    {
+      "card": "linkedin_profile_cover_honeycomb",
+      "photos": [
+        "drive:Canva migration/images/linkedin-cover-hex-01.png",
+        "drive:Canva migration/images/linkedin-cover-hex-02.png",
+        "drive:Canva migration/images/linkedin-cover-hex-03.png",
+        "drive:Canva migration/images/linkedin-cover-hex-04.png",
+        "drive:Canva migration/images/linkedin-cover-hex-05.png",
+        "drive:Canva migration/images/linkedin-cover-hex-06.png",
+        "drive:Canva migration/images/linkedin-cover-hex-07.png",
+        "drive:Canva migration/images/linkedin-cover-hex-08.png",
+        "drive:Canva migration/images/linkedin-cover-hex-09.png",
+        "drive:Canva migration/images/linkedin-cover-hex-10.png",
+        "drive:Canva migration/images/linkedin-cover-hex-11.png",
+        "drive:Canva migration/images/linkedin-cover-hex-12.png",
+        "drive:Canva migration/images/linkedin-cover-hex-13.png",
+        "drive:Canva migration/images/linkedin-cover-hex-14.png",
+        "drive:Canva migration/images/linkedin-cover-hex-15.png",
+        "drive:Canva migration/images/linkedin-cover-hex-16.png",
+        "drive:Canva migration/images/linkedin-cover-hex-17.png",
+        "drive:Canva migration/images/linkedin-cover-hex-18.png",
+        "drive:Canva migration/images/linkedin-cover-hex-19.png",
+        "drive:Canva migration/images/linkedin-cover-hex-20.png",
+        "drive:Canva migration/images/linkedin-cover-hex-21.png",
+        "drive:Canva migration/images/linkedin-cover-hex-22.png",
+        "drive:Canva migration/images/linkedin-cover-hex-23.png",
+        "drive:Canva migration/images/linkedin-cover-hex-24.png"
+      ]
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "portugal",
+      "country_name": "Portugal",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "mexico",
+      "country_name": "Mexico",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "usa",
+      "country_name": "USA",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "pakistan",
+      "country_name": "Pakistan",
+      "accent": ""
+    }
+  ]
+}

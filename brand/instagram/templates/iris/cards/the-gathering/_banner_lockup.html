@@ -10,11 +10,13 @@ in its own sizes, so every number is passed in from the page (px, all Canva's ow
   fs        the words' font size  (global: two big lines; with a country: three small ones)
   cy        with a country: how far under the name lines the country word starts (page px offset from wy)
   mark      "marks/logo-mark-dark.svg" (default) or the white one
+  word      the third line when it should show even for "global" (the profile cover's GLOBAL, light, in
+            the olive); left out, the line shows only with a country, as on the banners
 
 With country "global" the words are THE / GATHERING at fs, semibold. With a country they are
 THE / GATHERING / COUNTRY (the country word light, in the country colour).
 {% endcomment %}<div class="bn-lock" style="left:{{ x }}px; top:{{ y }}px; height:{{ h }}px; --fs:{{ fs }}px; --nfs:{{ nfs|default:fs }}px; --nlh:{{ nlh|default:1 }}">
   <img class="bn-mark" src="{% card_asset "the-gathering" mark|default:"marks/logo-mark-dark.svg" %}" alt="" style="height:{{ h }}px">
   <span class="bn-rule" style="left:{{ rule_cx }}px; width:{{ rule_w }}px; height:{{ h }}px"></span>
-  <span class="bn-words" style="left:{{ wx }}px; top:{{ wy }}px"><span class="bn-l bn-name">The</span><span class="bn-l bn-name">Gathering</span>{% if country != "global" %}<span class="bn-l bn-country" style="top:{{ cy }}px">{{ country_name }}</span>{% endif %}</span>
+  <span class="bn-words" style="left:{{ wx }}px; top:{{ wy }}px"><span class="bn-l bn-name">The</span><span class="bn-l bn-name">Gathering</span>{% if word or country != "global" %}<span class="bn-l bn-country" style="top:{{ cy }}px">{{ word|default:country_name }}</span>{% endif %}</span>
 </div>

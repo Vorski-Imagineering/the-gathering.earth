@@ -1,0 +1,17 @@
+{% extends "iris/cards/the-gathering/_banner_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+LinkedIn profile cover, honeycomb (Canva: Linkedin Profile Cover Designs, DAHN7y3AfcA, page 1, "Global";
+1584 x 396, LinkedIn's profile cover size). A forest ground (#192f2b), a honeycomb of photo hexagons at the
+left (_cover_honeycomb.html) and the white lockup at the right: THE GATHERING and a third line, GLOBAL, light, in
+the olive. With a country (an event cover) the third line is the country's name, and it and the rule take its colour.
+Fields: photos (24, see _cover_honeycomb.html), country, country_name, accent ("olive" for global).
+Canva's numbers (Global page): mark 162.73 x 184.16 at 845.86,103.14; rule centre x 1049.44, 2.82 thick; words
+65.73px at x 1090.10, THE GATHERING semibold white, GLOBAL light #989b4b.
+{% endcomment %}
+{% block bn_colour %}bn-dark{% endblock %}
+{% block banner %}
+<style>.card.accent-olive .bn-country { color: #989b4b; }</style>
+{% include "iris/cards/the-gathering/_cover_honeycomb.html" %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=845.86 y=103.14 h=184.16 rule_cx=203.58 rule_w=2.82 wx=244.24 wy=-7.38 fs=65.73 cy=134.58 mark="marks/logo-mark-white.svg" word=country_name %}
+{% endblock %}

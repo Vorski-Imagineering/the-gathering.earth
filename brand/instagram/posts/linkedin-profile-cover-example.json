@@ -1,0 +1,40 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "global",
+    "country_name": "Global",
+    "accent": "olive"
+  },
+  "slides": [
+    {
+      "card": "linkedin_profile_cover_honeycomb"
+    },
+    {
+      "card": "linkedin_profile_cover"
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "portugal",
+      "country_name": "Portugal",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "mexico",
+      "country_name": "Mexico",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "usa",
+      "country_name": "USA",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "pakistan",
+      "country_name": "Pakistan",
+      "accent": ""
+    }
+  ]
+}

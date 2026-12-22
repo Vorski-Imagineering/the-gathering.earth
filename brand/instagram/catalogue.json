@@ -553,6 +553,79 @@
       "example": "posts/linkedin-banner-example.json",
       "taken_by": "Zainab",
       "note": "Canva pages 1, 2, 3 and 6 are the canon (no dates); page 4 and 5's dates line is dropped. Global, or a country for event covers (the country's colour on the rule and the country word). Page 7 (the Coherence Company's banner) is not ours and not built."
+    },
+    {
+      "id": "linkedin-profile-cover",
+      "name": "LinkedIn profile cover (team and co-creators; global and country)",
+      "size": "1584x396",
+      "status": "matching",
+      "canva": "DAHN7y3AfcA",
+      "canva_source": "DAHN7y3AfcA",
+      "slides": [
+        {
+          "card": "linkedin_profile_cover_honeycomb",
+          "name": "Honeycomb, global (Canva page 1)",
+          "fields": [
+            "photos",
+            "country",
+            "country_name",
+            "accent"
+          ]
+        },
+        {
+          "card": "linkedin_profile_cover",
+          "name": "Wash, global (olive; ours, the same as Canva's Portugal)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent",
+            "bg"
+          ]
+        },
+        {
+          "card": "linkedin_profile_cover",
+          "name": "Wash, Portugal (page 2)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent",
+            "bg"
+          ]
+        },
+        {
+          "card": "linkedin_profile_cover",
+          "name": "Wash, Mexico (page 3)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent",
+            "bg"
+          ]
+        },
+        {
+          "card": "linkedin_profile_cover",
+          "name": "Wash, USA (page 4)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent",
+            "bg"
+          ]
+        },
+        {
+          "card": "linkedin_profile_cover",
+          "name": "Wash, Pakistan (page 5)",
+          "fields": [
+            "country",
+            "country_name",
+            "accent",
+            "bg"
+          ]
+        }
+      ],
+      "example": "posts/linkedin-profile-cover-example.json",
+      "taken_by": "Zainab",
+      "note": "The country's colour is a field: with a country the wash, the rule and the country word take its colour (countries.json), the ground is a pale tint of it (Canva's own for Portugal, Mexico, USA and Pakistan). The photos of the honeycomb are cut from Canva's export and live in the LDA Drive (Canva migration/images/linkedin-cover-hex-NN.png)."
     }
   ],
   "components": [
@@ -1050,6 +1123,26 @@
           40,
           1584,
           330
+        ]
+      }
+    },
+    {
+      "id": "cover-honeycomb",
+      "name": "Profile cover honeycomb",
+      "kind": "piece",
+      "file": "templates/iris/cards/the-gathering/_cover_honeycomb.html",
+      "what": "The profile cover's honeycomb: 24 hexagon photo cells at Canva's own positions (class cv-hex), the white brand mark in the 25th, and a few bleed cells cut by the top and bottom edges.",
+      "detect": [
+        "_cover_honeycomb\\.html"
+      ],
+      "preview": {
+        "post": "linkedin-profile-cover-example",
+        "slide": 1,
+        "box": [
+          0,
+          0,
+          780,
+          396
         ]
       }
     }

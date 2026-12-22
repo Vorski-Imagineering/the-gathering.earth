@@ -38,7 +38,7 @@ Used by: `venue_reasons`
 
 ### Its own header (not a named pattern yet)
 
-Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`
+Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`
 
 ## Carousels
 
@@ -49,6 +49,7 @@ Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carouse
 - **Info card** (`posts/info-card-example.json`): 1. `info_plain`, 2. `info_list`
 - **Interview** (`posts/interview-example.json`): 1. `interview_cover`, 2. `interview_testimonials`, 3. `interview_topic`, 4. `interview_question`
 - **Linkedin banner** (`posts/linkedin-banner-example.json`): 1. `linkedin_banner`, 2. `linkedin_banner_large`, 3. `linkedin_banner_dark`, 4. `linkedin_banner`, 5. `linkedin_banner_large`, 6. `linkedin_banner_dark`
+- **Linkedin profile cover** (`posts/linkedin-profile-cover-example.json`): 1. `linkedin_profile_cover_honeycomb`, 2. `linkedin_profile_cover`, 3. `linkedin_profile_cover`, 4. `linkedin_profile_cover`, 5. `linkedin_profile_cover`, 6. `linkedin_profile_cover`
 - **Photo carousel** (`posts/photo-carousel-example.json`): 1. `carousel_cover`, 2. `carousel_photo_top`, 3. `carousel_photo_bottom`, 4. `carousel_closing`
 - **Single photo** (`posts/single-photo-example.json`): 1. `photo_single`, 2. `photo_single`
 - **Tall cover** (`posts/tall-cover-example.json`): 1. `tall_cover_cream`, 2. `tall_cover_olive`, 3. `tall_cover_dark`
@@ -83,6 +84,8 @@ Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carouse
 | `linkedin_banner` | linkedin banner, slide 1<br>linkedin banner, slide 4 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | `washes/canva-wash-header.png` | — |
 | `linkedin_banner_dark` | linkedin banner, slide 3<br>linkedin banner, slide 6 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | — | — |
 | `linkedin_banner_large` | linkedin banner, slide 2<br>linkedin banner, slide 5 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | `washes/canva-wash-header.png` | — |
+| `linkedin_profile_cover` | linkedin profile cover, slide 2<br>linkedin profile cover, slide 3<br>linkedin profile cover, slide 4<br>linkedin profile cover, slide 5<br>linkedin profile cover, slide 6 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | `washes/canva-wash-info.png` | — |
+| `linkedin_profile_cover_honeycomb` | linkedin profile cover, slide 1 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_cover_honeycomb.html`, `_banner_lockup.html` | `marks/logo-mark-white.svg` | — |
 | `photo_single` | single photo, slide 1<br>single photo, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
 | `quote_long` | testimonial quote, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-quote-wash.png` | — |
 | `quote_short` | testimonial quote, slide 1 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
@@ -98,11 +101,12 @@ A change to one of these changes every template listed beside it: render all of 
 
 | Piece | Used by |
 |---|---|
-| `_banner_lockup.html` | `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large` |
-| `_banner_slide.html` | `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large` |
-| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue`, `venue_reasons` |
+| `_banner_lockup.html` | `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb` |
+| `_banner_slide.html` | `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb` |
+| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue`, `venue_reasons` |
 | `_camp_slide.html` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
 | `_carousel_slide.html` | `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top` |
+| `_cover_honeycomb.html` | `linkedin_profile_cover_honeycomb` |
 | `_header.html` | `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
 | `_info_slide.html` | `info_list`, `info_plain` |
 | `_interview_slide.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
@@ -110,7 +114,7 @@ A change to one of these changes every template listed beside it: render all of 
 | `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue` |
 | `_post_slide.html` | `announcement_details`, `announcement_news` |
 | `_quote_slide.html` | `photo_single`, `quote_long`, `quote_short` |
-| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue`, `venue_reasons` |
+| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue`, `venue_reasons` |
 | `_tall_cover.html` | `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive` |
 
 ## Brand graphics, and what uses them
@@ -123,7 +127,7 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 | `marks/canva-squiggle.png` | `announcement_news` |
 | `marks/logo-mark-dark.svg` | `interview_cover` |
 | `marks/logo-mark-deep-olive.svg` | `venue_reasons` |
-| `marks/logo-mark-white.svg` | `info_plain` |
+| `marks/logo-mark-white.svg` | `info_plain`, `linkedin_profile_cover_honeycomb` |
 | `renders/<country>.png` | `announcement_cover` |
 | `symbols/canva-location-symbol.png` | `announcement_details` |
 | `washes/*.jpg (an ink wash, when there is no render)` | `announcement_cover` |
@@ -132,5 +136,5 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 | `washes/canva-quote-wash.png` | `quote_long` |
 | `washes/canva-wash-bottom.png` | `camp_join` |
 | `washes/canva-wash-header.png` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `linkedin_banner`, `linkedin_banner_large` |
-| `washes/canva-wash-info.png` | `info_list`, `info_plain` |
+| `washes/canva-wash-info.png` | `info_list`, `info_plain`, `linkedin_profile_cover` |
 | `washes/canva-wash-ink-render.png` | `camp_announcement` |
