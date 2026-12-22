@@ -72,13 +72,28 @@ def duotone_filter(filter_id: str, color: str) -> str:
         f'<feComponentTransfer>{funcs}</feComponentTransfer></filter>')
 
 
+# Tone curves of the profile cover's washes, read from Canva's export (DAHN7y3AfcA pages 3-5): for R, G, B the
+# output at 17 brightness steps of the wash (0 to 1), before the ground multiplies it.
+WASH_TONES = {"mexico": [[0.0042, 0.0042, 0.0042, 0.0037, 0.0953, 0.124, 0.1329, 0.1544, 0.1338, 0.1988, 0.3049, 0.457, 0.5745, 0.6972, 0.8217, 0.995, 1.0], [0.2801, 0.2801, 0.2801, 0.28, 0.3734, 0.4386, 0.4886, 0.5473, 0.5774, 0.627, 0.6814, 0.7358, 0.7859, 0.837, 0.8955, 0.995, 1.0], [0.2152, 0.2152, 0.2152, 0.2138, 0.3016, 0.3609, 0.4038, 0.4526, 0.4654, 0.5019, 0.5408, 0.609, 0.6695, 0.7404, 0.8253, 0.995, 1.0]], "usa": [[0.2285, 0.2285, 0.2285, 0.2277, 0.3318, 0.4051, 0.459, 0.5207, 0.5443, 0.5864, 0.6299, 0.6919, 0.7472, 0.8097, 0.8842, 0.995, 1.0], [0.2243, 0.2243, 0.2243, 0.2235, 0.3192, 0.3777, 0.4218, 0.4756, 0.5022, 0.5557, 0.6167, 0.693, 0.7623, 0.8341, 0.9094, 0.995, 1.0], [0.4055, 0.4055, 0.4055, 0.4036, 0.4928, 0.5655, 0.6309, 0.7057, 0.758, 0.8184, 0.8829, 0.916, 0.9484, 0.9721, 0.9907, 0.995, 1.0]], "pakistan": [[0.3751, 0.3751, 0.3751, 0.3632, 0.3601, 0.4032, 0.4576, 0.5153, 0.5577, 0.602, 0.6613, 0.7272, 0.7873, 0.8389, 0.8919, 0.995, 1.0], [0.5133, 0.5133, 0.5133, 0.5041, 0.5047, 0.5413, 0.5858, 0.6332, 0.6672, 0.7034, 0.7484, 0.7955, 0.8369, 0.8687, 0.9001, 0.995, 1.0], [0.476, 0.476, 0.476, 0.4661, 0.4662, 0.5048, 0.5519, 0.6023, 0.6386, 0.6777, 0.7275, 0.7819, 0.829, 0.8673, 0.9064, 0.995, 1.0]]}
+
+
 @register.simple_tag
-def duotone_wash(filter_id: str, color: str) -> str:
+def duotone_wash(filter_id: str, color: str, tone: str = "") -> str:
     """The country tint of the profile cover's wash, fitted to Canva's own export (Mexico and USA).
     Canva keeps the wash's hue and deepens its mid-tones, so a straight two-colour ramp comes out
     too pale. The wash's brightness is mapped along four stops: a dark shade of the country colour
     (darks), the colour itself (mid), half way to white (light) and white (the paper). Use it with
-    mix-blend-mode: multiply on a pale ground."""
+    mix-blend-mode: multiply on a pale ground. The countries Canva's profile cover has a page for
+    (`tone` "mexico", "usa", "pakistan") use the tone curves read from Canva's own export, which
+    set each page's colours by hand; any other country gets the generic curve above."""
+    if tone in WASH_TONES:
+        funcs = "".join(f'<feFunc{n} type="table" tableValues="{" ".join(f"{v:.4f}" for v in WASH_TONES[tone][i])}"/>'
+                        for i, n in enumerate("RGB"))
+        return mark_safe(
+            f'<filter id="{filter_id}" color-interpolation-filters="sRGB">'
+            '<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  '
+            '0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>'
+            f'<feComponentTransfer>{funcs}</feComponentTransfer></filter>')
     h = color.lstrip("#")
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     stops = [(0.0, [v * 0.3 for v in c]), (0.19, [v * 0.55 for v in c]), (0.47, c),

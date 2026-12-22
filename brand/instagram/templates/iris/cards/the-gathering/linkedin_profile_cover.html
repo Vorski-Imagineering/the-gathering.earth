@@ -9,13 +9,13 @@ in the post); the ground is Canva's own pale tint for Portugal, Mexico, USA and 
 country a tint of its colour (or give `bg`). With "country": "global", "accent": "olive" and "country_name": "Global"
 it is the olive version, with the wash as it is, green (the same as Canva's Portugal).
 Fields: country, country_name, accent, bg (optional, the ground).
-Canva's numbers (taken from the Global/Portugal page; the other pages differ by up to 1.3%): wash image 715.59 x
+Pakistan's wash is Canva's page 5 own (5% smaller), and Mexico, USA and Pakistan use Canva's own tone curves (cardtags.WASH_TONES). Canva's numbers (taken from the Global/Portugal page; the other pages' lockups differ by up to 1.3%): wash image 715.59 x
 802.0, flipped, its top at y -340.1 (box -234.65 to 396); mark 162.73 x 184.16 at 845.86,103.14; rule centre x
 1049.44, 2.82 thick; words 65.73px at x 1090.10.
 {% endcomment %}
 {% block bn_colour %}cv-cover cv-c-{{ country }}{% endblock %}
 {% block banner %}
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{% duotone_wash "duo-wash" country_color|default:"#347A9D" %}</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{% duotone_wash "duo-wash" country_color|default:"#347A9D" country %}</defs></svg>
 <style>
 .card.bn-card.cv-cover { --bn-bg: color-mix(in srgb, var(--accent) 9%, #fff); }
 .card.bn-card.cv-c-global, .card.bn-card.cv-c-portugal { --bn-bg: #f6f7ee; }
@@ -31,6 +31,10 @@ Canva's numbers (taken from the Global/Portugal page; the other pages differ by 
 .cv-c-portugal .bn-wash img { filter: brightness(1.02); }
 .card.accent-olive .bn-country { color: #989b4b; }
 </style>
+{% if country == "pakistan" %}{# Canva's page 5 has the wash 5% smaller: box 681.21 x 610.48 at -214.48, image 681.21 x 763.47 #}
+<div class="bn-wash" style="left:0; top:-214.48px; width:681.21px; height:610.48px"><img src="{% card_asset "the-gathering" "washes/canva-wash-info.png" %}" alt="" style="top:-76.49px; width:681.21px; height:763.47px"></div>
+{% else %}
 <div class="bn-wash" style="left:0; top:-234.65px; width:715.59px; height:630.65px"><img src="{% card_asset "the-gathering" "washes/canva-wash-info.png" %}" alt="" style="top:-105.48px; width:715.59px; height:802px"></div>
+{% endif %}
 {% include "iris/cards/the-gathering/_banner_lockup.html" with x=845.86 y=103.14 h=184.16 rule_cx=203.58 rule_w=2.82 wx=244.24 wy=-7.38 fs=65.73 cy=134.58 word=country_name %}
 {% endblock %}
