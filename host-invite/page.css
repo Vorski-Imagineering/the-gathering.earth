@@ -1,0 +1,43 @@
+/* Hosting invitation — builds on the established type, photo and DNA components. */
+.host-hero-title { position: absolute; top: 34.6%; left: max(4.4%, calc((100% - 1320px) / 2)); width: min(48%, 545px); margin: 0; font-size: clamp(48px, 5.85vw, 84px); }
+.host-section { padding-block: clamp(56px, 7vw, 105px); }
+.host-section .cv-in { padding-inline: clamp(24px, 4.4vw, 70px); }
+.host-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+.host-second-row { margin-top: clamp(46px, 7vw, 110px); }
+.host-copy h2 { margin-bottom: clamp(26px, 3vw, 42px); }
+.host-copy p:last-child { margin-bottom: 0; }
+.host-collage { position: relative; min-width: 0; width: 100%; aspect-ratio: 620 / 620; }
+.host-collage > * { position: absolute; }
+.host-collage .collage-big { top: 0; left: 0; width: 76%; }
+.host-collage .collage-small-a { top: 39%; left: 54%; width: 44%; }
+.host-collage .collage-small-b { top: 67%; left: 29%; width: 44%; }
+.host-collage .collage-logo { top: 67%; left: -21%; width: 44%; }
+.host-collage.collage-mirror { transform: scaleX(-1); }
+.host-collage.collage-mirror > * { transform: scaleX(-1); }
+.host-collage-mark { display: block; height: auto; }
+.host-title-center { text-align: center; max-width: 1080px; margin-inline: auto; }
+.host-intro-center { text-align: center; max-width: 1090px; margin: clamp(24px, 3vw, 42px) auto; }
+.host-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(20px, 3.5vw, 52px); }
+.host-panel { background: var(--white); border: 1px solid var(--border-subtle); padding: clamp(24px, 3.5vw, 52px); }
+.host-panel h3 { font: 700 clamp(25px, 2.47vw, 34px)/1.2 var(--font-display); color: var(--accent); margin: 0 0 20px; }
+.host-panel p:last-child { margin-bottom: 0; }
+.host-manifest { position: relative; padding-bottom: clamp(165px, 32vw, 430px); overflow: hidden; }
+.host-manifest-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; }
+.host-manifest-in > .cv-body { padding-top: clamp(40px, 12vw, 175px); }
+.host-paint { position: absolute; width: 100%; bottom: 0; left: 0; opacity: .65; pointer-events: none; }
+.host-signup { margin-top: 20px; min-width: 180px; border-radius: 4px; }
+.host-invite-list { display: grid; grid-template-columns: minmax(90px, 20%) 1fr; align-items: center; gap: 35px; }
+.host-list-mark { width: min(125px, 100%); margin-inline: auto; }
+.host-invite-list ul { list-style: none; padding: 0; margin: 0; font: 400 clamp(23px, 3.3vw, 46px)/1.18 var(--font-text); }
+.host-invite-list li { padding-left: min(calc(var(--step, 0) * 3vw), 20%); }
+.host-invite-list li:nth-child(2) { --step: 1; }.host-invite-list li:nth-child(3) { --step: 2; }.host-invite-list li:nth-child(4) { --step: 3; }.host-invite-list li:nth-child(5) { --step: 4; }.host-invite-list li:nth-child(6), .host-invite-list li:nth-child(7), .host-invite-list li:nth-child(8), .host-invite-list li:nth-child(9) { --step: 5; }
+@media (max-width: 800px) {
+  .host-hero-title { width: 80%; top: 40%; font-size: clamp(43px, 9vw, 70px); }
+  .host-pair,.host-card-grid,.host-manifest-in { grid-template-columns: 1fr; }
+  .host-manifest-in > .cv-body { padding-top: 0; }
+  .host-collage { max-width: 540px; width: 85%; margin-inline: auto; }
+  .host-second-row .host-collage { order: 2; }
+  .host-invite-list { grid-template-columns: 1fr; gap: 20px; }
+  .host-list-mark { width: 74px; margin-inline: 0; }
+  .host-invite-list li { padding-left: 0; margin-bottom: 5px; }
+}

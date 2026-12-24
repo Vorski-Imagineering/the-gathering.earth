@@ -51,13 +51,17 @@ def link(root, here, path, label, cls=""):
 
 def header(root, here, options):
     cta = SITE["cta"]
+    cta_link = (
+        '<a class="tg-btn tg-btn--tickets site-cta" href="https://invite.the-gathering.earth/">Invitation to host</a>'
+        if here == "host-invite/" else link(root, here, cta["path"], cta["label"], "tg-btn tg-btn--tickets site-cta")
+    )
     logo = f'<a class="site-logo" href="{e(root) or "./"}" aria-label="The Gathering, connect for action, home"><img src="{e(root)}brand/logos/the-gathering-connect-for-action--on-light.svg" alt="" width="263" height="85"></a>'
     if "over-hero" in options:
         return f"""
 <header class="site-head site-head--over">
   <div class="site-head-in">
     {logo}
-    {link(root, here, cta['path'], cta['label'], 'tg-btn tg-btn--tickets site-cta')}
+    {cta_link}
   </div>
 </header>
 """
@@ -143,7 +147,8 @@ def sitemap(root, here, options):
 
 def dna(root, here, _options):
     template = (ROOT / "_layout" / "dna.html").read_text(encoding="utf-8")
-    page_attributes = ' data-canva-page="5"' if here == "dna/" else ' data-canva-page="8"'
+    page_number = {"": 8, "dna/": 5, "host-invite/": 10}.get(here)
+    page_attributes = f' data-canva-page="{page_number}"' if page_number else ""
     return "\n" + template.replace("{{root}}", root).replace("{{page_attributes}}", page_attributes)
 
 
