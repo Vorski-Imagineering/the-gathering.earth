@@ -31,3 +31,8 @@
   .host-list-mark { width: 74px; margin-inline: 0; }
   .host-invite-list li { padding-left: 0; margin-bottom: 5px; }
 }
+
+.host-manifest-visual .tg-video-hex { margin-top: clamp(20px, 3vw, 35px); width: min(100%, 393px); }
+.host-personas .host-panel { background: var(--dark-green-900); border: 0; border-radius: 28px; color: var(--white); text-align: center; }
+.host-personas .host-panel h3 { color: var(--olive-green-600); }
+.host-personas .host-panel p { color: var(--white); }
