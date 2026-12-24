@@ -429,3 +429,14 @@ body { margin: 0; background: var(--surface-canvas); }
   .cv-yt-list--progress, .cv-yt-list--dna, .cv-yt-list--interviews { width: 100%; margin-top: 20px; }
 }
 .cv-event-copy .cv-lead { max-width: max(280px, calc(var(--s) * 560)); }
+
+/* Shared photo cluster: the homepage's established 902 × 730 composition,
+   normalized into a containing box so the images never collide or escape it. */
+.tg-photo-cluster { position: relative; min-width: 0; width: 100%; aspect-ratio: 902 / 730; }
+.tg-photo-cluster > * { position: absolute; }
+.tg-photo-cluster__big { left: 44.9%; top: 0; width: 55.1%; }
+.tg-photo-cluster__a { left: 15%; top: 28.4%; width: 28.05%; }
+.tg-photo-cluster__b { left: 29.9%; top: 60.8%; width: 28.05%; }
+.tg-photo-cluster__logo { left: 0; top: 60.8%; width: 28.05%; height: auto; display: block; }
+.tg-photo-cluster--mirror { transform: scaleX(-1); }
+.tg-photo-cluster--mirror > * { transform: scaleX(-1); }
