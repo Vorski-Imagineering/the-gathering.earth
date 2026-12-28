@@ -4,7 +4,6 @@
   - the three photo repository buttons and "Access existing graphics" have no link in the design. The team
     gave the three public MEGA albums on 28 Dec 2026. The Czechia one is the 2025 edition, so the button
     says '25 where Canva says '26. "Access existing graphics" has no link yet.
-  - eight Canva links are held back until those designs are shared as view only (an empty id = no link)
   - "Hexagon frame can be found here" is out: that Canva design no longer exists
   - the menu, header and footer are the site's shared ones
 */
@@ -36,14 +35,14 @@ const type = [
 const dna = [['Nature', 'nature'], ['Co-creation', 'cocreation'], ['Weaving', 'weaving'], ['Action', 'action'], ['Celebration', 'celebration'], ['Belonging', 'belonging']];
 const facilities = [['Showers', 'MAG5_3k7Hbc-shower'], ['Food', 'MAG5_zuLiek-food'], ['Camping', 'MAG5_0pILHI-camping'], ['Parking', 'MAG5__vMdLM-parking'], ['Kitchen', 'MAG5_ztoJjw-kitchen'], ['Toilets', 'MAG5_5hoMCQ-toilets'], ['Power', 'MAG5_7riMSo-power'], ['Gathering space', 'MAG5_zGNxNc-gathering'], ['Forest', 'MAG5_xYnyS0-forest'], ['WiFi', 'MAG5_-nxQE4-shower-1']];
 const posts = [
-  ['MAHBHzt5i-Q-Screenshot-2026-02-12-at-20-04-46-Single', 'Single Photo Post', 'Single photos capturing important moments from individual Gatherings, captioned with relevant information regarding the photo. These can also be used in Photo Carousel Posts.', ''],
-  ['MAHBH22cBJ0-Screenshot-2026-02-12-at-20-09-10-Ticket', 'Single Announcement Post', 'Single text-based posts that announce something important regarding a local Gathering (such as “Ticket Prices going Up”). The aim is very clearly to inform and update.', ''],
+  ['MAHBHzt5i-Q-Screenshot-2026-02-12-at-20-04-46-Single', 'Single Photo Post', 'Single photos capturing important moments from individual Gatherings, captioned with relevant information regarding the photo. These can also be used in <a href="https://www.canva.com/design/DAG4mFtQMNs/1p1Xpr1ZDsbNaGBMLgeeKA/edit" target="_blank" rel="noopener">Photo Carousel Posts</a>.', 'DAG4l_oOhxU/h0N7iYrYLoDTRVFxfGSFPw'],
+  ['MAHBH22cBJ0-Screenshot-2026-02-12-at-20-09-10-Ticket', 'Single Announcement Post', 'Single text-based posts that announce something important regarding a local Gathering (such as “Ticket Prices going Up”). The aim is very clearly to inform and update.', 'DAG4mO7-cd8/B4sCepgV_DkjPFzNvsZakg'],
   ['MAHBH_y9-0g-Screenshot-2026-02-12-at-20-21-56-Testim', 'Quote / Testimonial Post', 'A text based post containing a quotation meaningful to the Gathering or a testimonial offered by a participant/organizer/partner regarding the Gathering.', 'DAHBH6hedq4/jYS_TlGCfCuAeddP6NDf2Q'],
-  ['MAHBH4SIeoQ-Screenshot-2026-02-12-at-20-27-10-Info-P', 'Single Info Post', 'Single slide, text based information post. These are primarily intended to inform about the ideas and vision behind the Gathering, such as the DNA and “Why Gather”.', ''],
+  ['MAHBH4SIeoQ-Screenshot-2026-02-12-at-20-27-10-Info-P', 'Single Info Post', 'Single slide, text based information post. These are primarily intended to inform about the ideas and vision behind the Gathering, such as the DNA and “Why Gather”.', 'DAG4mN_BxVs/sUwgsxMQ2KpLgD1JUEsWiA'],
 ];
 const wide = [
-  ['MAHBH3cOK-4-Screenshot-2026-02-12-at-20-12-56-Announ', 'Carousel Announcement Post', 'Carousel posts that announce a new Gathering, outlining the timings, venue, and camp details. These may vary depending on requirements. These aim to inform and call to participate.', 'DAG4mCIE2lU/xdKxUUDShKiq1jjpxXPxcA'],
-  ['MAHBHxsBEXg-Screenshot-2026-02-12-at-20-31-57-Interv', 'Interview Post', 'Single Graphic posts that feature a specific global/local long form video (usually a team meeting or a call) from youtube, captioned with a summary of the video and a CTA to watch the whole thing. The aim is to both chronicle and promote long form content.', ''],
+  ['MAHBH3cOK-4-Screenshot-2026-02-12-at-20-12-56-Announ', 'Carousel Announcement Post', 'Carousel posts that announce a new Gathering, outlining the timings, venue, and camp details. These may vary depending on requirements. These aim to inform and call to participate. <a href="https://www.canva.com/design/DAG4mBF2z98/azvpBV9TwEpuT6sfKuzuzw/edit" target="_blank" rel="noopener">Camp specific announcement carousels can be found here.</a>', 'DAG4mCIE2lU/xdKxUUDShKiq1jjpxXPxcA'],
+  ['MAHBHxsBEXg-Screenshot-2026-02-12-at-20-31-57-Interv', 'Interview Post', 'Single Graphic posts that feature a specific global/local long form video (usually a team meeting or a call) from youtube, captioned with a summary of the video and a CTA to watch the whole thing. The aim is to both chronicle and promote long form content. <a href="https://www.canva.com/design/DAG4kzgk8dc/ERe7A1m5zMPVYd-8HAxukQ/edit" target="_blank" rel="noopener">Reel covers for short-form content of the same videos can be found here.</a>', 'DAG4mfo_xPA/DDEAcydOSC9TjF7ZMClqCg'],
 ];
 const renders = [['MAG37kbMIaA-leebenr-Simple-Japanese-minimalist-poste', 'Global', 'This is a more generic image for the global brand.'], ['MAG37qi3oWU-leebenr-Simple-Japanese-minimalist-poste', 'Guatemala', 'This is a render of Acatenango in Guatemala'], ['MAG37mVAbuc-leebenr-Simple-Japanese-minimalist-poste', 'South Africa', 'This is a render of the Drakensberg Mountains in South Africa.']];
 const symbols = [['MAG4BjrnBAA-leebenr-clean-circular-simplistic-symbol', 'Guatemala, Incas'], ['MAG4BkbX4uk-leebenr-clean-circular-simplistic-symbol', 'Mexico, Aztecs'], ['MAG4BpnB-BA-leebenr-clean-circular-simplistic-symbol', 'South Africa, Ndebele']];
@@ -175,6 +174,7 @@ const symbols = [['MAG4BjrnBAA-leebenr-clean-circular-simplistic-symbol', 'Guate
   <p>When a photo is being displayed across a whole page or section in a website, it will often be accompanied with relevant text on top. To allow the text to be readable while also not dampening the image, overlaying gradients should be used. Specially shaped bitmap frames are also used to ensure the photo fits into the general flow of the website.</p>
   <h3 class="bg-sub">Bitmap Frames</h3>
   <img class="pb-fig" src={`${img}guide-bitmap-frames.webp`} alt="One photo in four bitmap frames, each with its own wavy top and bottom edge" loading="lazy">
+  <p><a href={canva('DAG7s2ZcF-s/URig-TlS5DB__rwjhVC5vw')} target="_blank" rel="noopener">Bitmap images can be found here.</a></p>
   <h3 class="bg-sub">Gradients and Text</h3>
   <p>When adding text to a photo, first add an overlaying deep green gradient mask over the photo, in the same bitmap frame as the photo itself. Text can then be added in solid white on top of the darker side of the gradient.</p>
   <img class="pb-fig" src={`${img}guide-gradient.webp`} alt="A photo in a bitmap frame, and the dark green gradient in the same frame" loading="lazy">
@@ -232,10 +232,10 @@ const symbols = [['MAG4BjrnBAA-leebenr-clean-circular-simplistic-symbol', 'Guate
 
 <section id="templates"><div class="pb-in">
   <h2>Templates</h2>
-  <p>Following are the standardized social media post types that are used by The Gathering.<br>The colours and details can be adjusted according to the requirements of each local Gathering.<br>To access a template, click on its image where it has a link:</p>
+  <p>Following are the standardized social media post types that are used by The Gathering.<br>The colours and details can be adjusted according to the requirements of each local Gathering.<br>To access each template, simply click on its image below:</p>
   <h3 class="bg-sub">Social Media Post Templates:</h3>
-  <div class="pb-grid" style="--min:250px">{posts.map(([f, h, p, id]) => <figure>{id ? <a href={canva(id)} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}${f}.webp`} alt={`Open the ${h} template on Canva`} loading="lazy"></a> : <img class="pb-fig" src={`${img}${f}.webp`} alt={`${h} template`} loading="lazy">}<figcaption><strong>{h}</strong><br><Fragment set:html={p} /></figcaption></figure>)}</div>
-  {wide.map(([f, h, p, id]) => <figure style="margin-top:44px">{id ? <a href={canva(id)} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}${f}.webp`} alt={`Open the ${h} template on Canva`} loading="lazy"></a> : <img class="pb-fig" src={`${img}${f}.webp`} alt={`${h} template`} loading="lazy">}<figcaption><strong>{h}</strong><br><Fragment set:html={p} /></figcaption></figure>)}
+  <div class="pb-grid" style="--min:250px">{posts.map(([f, h, p, id]) => <figure><a href={canva(id)} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}${f}.webp`} alt={`Open the ${h} template on Canva`} loading="lazy"></a><figcaption><strong>{h}</strong><br><Fragment set:html={p} /></figcaption></figure>)}</div>
+  {wide.map(([f, h, p, id]) => <figure style="margin-top:44px"><a href={canva(id)} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}${f}.webp`} alt={`Open the ${h} template on Canva`} loading="lazy"></a><figcaption><strong>{h}</strong><br><Fragment set:html={p} /></figcaption></figure>)}
   <h3 class="bg-sub">Website Template</h3>
   <figure><a href={canva('DAHBHwU35-U/t2R13YsPM3SrTXv37yEulA')} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}MAHBH34VqkU-Screenshot-2026-02-12-at-20-45-00-Local.webp`} alt="Open the Local Gathering Website Template on Canva" loading="lazy"></a><figcaption><strong>Local Gathering Website Template</strong><br>This website template can be duplicated with the colors of each new local Gathering with relevant information.</figcaption></figure>
 </div></section>
