@@ -1,178 +1,97 @@
 ---
 /*
-  Rebuilt from the live Canva page https://the-gathering.earth/host-invite (read 2026-12-21 with scripts/read-live.mjs). The words are Canva's own; the layout is the site's. 2 live picture(s) are not used: not in images/pages/ (Canva library image or not exported yet).
+  Generated from host-invite/index.html by scripts/root-to-astro.py; edit host-invite/index.html and run the script again.
+  The header, menu, footer, site map and DNA section are shared components.
 */
 import Page from '../../layouts/Page.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import '../../styles/pg.css';
-const here = 'host-invite/';
+import Dna from '../../components/Dna.astro';
+import '../../../host-invite/page.css';
 ---
 <Page page="host-invite">
-  <Header here={here} />
-  <main class="pg">
-  <section class="pg-sec">
-    <h1 class="pg-title">Invitation to Manifest</h1>
-  </section>
-  <section class="pg-sec">
-    <img class="pg-img" src="../images/pages/host-invite/MAG6ivEG3GU-Screenshot-2025-12-04-at-15-35-53-9-Inst.webp" alt="" width="800" height="800" loading="lazy" style="max-width:650px">
-    <h2 class="pg-title">Ask yourself...</h2>
-    <p class="pg-p">Do you think we need more connection between organisations, communities and movements?</p>
-      <p class="pg-p">Do you want to build stronger communication, support and collaboration between for-good organisations and communities in your region?</p>
-      <img class="pg-img" src="../images/pages/host-invite/MAG6qx2jNyk-D2A5929-2.webp" alt="" width="799" height="533" loading="lazy" style="max-width:496px">
-      <p class="pg-p">Are you a manifester, a connector, event organizer, landowner or ecosystem weaver?</p>
-      <p class="pg-p">We invite you to manifest The Gathering in your region!</p>
-      <img class="pg-img" src="../images/pages/czechia/MAHAAb7UlNQ-Screenshot-2025-08-12-at-19-43-34.webp" alt="" width="798" height="449" loading="lazy" style="max-width:594px">
-      <img class="pg-img" src="../images/pages/host-invite/MAG38fjTnBY-angiee.webp" alt="" width="400" height="400" loading="lazy" style="max-width:330px">
-      <img class="pg-img" src="../images/pages/czechia/MAG_QT6NDoc-D2A5783-1.webp" alt="" width="1600" height="1067" loading="lazy" style="max-width:987px">
-      <img class="pg-img" src="../images/pages/host-invite/MAHDpC_Hwe8-D2A6245.webp" alt="" width="799" height="533" loading="lazy" style="max-width:502px">
-    <h2 class="pg-title">Why Host?</h2>
-    <p class="pg-p">Organizing The Gathering is a way to bring meaningful people, projects, and conversations together in your area through a format that is rooted in co-creation. Rather than starting from zero, you step into a shared framework and global network while shaping something deeply local, grounded in your own culture, community, and place.</p>
-      <p class="pg-p">For hosts, The Gathering can be both a powerful event and a long-term catalyst. It can help activate a venue, strengthen your network, build new partnerships, grow your visibility, and position your region as a home for regenerative culture, collaboration, and future-facing community. In plain terms: you are not just organizing an event, you are helping a local ecosystem come alive.</p>
-    <h2 class="pg-title">What We Bring,<br><span class="pg-accent">What You Bring</span></h2>
-    <p class="pg-lead">Organizing The Gathering is not starting from scratch. It is stepping into a living system, while shaping it through your local context.</p>
-    <div class="pg-cols">
-    <div class="pg-col">
-      <p class="pg-p">A brand, technology and a flexible structure, peer support removing stress of figuring everything out alone.</p>
-      <p class="pg-p pg-b">A proven format:</p>
-      <p style="margin-left:2.19rem" class="pg-p">Rooted in co-creation, not top-down programming</p>
-      <p class="pg-p pg-b">A strong global brand:</p>
-      <p style="margin-left:2.19rem" class="pg-p">An existing audience and identity</p>
-      <p class="pg-p pg-b">Event infrastructure for the 21st century:</p>
-      <p style="margin-left:2.19rem" class="pg-p">Participant app and portal for collective sensemaking and knowledge capture</p>
-      <p style="margin-left:2.19rem" class="pg-p">CRM and onboarding systems</p>
-      <p class="pg-p pg-b">Operational frameworks built over the years:</p>
-      <p style="margin-left:2.19rem" class="pg-p">Financial models, Contracts and legal templates, Planning and delivery structures</p>
-      <p class="pg-p pg-b">Global peer support system</p>
-      <p style="margin-left:2.19rem" class="pg-p">Peer learning and incubator space bringing together all organisers</p>
-      <p class="pg-p pg-b">Communication toolkit</p>
-      <p style="margin-left:2.19rem" class="pg-p">Ready-to-use formats, templates, and campaign ideas</p>
-    </div>
-    <div class="pg-col">
-      <p class="pg-p">You bring the soul, focus on what matters most: people and place.</p>
-      <p class="pg-p pg-b">A place</p>
-      <p style="margin-left:2.19rem" class="pg-p">A venue, land, or environment that can host the experience</p>
-      <p class="pg-p pg-b">A local perspective</p>
-      <p style="margin-left:2.19rem" class="pg-p">Choosing the themes and questions that matter in your context</p>
-      <p class="pg-p pg-b">A network</p>
-      <p style="margin-left:2.19rem" class="pg-p">Inviting camps, organizations, and contributors</p>
-      <p class="pg-p pg-b">The ecosystem curation</p>
-      <p style="margin-left:2.19rem" class="pg-p">Not programming sessions, but bringing the right people together</p>
-      <p class="pg-p pg-b">On-the-ground orchestration</p>
-      <p style="margin-left:2.19rem" class="pg-p">Supporting camp hosts, participants, and the physical space</p>
-      <p class="pg-p pg-b">Local energy and ownership</p>
-      <p style="margin-left:2.19rem" class="pg-p">Making it real, relevant, and alive in your region</p>
-    </div>
-    </div>
-    <h2 class="pg-title">Invitation to Manifest</h2>
-    <p class="pg-p">Do you want to catalyse a Gathering locally or in your bio-region or country? Whether leading the organising team, or leading a team to building the organisaing team, we invite you to manifest The Gathering in your region.</p>
-      <p class="pg-p">Leading a Gathering you contribute to strengthening the local ecosystem of movements, connect with the most amazing people , map &amp; learn, build relationships.</p>
-      <p class="pg-p">The Gathering Global supports local teams with mentoring through planning, design and preparation, sharing patterns, financial models, key questions, technology and building a mutual-support circle between all the teams around the world. The Gathering Global will share our contacts, social media channels and support your communications. We will guide you through team building and organisation.</p>
-      <p class="pg-p">Created from the interweaving of the six strands of The Gathering's DNA patterns each local Gathering becomes a part of the global whole yet stays true to local culture and ecosystem.</p>
-      <p class="pg-p">We are the ones we’ve been waiting for...</p>
-  </section>
-  <section class="pg-sec">
-    <p class="pg-p">Inspired by the impact of The Gathering in Portugal in 2022 and 2024, and Czechia and Guatemala in 2025, we recognize the value of The Gathering brings. With a solid framework, DNA, patterns and a global support organisation, we are sharing The Gathering with the world, inviting organisers in different regions to initiate The Gathering in every region, bio-region, or country.</p>
-      <img class="pg-img" src="../images/pages/home/MAG6q5mwINU-D2A5769-1.webp" alt="" width="1600" height="1067" loading="lazy" style="max-width:836px">
-      <p class="pg-p">The first Gathering in Portugal hosted 250 people, the second 500 people, and the model can easily scale from 150 to 5,000 people.</p>
-      <p class="pg-p">In 2026, The Gathering is coming to Portugal, the USA, Mexico and Czechia, and we have ongoing conversations with many other regions.</p>
-      <img class="pg-img" src="../images/pages/home/MAGKfZTQJH8.webp" alt="" width="799" height="449" loading="lazy" style="max-width:453px">
-      <p class="pg-p">If you want to build a systems-change collaboration ecosystem in your area - connect across movements, improve visibility, create dialogue, build connection, and inspire collaboration; organising The Gathering is a great way to do it!</p>
-      <img class="pg-img" src="../images/pages/home/MAGZwa44Tvw-D2A5878.webp" alt="" width="799" height="533" loading="lazy" style="max-width:425px">
-      <p class="pg-p">sign up</p>
-    <h2 class="pg-title">Our<br><span class="pg-accent">Vision</span></h2>
-    <h3 class="pg-sub">Catalyse the emergence of a regenerative ecosystem of collaboration.</h3>
-  </section>
-  <section class="pg-sec">
-    <h2 class="pg-title">Who should<br><span class="pg-accent">Get Involved?</span></h2>
-    <h3 class="pg-sub">Wondering if you’re the right person to take on this task?</h3>
-    <h3 class="pg-sub">Here are the personas that are best suited to organize a Gathering.</h3>
-    <div class="pg-cols">
-    <div class="pg-col">
-      <h3 class="pg-sub"><span class="pg-accent">1. Event Venue Owners</span></h3>
-      <p class="pg-p">If you have a retreat center, eco-space, farm, estate, campground, or other unique venue, The Gathering can help bring it to life with the right people, energy, and purpose. It is a way to activate your space, attract an aligned community, and create a signature experience that builds the long-term identity and visibility of your venue.</p>
-      <h3 class="pg-sub"><span class="pg-accent">3. Local Leaders</span></h3>
-      <p class="pg-p">You do not need years of event experience to organize a Gathering. If you are a strong local connector with commitment, vision, and the willingness to learn, The Gathering can be a powerful way to bring people together around something meaningful and to create a real moment of activation in your community.</p>
-    </div>
-    <div class="pg-col">
-      <h3 class="pg-sub"><span class="pg-accent">2. Event Organizers</span></h3>
-      <p class="pg-p">If you already organize conferences, festivals, retreats, or community events, The Gathering offers a strong format you can work with while still leaving room for local creativity. It allows you to build on your existing skills and relationships while creating something more participatory, meaningful, and connected to a wider international network.</p>
-      <h3 class="pg-sub"><span class="pg-accent">4. Young Visionaries</span></h3>
-      <p style="margin-left:1.69rem" class="pg-p">For young people who want to grow their leadership, expand their network, and create something real in the world, organizing The Gathering can be a formative experience. It is a chance to step into responsibility, collaborate with inspiring people across generations, and build the relationships, confidence, and practical skills that can shape your future.</p>
-    </div>
-    </div>
-    <p class="pg-lead">The Gathering thrives on unexpected combinations of people, skills, and perspectives.</p>
-    <p class="pg-lead">If something in you resonates with this, curiosity, a sense of possibility, or simply the desire to bring people together, there is a place for you here.</p>
-  </section>
-  <section class="pg-sec">
-    <h3 class="pg-sub">Let's learn together</h3>
-      <h3 class="pg-sub">Let's connect for action</h3>
-      <h3 class="pg-sub">Let’s support each other</h3>
-      <h3 class="pg-sub">Let's level up our conversations</h3>
-      <h3 class="pg-sub">Let's build stronger relationships</h3>
-      <h3 class="pg-sub">Let's create spark collaborations</h3>
-      <h3 class="pg-sub">Let's dance, laugh and celebrate</h3>
-      <h3 class="pg-sub">Let's build collaboration ecosystems</h3>
-      <h3 class="pg-sub">Let's play</h3>
-      <img class="pg-img" src="../images/pages/host-invite/MAG6qx2jNyk-D2A5929-2.webp" alt="" width="1600" height="1067" loading="lazy" style="max-width:807px">
-    <h2 class="pg-title">More Information</h2>
-    <img class="pg-img" src="../images/pages/host-invite/MAG2y1sLAcg-photo2.webp" alt="" width="798" height="377" loading="lazy" style="max-width:580px">
-      <p class="pg-p">We have prepared a detailed info kit for anyone interested in how to host The Gathering, sign up below to receive it.</p>
-      <img class="pg-img" src="../images/pages/host-invite/MAGYPPx6Ct0-D2A6079.webp" alt="" width="799" height="533" loading="lazy" style="max-width:509px">
-      <p class="pg-p">sign up</p>
-      <img class="pg-img" src="../images/pages/home/MAG6AOrEqzU-co-creation-1.webp" alt="" width="228" height="216" loading="lazy" style="max-width:57px">
-    <h2 class="pg-title"><span class="pg-accent">DNA</span></h2>
-    <div class="pg-cols">
-    <div class="pg-col">
-      <p class="pg-lead">A Gathering is created by expressing each of the six interconnected patterns forming our DNA.</p>
-      <p class="pg-p">Codifying The Gathering as DNA of patterns rather than rules allows every edition of The Gathering to share a core essence whilst being a rich expression of local culture, answering local needs.</p>
-      <img class="pg-img" src="../images/pages/home/MAG6AIEi0zk-weaving-curves-1.webp" alt="" width="232" height="224" loading="lazy" style="max-width:73px">
-      <h3 class="pg-sub">Weaving</h3>
-      <p style="margin-left:2.62rem" class="pg-small">The Gathering brings together systems change movements. Weaving together the whole spectrum of organisations seeking to re-imagine and re-invent our societal systems, the movements re-thinking life, work, our fundamental beliefs and societal patterns.</p>
-      <p style="margin-left:6.00rem" class="pg-small">The Gathering weaves</p>
-      <p style="margin-left:6.00rem" class="pg-small pg-b">systems change</p>
-      <p style="margin-left:6.00rem" class="pg-small pg-b">movements</p>
-    </div>
-    <div class="pg-col">
-      <h3 class="pg-sub">Co-creation</h3>
-      <p style="margin-left:15.81rem" class="pg-small">The Gathering is an invitation to contribute. Co-created by all participants, The Gathering is a space nurturing creativity and welcoming wide-scale contribution.</p>
-      <p style="margin-left:15.81rem" class="pg-small">A “No Spectators” event, The Gathering asks all participants to put intention into their presence, to ask the question how they are contributing to the event and to the ecosystem.</p>
-      <p style="margin-left:15.81rem" class="pg-small">For example in a grand bi-annual Gathering co-creation takes on the form of a co-created program for each camp, invitation to pre events online, and a wide invitation to volunteer.</p>
-      <p style="margin-left:19.94rem" class="pg-small">The Gathering invites</p>
-      <img class="pg-img" src="../images/pages/home/MAG6AEjS3cw-action-1.webp" alt="" width="240" height="232" loading="lazy" style="max-width:74px">
-      <img class="pg-img" src="../images/pages/home/MAG6AGtOxJg-Vector.webp" alt="" width="220" height="240" loading="lazy" style="max-width:57px">
-      <p style="margin-left:19.94rem" class="pg-small pg-b">no spectators</p>
-      <h3 class="pg-sub">Nature</h3>
-      <h3 class="pg-sub">Action</h3>
-      <p class="pg-small">The Gathering is a serendipity catalyst, a high-energy collisional space to get inspired, to learn but especially to build new relationships, to connect for action, to find opportunities for collaboration.</p>
-      <p style="margin-left:31.88rem" class="pg-small">Rethinking and rebuilding our relationship to nature is necessary for deep systems change, it is at the core of regeneration.</p>
-      <p style="margin-left:31.88rem" class="pg-small">To support this reconnection, The Gathering is a festival of communal connection with nature. The Gathering invites nature as a primary participant in the co-creation.</p>
-      <p class="pg-small">Whether to find teachers, build community, team or a project. The Gathering is a rich ecosystem, a supportive medium to grow connections and move together into action. The Gathering brings together the people you need.</p>
-      <p style="margin-left:31.88rem" class="pg-small">In nature we feel connected to our roots, we are calmer and more creative, outdoor spaces invite spontaneous interaction, conversation flows, deep connections are made with ease.</p>
-      <p class="pg-small">The Gathering invites us to ask “what’s the next best thing we can do together”?</p>
-      <p style="margin-left:4.12rem" class="pg-small">The Gathering fosters a culture of</p>
-      <p style="margin-left:36.81rem" class="pg-small">The Gathering invites</p>
-      <p style="margin-left:4.12rem" class="pg-small pg-b">connect-for-action</p>
-      <p style="margin-left:36.81rem" class="pg-small pg-b">nature as host</p>
-      <img class="pg-img" src="../images/pages/home/MAG6AP8asIQ-celebration-1.webp" alt="" width="232" height="236" loading="lazy" style="max-width:74px">
-      <p style="margin-left:36.81rem" class="pg-small pg-b">and guide</p>
-      <h3 class="pg-sub">Celebration</h3>
-      <p style="margin-left:15.69rem" class="pg-small">The Gathering is a healthy, regenerative experience, a path to deep and meaningful relationships this requires a balance of being and doing.</p>
-      <p style="margin-left:15.69rem" class="pg-small">We understand celebration to include a all “being” activities, for example: wellness, art, music, mindfulness, dancing, singing, circling.</p>
-      <p style="margin-left:19.94rem" class="pg-small">The Gathering is</p>
-      <p style="margin-left:19.94rem" class="pg-small pg-b">a celebration</p>
-      <img class="pg-img" src="../images/pages/home/MAG6ABP6TOw-belonging-2-1.webp" alt="" width="240" height="240" loading="lazy" style="max-width:57px">
-      <h3 class="pg-sub">Belonging</h3>
-      <p class="pg-small">The Gathering is an inquiry into belonging - who is my tribe? What ecosystems am I contributing to?</p>
-      <p class="pg-small">By participating organisations explore and strengthen their identity, understanding and connecting with their ecosystem.</p>
-      <p style="margin-left:32.62rem" class="pg-p">The Gathering is an action-learning prototype for “regenerative scaling” a search for a model how to globally spread regenerative events, projects, organisation and business models.</p>
-      <p class="pg-small">The Gathering invites organisations and individuals to ask: “How are we nurtured and how do we contribute to our ecosystem?</p>
-      <p style="margin-left:3.94rem" class="pg-small">The Gathering asks</p>
-      <p style="margin-left:3.94rem" class="pg-small pg-b">where do you</p>
-      <p style="margin-left:3.94rem" class="pg-small pg-b">belong?</p>
-    </div>
-    </div>
-  </section>
-  </main>
-  <Footer here={here} />
+<!-- Invitation to Host, Canva design DAG7BPsSLDE, 1366px. The live source was reviewed.
+     Keep the published copy until its factual updates are agreed. Source page 11 is hidden.
+     The two sign-up buttons use the source's invitation URL. DNA comes from the shared section. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="tg-hex-clip" clipPathUnits="objectBoundingBox"><path d="M0.4975 0 C0.4973 0 0.4971 0 0.4969 0 C0.4906 0.0001 0.4817 0.0011 0.4771 0.0024 C0.4724 0.0036 0.4597 0.0092 0.4488 0.0149 C0.4379 0.0206 0.3674 0.0564 0.2921 0.0944 C0.2169 0.1324 0.1398 0.1711 0.1209 0.1803 C0.102 0.1896 0.0797 0.2008 0.0715 0.2051 C0.0632 0.2094 0.0497 0.217 0.0415 0.2219 C0.0332 0.2269 0.0227 0.2345 0.0181 0.2389 C0.0135 0.2432 0.0075 0.2508 0.0049 0.2558 L0 0.2648 L0 0.7336 C0.0069 0.7486 0.0123 0.7558 0.0178 0.7609 C0.0245 0.7673 0.033 0.7725 0.0505 0.7811 C0.0635 0.7875 0.0908 0.8011 0.1112 0.8114 C0.1316 0.8218 0.1844 0.8495 0.2286 0.8731 C0.2728 0.8967 0.3268 0.9252 0.3486 0.9363 C0.3705 0.9475 0.4046 0.9644 0.4245 0.9738 C0.4444 0.9832 0.4635 0.992 0.4669 0.9933 C0.4703 0.9946 0.4771 0.9966 0.4819 0.9978 C0.4868 0.999 0.4953 1 0.5009 1 C0.501 1 0.501 1 0.501 1 C0.5066 1 0.5157 0.9987 0.5212 0.9972 C0.5268 0.9956 0.5449 0.9873 0.5614 0.9787 C0.5779 0.97 0.6045 0.9563 0.6205 0.9481 C0.6365 0.9399 0.6921 0.9119 0.7441 0.8859 C0.796 0.8599 0.8508 0.8323 0.8659 0.8246 C0.8809 0.8169 0.906 0.8038 0.9215 0.7956 C0.937 0.7874 0.9541 0.7782 0.9594 0.7752 C0.9648 0.7722 0.973 0.7665 0.9777 0.7626 C0.9825 0.7587 0.9882 0.7527 0.9905 0.7492 C0.9928 0.7458 0.9959 0.738 0.9973 0.732 C0.9996 0.7226 1 0.6911 1 0.5015 C1 0.3653 0.9994 0.2784 0.9983 0.2726 C0.9973 0.2675 0.9942 0.259 0.9914 0.2538 C0.9885 0.2487 0.9822 0.241 0.9773 0.2367 C0.9701 0.2303 0.927 0.2077 0.749 0.1168 C0.5833 0.0322 0.527 0.0042 0.519 0.0023 C0.5133 0.001 0.5038 0 0.4975 0 Z"/></clipPath>
+</defs></svg>
+<div class="cv-hero host-hero" data-canva-page="1">
+  <img class="cv-hero-img" src="../images/canva/hero-mountains.png" alt="">
+  <Header here="host-invite/" over />
+  <h1 class="tg-title host-hero-title">Invitation to <span class="tg-accent">Manifest</span></h1>
+</div>
+<main>
+
+<!-- Canva section 2 -->
+<section class="cv host-section" data-canva-page="2">
+<div class="cv-in host-pair">
+  <div class="host-copy cv-body"><h2 class="cv-title">Ask yourself...</h2><p>Do you think we need more connection between organisations, communities and movements?</p>
+<p>Do you want to build stronger communication, support and collaboration between for-good organisations and communities in your region?</p>
+<p>Are you a manifester, a connector, event organizer, landowner or ecosystem weaver?</p>
+<p>We invite you to manifest The Gathering in your region!</p></div>
+  <div class="tg-photo-cluster tg-photo-cluster--mirror"><div class="tg-hex tg-hex--soft tg-photo-cluster__big"><img src="../images/pages/host-invite/MAG6ivEG3GU-Screenshot-2025-12-04-at-15-35-53-9-Inst.webp" alt="The Gathering community"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__a"><img src="../images/pages/host-invite/MAG38fjTnBY-angiee.webp" alt="A Gathering participant"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__b"><img src="../images/pages/host-invite/MAG6qx2jNyk-D2A5929-2.webp" alt="A Gathering participant"></div><img class="tg-photo-cluster__logo" src="../images/hex-logo-dark.svg" alt=""></div>
+</div>
+<div class="cv-in host-pair host-second-row"><div class="tg-photo-cluster "><div class="tg-hex tg-hex--soft tg-photo-cluster__big"><img src="../images/pages/czechia/MAG_QT6NDoc-D2A5783-1.webp" alt="People at The Gathering"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__a"><img src="../images/pages/czechia/MAHAAb7UlNQ-Screenshot-2025-08-12-at-19-43-34.webp" alt="Gathering activity"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__b"><img src="../images/pages/host-invite/MAHDpC_Hwe8-D2A6245.webp" alt="People at The Gathering"></div><img class="tg-photo-cluster__logo" src="../images/hex-logo-dark.svg" alt=""></div><div class="host-copy cv-body"><h2 class="cv-title">Why <span class="tg-accent">Host?</span></h2><p>Organizing The Gathering is a way to bring meaningful people, projects, and conversations together in your area through a format that is rooted in co-creation. Rather than starting from zero, you step into a shared framework and global network while shaping something deeply local, grounded in your own culture, community, and place.</p>
+<p>For hosts, The Gathering can be both a powerful event and a long-term catalyst. It can help activate a venue, strengthen your network, build new partnerships, grow your visibility, and position your region as a home for regenerative culture, collaboration, and future-facing community. In plain terms: you are not just organizing an event, you are helping a local ecosystem come alive.</p></div></div>
+</section>
+
+<!-- Canva section 3 -->
+<section class="cv cv-cream host-section" data-canva-page="3">
+<div class="cv-in">
+  <h2 class="cv-title host-title-center">What We Bring, <span class="tg-accent">What You Bring</span></h2>
+  <p class="cv-lead host-intro-center">Organizing The Gathering is not starting from scratch. It is stepping into a living system, while shaping it through your local context.</p>
+  <div class="host-card-grid">
+    <article class="host-panel cv-body"><h3>What We Bring</h3><p>A brand, technology and a flexible structure, peer support  removing stress of figuring everything out alone.</p>
+<p>A proven format:<br>Rooted in co-creation, not top-down programming<br>A strong global brand:<br>An existing audience and identity<br>Event infrastructure for the 21st century:<br>Participant app and portal for collective sensemaking and knowledge capture<br>CRM and onboarding systems<br>Operational frameworks built over the years:<br>Financial models, Contracts and legal templates, Planning and delivery structures<br>Global peer support system<br>Peer learning and incubator space bringing together all organisers<br>Communication toolkit<br>Ready-to-use formats, templates, and campaign ideas</p></article>
+    <article class="host-panel cv-body"><h3>What You Bring</h3><p>You bring the soul, focus on what matters most: people and place.</p>
+<p>A place<br>A venue, land, or environment that can host the experience<br>A local perspective<br>Choosing the themes and questions that matter in your context<br>A network<br> Inviting camps, organizations, and contributors<br>The ecosystem curation<br>Not programming sessions, but bringing the right people together<br>On-the-ground orchestration<br>Supporting camp hosts, participants, and the physical space<br>Local energy and ownership<br> Making it real, relevant, and alive in your region</p></article>
+  </div>
+</div>
+</section>
+
+<!-- Canva section 4 -->
+<section class="cv host-section host-manifest" data-canva-page="4">
+<img class="host-paint" src="../images/pages/host-invite/MAG72i1UOIo-u9463169323-httpss-mj-runjLHpJEA2wLU-abs.webp" alt="">
+<div class="cv-in host-manifest-in"><div class="host-manifest-visual"><h2 class="cv-title">Invitation to <span class="tg-accent">Manifest</span></h2>
+  <a class="tg-hex tg-hex--soft tg-video-hex" href="https://the-gathering.earth/host-invite/#PB0V2w0S705dw63V" aria-label="Watch the Invitation to Manifest video on the original site" target="_blank" rel="noopener"><img src="manifest-video-poster.jpg" alt=""><span class="tg-video-play" aria-hidden="true">▶</span></a>
+</div><div class="cv-body"><p>Do you want to catalyse a Gathering locally or in your bio-region or country? Whether leading the organising team, or leading a team to building the organisaing team, we invite you to manifest The Gathering in your region.</p>
+<p>Leading a Gathering you contribute to strengthening the local ecosystem of movements, connect with the most amazing people , map &amp; learn, build relationships.</p>
+<p>The Gathering Global supports local teams with mentoring through planning, design and preparation, sharing patterns, financial models, key questions, technology and building a mutual-support circle between all the teams around the world. The Gathering Global will share our contacts, social media channels and support your communications. We will guide you through team building and organisation.</p>
+<p>Created from the interweaving of the six strands of The Gathering&#x27;s DNA patterns each local Gathering becomes a part of the global whole yet stays true to local culture and ecosystem.</p>
+<p>We are the ones we’ve been waiting for...</p></div></div>
+</section>
+
+<!-- Canva section 5 -->
+<section class="cv host-section" data-canva-page="5">
+<div class="cv-in host-pair"><div class="tg-photo-cluster "><div class="tg-hex tg-hex--soft tg-photo-cluster__big"><img src="../images/pages/home/MAG6q5mwINU-D2A5769-1.webp" alt="People gathered outdoors"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__a"><img src="../images/pages/home/MAGKfZTQJH8.webp" alt="Gathering activity"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__b"><img src="../images/pages/home/MAGZwa44Tvw-D2A5878.webp" alt="People at The Gathering"></div><img class="tg-photo-cluster__logo" src="../images/hex-logo-dark.svg" alt=""></div><div class="host-copy cv-body"><p>Inspired by the impact of The Gathering in Portugal in 2022 and 2024, and Czechia and Guatemala in 2025, we recognize the value of The Gathering brings. With a solid framework, DNA, patterns and a global support organisation, we are sharing The Gathering with the world, inviting organisers in different regions to initiate The Gathering in every region, bio-region, or country.</p>
+<p>The first Gathering in Portugal hosted 250 people, the second 500 people, and the model can easily scale from 150 to 5,000 people.</p>
+<p>In 2026, The Gathering is coming to Portugal, the USA, Mexico and Czechia, and we have ongoing conversations with many other regions.</p>
+<p>If you want to build a systems-change collaboration ecosystem in your area - connect across movements, improve visibility, create dialogue, build connection, and inspire collaboration; organising The Gathering is a great way to do it!</p><a class="tg-btn tg-btn--tickets host-signup" href="https://invite.the-gathering.earth/">Sign up</a></div></div>
+</section>
+
+<!-- Canva section 6 -->
+<section class="cv-band cv-band--shade" data-canva-page="6">
+<div class="cv-band-media"><img src="../images/pages/home/MAGJyoa1fHE.webp" alt="A group of people outdoors at a Gathering"></div><div class="cv-band-copy cv-vision-copy"><h2 class="cv-title cv-title--light">Our<br><span>Vision</span></h2><p class="cv-lead">Catalyse the emergence of a regenerative ecosystem of collaboration.</p></div>
+</section>
+
+<!-- Canva section 7 -->
+<section class="cv host-section host-personas" data-canva-page="7">
+<div class="cv-in"><h2 class="cv-title host-title-center">Who should <span class="tg-accent">Get Involved?</span></h2><p class="cv-lead host-intro-center">Wondering if you’re the right person to take on this task?<br>Here are the personas that are best suited to organize a Gathering.</p><div class="host-card-grid"><article class="host-panel cv-body"><h3>1. Event Venue Owners</h3><p>If you have a retreat center, eco-space, farm, estate, campground, or other unique venue, The Gathering can help bring it to life with the right people, energy, and purpose. It is a way to activate your space, attract an aligned community, and create a signature experience that builds the long-term identity and visibility of your venue.</p></article><article class="host-panel cv-body"><h3>2. Event Organizers</h3><p>If you already organize conferences, festivals, retreats, or community events, The Gathering offers a strong format you can work with while still leaving room for local creativity. It allows you to build on your existing skills and relationships while creating something more participatory, meaningful, and connected to a wider international network.</p></article><article class="host-panel cv-body"><h3>3. Local Leaders</h3><p>You do not need years of event experience to organize a Gathering. If you are a strong local connector with commitment, vision, and the willingness to learn, The Gathering can be a powerful way to bring people together around something meaningful and to create a real moment of activation in your community.</p></article><article class="host-panel cv-body"><h3>4. Young Visionaries</h3><p>For young people who want to grow their leadership, expand their network, and create something real in the world, organizing The Gathering can be a formative experience. It is a chance to step into responsibility, collaborate with inspiring people across generations, and build the relationships, confidence, and practical skills that can shape your future.</p></article></div><div class="cv-lead host-intro-center"><p>The Gathering thrives on unexpected combinations of people, skills, and perspectives.</p>
+<p>If something in you resonates with this, curiosity, a sense of possibility, or simply the desire to bring people together, there is a place for you here.</p></div></div>
+</section>
+
+<!-- Canva section 8 -->
+<section class="cv host-section host-invites" data-canva-page="8">
+<div class="cv-in host-invite-list"><img class="host-collage-mark host-list-mark" src="../style/assets/logo-mark.svg" alt=""><ul><li>Let&#x27;s learn together</li><li>Let&#x27;s connect for action</li><li>Let’s support each other</li><li>Let&#x27;s level up our conversations</li><li>Let&#x27;s build stronger relationships</li><li>Let&#x27;s create spark collaborations</li><li>Let&#x27;s dance, laugh and celebrate</li><li>Let&#x27;s build collaboration ecosystems</li><li>Let&#x27;s play</li></ul></div>
+</section>
+
+<!-- Canva section 9 -->
+<section class="cv host-section" data-canva-page="9">
+<div class="cv-in host-pair"><div class="host-copy cv-body"><h2 class="cv-title">More <span class="tg-accent">Information</span></h2><p>We have prepared a detailed info kit for anyone interested in how to host The Gathering, sign up below to receive it.</p><a class="tg-btn tg-btn--tickets host-signup" href="https://invite.the-gathering.earth/">Sign up</a></div><div class="tg-photo-cluster tg-photo-cluster--mirror"><div class="tg-hex tg-hex--soft tg-photo-cluster__big"><img src="../images/pages/host-invite/MAG6qx2jNyk-D2A5929-2.webp" alt="People at The Gathering"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__a"><img src="../images/pages/host-invite/MAG2y1sLAcg-photo2.webp" alt="Gathering participant"></div><div class="tg-hex tg-hex--soft tg-photo-cluster__b"><img src="../images/pages/host-invite/MAGYPPx6Ct0-D2A6079.webp" alt="People at The Gathering"></div><img class="tg-photo-cluster__logo" src="../images/hex-logo-dark.svg" alt=""></div></div>
+</section>
+<Dna here="host-invite/" />
+</main>
+<Footer here="host-invite/" />
+<script is:inline src="../style/hex.js"></script>
 </Page>

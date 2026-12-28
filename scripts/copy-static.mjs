@@ -24,7 +24,7 @@ const layout = JSON.parse(fs.readFileSync(path.join(ROOT, '_layout/site.json'), 
 const ORIGIN = (process.env.SITE_URL || 'https://the-gathering.earth').replace(/\/+$/, '');
 
 const archive = layout.groups.find((g) => g.title === 'Archive').pages.map((p) => p.path.replace(/\/$/, ''));
-const SHARED = ['_shared', 'images', 'style', 'brand/logos', 'gatherings.js'];
+const SHARED = ['_shared', 'images', 'style', 'brand/logos', 'gatherings.js', 'host-invite/manifest-video-poster.jpg'];
 const COPY = [...archive, ...SHARED];
 
 // hreflang group: the same page in English, Portuguese and Spanish (all archived).

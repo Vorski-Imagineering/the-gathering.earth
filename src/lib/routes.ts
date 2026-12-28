@@ -65,8 +65,8 @@ export const ROUTES = {
   },
   'host-invite': {
     group: 'Get involved',
-    title: 'Invitation to host a Gathering · The Gathering',
-    description: 'An invitation to event organisers, weavers and manifestors to bring The Gathering to your region or country.',
+    title: 'Invitation to Host · The Gathering',
+    description: 'Bring The Gathering to your region. Host a co-created gathering with a global network of regenerative communities, organisations and changemakers.',
   },
   partner: {
     group: 'Get involved',

@@ -26,7 +26,7 @@ PAGES = {
     "nft": dict(country="portugal"),
     "portugal": dict(country="portugal", lang="en", alt=[("pt", "portugal-pt")]),
     "portugal-pt": dict(country="portugal", lang="pt", alt=[("en", "portugal")]),
-    "host-invite": dict(country=None),
+    # host-invite is hand-built at host-invite/index.html now; scripts/root-to-astro.py makes its Astro page.
     "partner": dict(country=None),
     "czechia": dict(country="czechia"),
     "brand": dict(country=None),

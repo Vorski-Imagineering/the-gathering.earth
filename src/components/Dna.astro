@@ -1,0 +1,12 @@
+---
+/* The shared DNA section (home, /dna/, /host-invite/): one template, _layout/dna.html, so the
+   three pages cannot drift. {{root}} and {{page_attributes}} are filled as scripts/build-layout.py does. */
+import template from '../../_layout/dna.html?raw';
+import { rootOf } from '../lib/layout';
+interface Props { here: string }
+const { here } = Astro.props;
+const pageNumber: Record<string, number> = { '': 8, 'dna/': 5, 'host-invite/': 10 };
+const n = pageNumber[here];
+const html = template.replaceAll('{{root}}', rootOf(here)).replaceAll('{{page_attributes}}', n ? ` data-canva-page="${n}"` : '');
+---
+<Fragment set:html={html} />
