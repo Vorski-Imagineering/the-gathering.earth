@@ -1,0 +1,38 @@
+{% extends "iris/cards/the-gathering/_quote_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Quote, long version (Canva: For METIS – Testimonial and Quote, page 2,
+DAHdbEiNeG8): a photo full-bleed, a dark fade from the left (Canva's own
+"Rectangle 967" wash, assets/washes/canva-quote-wash.png, 1238.66 x 1548.32 at
+-151.8,-17.1), a longer left-aligned quote, the source title (semibold) and the
+author (italic), and the lockup at the bottom left.
+Fields: photo, quote (include the quotation marks), source, author.
+Positions are Canva's: quote box 65.88,64.85 695.42 wide, Newsreader 65.334px / 1.14;
+source and author at 65.88,980.85, 37.333px / 1.16; lockup mark at 65.88,1219.8
+(90.74 tall). A long quote shrinks to fit above the source.
+{% endcomment %}
+{% block fade %}
+<img class="q-fade" src="{% card_asset "the-gathering" "washes/canva-quote-wash.png" %}" alt="" style="position:absolute; z-index:1; left:-151.8px; top:-17.15px; width:1238.66px; height:1548.32px;">
+<style>
+.ql-quote { left: 65.88px; top: 64.85px; width: 695.42px; height: 867px; font-size: 65.334px; line-height: 1.14; text-align: left; overflow: hidden; }
+.ql-source { left: 65.88px; top: 980.85px; width: 695.42px; font-size: 37.333px; line-height: 1.16; }
+.ql-source b { display: block; font-weight: 600; }
+.ql-source i { display: block; font-weight: 400; font-style: italic; }
+</style>
+{% endblock %}
+{% block lockup %}
+{% include "iris/cards/the-gathering/_lockup.html" with x=65.88 y=1219.8 h=90.74 mark="marks/logo-mark-white.svg" quote=True %}
+<p class="q-text ql-quote" data-fit>{{ quote|default:"“Longer quote goes here. Use it for a few sentences someone has said or written about The Gathering: what they experienced, why it mattered to them, and what they hope it leads to. Keep it to about this length so the layout holds.”" }}</p>
+<p class="q-sub ql-source"><b>{{ source|default:"Source Title" }}</b><i>{{ author|default:"Author Name" }}</i></p>
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (el) {
+      var size = parseFloat(getComputedStyle(el).fontSize), floor = size * 0.55;
+      while (el.scrollHeight > el.clientHeight + 1 && size > floor) { size -= 1; el.style.fontSize = size + 'px'; }
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "iris/cards/the-gathering/_banner_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+LinkedIn banner, compact (Canva: LinkedIn Company Banner - ReBrand 2025, DAG4ks-2xfE, pages 1, 3 and
+4; 1584 x 396). Page 4's dates line is dropped: the canon designs have no dates. The wash low on the left, the lockup at the right. Global: THE GATHERING in two big
+lines, an olive rule. With a country (event covers): three small lines, the country word, the rule and
+(no dates).
+Fields: country, country_name, accent ("olive" for global).
+Canva's numbers: wash 792 x 337.75 at 0,78.31 (flipped), hidden below y 301.89 by a page-colour
+rectangle (-29.77,301.89, 836.4 x 94.1); mark 101.59 x 114.97 at 904.66,140.05; rule centre x 1047.89;
+words at x 1086.8.
+{% endcomment %}
+{% block banner %}
+<div class="bn-wash" style="left:0; top:78.31px; width:792px; height:337.75px"><img src="{% card_asset "the-gathering" "washes/canva-wash-header.png" %}" alt="" style="width:792px; height:337.75px"></div>
+<div class="bn-cover" style="left:-29.77px; top:301.89px; width:836.41px; height:94.11px"></div>
+{% if country == "global" %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=904.66 y=140.05 h=114.97 rule_cx=143.23 rule_w=2.95 wx=182.15 wy=-7.26 fs=65.645 %}
+{% else %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=904.66 y=140.05 h=114.97 rule_cx=143.23 rule_w=3 wx=181.36 wy=-3.35 fs=41.46 nfs=40.2 cy=79.5 %}
+{% endif %}
+{% endblock %}

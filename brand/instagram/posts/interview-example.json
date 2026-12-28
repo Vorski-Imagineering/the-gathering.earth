@@ -1,0 +1,10 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "portugal", "country_name": "Country"},
+  "slides": [
+    {"card": "interview_cover"},
+    {"card": "interview_testimonials"},
+    {"card": "interview_topic"},
+    {"card": "interview_question", "dates": "Dates", "year": "Year"}
+  ]
+}

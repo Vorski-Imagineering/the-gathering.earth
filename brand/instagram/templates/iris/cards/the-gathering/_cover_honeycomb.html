@@ -1,0 +1,52 @@
+{% load iris_card_tags %}{% comment %}
+The profile cover's honeycomb (Canva: Linkedin Profile Cover Designs, DAHN7y3AfcA, page 1; 1584 x 396).
+Hexagon photo cells of 101.665 x 114.848 (Canva's own clip, class cv-hex), seven columns wide, set by hand in Canva,
+so every position is Canva's own (the cells at the right edge, the last in rows A, B and D, are read from Canva's export,
+within 1 px). The brand mark, white, 91 x 103 and centred in the cell's place, sits in row C.
+Fields: photos, a list of 24, in reading order: row A (7, along the top), row B (7), row C (4, the mark's place is skipped),
+row D (6). A cell without a photo shows a labelled placeholder. Another 12 bleed cells (a row cut by the top edge and one by the
+bottom edge) show a few pixels each; they reuse photos 1-12 and appear only when those photos are given.
+{% endcomment %}
+<style>
+.cv-honey .cv-hex { width: 101.665px; height: 114.848px; z-index: 1; }
+.cv-honey .photo:not(:has(img))::after { font-size: 13px; }
+</style>
+<div class="cv-honey">
+<div class="cv-hex photo" style="left:10.24px; top:-6.17px">{% if photos.0 %}<img src="{{ photos.0 }}" alt="">{% endif %}</div><!-- A1 -->
+<div class="cv-hex photo" style="left:119.42px; top:-6.17px">{% if photos.1 %}<img src="{{ photos.1 }}" alt="">{% endif %}</div><!-- A2 -->
+<div class="cv-hex photo" style="left:227.31px; top:-11.44px">{% if photos.2 %}<img src="{{ photos.2 }}" alt="">{% endif %}</div><!-- A3 -->
+<div class="cv-hex photo" style="left:336.49px; top:-11.44px">{% if photos.3 %}<img src="{{ photos.3 }}" alt="">{% endif %}</div><!-- A4 -->
+<div class="cv-hex photo" style="left:445.99px; top:-12.19px">{% if photos.4 %}<img src="{{ photos.4 }}" alt="">{% endif %}</div><!-- A5 -->
+<div class="cv-hex photo" style="left:551.88px; top:-14.78px">{% if photos.5 %}<img src="{{ photos.5 }}" alt="">{% endif %}</div><!-- A6 -->
+<div class="cv-hex photo" style="left:661.5px; top:-14.0px">{% if photos.6 %}<img src="{{ photos.6 }}" alt="">{% endif %}</div><!-- A7 -->
+<div class="cv-hex photo" style="left:-41.22px; top:91.76px">{% if photos.7 %}<img src="{{ photos.7 }}" alt="">{% endif %}</div><!-- B1 -->
+<div class="cv-hex photo" style="left:64.67px; top:89.17px">{% if photos.8 %}<img src="{{ photos.8 }}" alt="">{% endif %}</div><!-- B2 -->
+<div class="cv-hex photo" style="left:173.85px; top:89.17px">{% if photos.9 %}<img src="{{ photos.9 }}" alt="">{% endif %}</div><!-- B3 -->
+<div class="cv-hex photo" style="left:279.94px; top:88.49px">{% if photos.10 %}<img src="{{ photos.10 }}" alt="">{% endif %}</div><!-- B4 -->
+<div class="cv-hex photo" style="left:389.11px; top:88.49px">{% if photos.11 %}<img src="{{ photos.11 }}" alt="">{% endif %}</div><!-- B5 -->
+<div class="cv-hex photo" style="left:500.42px; top:83.15px">{% if photos.12 %}<img src="{{ photos.12 }}" alt="">{% endif %}</div><!-- B6 -->
+<div class="cv-hex photo" style="left:610.1px; top:83.7px">{% if photos.13 %}<img src="{{ photos.13 }}" alt="">{% endif %}</div><!-- B7 -->
+<div class="cv-hex photo" style="left:13.21px; top:187.1px">{% if photos.14 %}<img src="{{ photos.14 }}" alt="">{% endif %}</div><!-- C1 -->
+<div class="cv-hex photo" style="left:122.39px; top:187.1px">{% if photos.15 %}<img src="{{ photos.15 }}" alt="">{% endif %}</div><!-- C2 -->
+<div class="cv-hex photo" style="left:228.48px; top:186.43px">{% if photos.16 %}<img src="{{ photos.16 }}" alt="">{% endif %}</div><!-- C3 -->
+<div class="cv-hex photo" style="left:443.54px; top:183.83px">{% if photos.17 %}<img src="{{ photos.17 }}" alt="">{% endif %}</div><!-- C4 -->
+<div class="cv-hex photo" style="left:-44.22px; top:286.68px">{% if photos.18 %}<img src="{{ photos.18 }}" alt="">{% endif %}</div><!-- D1 -->
+<div class="cv-hex photo" style="left:64.95px; top:286.68px">{% if photos.19 %}<img src="{{ photos.19 }}" alt="">{% endif %}</div><!-- D2 -->
+<div class="cv-hex photo" style="left:172.6px; top:286.0px">{% if photos.20 %}<img src="{{ photos.20 }}" alt="">{% endif %}</div><!-- D3 -->
+<div class="cv-hex photo" style="left:282.91px; top:281.76px">{% if photos.21 %}<img src="{{ photos.21 }}" alt="">{% endif %}</div><!-- D4 -->
+<div class="cv-hex photo" style="left:392.09px; top:281.76px">{% if photos.22 %}<img src="{{ photos.22 }}" alt="">{% endif %}</div><!-- D5 -->
+<div class="cv-hex photo" style="left:498.1px; top:277.7px">{% if photos.23 %}<img src="{{ photos.23 }}" alt="">{% endif %}</div><!-- D6 -->
+{% if photos.0 %}<div class="cv-hex photo" style="left:64.9px; top:-108.0px"><img src="{{ photos.0 }}" alt=""></div>{% endif %}
+{% if photos.1 %}<div class="cv-hex photo" style="left:172.88px; top:-106.78px"><img src="{{ photos.1 }}" alt=""></div>{% endif %}
+{% if photos.2 %}<div class="cv-hex photo" style="left:278.77px; top:-109.38px"><img src="{{ photos.2 }}" alt=""></div>{% endif %}
+{% if photos.3 %}<div class="cv-hex photo" style="left:387.95px; top:-109.38px"><img src="{{ photos.3 }}" alt=""></div>{% endif %}
+{% if photos.4 %}<div class="cv-hex photo" style="left:497.45px; top:-110.12px"><img src="{{ photos.4 }}" alt=""></div>{% endif %}
+{% if photos.5 %}<div class="cv-hex photo" style="left:606.5px; top:-109.0px"><img src="{{ photos.5 }}" alt=""></div>{% endif %}
+{% if photos.6 %}<div class="cv-hex photo" style="left:10.21px; top:382.02px"><img src="{{ photos.6 }}" alt=""></div>{% endif %}
+{% if photos.7 %}<div class="cv-hex photo" style="left:119.38px; top:382.02px"><img src="{{ photos.7 }}" alt=""></div>{% endif %}
+{% if photos.8 %}<div class="cv-hex photo" style="left:228.4px; top:382.02px"><img src="{{ photos.8 }}" alt=""></div>{% endif %}
+{% if photos.9 %}<div class="cv-hex photo" style="left:337.5px; top:382.02px"><img src="{{ photos.9 }}" alt=""></div>{% endif %}
+{% if photos.10 %}<div class="cv-hex photo" style="left:446.5px; top:382.02px"><img src="{{ photos.10 }}" alt=""></div>{% endif %}
+{% if photos.11 %}<div class="cv-hex photo" style="left:555.6px; top:382.02px"><img src="{{ photos.11 }}" alt=""></div>{% endif %}
+<img src="{% card_asset "the-gathering" "marks/logo-mark-white.svg" %}" alt="" style="position:absolute; left:339.7px; top:189.75px; height:103px; z-index:1"><!-- Canva: the mark at 90% of its cell, centred (91 x 103) -->
+</div>

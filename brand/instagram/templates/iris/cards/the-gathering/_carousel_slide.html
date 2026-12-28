@@ -1,0 +1,41 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The photo carousel's shared base (Canva: For METIS – Photo Carousel, DAHdbOdNGlo, all
+four pages): a white page, Canva's watercolour wash (the "green 4-inst" image, the same
+file as the camp carousel's header wash) at one or two edges, the lockup in ink, and
+Red Hat type. Global and local are one template: with accent "olive" (global) the wash
+shows as Canva has it; with a country, the wash is duotoned to the country's colour.
+Context: shared fields (country, country_name, accent), photo + photo_crop
+([left, top, width, height] px, Canva's crop; omit it and the photo covers its box).
+Each slide places its own washes, photo and lockup; the helper classes are here:
+  .cw  a wash box (overflow hidden) with its <img>; .cp  a photo box; .c-title, .c-big
+{% endcomment %}
+{% block band %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{% duotone_filter "duo-olive" "#989B4B" %}</defs></svg>
+<style>
+.card { background: #fff; --ink-text: #192f2b; }
+.cw { position: absolute; z-index: 0; overflow: hidden; }
+.cw img { position: absolute; display: block; max-width: none; }
+/* Canva tints the wash to the accent: olive (#989b4b) for global, else the country's colour; multiply + 1.02 hides the image's off-white ground. */
+.cw img { mix-blend-mode: multiply; filter: url(#duo) brightness(1.02); }
+.card.accent-olive .cw img { filter: url(#duo-olive) brightness(1.02); }
+/* Global: the lockup's third line is Canva's small tagline (24.72px light, -0.024em), under GATHERING. */
+.card.accent-olive .tg-country { font-size: 24.72px; letter-spacing: -0.02em; margin-top: 8px; color: #989b4b; }
+.card.accent-olive .tg-lockup .tg-rule { background: #989b4b; }
+.cp { position: absolute; z-index: 1; overflow: hidden; background:
+  linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.cp img { position: absolute; display: block; max-width: none; }
+.cp img.cover { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.cp:not(:has(img))::after { content: "photo"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--mono); font-size: 26px; letter-spacing: .08em; text-transform: uppercase; color: rgba(246,247,238,.55); }
+.cv-hex.cp { clip-path: url(#cv-hex-clip); }
+.c-title { position: absolute; z-index: 3; margin: 0; font-family: var(--text); font-size: 92.2px; line-height: 1.06;
+  text-transform: uppercase; color: var(--ink-text); }
+.c-lock { position: absolute; z-index: 4; }
+.card .tg-lockup { letter-spacing: 0; }
+.card .tg-name { color: #192f2b; }
+.card .tg-lockup .tg-rule { background: var(--accent); }
+.multiply { mix-blend-mode: multiply; filter: brightness(1.02); }
+</style>
+{% endblock %}

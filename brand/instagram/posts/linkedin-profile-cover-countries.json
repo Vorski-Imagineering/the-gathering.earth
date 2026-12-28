@@ -1,0 +1,28 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "global",
+    "country_name": "Global",
+    "accent": "olive"
+  },
+  "slides": [
+    {
+      "card": "linkedin_profile_cover",
+      "country": "guatemala",
+      "country_name": "Guatemala",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover",
+      "country": "czechia",
+      "country_name": "Czechia",
+      "accent": ""
+    },
+    {
+      "card": "linkedin_profile_cover_honeycomb",
+      "country": "mexico",
+      "country_name": "Mexico",
+      "accent": ""
+    }
+  ]
+}

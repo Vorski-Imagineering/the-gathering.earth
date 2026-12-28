@@ -1,0 +1,45 @@
+{% extends "iris/cards/the-gathering/_interview_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Interview post, page 2, testimonials (Canva: For METIS – Interview Post, page 2,
+DAHdbEiyCaY): a dark ground (the accent at 14% lightness: #2f3017 for olive), a large faint
+hexagon, the lockup in white with the country word, a two-colour title ("The Gathering
+Country Year |" in the accent, "Testimonials" in white), the names, and three cut-out
+people along the bottom (the one on the left in front).
+Fields: country, country_name, title_accent (a line break in it is kept), title_white, names,
+person_left, person_middle, person_right (cut-outs), optional person_left_crop,
+person_middle_crop, person_right_crop ([left, top, width, height] of the image inside its box).
+Positions are Canva's: hexagon 631.3 x 719.11 at 540,67.1 (white, the file's own 20% alpha x 0.65, on the ground);
+lockup mark at 67.51,71.11 (115.14 tall); title 83.34,317.58 (802.84 wide, Newsreader 81.96px /
+1.1, -0.003em); names 83.34,621.2 (680.94 wide, 42px / 1.4); middle person box 753.09 x 738.3
+at 111.47,726.16; right person 602.99 square at 640.38,747.01; left person box 779.03 x
+1031.56 at 0,786.22.
+{% endcomment %}
+{% block iv_body %}
+<style>
+.card.iv-card { background: hsl(from var(--accent) h s 14%); }
+.it-hex { left: 540px; top: 67.1px; width: 631.3px; height: 719.11px; z-index: 0; background: #fff; opacity: .65;
+  -webkit-mask: url({% card_asset "the-gathering" "marks/canva-interview-hexagon.png" %}) 0 0 / 100% 100% no-repeat;
+          mask: url({% card_asset "the-gathering" "marks/canva-interview-hexagon.png" %}) 0 0 / 100% 100% no-repeat; }
+.card.iv-card .tg-name { color: #fff; }
+.card.iv-card .tg-country { color: var(--light); }
+.card.iv-card .tg-lockup .tg-rule { background: var(--light); }
+.it-title { left: 83.34px; top: 289.2px; width: 802.84px; height: 290px; z-index: 2; font-size: 81.96px; line-height: 1.1; letter-spacing: -0.003em; color: var(--accent); }
+.it-title b { font-weight: 400; color: #fff; }
+.it-names { left: 83.34px; top: 585.3px; width: 680.94px; z-index: 2; font-size: 42px; line-height: 1.4; color: #fff; }
+.it-p1 { left: 111.47px; top: 726.16px; width: 753.09px; height: 738.3px; z-index: 3; }
+.it-p2 { left: 640.38px; top: 747.01px; width: 602.99px; height: 602.99px; z-index: 4; }
+.it-p3 { left: 0; top: 786.22px; width: 779.03px; height: 1031.56px; z-index: 5; }
+.it-p3.photo { left: 83px; top: 790px; width: 330px; height: 560px; }
+.it-p1.photo { left: 430px; top: 790px; width: 290px; height: 560px; }
+.it-p2.photo { left: 740px; top: 790px; width: 290px; height: 560px; }
+.it-p1.photo, .it-p2.photo, .it-p3.photo { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+</style>
+<div class="iv-abs it-hex"></div>
+<h1 class="iv-serif iv-nokern it-title" data-fit>{% if title_accent %}{{ title_accent|linebreaksbr }}{% else %}The Gathering Country<br>Year |{% endif %} <b>{{ title_white|default:"Testimonials" }}</b></h1>
+<p class="iv-sans it-names">{{ names|default:"Person Name, Person Name, Person Name" }}</p>
+<div class="iv-fill it-p1{% if not person_middle %} photo{% endif %}">{% include "iris/cards/the-gathering/_iv_img.html" with src=person_middle crop=person_middle_crop cls="contain" %}</div>
+<div class="iv-fill it-p2{% if not person_right %} photo{% endif %}">{% include "iris/cards/the-gathering/_iv_img.html" with src=person_right crop=person_right_crop cls="contain" %}</div>
+<div class="iv-fill it-p3{% if not person_left %} photo{% endif %}">{% include "iris/cards/the-gathering/_iv_img.html" with src=person_left crop=person_left_crop cls="contain" %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=67.51 y=71.11 h=115.14 mark="marks/logo-mark-white.svg" %}
+{% endblock %}

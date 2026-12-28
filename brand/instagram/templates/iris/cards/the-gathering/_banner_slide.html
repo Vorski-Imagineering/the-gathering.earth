@@ -1,0 +1,36 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The LinkedIn banner's shared base (Canva: LinkedIn Company Banner - ReBrand 2025, DAG4ks-2xfE,
+pages 1-6; 1584 x 396, LinkedIn's company cover size). Three layouts share it: linkedin_banner (the
+wash low on the left, a small lockup), linkedin_banner_large (the wash full height, a larger
+lockup) and linkedin_banner_dark (a forest ground, the white lockup, no wash).
+
+Fields (shared): country ("global", or a country: the rule and the country word take its colour;
+global is olive), country_name, accent ("olive" for global). No dates: the canon designs have none. Page 7 of the Canva file (a partner's banner
+with the Coherence Company's logo) is not built: it is not ours.
+
+Helper classes: .bn-wash (the wash box, overflow hidden, flipped as Canva has it), .bn-lock
+(_banner_lockup.html).
+{% endcomment %}
+{% block card_class %} bn-card {% block bn_colour %}{% endblock %}{% endblock %}
+{% block band %}{% endblock %}
+{% block slide %}
+<style>
+html, body { width: 1584px; height: 396px; }
+.card.bn-card { width: 1584px; height: 396px; overflow: hidden; background: var(--bn-bg, #fbfbf9); --bn-ink: #192f2b; }
+.card.bn-card.bn-dark { --bn-bg: #192f2b; --bn-ink: #fff; }
+.bn-wash { position: absolute; overflow: hidden; z-index: 0; }
+.bn-wash img { position: absolute; display: block; max-width: none; left: 0; top: 0; transform: scaleX(-1); }
+.bn-cover { position: absolute; z-index: 1; background: var(--bn-bg, #fbfbf9); }
+.bn-lock { position: absolute; z-index: 4; width: 0; }
+.bn-mark { position: absolute; left: 0; top: 0; display: block; }
+.bn-rule { position: absolute; top: 0; margin-left: 0; transform: translateX(-50%); background: var(--accent); }
+.card.accent-olive .bn-rule { background: #989b4b; }
+.bn-words { position: absolute; font-family: var(--display); font-size: var(--fs); line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.bn-l { display: block; }
+.bn-name { font-weight: 600; color: var(--bn-ink); font-size: var(--nfs); line-height: var(--nlh); }
+.bn-country { position: absolute; left: 0; font-weight: 300; color: var(--accent); }
+</style>
+{% block banner %}{% endblock %}
+{% endblock %}

@@ -2,8 +2,6 @@
   "about": "The site's menu, footer links and site map, in one place. Change a page's name or add a page here, then run: python3 scripts/build-layout.py. Paths are from the site's root, without a leading slash.",
   "cta": { "label": "Invitation to host", "path": "host-invite/" },
   "menu": [
-    { "label": "Portugal", "path": "portugal/" },
-    { "label": "Czechia", "path": "czechia/" },
     { "label": "DNA", "path": "dna/" },
     { "label": "Podcasts", "path": "podcasts/" },
     { "label": "Partner", "path": "partner/" }

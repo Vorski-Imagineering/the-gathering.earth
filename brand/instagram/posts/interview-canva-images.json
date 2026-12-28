@@ -1,0 +1,22 @@
+{
+  "pack": "the-gathering",
+  "shared": {"country": "portugal", "country_name": "Country"},
+  "slides": [
+    {"card": "interview_cover",
+     "person": "drive:Canva migration/images/interview-cover-person.png", "cutout": ["person"],
+     "hex_photos": ["drive:Canva migration/images/interview-hex-3.png", "drive:Canva migration/images/interview-hex-4.png",
+                    "drive:Canva migration/images/interview-hex-1.png", "drive:Canva migration/images/interview-hex-2.png"],
+     "hex_crops": [[0, -135.84, 446.70, 669.72], [0, -190.77, 355.38, 788.28], [-127.22, 0, 609.82, 406.74, true], [-169.98, -356.46, 525.36, 788.05]]},
+    {"card": "interview_testimonials", "country": "portugal",
+     "person_left": "drive:Canva migration/images/interview-testimonials-3.png", "cutout": ["person_left"],
+     "person_left_crop": [-230.36, 0, 1031.56, 1031.56],
+     "person_middle": "drive:Canva migration/images/interview-testimonials-1.png", "person_middle_crop": [0, -243.33, 1080, 1790.18],
+     "person_right": "drive:Canva migration/images/interview-testimonials-2.png"},
+    {"card": "interview_topic",
+     "person": "drive:Canva migration/images/interview-topic-person.png", "cutout": ["person"],
+     "logo": "drive:Canva migration/images/logo-seed.png"},
+    {"card": "interview_question", "country": "guatemala", "dates": "Dates", "year": "Year",
+     "person": "drive:Canva migration/images/interview-question-person.png",
+     "logo": "drive:Canva migration/images/logo-gaianet.png"}
+  ]
+}

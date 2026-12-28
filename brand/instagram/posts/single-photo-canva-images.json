@@ -1,0 +1,13 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "guatemala",
+    "country_name": "Country",
+    "dates": "Dates",
+    "year": "Year"
+  },
+  "slides": [
+    {"card": "photo_single", "photo": "drive:Canva migration/images/single-photo.png",
+     "photo_left": -541.99, "photo_top": 0, "photo_w": 2048.28, "photo_h": 1350}
+  ]
+}

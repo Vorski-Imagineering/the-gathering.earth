@@ -1,0 +1,16 @@
+{% extends "iris/cards/the-gathering/_carousel_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Photo carousel, a photo slide with the header at the bottom (Canva: For METIS – Photo
+Carousel, page 3): a photo from the top edge down, the lockup at the bottom left and the
+wash at the bottom right.
+Fields: photo (+ photo_crop), shared country / country_name / accent.
+Canva's numbers: wash 1044.9 x 290.9 at 423.8,1059.1 (flipped vertically, image box
+-35.1,0, 1080 wide); photo 1279.5 x 1093.7 at -57.6,0 (crop 0,-414.5 1279.5 x 1922.7);
+lockup mark at 35.1,1157.8, 148.74 tall.
+{% endcomment %}
+{% block slide %}
+<div class="cw" style="left:423.83px; top:1059.1px; width:1044.92px; height:290.9px;"><div style="position:absolute; inset:0; transform:scaleY(-1);"><img src="{% card_asset "the-gathering" "washes/canva-wash-header.png" %}" alt="" style="left:-35.08px; top:0; width:1080px; height:460.57px;"></div></div>
+<div class="cp" style="left:-57.6px; top:0; width:1279.5px; height:1093.7px;">{% if photo %}<img src="{{ photo }}" alt="" {% if photo_crop %}style="left:{{ photo_crop.0 }}px; top:{{ photo_crop.1 }}px; width:{{ photo_crop.2 }}px; height:{{ photo_crop.3 }}px"{% else %}class="cover"{% endif %}>{% endif %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=35.1 y=1157.8 h=148.74 %}
+{% endblock %}

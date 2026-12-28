@@ -12,6 +12,9 @@
 .site-head-in { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding: clamp(16px, 4.9vw, 71px) var(--site-pad) clamp(12px, 2vw, 24px); }
 .site-head:not(.site-head--over) .site-head-in { padding-top: clamp(14px, 2vw, 28px); }
+.site-head--over .site-head-in { max-width: none; padding-inline: clamp(16px, 4.35vw, 72px); gap: 12px; }
+.site-head--over .site-logo { flex: 0 1 auto; min-width: 0; }
+.site-head--over .site-logo img { max-width: 100%; }
 .site-logo { flex: none; }
 .site-logo img { display: block; width: clamp(150px, 18.3vw, 263px); height: auto; }
 .site-head:not(.site-head--over) .site-logo img { width: clamp(140px, 13vw, 190px); }
@@ -40,6 +43,8 @@
   .site-nav a[aria-current="page"]:not(.tg-btn) { color: var(--site-olive); }
   .site-cta-item { margin: 0; padding-top: 16px; }
   .site-cta { width: 100%; }
+  .site-head--over .site-head-in { flex-wrap: nowrap; }
+  .site-head--over .site-cta { flex: none; width: auto; padding-inline: clamp(10px, 2vw, 18px); }
 }
 
 /* ---- Footer ------------------------------------------------------- */

@@ -1,0 +1,38 @@
+{% extends "iris/cards/the-gathering/_quote_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Single photo (Canva: For METIS – Single Photo, DAHda075ZC8, page 1): a photo
+full-bleed, the dark fade from the top (#122a36 to clear, 1029px tall, the same as
+the quote slides), the lockup in white at the top left and, optionally, DATES / YEAR
+at the right. Global and local are this one template: the country word, the rule
+and the YEAR take the country's light colour.
+Fields: photo (and, to match Canva's crop of one particular photo, photo_left,
+photo_top, photo_w, photo_h in px), country, country_name (shared fields), dates
+and year (both optional: leave them out and the block, with its rule, is not drawn).
+Positions are Canva's: lockup mark at 58.14,75.0 (133.39 tall); dates' rule at
+x 701.4 (2px, same height as the mark); DATES / YEAR box at 729.98,82.99 (drawn 9px lower:
+Canva's text box has extra space above the caps),
+Red Hat Display 54.33px / .99, DATES semibold white, YEAR regular in the light colour.
+{% endcomment %}
+{% block fade %}
+<div style="position:absolute; z-index:1; left:0; top:0; width:1080px; height:1029.45px; background:linear-gradient(180deg, #122a36 0%, rgba(41,80,73,0) 100%);"></div>
+<style>
+.card.quote-card { --light: hsl(from var(--accent) h s 60%); }
+.ps-card .tg-lockup { letter-spacing: 0; }  /* Canva's letter spacing is 0 on this slide */
+.ps-card .tg-name { color: #fff; }
+.ps-card .tg-country { color: var(--light); }
+.ps-card .tg-lockup .tg-rule { background: var(--light); }
+.ps-rule { position: absolute; z-index: 4; left: 701.41px; top: 75px; width: 2px; height: 133.39px; background: var(--light); }
+.ps-dates { position: absolute; z-index: 4; left: 729.98px; top: 92px; margin: 0; font-family: var(--display); font-size: 54.33px;
+  line-height: .99; text-transform: uppercase; white-space: nowrap; color: #fff; }
+.ps-dates b { display: block; font-weight: 700; }
+.ps-dates span { display: block; font-weight: 400; color: var(--light); }
+</style>
+{% endblock %}
+{% block lockup %}
+<div class="ps-card">
+{% include "iris/cards/the-gathering/_lockup.html" with x=58.14 y=75 h=133.39 mark="marks/logo-mark-white.svg" %}
+</div>
+{% if dates or year %}<span class="ps-rule"></span>
+<p class="ps-dates"><b>{{ dates }}</b><span>{{ year }}</span></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "iris/cards/the-gathering/_quote_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Quote, short version (Canva: For METIS – Testimonial and Quote, page 1,
+DAHdbEiNeG8): a photo full-bleed, a dark fade from the top (#122a36 to clear, 1029px
+tall), the lockup at the top, a big centred quote and the person's name.
+Fields: photo, quote (include the quotation marks), name.
+Positions are Canva's: lockup mark at 308.57,62.44 (90.38 tall); quote box
+97.59,310.45 884.82 wide, Newsreader 106.133px / 1.19, centred; name box centred,
+top 689.5 (35.42px). A long quote shrinks to fit the space above the name.
+{% endcomment %}
+{% block fade %}
+<div class="q-fade" style="position:absolute; z-index:1; left:0; top:0; width:1080px; height:1029.45px; background:linear-gradient(180deg, #122a36 0%, rgba(41,80,73,0) 100%);"></div>
+<style>
+.qs-quote { left: 97.59px; top: 310.45px; width: 884.82px; height: 379.06px; font-size: 106.133px; line-height: 1.19; text-align: center; overflow: hidden; }
+.qs-name { left: 0; width: 1080px; top: 689.51px; font-size: 35.42px; line-height: 1.19; font-weight: 500; text-align: center; }
+</style>
+{% endblock %}
+{% block lockup %}
+{% include "iris/cards/the-gathering/_lockup.html" with x=308.57 y=62.44 h=90.38 mark="marks/logo-mark-white.svg" quote=True %}
+<p class="q-text qs-quote" data-fit>{{ quote|default:"“Short quote goes here, in one or two lines.”" }}</p>
+<p class="q-sub q-name qs-name">{{ name|default:"Person Name" }}</p>
+<script>
+/* Shrink the quote until it fits its box (only ever down; floor 55%). */
+(function () {
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (el) {
+      var size = parseFloat(getComputedStyle(el).fontSize), floor = size * 0.55;
+      while (el.scrollHeight > el.clientHeight + 1 && size > floor) { size -= 1; el.style.fontSize = size + 'px'; }
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+})();
+</script>
+{% endblock %}

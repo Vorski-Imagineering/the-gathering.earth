@@ -1,0 +1,62 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The info card's shared base (Canva: For METIS – Info Card, DAHdbASjgcQ, all four
+pages): a white page, a dark band across the top (#192f2b, 269.3px tall, full
+width) with the white lockup, Canva's own watercolour wash ("green 6.png") along
+the bottom (tinted with the mint and dark teal Canva shows, the same on every country), and Red Hat
+type. Every position is Canva's own, read from its geometry.
+
+Header, two patterns (a slide picks one in {% block header %}):
+  camp   the lockup (mark 140.6 x 159.1 at 37,58) with the country, and DATES / YEAR
+         at 731,57 in the country colour. The default.
+  plain  Canva's own header on the first two pages: mark 125.6 x 142.2 at 37,63, an
+         olive rule, and a wordmark of 81.2px beside it; no country, no dates.
+Fields: the shared ones (country, country_name, dates, year, accent).
+Helper classes: .i-title, .i-body.
+{% endcomment %}
+{% block card_class %} info-card{% endblock %}
+{% block band %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="duo-ink" color-interpolation-filters="sRGB">
+  <!-- Canva's own tint of "green 6", measured from its export: the image's brightness mapped to Canva's colours (white paper, mint, dark teal) -->
+  <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+  <feComponentTransfer>
+    <feFuncR type="table" tableValues="0 0 0 0 0.008 0.053 0.118 0.165 0.206 0.249 0.292 0.349 0.422 0.508 0.627 0.841 1"/>
+    <feFuncG type="table" tableValues="0.161 0.167 0.178 0.188 0.204 0.239 0.282 0.320 0.359 0.402 0.447 0.500 0.565 0.661 0.794 0.929 1"/>
+    <feFuncB type="table" tableValues="0.153 0.157 0.167 0.176 0.190 0.225 0.271 0.308 0.343 0.380 0.422 0.471 0.533 0.622 0.743 0.900 1"/>
+  </feComponentTransfer></filter></defs></svg>
+<style>
+.card.info-card { background: #fff; overflow: hidden; }
+/* Canva: wash "green 6" flipped, box 0,412.9 1080 x 937.1; image 1080 x 1210.4 at top -136.7 */
+.i-wash { position: absolute; z-index: 0; left: 0; top: 412.93px; width: 1080px; height: 937.07px; overflow: hidden; }
+.i-wash img { position: absolute; left: 0; top: -136.67px; width: 1080px; height: 1210.42px; max-width: none; transform: scaleX(-1);
+  mix-blend-mode: multiply; filter: url(#duo-ink) brightness(1.02); }
+.i-band { position: absolute; z-index: 3; left: 0; top: 0; width: 1080px; height: 269.29px; background: #192f2b; }
+/* camp header: DATES / YEAR (Canva: 730.9,57.2; 54.33px, solid 0.99 leading) */
+.card.info-card .tg-name { color: #fff; }
+.card.info-card .tg-lockup .tg-rule { background: var(--accent); }
+/* the camp lockup at Canva's sizes: wordmark 51.6px (its image is 296 wide), country 53.04px light, rule 2px */
+.info-card .tg-lockup { letter-spacing: 0; }
+.info-card .tg-lockup .tg-words { left: 216.5px; top: -3px; }
+.info-card .tg-lockup .tg-name { font-size: 51.6px; }
+.info-card .tg-lockup .tg-country { font-size: 53.04px; margin-top: 1px; }
+.info-card .tg-lockup .tg-rule { left: 176.4px; width: 2px; }
+.i-dates { position: absolute; z-index: 4; left: 730.91px; top: 62px; margin: 0; font-family: var(--text); font-size: 54.33px;
+  line-height: .99; color: var(--accent); text-transform: uppercase; white-space: nowrap; }
+.i-dates b { display: block; font-weight: 600; }
+.i-dates span { display: block; font-weight: 400; }
+/* type */
+.i-title { position: absolute; z-index: 2; margin: 0; font-family: var(--text); font-weight: 400; line-height: 1.19;
+  text-align: center; color: #989b4b; }
+.i-body { position: absolute; z-index: 2; margin: 0; left: 108px; top: 491.22px; width: 864px; font-family: var(--text); font-size: 37.33px;
+  line-height: 1.14; letter-spacing: -0.002em; color: #192f2b; }
+.i-body .i-line { min-height: 1.14em; white-space: pre-wrap; }
+.i-body .i-closing { font-weight: 700; }
+</style>
+<div class="i-wash"><img src="{% card_asset "the-gathering" "washes/canva-wash-info.png" %}" alt=""></div>
+<div class="i-band"></div>
+{% block header %}
+{% include "iris/cards/the-gathering/_lockup.html" with x=36.99 y=57.99 h=159.08 mark="marks/logo-mark-white.svg" %}
+<p class="i-dates"><b>{{ dates }}</b><span>{{ year }}</span></p>
+{% endblock %}
+{% endblock %}

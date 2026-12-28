@@ -30,14 +30,14 @@ Canva and said it matches.
 |---|---|---|---|---|
 | 1 | Gathering announcement carousel | 4:5 | matching | Victor |
 | 2 | Camp announcement carousel | 4:5 | matching | Victor |
-| 3 | Gathering announcement post (2 versions) | 4:5 | planned | |
-| 4 | Testimonial and quote (2 versions), global and local | 4:5 | planned | |
-| 5 | Interview post (4 versions) | 4:5 | planned | |
-| 6 | Single photo, global and local | 4:5 | planned | |
-| 7 | Photo carousel, global and local | 4:5 | planned | |
-| 8 | Info card (4 layouts) | 4:5 | planned | |
-| 9 | Camp lead interview cover (also the local reel cover) | 9:16 | planned | |
-| 10 | Tall video covers (3 colours): reel covers for global videos | 9:16 | planned | |
+| 3 | Gathering announcement post (2 versions) | 4:5 | matched | Zainab |
+| 4 | Testimonial and quote (2 versions), global and local | 4:5 | matched | Zainab |
+| 5 | Interview post (4 versions) | 4:5 | matched | Zainab |
+| 6 | Single photo, global and local | 4:5 | matched | Zainab |
+| 7 | Photo carousel, global and local | 4:5 | matched | Zainab |
+| 8 | Info card (2 layouts; Canva page 4 dropped) | 4:5 | matched | Zainab |
+| 9 | Camp lead interview cover (also the local reel cover) | 9:16 | matched | Zainab |
+| 10 | Tall video covers (3 colours): reel covers for global videos | 9:16 | matched | Zainab |
 
 Numbers here are new; the catalogue ids are the stable names.
 

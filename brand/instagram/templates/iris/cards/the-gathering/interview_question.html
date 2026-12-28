@@ -1,0 +1,44 @@
+{% extends "iris/cards/the-gathering/_interview_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Interview post, page 4, the question (Canva: For METIS – Interview Post, page 4,
+DAHdbEiyCaY): a pale ground tinted with the country colour (#ecf4f9 for Guatemala), a large
+faint hexagon, the standard lockup with the country word, DATES / YEAR at the right with
+its rule, the question in green serif, the person's name (bold) and organisation, their
+portrait (a cut-out, here in black and white) at the bottom right and their organisation's
+logo on a hexagon plate at the bottom left.
+Fields: country, country_name, dates, year, question, name, organisation, person (cut-out),
+logo (square, on white), optional person_crop and logo_crop.
+Positions are Canva's: lockup mark at 66.29,72.79 (138.49 tall); DATES / YEAR rule at
+x 698.6 (2px, 138.15 tall from 74.87), text at 724.61,61.78 (54.33px / 0.99); question
+83.34,325.19 (830.61 wide, Newsreader 84.82px / 0.99, #2a5049); name and organisation
+83.34,698.92; hexagon 600.07 x 683.54 at 217.77,558.46 (the country's light colour at 20%);
+person 650.02 x 721.43 at 473.9,628.57; plate 188.34 x 219.15 at 108,1089.26 (logo image
+box -11.09,4.32, 210.52 square).
+{% endcomment %}
+{% block iv_body %}
+<style>
+.card.iv-card { background: hsl(from var(--accent) h s 95.5%); }
+.i4-hex { left: 217.77px; top: 558.46px; width: 600.07px; height: 683.54px; z-index: 0; background: var(--light); opacity: .2;
+  -webkit-mask: url({% card_asset "the-gathering" "marks/canva-interview-hexagon.png" %}) 0 0 / 100% 100% no-repeat;
+          mask: url({% card_asset "the-gathering" "marks/canva-interview-hexagon.png" %}) 0 0 / 100% 100% no-repeat; }
+.i4-rule { left: 698.61px; top: 74.87px; width: 2px; height: 138.15px; z-index: 4; background: var(--accent); }
+.i4-dates { left: 724.61px; top: 65.78px; z-index: 4; font-size: 54.33px; line-height: 0.99; text-transform: uppercase; white-space: nowrap; color: #000; }
+.i4-dates span { display: block; }
+.i4-dates span + span { color: var(--accent); }
+.i4-q { left: 83.34px; top: 330.19px; width: 830.61px; height: 350px; z-index: 2; font-size: 84.82px; line-height: 0.99; letter-spacing: -0.002em; color: #2a5049; }
+.i4-person { left: 473.9px; top: 628.57px; width: 650.02px; height: 721.43px; z-index: 3; }
+.i4-person.photo { left: 640px; top: 800px; width: 400px; height: 550px; }
+.i4-person.photo { background: linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.i4-plate { left: 108px; top: 1089.26px; width: 188.34px; height: 219.15px; z-index: 1; }
+.iv-who { z-index: 2; }
+</style>
+<div class="iv-abs i4-hex"></div>
+<h1 class="iv-serif i4-q" data-fit>{{ question|default:"What impact did The Gathering have on your organisation and your work?" }}</h1>
+<p class="iv-abs iv-sans iv-who"><b>{{ name|default:"Person Name" }}</b><span>{{ organisation|default:"Organisation Name" }}</span></p>
+<span class="iv-abs i4-rule"></span>
+<p class="iv-abs iv-sans i4-dates"><span>{{ dates|default:"Dates" }}</span><span>{{ year|default:"Year" }}</span></p>
+<div class="iv-fill i4-person{% if not person %} photo{% endif %}">{% include "iris/cards/the-gathering/_iv_img.html" with src=person crop=person_crop cls="contain" %}</div>
+<div class="iv-plate i4-plate{% if not logo %} photo{% endif %}">{% if logo %}<img {% if logo_crop %}style="left:{{ logo_crop.0 }}px; top:{{ logo_crop.1 }}px; width:{{ logo_crop.2 }}px; height:{{ logo_crop.3 }}px"{% else %}style="left:-11.09px; top:4.32px; width:210.52px; height:210.52px"{% endif %} src="{{ logo }}" alt="">{% endif %}</div>
+{% include "iris/cards/the-gathering/_lockup.html" with x=66.29 y=72.79 h=138.49 %}
+{% endblock %}

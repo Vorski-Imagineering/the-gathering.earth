@@ -1,0 +1,28 @@
+{% extends "iris/cards/the-gathering/_info_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Info card, layout 1 (Canva: For METIS – Info Card, DAHdbASjgcQ, pages 1 and 2 as one
+template; Canva's two pages differ only in their words, and its page 2 sets "TEXT"
+60px right of centre, which we centre). The plain header, a centred title, and
+an optional body under it.
+Fields: title (default "Info Goes Here"), lines (optional list; "" is a blank line),
+closing (optional bold last line).
+{% endcomment %}
+{% block slide_style %}<style>
+/* Canva: the plain header, positions from its geometry */
+.ip-mark { position: absolute; z-index: 4; left: 36.99px; top: 62.97px; width: 125.64px; height: 142.19px; }
+.ip-rule { position: absolute; z-index: 4; left: 212.57px; top: 62.97px; width: 3.13px; height: 142.19px; background: #989b4b; }
+.ip-name { position: absolute; z-index: 4; left: 262.26px; top: 54px; margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: 81.19px; line-height: 1; color: #fff; text-transform: uppercase; white-space: nowrap; }
+.ip-title { left: 0; top: 479.61px; width: 1080px; font-size: 83.8px; }
+.ip-body { top: 620px; }
+</style>{% endblock %}
+{% block header %}
+<img class="ip-mark" src="{% card_asset "the-gathering" "marks/logo-mark-white.svg" %}" alt="">
+<span class="ip-rule"></span>
+<p class="ip-name">The<br>Gathering</p>
+{% endblock %}
+{% block slide %}
+<h1 class="i-title ip-title">{{ title|default:"Info Goes Here" }}</h1>
+{% if lines or closing %}<div class="i-body ip-body">{% for l in lines %}<div class="i-line">{{ l }}</div>{% endfor %}{% if closing %}{% if lines %}<div class="i-line"></div>{% endif %}<div class="i-line i-closing">{{ closing }}</div>{% endif %}</div>{% endif %}
+{% endblock %}

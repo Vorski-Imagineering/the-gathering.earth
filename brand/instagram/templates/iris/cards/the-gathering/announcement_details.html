@@ -1,0 +1,26 @@
+{% extends "iris/cards/the-gathering/_post_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+Gathering announcement post, version 2: a headline and one line of detail over
+the location symbol. Canva: For METIS – Gathering Announcement Post
+(DAHdbFIFfX8), page 2.
+Fields: the shared ones (country, country_name, dates, year), title (shown in
+capitals, in the country colour), details. The location symbol is fixed
+(assets/symbols/canva-location-symbol.png), tinted to the country colour.
+All positions are Canva's own.
+{% endcomment %}
+{% block dates_pos %}left:730.9px; top:62.2px;{% endblock %}
+{% block slide_style %}<style>
+.pd-title { left: -104.1px; top: 363.4px; width: 1291.3px; font-size: 105.13px; letter-spacing: .007em; color: var(--accent); text-transform: uppercase; }
+.pd-details { left: 215.75px; top: 527.6px; width: 651.6px; font-family: var(--text); font-size: 42.67px; line-height: 1.4;
+  text-align: center; color: #000; }
+.pd-symbol { position: absolute; z-index: 2; left: 282.1px; top: 739px; width: 515.8px; height: 502.8px; overflow: hidden; }
+.pd-symbol img { position: absolute; left: 0; top: -6.5px; width: 515.8px; height: 515.8px; max-width: none; filter: url(#pd-ink); }
+</style>{% endblock %}
+{% block slide %}
+<h1 class="p-title pd-title">{{ title|default:"Announcement" }}</h1>
+<p class="p-text pd-details">{{ details|default:"Details of announcement" }}</p>
+{# Canva recolours the symbol's green ink to a deep country teal: ink at about 75% of the accent. The filter turns the ink (grey 0.29 and up) into an alpha mask and floods it with that colour. #}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pd-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.3173 -1.0675 -0.1078 0 1.4328" result="a"/><feFlood style="flood-color: color-mix(in srgb, var(--accent) 75%, black)" result="c"/><feComposite in="c" in2="a" operator="in"/></filter></defs></svg>
+<div class="pd-symbol"><img src="{% card_asset "the-gathering" "symbols/canva-location-symbol.png" %}" alt=""></div>
+{% endblock %}

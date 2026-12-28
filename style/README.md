@@ -282,3 +282,7 @@ Invitation to host*. Headlines sentence case, labels uppercase mono, buttons cap
 - [ ] Radii from 4/8/12/16 or a pill; shadows green-tinted.
 - [ ] Buttons are pills, caps, +5%, with invitational copy.
 - [ ] Ink sits behind content; focus rings visible on both grounds; no emoji.
+
+## Reusable website sections
+
+Use the shared DNA fragment in `_layout/dna.html` via `<!-- site-dna -->` and `<!-- /site-dna -->`; run `python3 scripts/build-layout.py`. For photo clusters, use `.tg-photo-cluster` in `site.css` with the four slots `__big`, `__a`, `__b`, and `__logo`. The layout follows the homepage photo composition. Use `.tg-photo-cluster--mirror` to reverse the placement without reversing photos. Change the images, using the page’s existing assets, and leave the shared geometry intact.

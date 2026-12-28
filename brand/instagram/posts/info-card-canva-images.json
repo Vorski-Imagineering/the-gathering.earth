@@ -1,0 +1,30 @@
+{
+  "pack": "the-gathering",
+  "shared": {
+    "country": "mexico",
+    "country_name": "Mexico",
+    "dates": "Oct 23-27",
+    "year": "2026"
+  },
+  "slides": [
+    {
+      "card": "info_plain",
+      "title": "Info Goes Here"
+    },
+    {
+      "card": "info_plain",
+      "title": "TEXT"
+    },
+    {
+      "card": "info_list",
+      "title": "Áreas Naturales",
+      "lines": [
+        "✅ Actividades supervisadas",
+        "",
+        "❌ No entres a grutas o cenotes sin permiso",
+        "❌ No actividades fuera del programa oficial"
+      ],
+      "closing": "La seguridad y el territorio no son opcionales."
+    }
+  ]
+}

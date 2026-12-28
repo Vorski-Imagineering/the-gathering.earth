@@ -35,7 +35,8 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 BIN = "Scripts/python.exe" if os.name == "nt" else "bin/python"
 PYTHONS = [HERE / ".venv" / BIN, HERE.parents[2] / "METIS-control" / "METIS" / ".venv" / BIN]
-FILE_FIELDS = {"photo", "photos", "logo", "logos", "figure"}
+FILE_FIELDS = {"photo", "photos", "logo", "logos", "figure",
+               "person", "person_left", "person_middle", "person_right", "hex_photos", "ornament"}  # the interview posts
 HEX_SLOTS = 14  # the camps honeycomb has this many cells
 
 try:
@@ -110,7 +111,8 @@ def inline_files(fields: dict, base: pathlib.Path) -> dict:
             out[key] = [cardtags.data_url(resolve(v, base)) if v else "" for v in value]
         else:
             path = resolve(value, base)
-            if key == "photo" and fields.get("cutout"):
+            cut = fields.get("cutout")  # true: the "photo"; or a list of field names (the interview posts)
+            if (key == "photo" and cut is True) or (isinstance(cut, list) and key in cut):
                 path = cut_out(path)
             out[key] = cardtags.data_url(path)
     return out
@@ -134,17 +136,28 @@ def contexts(post: dict, base: pathlib.Path):
         yield ctx
 
 
+def card_sizes() -> dict[str, tuple[int, int]]:
+    """Each card's page size from catalogue.json (1080 x 1350 unless its template says otherwise)."""
+    sizes = {}
+    for t in json.loads((HERE / "catalogue.json").read_text(encoding="utf-8"))["templates"]:
+        w, h = (int(n) for n in t.get("size", "1080x1350").split("x"))
+        for slide in t.get("slides", []):
+            sizes[slide["card"]] = (w, h)
+    return sizes
+
+
 def render(post_path: pathlib.Path) -> list[pathlib.Path]:
     post = json.loads(post_path.read_text())
     out_dir = post_path.with_suffix("")
     out_dir.mkdir(exist_ok=True)
     cardtags.seed(post_path.stem)
     written = []
+    sizes = card_sizes()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for n, ctx in enumerate(contexts(post, post_path.parent), 1):
             html = render_to_string(f"iris/cards/{ctx['pack']}/{ctx['card']}.html", ctx)
-            page = browser.new_page(viewport={"width": 1080, "height": 1350})
+            page = browser.new_page(viewport=dict(zip(("width", "height"), sizes.get(ctx["card"], (1080, 1350)))))
             page.set_content(html, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(250)  # let the shrink-to-fit settle after the fonts

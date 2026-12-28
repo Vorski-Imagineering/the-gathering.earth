@@ -1,0 +1,17 @@
+{% extends "iris/cards/the-gathering/_banner_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+LinkedIn banner, dark (Canva: LinkedIn Company Banner - ReBrand 2025, DAG4ks-2xfE, page 6; 1584 x
+396). A forest ground (#192f2b), no wash, the white lockup: mark 145.63 x 164.8 at 739.35,114.93, rule
+centre x 944.67 (olive), THE GATHERING 94.1px white at x 1000.46. With a country the rule, the country
+word take its colour.
+Fields: country, country_name, accent ("olive" for global).
+{% endcomment %}
+{% block bn_colour %}bn-dark{% endblock %}
+{% block banner %}
+{% if country == "global" %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=739.35 y=114.93 h=164.8 rule_cx=205.32 rule_w=4.03 wx=261.1 wy=-10.4 fs=94.1 mark="marks/logo-mark-white.svg" %}
+{% else %}
+{% include "iris/cards/the-gathering/_banner_lockup.html" with x=739.35 y=114.93 h=164.8 rule_cx=205.32 rule_w=4 wx=262.1 wy=-9.5 fs=61.2 nfs=59.4 nlh=0.977 cy=118.9 mark="marks/logo-mark-white.svg" %}
+{% endif %}
+{% endblock %}

@@ -18,11 +18,17 @@ Used by: `camp_announcement`, `camps`, `event`, `venue`
 
 Used by: `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`
 
+### Announcement post band
+
+`_post_slide.html`: a dark band 278px tall (the accent at 14% lightness) with the white lockup (mark 150 tall at 36.4,57) and DATES / YEAR in the accent colour at the right, white below. From the Gathering announcement post.
+
+Used by: `announcement_details`, `announcement_news`
+
 ### Cover lockup, no header
 
 No header band; the lockup large in the page (`_lockup.html` with `with_dates=True`): the dates as a fourth line. From the Gathering announcement cover.
 
-Used by: `announcement_cover`
+Used by: `announcement_cover`, `camp_lead_cover`
 
 ### No header
 
@@ -30,25 +36,63 @@ No header band and no lockup; the slide carries the brand some other way.
 
 Used by: `venue_reasons`
 
+### Its own header (not a named pattern yet)
+
+Used by: `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`
+
 ## Carousels
 
 - **Camp announcement** (`posts/camp-announcement-example.json`): 1. `camp_cover`, 2. `camp_leader`, 3. `camp_venue`, 4. `camp_activities`, 5. `camp_join`, 6. `camp_announcement`
+- **Camp lead cover** (`posts/camp-lead-cover-example.json`): 1. `camp_lead_cover`
 - **Gathering announcement** (`posts/gathering-announcement-example.json`): 1. `announcement_cover`, 2. `venue`, 3. `venue_reasons`, 4. `event`, 5. `camps`
+- **Gathering announcement post** (`posts/gathering-announcement-post-example.json`): 1. `announcement_news`, 2. `announcement_details`
+- **Info card** (`posts/info-card-example.json`): 1. `info_plain`, 2. `info_list`
+- **Interview** (`posts/interview-example.json`): 1. `interview_cover`, 2. `interview_testimonials`, 3. `interview_topic`, 4. `interview_question`
+- **Linkedin banner** (`posts/linkedin-banner-example.json`): 1. `linkedin_banner`, 2. `linkedin_banner_large`, 3. `linkedin_banner_dark`, 4. `linkedin_banner`, 5. `linkedin_banner_large`, 6. `linkedin_banner_dark`
+- **Linkedin profile cover** (`posts/linkedin-profile-cover-example.json`): 1. `linkedin_profile_cover_honeycomb`, 2. `linkedin_profile_cover`, 3. `linkedin_profile_cover`, 4. `linkedin_profile_cover`, 5. `linkedin_profile_cover`, 6. `linkedin_profile_cover`
+- **Photo carousel** (`posts/photo-carousel-example.json`): 1. `carousel_cover`, 2. `carousel_photo_top`, 3. `carousel_photo_bottom`, 4. `carousel_closing`
+- **Single photo** (`posts/single-photo-example.json`): 1. `photo_single`, 2. `photo_single`
+- **Tall cover** (`posts/tall-cover-example.json`): 1. `tall_cover_cream`, 2. `tall_cover_olive`, 3. `tall_cover_dark`
+- **Testimonial quote** (`posts/testimonial-quote-example.json`): 1. `quote_short`, 2. `quote_long`
 
 ## Templates
 
 | Template | In | Header | Shared pieces | Brand graphics | Fields |
 |---|---|---|---|---|---|
-| `announcement_cover` | gathering announcement, slide 1 | Cover lockup, no header | `_slide.html`, `_base_card.html`, `_lockup.html` | `renders/<country>.png`, `washes/*.jpg (an ink wash, when there is no render)`, `marks/logo-mark-dark.svg` | country, country_name, dates, year |
-| `camp_activities` | camp announcement, slide 4 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "Activities"), text, photos (up to 7) |
-| `camp_announcement` | camp announcement, slide 6 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-ink-render.png`, `marks/logo-mark-dark.svg` | shared fields, camp_name, line (optional), logo (the wordmark), figure (optional: the partner's mark, set large and turned, as Canva does) |
-| `camp_cover` | camp announcement, slide 1 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, camp_name, photo, logo |
-| `camp_join` | camp announcement, slide 5 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-bottom.png`, `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "How to join"), text, logo |
-| `camp_leader` | camp announcement, slide 2 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "Camp leader"), text, photo |
-| `camp_venue` | camp announcement, slide 3 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png`, `marks/logo-mark-dark.svg` | shared fields, title (default "Venue"), text, photo |
-| `camps` | gathering announcement, slide 5 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `marks/logo-mark-dark.svg` | shared fields, camp_count, theme_count, hex_cells (14 entries, logo data URLs then blanks; the renderer pads `logos` to that) |
-| `event` | gathering announcement, slide 4 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `marks/logo-mark-dark.svg` | shared fields, city, event_name, date_line, photo. Set accent "olive" |
-| `venue` | gathering announcement, slide 2 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `marks/logo-mark-dark.svg` | shared fields, title (first line, ink), title_accent (second line, accent colour), photo |
+| `announcement_cover` | gathering announcement, slide 1 | Cover lockup, no header | `_slide.html`, `_base_card.html`, `_lockup.html` | `renders/<country>.png`, `washes/*.jpg (an ink wash, when there is no render)` | country, country_name, dates, year |
+| `announcement_details` | gathering announcement post, slide 2 | Announcement post band | `_post_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `symbols/canva-location-symbol.png` | — |
+| `announcement_news` | gathering announcement post, slide 1 | Announcement post band | `_post_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `marks/canva-squiggle.png` | — |
+| `camp_activities` | camp announcement, slide 4 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Activities"), text, photos (up to 7) |
+| `camp_announcement` | camp announcement, slide 6 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-ink-render.png` | shared fields, camp_name, line (optional), logo (the wordmark), figure (optional: the partner's mark, set large and turned, as Canva does) |
+| `camp_cover` | camp announcement, slide 1 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, camp_name, photo, logo |
+| `camp_join` | camp announcement, slide 5 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-bottom.png`, `washes/canva-wash-header.png` | shared fields, title (default "How to join"), text, logo |
+| `camp_lead_cover` | camp lead cover, slide 1 | Cover lockup, no header | `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-lead-wash.png` | — |
+| `camp_leader` | camp announcement, slide 2 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Camp leader"), text, photo |
+| `camp_venue` | camp announcement, slide 3 | Camp header | `_camp_slide.html`, `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | `washes/canva-wash-header.png` | shared fields, title (default "Venue"), text, photo |
+| `camps` | gathering announcement, slide 5 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, camp_count, theme_count, hex_cells (14 entries, logo data URLs then blanks; the renderer pads `logos` to that) |
+| `carousel_closing` | photo carousel, slide 4 | Its own | `_carousel_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html`, `_iv_img.html` | — | — |
+| `carousel_cover` | photo carousel, slide 1 | Its own | `_carousel_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-header.png` | — |
+| `carousel_photo_bottom` | photo carousel, slide 3 | Its own | `_carousel_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-header.png` | — |
+| `carousel_photo_top` | photo carousel, slide 2 | Its own | `_carousel_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-header.png` | — |
+| `event` | gathering announcement, slide 4 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, city, event_name, date_line, photo. Set accent "olive" |
+| `info_list` | info card, slide 2 | Its own | `_info_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-wash-info.png` | — |
+| `info_plain` | info card, slide 1 | Its own | `_info_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `marks/logo-mark-white.svg`, `washes/canva-wash-info.png` | — |
+| `interview_cover` | interview, slide 1 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/logo-mark-dark.svg`, `washes/canva-interview-wash.png` | — |
+| `interview_question` | interview, slide 4 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
+| `interview_testimonials` | interview, slide 2 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | `marks/canva-interview-hexagon.png` | — |
+| `interview_topic` | interview, slide 3 | Its own | `_interview_slide.html`, `_slide.html`, `_base_card.html`, `_iv_img.html`, `_lockup.html` | — | — |
+| `linkedin_banner` | linkedin banner, slide 1<br>linkedin banner, slide 4 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | `washes/canva-wash-header.png` | — |
+| `linkedin_banner_dark` | linkedin banner, slide 3<br>linkedin banner, slide 6 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | — | — |
+| `linkedin_banner_large` | linkedin banner, slide 2<br>linkedin banner, slide 5 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | `washes/canva-wash-header.png` | — |
+| `linkedin_profile_cover` | linkedin profile cover, slide 2<br>linkedin profile cover, slide 3<br>linkedin profile cover, slide 4<br>linkedin profile cover, slide 5<br>linkedin profile cover, slide 6 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_banner_lockup.html` | `washes/canva-wash-info.png` | — |
+| `linkedin_profile_cover_honeycomb` | linkedin profile cover, slide 1 | Its own | `_banner_slide.html`, `_slide.html`, `_base_card.html`, `_cover_honeycomb.html`, `_banner_lockup.html` | `marks/logo-mark-white.svg` | — |
+| `photo_single` | single photo, slide 1<br>single photo, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
+| `quote_long` | testimonial quote, slide 2 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | `washes/canva-quote-wash.png` | — |
+| `quote_short` | testimonial quote, slide 1 | Its own | `_quote_slide.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
+| `tall_cover_cream` | tall cover, slide 1 | Its own | `_tall_cover.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
+| `tall_cover_dark` | tall cover, slide 3 | Its own | `_tall_cover.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
+| `tall_cover_olive` | tall cover, slide 2 | Its own | `_tall_cover.html`, `_slide.html`, `_base_card.html`, `_lockup.html` | — | — |
+| `venue` | gathering announcement, slide 2 | Standard header | `_slide.html`, `_base_card.html`, `_header.html`, `_lockup.html` | — | shared fields, title (first line, ink), title_accent (second line, accent colour), photo |
 | `venue_reasons` | gathering announcement, slide 3 | No header | `_slide.html`, `_base_card.html` | `marks/logo-mark-deep-olive.svg` | shared fields, venue_name, town, reasons (list), photos (up to 3) |
 
 ## Shared pieces, and what uses them
@@ -57,11 +101,21 @@ A change to one of these changes every template listed beside it: render all of 
 
 | Piece | Used by |
 |---|---|
-| `_base_card.html` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue`, `venue_reasons` |
+| `_banner_lockup.html` | `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb` |
+| `_banner_slide.html` | `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb` |
+| `_base_card.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue`, `venue_reasons` |
 | `_camp_slide.html` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
+| `_carousel_slide.html` | `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top` |
+| `_cover_honeycomb.html` | `linkedin_profile_cover_honeycomb` |
 | `_header.html` | `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
-| `_lockup.html` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
-| `_slide.html` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue`, `venue_reasons` |
+| `_info_slide.html` | `info_list`, `info_plain` |
+| `_interview_slide.html` | `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
+| `_iv_img.html` | `carousel_closing`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic` |
+| `_lockup.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue` |
+| `_post_slide.html` | `announcement_details`, `announcement_news` |
+| `_quote_slide.html` | `photo_single`, `quote_long`, `quote_short` |
+| `_slide.html` | `announcement_cover`, `announcement_details`, `announcement_news`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_lead_cover`, `camp_leader`, `camp_venue`, `camps`, `carousel_closing`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `event`, `info_list`, `info_plain`, `interview_cover`, `interview_question`, `interview_testimonials`, `interview_topic`, `linkedin_banner`, `linkedin_banner_dark`, `linkedin_banner_large`, `linkedin_profile_cover`, `linkedin_profile_cover_honeycomb`, `photo_single`, `quote_long`, `quote_short`, `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive`, `venue`, `venue_reasons` |
+| `_tall_cover.html` | `tall_cover_cream`, `tall_cover_dark`, `tall_cover_olive` |
 
 ## Brand graphics, and what uses them
 
@@ -69,10 +123,18 @@ Every template loads `masks/cut-mask-bottom.svg`, `masks/cut-mask-top.svg` (from
 
 | Graphic (in `assets/`) | Used by |
 |---|---|
-| `marks/logo-mark-dark.svg` | `announcement_cover`, `camp_activities`, `camp_announcement`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `camps`, `event`, `venue` |
+| `marks/canva-interview-hexagon.png` | `interview_question`, `interview_testimonials` |
+| `marks/canva-squiggle.png` | `announcement_news` |
+| `marks/logo-mark-dark.svg` | `interview_cover` |
 | `marks/logo-mark-deep-olive.svg` | `venue_reasons` |
+| `marks/logo-mark-white.svg` | `info_plain`, `linkedin_profile_cover_honeycomb` |
 | `renders/<country>.png` | `announcement_cover` |
+| `symbols/canva-location-symbol.png` | `announcement_details` |
 | `washes/*.jpg (an ink wash, when there is no render)` | `announcement_cover` |
+| `washes/canva-interview-wash.png` | `interview_cover` |
+| `washes/canva-lead-wash.png` | `camp_lead_cover` |
+| `washes/canva-quote-wash.png` | `quote_long` |
 | `washes/canva-wash-bottom.png` | `camp_join` |
-| `washes/canva-wash-header.png` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue` |
+| `washes/canva-wash-header.png` | `camp_activities`, `camp_cover`, `camp_join`, `camp_leader`, `camp_venue`, `carousel_cover`, `carousel_photo_bottom`, `carousel_photo_top`, `linkedin_banner`, `linkedin_banner_large` |
+| `washes/canva-wash-info.png` | `info_list`, `info_plain`, `linkedin_profile_cover` |
 | `washes/canva-wash-ink-render.png` | `camp_announcement` |

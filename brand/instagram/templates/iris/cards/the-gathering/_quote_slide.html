@@ -1,0 +1,41 @@
+{% extends "iris/cards/the-gathering/_slide.html" %}
+{% load iris_card_tags %}
+{% comment %}
+The quote slides' shared base (Canva: For METIS – Testimonial and Quote,
+DAHdbEiNeG8, both pages): a full-bleed photo, a dark fade, white type, and the
+"quote lockup" (_lockup.html with quote=True): the official mark, a thin rule,
+and a larger wordmark (THE / GATHERING at 0.571 x the mark's height, Canva's own
+proportions for these two slides), all white. The country shows in the country
+logo only: for a country other than global its word goes under GATHERING in the
+country's light colour; there is no country tint anywhere else.
+
+Context: photo (and, to match Canva's crop of one particular photo, photo_left,
+photo_top, photo_w, photo_h in px), country, country_name (shared fields).
+Each page sets its own lockup place in {% block lockup %}.
+{% endcomment %}
+{% block card_class %} quote-card{% endblock %}
+{% block band %}
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@1,400&family=Red+Hat+Text:wght@500&display=swap" rel="stylesheet">
+<style>
+.card.quote-card { background: #122a36; overflow: hidden; --light: hsl(from var(--accent) h s 65%); }
+.q-photo { position: absolute; overflow: hidden; z-index: 0; background:
+  linear-gradient(140deg, color-mix(in oklab, var(--tg-turquoise) 55%, var(--tg-green-900)), var(--tg-green-900)); }
+.q-photo img { position: absolute; display: block; max-width: none; }
+.q-photo img.cover { width: 100%; height: 100%; object-fit: cover; left: 0; top: 0; }
+.q-photo:not(:has(img))::after { content: "photo"; position: absolute; inset: 0; display: grid; place-items: end end; padding: 0 66px 110px 0;
+  font-family: var(--mono); font-size: 26px; letter-spacing: .08em; text-transform: uppercase; color: rgba(246,247,238,.55); }
+/* Quote lockup: sizes in units of the mark's height h (Canva: h 90.38, words 51.6px,
+   rule 2px at x +111.6, words at x +143.2, first line 11.2px above the mark's top). */
+.quote-card .tg-lockup.tg-quote { --fs: calc(var(--h) * 0.571); --cap: calc(var(--h) * -0.124); letter-spacing: 0; z-index: 4; }
+.quote-card .tg-quote .tg-rule { left: calc(var(--h) * 1.2346); width: 2px; background: var(--light); }
+.quote-card .tg-quote .tg-words { left: calc(var(--h) * 1.5843); }
+.quote-card .tg-quote .tg-name { color: #fff; font-weight: 600; }
+.quote-card .tg-quote .tg-country { color: var(--light); margin-top: 0; }
+.q-text { position: absolute; z-index: 3; margin: 0; color: #fff; font-family: var(--serif); font-weight: 400; letter-spacing: -0.002em; }
+.q-sub  { position: absolute; z-index: 3; margin: 0; color: #fff; font-family: var(--display); }
+.q-name { font-family: "Red Hat Text", var(--display); }
+</style>
+<div class="q-photo" style="{% block photo_box %}left:0; top:0; width:1080px; height:1350px;{% endblock %}">{% if photo %}<img {% if photo_w %}style="left:{{ photo_left }}px; top:{{ photo_top }}px; width:{{ photo_w }}px; height:{{ photo_h }}px"{% else %}class="cover"{% endif %} src="{{ photo }}" alt="">{% endif %}</div>
+{% block fade %}{% endblock %}
+{% block lockup %}{% endblock %}
+{% endblock %}
