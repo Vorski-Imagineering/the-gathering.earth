@@ -1,0 +1,217 @@
+---
+/*
+  The Gathering Czechia 2027, rebuilt from the Canva design DAHA7GORzVg, pages 1 to 17 (pages 18 to
+  23 are an older Portugal page left in the design). Canva's words, except:
+  - the role email address is not published; the FAQ answer points to the waiting list form
+  - the menu, header and footer are the site's shared ones; the DNA section is the shared one
+*/
+import Page from '../../layouts/Page.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Dna from '../../components/Dna.astro';
+import HexDefs from '../../components/HexDefs.astro';
+import HexPhotos from '../../components/HexPhotos.astro';
+import HexStage from '../../components/HexStage.astro';
+import EditionHexes from '../../components/EditionHexes.astro';
+import SideHexes from '../../components/SideHexes.astro';
+import '../../styles/page-blocks.css';
+const here = 'czechia/';
+const join = 'https://app.the-gathering.earth/invite/2027-czechia/';
+const cz = 'images/pages/czechia/';
+const home = '../images/pages/home/';
+// name, place on Canva's ring (x, y), and 'l' where the text starts at x instead of centring on it
+const fields: [string, number, number, string?][] = [
+  ['Indigenous Knowledge', 642, 40], ['Sustainability', 459, 81], ['Regenerative Leadership,<br> Teams &amp; Organisations', 330, 150],
+  ['Circular Economy', 343, 221], ['Regenerative Finance', 312, 275], ['Bioregionalism', 317, 328], ['Spirituality', 367, 381],
+  ['Plant Medicine', 380, 435], ['Ecosystem Mapping<br> &amp; Weaving', 489, 506], ['Regenerative Travel &amp; Tourism', 768, 71, 'l'],
+  ['Regenerative Agriculture<br> &amp; Ecosystem Restoration', 846, 136, 'l'], ['Biophilic Design', 877, 208, 'l'],
+  ['Regenerative Marketing,<br> Storytelling &amp; Communications', 877, 278, 'l'], ['Post-growth', 870, 347, 'l'], ['Inner Development Goals', 845, 401, 'l'],
+  ['Regenerative Art', 805, 454, 'l'], ['Regenerative Education<br> &amp; Learning', 786, 525],
+];
+// icon, words, place in the honeycomb (column, row)
+const activities: [string, string, number, number][] = [
+  ['Presentations', 'Project<br>Presentations', 1, 0], ['Dialogue', 'Questions<br>&amp; Dialogue', 3, 0], ['Circles', 'Circles', 5, 0], ['Celebration', 'Celebration', 7, 0],
+  ['Networking', 'Ecosystem Building<br>&amp; Network Weaving', 2, 1], ['yinyang', '', 4, 1], ['Art', 'Art', 6, 1],
+  ['Workshops', 'Workshops<br>Case Clinics', 1, 2], ['Thinktank', 'Think Tanks<br>Workshops<br>Masterclasses', 3, 2], ['Wellness', 'Wellness<br>Mindfulness<br>Fitness', 5, 2], ['Dance', 'Dance', 7, 2],
+];
+const icon = (n: string) => `-webkit-mask-image:url(../style/assets/icons/program/${n}.svg);mask-image:url(../style/assets/icons/program/${n}.svg)`;
+const amenities = [['Forest', 'MAG5_xYnyS0-forest'], ['Parking', 'MAG5__vMdLM-parking'], ['Camping', 'MAG5_0pILHI-camping'], ['Toilets', 'MAG5_5hoMCQ-toilets'], ['Showers', 'MAG5_3k7Hbc-shower'], ['Food Vendors', 'MAG5_zuLiek-food'], ['Community Kitchens', 'MAG5_ztoJjw-kitchen'], ['Gathering Space', 'MAG5_zGNxNc-gathering'], ['Power', 'MAG5_7riMSo-power'], ['WiFi', 'MAG5_-nxQE4-shower-1']];
+---
+<Page page="czechia">
+<HexDefs />
+<div class="pb">
+<div class="pb-hero">
+  <img src="../images/pages/brand/MAG37kbMIaA-leebenr-Simple-Japanese-minimalist-poste.webp" alt="">
+  <Header here={here} country="czechia" />
+  <div class="pb-in pb-hero-copy sides">
+    <h1>Co-Creating<br><span>Regenerative<br>Futures</span></h1>
+    <p class="when"><b>COMING – 2027</b>Zámek Hostačov<br>Czechia</p>
+  </div>
+</div>
+<main>
+<section><div class="pb-in pb-split">
+  <div><h2>What is<br><span>The Gathering?</span></h2><p class="lead">How do we gather to connect for action, to build ecosystems of collaboration?</p></div>
+  <div>
+    <p>Humanity is in the depths of a meta-poly crisis and the only path forward is through a great transformation.</p>
+    <p>Across the world, a growing wave of people, organisations, and communities is exploring new ideas, systems, and cultures that move beyond sustainability toward regeneration.</p>
+    <p>Humans intrinsically need gatherings to nourish them. Spaces to meet, reflect, learn, and imagine the future together.</p>
+    <p>The Gathering is one of those spaces.</p>
+    <p>Part conference, part festival, part learning ecosystem, it brings together changemakers, creators, communities, and organisations who are exploring how we might live, collaborate, and connect differently.</p>
+    <p>For five days, participants come together in nature to exchange ideas, experiment with new formats of learning, and build relationships that can support the transitions ahead.</p>
+    <p style="text-align:right;max-width:none"><strong>The Gathering invites us to<br><span class="tag">connect for action</span></strong></p>
+  </div>
+</div></section>
+
+<section class="pb-cream pb-over" style="--top:clamp(90px,26vw,400px)">
+  <div class="pb-in">
+    <h2>The Gathering Czechia 2027</h2>
+    <p><strong>5 days.<br>3 main camps.<br>200 changemakers.<br>8+ countries.<br>Co-created camps, workshops, circles, and sessions.</strong></p>
+    <div class="pb-themes">
+      <h3 class="q">What are the <span>main themes?</span></h3>
+      <h3>Future of Learning in a Time of Transition</h3>
+      <p>As ecological, social, and economic systems shift, education can no longer remain static — and neither can the ways we learn, teach, and lead.</p>
+      <p>This camp explores how learning can reconnect us with nature, community, place, and ourselves — and become a force for real-world transformation. Across communities, organisations, and everyday life, we ask what kinds of knowledge, skills, and ways of relating are needed to navigate uncertainty and build regenerative futures.</p>
+      <p>We invite educators, facilitators, founders, and practitioners to bring their questions, practices, and experiments into this space.</p>
+      <h3>Inner Foundations for Regenerative Change</h3>
+      <p>Outer change starts from within. As we work to transform our systems, organisations, and communities, the inner capacities we cultivate — our attention, sense of self, and relationships — enhance our abilities to contribute to the world.</p>
+      <p>This camp explores how we bring presence, resilience, and regenerative ways of being into everyday life across the layers of our identity: self, community, work, society, and the wider web of life.</p>
+      <p>How do we learn from natural patterns and embody them in how we relate, lead, and collaborate? How do we move from a story of separation towards a more relational, interconnected way of being in times of transition?</p>
+    </div>
+  </div>
+  <HexStage here={here} h={841} items={[[cz + 'MAHA2SLRq4E.webp', 'The lake and meadow at Zámek Hostačov, seen from above', 862.5, 0, 517], ['logo', '', 840.0, 535.0, 270], [cz + 'MAHBN7Tfdrk.webp', 'People talking in a circle of chairs in front of white tents', 1132.0, 535.0, 270]]} />
+  <div class="pb-in" style="margin-top:40px">
+    <div class="pb-ai"><h3>AI for sense making, collaboration and wisdom</h3>
+      <p>AI is shaping how we make sense of the world — and how we act within it. As it becomes embedded in decision-making, coordination, and resource flows, the question is not whether it will shape the future, but how.</p>
+      <p>This camp explores AI as a tool for sense-making, collaboration, and wisdom — supporting clearer thinking, deeper listening, and more effective collective action. We are interested in systems that strengthen human judgment rather than replace it, and that help groups move from insight to aligned action.</p>
+      <p>What does it take to build AI that supports wiser decisions and more truthful systems? How can it help communities and organisations act together with more coherence and care?</p></div>
+    <div class="pb-ready"><p>If you’re ready <strong>to build the foundations for a regenerative society...</strong></p>
+      <a class="tg-btn tg-btn--tickets" href={join}>Join the waiting list for 2027</a></div>
+  </div>
+</section>
+
+<section class="pb-cream" style="padding-top:0"><div class="pb-in"><h2><span>2025 edition</span></h2></div>
+  <EditionHexes here={here} alts={['Four people in a close group hug', 'People talking in a circle of chairs in front of white tents', 'Four people sitting on the ground, laughing', 'People gathered around a white camper van', 'A large circle of people under an open tent strung with lights', 'People sitting in a circle on rugs under a tent', 'A smiling woman playing a hand drum', 'A wooden bar with a handwritten drinks menu']} />
+</section>
+
+<section style="padding-bottom:24px"><div class="pb-in">
+  <h2>Connecting ecosystems</h2>
+  <p class="lead tag" style="font-weight:400">The Gathering brings together people across all fields of systems change.</p></div>
+  <div class="pb-wheel" style="margin-top:32px">
+    <svg viewBox="470 85 366 320" preserveAspectRatio="xMidYMid meet" class="arcs" aria-hidden="true" fill="none" stroke="#192f2b" stroke-width="29" stroke-linecap="round"><path d="M491.500 268A161.500 161.500 0 0 1 814.500 268" /><path d="M536.500 268A116.500 116.500 0 0 0 769.500 268" /></svg>
+    <img class="mark" src="../style/assets/logo-mark-dark.svg" alt="">
+    <ul>{fields.map(([f, x, y, l]) => <li class={l} style={`--x:${x};--y:${y}`} set:html={f} />)}</ul>
+  </div>
+</section>
+
+<section class="pb-photo" style="--below:var(--white)">
+  <img src="../images/pages/home/MAGKfZTQJH8.webp" alt="People talking around low wooden tables under a sun sail" loading="lazy">
+  <div class="pb-in"><div class="copy">
+    <h2>The <span>How</span></h2>
+    <p><strong>Each ticket holder is considered a co-creator of the Gathering.</strong></p>
+    <p>By purchasing a ticket, you become part of a shared experiment. You are invited to reflect on what you would like to bring: a workshop, a practice, a conversation, an idea, an artwork, music, a stand, or something entirely your own. Your presence is part of the design.</p>
+    <p>By joining a camp, you gain access to the entire venue and the full programme — from open sessions to more intimate camp-based experiences. Camps are self-organised spaces of exploration, collaboration, and inquiry, woven into the wider ecosystem of the event.</p>
+    <p>This is a place to share questions as much as answers. To offer support and to ask for it. To design moments that connect you with people, ideas, and possibilities that might not meet elsewhere.</p>
+  </div></div>
+</section>
+
+<section><div class="pb-in pb-split mid">
+  <HexPhotos here={here} photos={[[cz + 'MAHBN7D00Ow.webp', 'A large circle of people under an open tent strung with lights']]} size="min(100%,360px)" />
+  <div>
+    <h3>What is a Camp?</h3>
+    <p>A camp is your <strong>temporary home</strong> at the gathering. A place to sleep, eat, relax, meet; a place to host activities &amp; events.</p>
+    <hr class="pb-rule">
+    <h3>Choosing your Camp...</h3>
+    <p>Selecting the camp you want to be a part of means that you are making a meaningful choice about the regenerative theme that you are most passionate about, the people you are most excited to co-create with and the sub-culture you most identify with.</p>
+  </div>
+</div></section>
+
+<section class="pb-cream">
+  <ul class="tg-comb prog-comb" aria-label="What happens at the Gathering" data-comb='{"w":266,"gap":9,"min":150,"design":{"from":821,"width":1440,"left":10}}'>
+    {activities.map(([n, words, c, r]) => n === 'yinyang'
+      ? <li class="prog-centre" data-c={c} data-r={r}><span>being &amp; doing</span><img src="../images/yin-yang.svg" alt="" width="149" height="149"><span>mind &amp; body</span></li>
+      : <li class="tg-hx tg-hx--light tg-hx--tile" data-c={c} data-r={r}><span class="tg-icon" style={icon(n)}></span><span set:html={words} /></li>)}
+    <li class="tg-hx tg-hx--plain prog-logo" data-deco data-c="0" data-r="1" aria-hidden="true"><img src="../style/assets/logo-mark-white.svg" alt=""></li>
+    <li class="tg-hx tg-hx--plain prog-logo" data-deco data-c="8" data-r="1" aria-hidden="true"><img src="../style/assets/logo-mark-white.svg" alt=""></li>
+  </ul>
+</section>
+
+<section class="pb-cream pb-over" id="land" style="--top:clamp(40px,7vw,100px)"><div class="pb-in">
+  <div class="pb-land">
+    <h2>The <span>Land</span></h2>
+    <p class="lead">The Gathering Czechia 2027 will take place in a magical place of <a href="https://www.hostacov.com/" target="_blank" rel="noopener">Zámek Hostačov</a>, offering easy access and an immersive experience into nature.</p>
+    <p><strong>Amenities available on-site:</strong><br>Parking, catering, showers and bathrooms, access to drinking water, (limited) electricity, indoor rooms, campsite, glamping (at extra cost), van camping, indoor and outdoor workshop spaces, a lake to swim in, a forest to walk through and much to explore.</p>
+    <ul class="pb-icons">{amenities.map(([l, i]) => <li><img src={`${home}${i}.webp`} alt="" loading="lazy">{l}</li>)}</ul>
+  </div>
+</div>
+  <HexStage here={here} h={722} items={[[cz + 'MAHA2SLRq4E.webp', 'The lake and meadow at Zámek Hostačov, seen from above', 971.0, 0.0, 492], ['logo', '', 835.0, 86.0, 118], [cz + 'MAHBO8g8ZB4.webp', 'A bright château salon with tall windows and chandeliers', 703.0, 206.5, 250], [cz + 'MAHBOzDzeic.webp', 'A pond among trees in spring', 569.0, 438.6, 250], [cz + 'MAHBO7zADoY.webp', 'A vaulted room with sofas and floor cushions', 837.0, 438.6, 250]]} />
+</section>
+
+<section id="get-involved"><div class="pb-in">
+  <h2>Ways to <span>get involved</span></h2>
+  <div class="pb-grid">
+    <div class="pb-way"><h4>Host a camp</h4><article class="pb-card"><p><strong>The Gathering is co-created.</strong></p><p>Design and lead a thematic camp aligned with one of the three main themes. Invite contributors from your network and shape an immersive learning journey in collaboration with others.</p><p>Camp hosts help shape the programme, gain visibility within the regenerative ecosystem in Czechia and the wider CEE region, and build a community of collaborators.</p></article></div>
+    <div class="pb-way"><h4>Join as a participant</h4><article class="pb-card"><p><strong>The Gathering is participatory.</strong></p><p>Join a camp-based, immersive experience exploring regenerative cultures and systemic change. Engage in workshops, dialogue, and hands-on sessions — and bring your own perspective, skills, and questions into the space.</p><p>Participants contribute to the collective learning journey while building meaningful connections within an emerging regenerative ecosystem.</p></article></div>
+    <div class="pb-way"><h4>Become a partner</h4><article class="pb-card"><p><strong>The Gathering is built through aligned partnerships.</strong></p><p>Support the experience through financial or in-kind contributions and actively participate in shaping its direction. Partners can contribute resources, expertise, or networks.</p><p>Partnership offers visibility and meaningful association with one of the first regenerative movements in Czechia and the wider CEE region.</p></article></div>
+  </div>
+  <div class="pb-center"><div class="pb-actions"><a class="tg-btn" href={join}>Join the waiting list for 2027</a></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="pb-in pb-center">
+  <h2>Our <span>Partners</span></h2>
+  <p>We understand, it’s important to know <span class="tag">who will be there</span>.</p>
+  <p>Our network of camp builders is growing every day: get in touch if you want to <span class="tag">join the ecosystem!</span></p>
+  <div class="pb-logos few">
+    <a href="https://innerdevelopmentgoals.cz/Home" target="_blank" rel="noopener"><img src="../images/pages/czechia/MAHGFbGIRpk.webp" alt="Inner Development Goals, Czechia Center" loading="lazy"></a>
+    <a href="https://coherence.tv/" target="_blank" rel="noopener"><img src="../images/pages/czechia/MAHGFSFwv0s.webp" alt="Coherence" loading="lazy"></a>
+    <a href="https://www.aeternum.life/" target="_blank" rel="noopener"><img src="../images/pages/czechia/MAHGFWy1ycY.webp" alt="Aeternum Life" loading="lazy"></a>
+    <a href="https://luma.com/1sj8pjaa" target="_blank" rel="noopener"><img src="../images/pages/czechia/MAHGKzPg67E.webp" alt="HOLA*" loading="lazy"></a>
+  </div>
+  <p style="margin-top:28px"><strong>...more coming soon!</strong></p>
+</div></section>
+
+<section><div class="pb-in"><h2>Join the <span>Gathering Czechia</span></h2></div>
+  <SideHexes here={here} alts={['People working together with straw in a field', 'A woman working on a laptop at an outdoor table', 'Many hands holding soil together', 'People talking around low wooden tables under a sun sail', 'A musician playing a kora outside a tent', 'People meditating together']}>
+    <h4>Join a Camp</h4>
+    <p>Browse through the camps that have committed to the Gathering and buy a ticket to the one that you resonate with the most.</p>
+    <p>Camp ticket prices vary as each camp offers a unique, customized experience for its participating co-creators.</p>
+    <p class="tag">Included:</p>
+    <ul class="checks"><li>5 days at Zámek Hostačov</li><li>Accommodation (château rooms or glamping)</li><li>All meals &amp; catering</li><li>Access to all camps and sessions</li></ul>
+    <img class="mark" src="../style/assets/logo-mark-white.svg" alt="">
+    <div class="pb-actions"><a class="tg-btn tg-btn--tickets" href={join}>Reach out</a></div>
+  </SideHexes>
+</section>
+
+<section id="faq"><div class="pb-in pb-faq">
+  <img class="mark" src="../style/assets/logo-mark-dark.svg" alt="">
+  <h2>FAQ</h2>
+  <p class="lead tag" style="font-weight:400">Questions? We've got answers.</p>
+  <div class="pb-qa one" style="margin-top:32px">
+    <div><h3>Who is this for?</h3><p>Anyone building toward a better future — educators, designers, technologists, activists, entrepreneurs, mental health practitioners, farmers, community leaders, creatives, seekers. If you're working on meaningful change in any form, you belong here.</p></div>
+    <div><h3>What does my ticket include?</h3><p>Five days at Zámek Hostačov: accommodation (château rooms or glamping options), all meals, and full access to all camps and sessions. You'll choose a camp based on your interests.</p></div>
+    <div><h3>Do I need to prepare anything before coming?</h3><p>No formal preparation needed. But think about what you'd like to bring — a practice, a conversation, an idea, a skill. Every participant is invited to contribute something, however small.</p></div>
+    <div><h3>Is this a conference? A festival?</h3><p>Both. It's a co-created camp gathering. Part learning, part community, part retreat, part co-working — woven together in nature over five days.</p></div>
+    <div><h3>What languages will it be in?</h3><p>Primarily English, with Czech sessions within some camps.</p></div>
+    <div><h3>I'm not sure if it's right for me.</h3><p>Join one of our free online intro calls — 30 minutes with the team, ask your questions, meet some of the community.</p></div>
+    <div><h3>The ticket price is a stretch for me.</h3><p>We have sliding-scale options and contribution agreements for people bringing significant value to the programme. <a href={join}>Write to us through the waiting list form</a>.</p></div>
+    <div><h3>How do I get there?</h3><p>Zámek Hostačov is 70 minutes from Prague by car. We'll share detailed transport info (including carpooling coordination) with registered participants.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="pb-meet">
+  <HexStage here={here} h={569} items={[[cz + 'MAHDK9xjfBI.webp', '', 378.0, 0.0, 284], [cz + 'MAHDXcdF2Os.webp', '', 678.0, 0.0, 284], ['logo', '', 533.5, 259.7, 273]]} />
+  <h2>Meet<br><span>the team</span></h2>
+  <a class="n1" href="https://www.linkedin.com/in/dolejsvladimir/" target="_blank" rel="noopener">Vladimir<br> Dolejs</a>
+  <a class="n2" href="https://www.linkedin.com/in/nikol-cvrckova" target="_blank" rel="noopener">Nikol<br> Cvrckova</a>
+  <a class="tg-btn tg-btn--tickets" href={join}>Partner up with us!</a>
+</div></section>
+
+<section class="pb-photo big" style="--below:#081211">
+  <img src="../images/pages/home/MAGJyoa1fHE.webp" alt="A group of people talking outdoors at a Gathering" loading="lazy">
+  <div class="pb-in"><div class="copy"><h2>Our<br><span>Vision</span></h2><p class="lead">Catalyse the emergence of a regenerative ecosystem of collaboration.</p></div></div>
+</section>
+</main>
+</div>
+<Dna here={here} />
+<Footer here={here} />
+<script is:inline src="../style/hex.js"></script>
+</Page>

@@ -50,18 +50,15 @@ export const ROUTES = {
     title: "Podcasts · The Gathering",
     description: "The Gathering's podcasts: listen to systems change ecosystem weavers and event organisers.",
   },
-  portugal: {
+  czechia: {
     group: 'Gatherings',
-    title: 'The Gathering Portugal 2027 · 10 to 16 May 2027',
-    description: 'A seven-day temporary village in nature in Portugal, 10 to 16 May 2027: The Gathering of Tribes welcomes change makers, communities and organisations.',
-    alternates: [['en', 'portugal'], ['pt', 'portugal-pt']],
+    title: 'The Gathering Czechia 2027 · Co-creating regenerative futures',
+    description: 'Five days at Zámek Hostačov, Czechia, in 2027: camps, workshops and circles on learning, inner foundations and AI for collaboration. Join the waiting list.',
   },
-  'portugal-pt': {
-    group: 'Gatherings',
-    title: 'The Gathering Portugal 2027 · em português',
-    description: 'Um catalisador de mudança em Portugal: The Gathering reúne mudadores, comunidades e organizações numa aldeia temporária de sete dias na natureza.',
-    lang: 'pt',
-    alternates: [['en', 'portugal'], ['pt', 'portugal-pt']],
+  brand: {
+    group: 'The Gathering',
+    title: 'Brand guidelines · The Gathering',
+    description: 'The Gathering’s 2025 brand guidelines: logo, colours, typography, imagery, graphics, icons, buttons and templates.',
   },
   'host-invite': {
     group: 'Get involved',
@@ -72,11 +69,6 @@ export const ROUTES = {
     group: 'Get involved',
     title: 'Partnership invitation · The Gathering',
     description: 'Partner up as a camp leader in The Gathering: an invitation to organisations working on a better future for humanity.',
-  },
-  nft: {
-    group: 'Other pages',
-    title: 'Genesis Pass: The Gathering Portugal 2026 NFT',
-    description: 'A limited NFT pass, sold on OpenSea and capped at 54, for those who wish to steward the emergence of The Gathering in Portugal in 2026.',
   },
 } satisfies Record<string, Route>;
 

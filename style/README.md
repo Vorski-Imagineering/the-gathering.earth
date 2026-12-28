@@ -190,7 +190,7 @@ A honeycomb. `hex.js` places the hexagons (load it at the end of the page):
 - `design`: from `from` px of width up, the designer's layout, scaled to the width. Read each
   hexagon's place off the design: `data-c` = (its left − `left`) ÷ half the column pitch,
   `data-r` = its row. `w` and `gap` are the design's hexagon width and gap (DNA: 483 and 33;
-  programme: 266 and 9, with `"row":0.887`).
+  programme: 266 and 9, like every honeycomb with the same gap on all six sides).
 - Narrower, the comb re-flows: as many per row as fit (n, n−1, n…), then a ladder, then one
   column while a whole hexagon still fits (`min`), then a stack. In the stack, a text hexagon
   keeps its head and foot inside the shape and its text follows below.

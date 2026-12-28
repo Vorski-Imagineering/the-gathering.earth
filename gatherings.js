@@ -10,7 +10,7 @@
 window.GATHERINGS = [
   { place: "USA",      dates: "Oct 12–18, 2026", ends: "2026-10-18", link: "https://www.regenworld.net" },
   { place: "Mexico",   dates: "Oct 23–27, 2026", ends: "2026-10-27", link: "/mexico" },
-  { place: "Portugal", dates: "May 10–16, 2027", ends: "2027-05-16", link: "https://gatheringoftribes.world" },
+  { place: "Portugal", dates: "May 10–16, 2027", ends: "2027-05-16", link: "https://gatheringoftribes.world/" },
   { place: "Czechia",  dates: "2027",            ends: "2027-12-31", link: "/czechia" },
 ];
 

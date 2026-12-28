@@ -1,0 +1,20 @@
+---
+/* Hexagons at the exact places the Canva design puts them. Numbers are pixels on Canva's 1366px page:
+   `w`/`h` is the stage, each item is [picture, alt, x, y, width]. Everything scales with the stage.
+   `flat` turns the hexagons on their side. Places come from src/lib/hexes.ts where a group has more than two.
+   The picture 'logo' is the brand symbol, 'logo-white' the reversed one, 'logo-pale' the pale one. */
+import { rootOf } from '../lib/layout';
+interface Props { here: string; h: number; w?: number; items: [string, string, number, number, number][]; class?: string; flat?: boolean }
+const { here, h, w = 1366, items, class: cls, flat } = Astro.props;
+const root = rootOf(here);
+const marks: Record<string, string> = { logo: 'style/assets/logo-mark-dark.svg', 'logo-white': 'style/assets/logo-mark-white.svg', 'logo-pale': 'images/hex-logo-light.svg' };
+const pc = (n: number, of: number) => `${+(n / of * 100).toFixed(3)}%`;
+---
+<div class:list={['pb-stage', cls]} style={`aspect-ratio:${w}/${h}`}>
+  {items.map(([src, alt, x, y, size]) => {
+    const at = `left:${pc(x, w)};top:${pc(y, h)};width:${pc(size, w)}`;
+    return marks[src] ? <img class="mark" style={at} src={root + marks[src]} alt="">
+      : <div class:list={['tg-hex tg-hex--soft', { 'pb-hex-flat': flat }]} style={at}><img src={root + src} alt={alt} loading="lazy"></div>;
+  })}
+  <slot />
+</div>

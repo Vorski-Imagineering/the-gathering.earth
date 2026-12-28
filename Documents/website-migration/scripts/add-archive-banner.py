@@ -14,7 +14,8 @@ YEAR = {'archived-top-page': 2025, 'live-the-gathering-website-rebrand-2025': 20
         'website-coherence-2025-mvp-website': 2025, 'connect-for-action': 2024,
         'guatemala': 2025, 'guatemala-esp': 2025, 'czechia-2025-choose-camp': 2025,
         'czechia2025-coherence-studio': 2025, 'fifth-fire-pilgrimage-2025': 2025,
-        'grandmother-circle-san-marcos': 2025}
+        'grandmother-circle-san-marcos': 2025,
+        'glamping-guide': 2024}
 PAGES = ['2024-participants-guide', '2024-partnership-invitation', '2024-portugal',
          '2024-portugal-camp-build', '2024-portugal-choose-camp',
          '2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal',

@@ -1,0 +1,245 @@
+---
+/*
+  Brand guidelines, rebuilt from the Canva design DAG4ku4VJ9I. Canva's words, except:
+  - the three photo repository buttons and "Access existing graphics" have no link in the design. The team
+    gave the three public MEGA albums on 28 Dec 2026. The Czechia one is the 2025 edition, so the button
+    says '25 where Canva says '26. "Access existing graphics" has no link yet.
+  - eight Canva links are held back until those designs are shared as view only (an empty id = no link)
+  - "Hexagon frame can be found here" is out: that Canva design no longer exists
+  - the menu, header and footer are the site's shared ones
+*/
+import Page from '../../layouts/Page.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import HexDefs from '../../components/HexDefs.astro';
+import HexPhotos from '../../components/HexPhotos.astro';
+import '../../styles/page-blocks.css';
+const here = 'brand/';
+const img = '../images/pages/brand/';
+const logo = '../brand/logos/the-gathering';
+const DRIVE = 'https://drive.google.com/drive/folders/1rBGchz4VR_M9n86qMBpfSSTTHqdr67X7';
+// The team's Canva designs, linked as on the Canva page.
+const canva = (id: string) => `https://www.canva.com/design/${id}/edit`;
+const repositories = [['Portugal’22 repository', 'https://mega.nz/collection/liMCjajT#Jcnys0f8yhDoq61fLtFXbg'], ['Portugal’24 repository', 'https://mega.nz/collection/wilkDA5D#FESEtTh8rocNrIud_agx8g'], ['Czechia’25 repository', 'https://mega.nz/collection/x30HCLJB#nL8MPnsKl-zDyYpKS08YBw']];
+const primary = [['Dark green', '#192F2B'], ['Olive green', '#989B4B'], ['White', '#FFFFFF']];
+const countries = [['Portugal', '#989B4B', 'Olive green '], ['Mexico', '#109367', 'green based on the flag '], ['USA', '#4240BF', ''], ['Guatemala', '#347A9D', 'blue based on flag '], ['Czechia', '#1566BC', ''], ['Pakistan', '#3F925B', '']];
+const grounds = [['Dark green', '#192F2B', ['#FFFFFF']], ['Olive green', '#989B4B', ['#FFFFFF', '#192F2B']], ['Cream', '#E8E0C9', ['#192F2B']], ['Dark olive', '#767A2B', ['#FFFFFF']], ['Green', '#3D7352', ['#FFFFFF']]] as [string, string, string[]][];
+const type = [
+  ['Newsreader', 'Title', 'font-family:var(--font-serif);font-size:64px', '80 pt, weight: regular, line spacing: 1, letter spacing: -20'],
+  ['Red Hat Display', 'Title', 'font-family:var(--font-display);font-weight:300;font-size:64px', '80 pt, weight: light, line spacing: 1, letter spacing: -20'],
+  ['Red Hat Display', 'Heading', 'font-family:var(--font-display);font-size:32px', '32 pt, weight: regular'],
+  ['Red Hat Display', 'Subheading', 'font-family:var(--font-display);font-size:24px', '24 pt, weight: regular'],
+  ['Red Hat Text', 'Body large', 'font-size:20px', '20 pt, weight: regular'],
+  ['Red Hat Text', 'Body (default)', 'font-size:16px', '16 pt, weight: regular'],
+  ['Red Hat Text', 'Body small', 'font-size:12px', '12 pt, weight: regular'],
+];
+const dna = [['Nature', 'nature'], ['Co-creation', 'cocreation'], ['Weaving', 'weaving'], ['Action', 'action'], ['Celebration', 'celebration'], ['Belonging', 'belonging']];
+const facilities = [['Showers', 'MAG5_3k7Hbc-shower'], ['Food', 'MAG5_zuLiek-food'], ['Camping', 'MAG5_0pILHI-camping'], ['Parking', 'MAG5__vMdLM-parking'], ['Kitchen', 'MAG5_ztoJjw-kitchen'], ['Toilets', 'MAG5_5hoMCQ-toilets'], ['Power', 'MAG5_7riMSo-power'], ['Gathering space', 'MAG5_zGNxNc-gathering'], ['Forest', 'MAG5_xYnyS0-forest'], ['WiFi', 'MAG5_-nxQE4-shower-1']];
+const posts = [
+  ['MAHBHzt5i-Q-Screenshot-2026-02-12-at-20-04-46-Single', 'Single Photo Post', 'Single photos capturing important moments from individual Gatherings, captioned with relevant information regarding the photo. These can also be used in Photo Carousel Posts.', ''],
+  ['MAHBH22cBJ0-Screenshot-2026-02-12-at-20-09-10-Ticket', 'Single Announcement Post', 'Single text-based posts that announce something important regarding a local Gathering (such as “Ticket Prices going Up”). The aim is very clearly to inform and update.', ''],
+  ['MAHBH_y9-0g-Screenshot-2026-02-12-at-20-21-56-Testim', 'Quote / Testimonial Post', 'A text based post containing a quotation meaningful to the Gathering or a testimonial offered by a participant/organizer/partner regarding the Gathering.', 'DAHBH6hedq4/jYS_TlGCfCuAeddP6NDf2Q'],
+  ['MAHBH4SIeoQ-Screenshot-2026-02-12-at-20-27-10-Info-P', 'Single Info Post', 'Single slide, text based information post. These are primarily intended to inform about the ideas and vision behind the Gathering, such as the DNA and “Why Gather”.', ''],
+];
+const wide = [
+  ['MAHBH3cOK-4-Screenshot-2026-02-12-at-20-12-56-Announ', 'Carousel Announcement Post', 'Carousel posts that announce a new Gathering, outlining the timings, venue, and camp details. These may vary depending on requirements. These aim to inform and call to participate.', 'DAG4mCIE2lU/xdKxUUDShKiq1jjpxXPxcA'],
+  ['MAHBHxsBEXg-Screenshot-2026-02-12-at-20-31-57-Interv', 'Interview Post', 'Single Graphic posts that feature a specific global/local long form video (usually a team meeting or a call) from youtube, captioned with a summary of the video and a CTA to watch the whole thing. The aim is to both chronicle and promote long form content.', ''],
+];
+const renders = [['MAG37kbMIaA-leebenr-Simple-Japanese-minimalist-poste', 'Global', 'This is a more generic image for the global brand.'], ['MAG37qi3oWU-leebenr-Simple-Japanese-minimalist-poste', 'Guatemala', 'This is a render of Acatenango in Guatemala'], ['MAG37mVAbuc-leebenr-Simple-Japanese-minimalist-poste', 'South Africa', 'This is a render of the Drakensberg Mountains in South Africa.']];
+const symbols = [['MAG4BjrnBAA-leebenr-clean-circular-simplistic-symbol', 'Guatemala, Incas'], ['MAG4BkbX4uk-leebenr-clean-circular-simplistic-symbol', 'Mexico, Aztecs'], ['MAG4BpnB-BA-leebenr-clean-circular-simplistic-symbol', 'South Africa, Ndebele']];
+---
+<Page page="brand">
+<style is:global>
+  .bg-logo { display: grid; place-items: center; min-height: 190px; padding: 28px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--white); }
+  .bg-logo.on-dark { background: var(--dark-green-900); border-color: transparent; }
+  .bg-logo img { width: min(100%, 270px); height: auto; }
+  .bg-logo img.sym { width: 96px; }
+  .bg-sym { grid-template-columns: auto 1fr; }
+  @media (max-width: 820px) { .bg-sym { grid-template-columns: 1fr; } }
+  .bg-dont { position: relative; }
+  .bg-dont svg { position: absolute; inset: 14% 28%; width: 44%; height: 72%; stroke: #e5231b; stroke-width: 9; stroke-linecap: round; }
+  .bg-dont.photo { background: url(../images/circle.jpg) 50% 40% / cover; border: 0; }
+  .pb figure { margin: 0; }
+  .pb figcaption { margin-top: 14px; font-family: var(--font-text); font-size: 16px; line-height: 1.5; }
+  .bg-sw { border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; font-family: var(--font-text); }
+  .bg-sw i { display: grid; place-items: center; height: 96px; font: 400 34px var(--font-serif); }
+  .bg-sw span { display: block; padding: 12px 14px; font-size: 15px; background: var(--white); }
+  .bg-type { display: grid; grid-template-columns: 150px 1fr 240px; gap: 8px 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border-subtle); font-family: var(--font-text); }
+  .bg-type > :last-child, .bg-type > :first-child { font-size: 14px; }
+  .bg-prompt { background: #f1ebd0; border-radius: 10px; padding: 20px 24px; font-style: italic; }
+  .bg-sub { margin-top: 64px !important; }
+  .bg-btns { display: flex; flex-wrap: wrap; gap: 14px 40px; max-width: none !important; margin-top: 24px !important; }
+  .pb a.bg-btn { color: var(--white); text-decoration: none; }
+  .bg-tan { background: #d5a169 !important; border: 0 !important; }
+  .bg-tan > div { display: flex; align-items: center; gap: 34px; color: var(--white); font: 700 22px/1.05 var(--font-display); }
+  .bg-tan small { font-size: inherit; font-weight: 300; }
+  .bg-aa { display: flex; justify-content: center; gap: 60px; max-width: 760px; margin: 24px 0; padding: 0 20px; border-radius: 10px; color: var(--white); font-size: clamp(110px, 17vw, 200px); line-height: 1.2; background: linear-gradient(#ffffff80 0 0) 50% 22% / 95% 1px no-repeat, linear-gradient(#ffffff80 0 0) 50% 80.5% / 95% 1px no-repeat, #29524a; }
+  .bg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 7px; color: var(--white); background: #93bf57; font: 500 15px var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+  @media (max-width: 700px) { .bg-type { grid-template-columns: 1fr; } }
+</style>
+<HexDefs />
+<Header here={here} />
+<div class="pb">
+<main>
+<section class="pb-dark" style="padding:clamp(48px,7vw,96px) 0"><div class="pb-in pb-center">
+  <img src={`${logo}-connect-for-action--on-dark.svg`} alt="The Gathering, connect for action" width="263" height="85" style="margin:0 auto 32px;display:block">
+  <h1>Brand Guidelines</h1></div></section>
+
+<section><div class="pb-in">
+  <h2 class="pb-center">The Gathering<br>ReBrand 2025</h2>
+  <h3>Introduction</h3>
+  <p class="lead">This page describes the 2025 ReBrand of The Gathering - standards and guidelines for The Gathering’s public image, to ensure we present and maintain a solid and consistent brand in public and team communications. Following these guidelines ensures that The Gathering can maximise its reach and impact in brand recall and brand recognition.</p>
+  <h3>Our Vision</h3><p>Catalyse the emergence of a regenerative ecosystem of collaboration.</p>
+</div></section>
+
+<section class="pb-cream" id="logo"><div class="pb-in">
+  <h2>Logo</h2>
+  <div class="pb-split mid bg-sym">
+    <img src="../style/assets/logo-mark-dark.svg" alt="The Gathering symbol in a dark green hexagon" width="170" height="192">
+    <div><p><strong>The symbol</strong>: The heart of our logo is an ancient symbol used by many cultures throughout history and around the world, including Crete, <a href="https://en.wikipedia.org/wiki/Tomoe" target="_blank" rel="noopener">Japan</a>, Korea, Celts and Central Mexico. Universal, mystical, simple yet complex, a powerful symbol absent of any singular meaning or cultural association, perfectly signifying The Gathering’s aspiration of creating a deep, meaningful and powerful, but neutral space for changemakers to come together.</p>
+      <p><strong>The style:</strong> The hexagon brings modernity, creating a solidity strength and clarity to the brand. Rounded corners soften the look to make it more approachable and balance the strength.</p></div>
+  </div>
+  <h3 class="bg-sub">The Gathering Global Logo Usage</h3>
+  <p>→ <a href={canva('DAG5sEfvl1o/_dYQpixgzRLW7sgy_XsrkQ')} target="_blank" rel="noopener">All Gathering Logo types can be found here.</a></p>
+  <div class="pb-grid">
+    <figure><div class="bg-logo"><img class="sym" src="../style/assets/logo-mark-dark.svg" alt="The Gathering symbol"></div><figcaption><strong>The variation:</strong> The Gathering symbol.<br><strong>The use case:</strong> Used in select cases on merchandise, applications and social posts to communicate the brand in a more subtle way or with space constraints</figcaption></figure>
+    <figure><div class="bg-logo on-dark"><img class="sym" src="../images/hex-logo-light.svg" alt="The Gathering symbol reversed"></div><figcaption><strong>The variation</strong>: The Gathering symbol reversed.<br><strong>The use case</strong>: Used in select cases on merch and social posts when wanting to communicate the brand in a more subtle way or with space constraints</figcaption></figure>
+  </div>
+  <h3 class="bg-sub">The Gathering Global Logotype Usage</h3>
+  <p>There are two variations of the Logotype - one with tagline, one without. Use the version with tagline when possible, use the other version when space is not available</p>
+  <div class="pb-grid" style="--min:400px">
+    <div class="bg-logo"><img src={`${logo}-connect-for-action--on-light.svg`} alt="Logotype with tagline"></div>
+    <div class="bg-logo"><img src={`${logo}--on-light.svg`} alt="Logotype without tagline"></div>
+    <figure><div class="bg-logo on-dark"><img src={`${logo}-connect-for-action--on-dark.svg`} alt="Logotype with tagline, reversed"></div><figcaption><strong>The variation</strong>: Global brand logo reversed.<br><strong>The use case</strong>: When using the global logo on a dark background you should use this reversed out version.</figcaption></figure>
+    <figure><img class="pb-fig" src={`${img}guide-logo-over-image.webp`} alt="Reversed logotype over a photo with a dark gradient behind it" loading="lazy"><figcaption><strong>The variation</strong>: Global brand logo reversed.<br><strong>The use case</strong>: When placing the logo over an image always add a dark gradient behind the logo and typography remains easy to read.<br>Use Logotype without tagline</figcaption></figure>
+  </div>
+  <h3 class="bg-sub">The Gathering Local (Country) Logo Usage</h3>
+  <p><strong>The variation:</strong> Location specific logo.<br><strong>The use case:</strong> Each Gathering location will use this variation of the logo with their chosen colour palette.</p>
+  <div class="pb-grid" style="--min:400px">{['portugal', 'mexico', 'guatemala'].flatMap((c) => ['light', 'dark'].map((g) => <div class:list={['bg-logo', { 'on-dark': g === 'dark' }]}><img src={`${logo}-${c}--on-${g}.svg`} alt={`The Gathering ${c[0].toUpperCase() + c.slice(1)} logo on a ${g} ground`} loading="lazy"></div>))}</div>
+  <div class="pb-grid" style="--min:400px;margin-top:22px"><div class="bg-logo bg-tan"><div><img style="width:74px" src="../images/hex-logo-light.svg" alt=""><span>THE<br>GATHERING<br><small>COUNTRY NAME</small></span></div></div></div>
+  <p style="margin-top:20px"><strong>The variation</strong>: Location specific logo reversed.<br><strong>The use case</strong>: Each Gathering location will use this variation of the logo when on a full colour or dark background with their chosen colour palette.</p>
+  <h3 class="bg-sub">Logotype Usage Guidelines</h3>
+  <p>Clear space rules and minimum size requirements are used to maintain legibility.</p>
+  <div class="pb-grid">
+    <figure><div class="bg-logo"><img style="width:100%" src={`${img}guide-clear-space.webp`} alt="Clear space around the logo: half of the hexagon’s width, 0.5X, on every side" loading="lazy"></div><figcaption>A safe space should always be maintained around the logo to keep it prominent and clear.</figcaption></figure>
+    <figure><div class="bg-logo"><img src={`${img}guide-minimum-size.webp`} alt="Minimum width: digital 180px, print 50mm" loading="lazy"></div><figcaption>These are the minimum widths for the logo for both print and digital mediums.<br>Digital: min width 180px. Print: min width 50mm.</figcaption></figure>
+  </div>
+  <h3 class="bg-sub">Logo usage don’ts</h3>
+  <p>Please do not modify the logo outside of the above suggestions, for example:</p>
+  <div class="pb-grid">
+    <figure><div class="bg-logo bg-dont"><img style="filter:invert(56%) sepia(18%) saturate(640%) hue-rotate(95deg) brightness(95%);" src={`${logo}-connect-for-action--on-dark.svg`} alt="A recoloured logo, crossed out" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6 94 94M94 6 6 94"/></svg></div><figcaption><strong>Don’t</strong>: Change the logo colours.<br><strong>Rather</strong>: Use the main global brand colours or the reversed out white logo. Only use alternate colours in the way explained above for location specific logos.</figcaption></figure>
+    <figure><div class="bg-logo bg-dont photo"><img src={`${logo}-connect-for-action--on-dark.svg`} alt="A logo straight over a busy photo, crossed out" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6 94 94M94 6 6 94"/></svg></div><figcaption><strong>Don’t:</strong> Put the logo straight over an image.<br><strong>Rather</strong>: Add a gradient behind the logo, put it on a flat colour or on white.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="color"><div class="pb-in">
+  <h2>Color</h2>
+  <h3>Our primary / global brand colors</h3>
+  <div class="pb-grid" style="--min:200px">{primary.map(([n, c]) => <div class="bg-sw"><i style={`background:${c}`}></i><span>{n}<br>{c}</span></div>)}</div>
+  <h3 class="bg-sub">Our call-to-action button colour</h3>
+  <p>This colour is used only for call-to-action buttons - buy ticket or join list, should be used MINIMALLY only to highlight the primary call to action link - not information pages, and such but call to action.</p>
+  <div class="bg-sw" style="max-width:360px"><i style="background:#F84C01"></i><span>Alert orange<br>#F84C01</span></div>
+  <h3 class="bg-sub">Country Colours</h3>
+  <div class="pb-grid" style="--min:320px">{countries.map(([n, c, w]) => <div class="bg-sw"><i style={`background:${c}`}></i><span><strong>{n}</strong><br>{w}{c}</span></div>)}</div>
+  <img class="pb-fig" style="margin-top:28px" src={`${img}MAG5mw3fPoc-Group-1662.webp`} alt="The logo of each country on its light, coloured and dark grounds, with its colour shades" loading="lazy">
+  <h3 class="bg-sub">Background Variations &amp; Readability</h3>
+  <p>The main palette dark green should only ever have white text over it. The main palette olive green can have white or dark green text over it. The cream can only have dark green text over it. Any of the secondary colours can only have white text over them</p>
+  <div class="pb-grid" style="--min:150px">{grounds.map(([n, c, t]) => <div class="bg-sw"><i style={`background:${c}`}><b style="font-weight:400">{t.map((x) => <span style={`display:inline;background:none;padding:0 8px;font-size:34px;color:${x}`}>Aa</span>)}</b></i><span>{n} ✅</span></div>)}</div>
+</div></section>
+
+<section class="pb-cream" id="typography"><div class="pb-in">
+  <h2>Typography</h2>
+  <p>The two main fonts are Newsreader and Red Hat Display / Text.</p>
+  <div class="bg-aa" role="img" aria-label="Aa in Newsreader and Aa in Red Hat Display"><span style="font-family:var(--font-serif)">Aa</span><span style="font-family:var(--font-display)">Aa</span></div>
+  <h3 class="bg-sub">Fonts</h3>
+  <div class="pb-grid" style="--min:220px">
+    {[['Titles / Main headings', 'var(--font-serif)', 'Newsreader'], ['Sub headings', 'var(--font-display)', 'Red Hat Display'], ['Body / buttons', 'var(--font-text)', 'Red Hat Text']].map(([u, f, n]) => <div class="pb-card"><p><strong>{u}</strong></p><p style={`font-family:${f};font-size:76px;line-height:1.1`}>Aa</p><p>{n}</p></div>)}
+  </div>
+  <h3 class="bg-sub">Typesetting Details</h3>
+  {type.map(([f, s, st, d]) => <div class="bg-type"><span>{f}</span><span style={`line-height:1.1;${st}`}>{s}</span><span>{d}</span></div>)}
+</div></section>
+
+<section id="imagery"><div class="pb-in">
+  <h2>Imagery</h2>
+  <h3>Photographs</h3>
+  <p>Photographs should always be real, not AI generated or stock, photos of real people at The Gathering.</p>
+  <p>AI generated photos are alright for backgrounds, elements, or icons, but <strong>under no circumstances can AI generated people or faces be used anywhere.</strong></p>
+  <p>Where possible show people connecting, talking, communing, convening to display the essence of what The Gathering is, about. Always use the highest quality images available.</p>
+  <p><strong>The Gathering image repository can be accessed in <a href="https://mega.nz/fm/FmkxBCQa" target="_blank" rel="noopener">Mega</a> - ask global team for access.</strong></p>
+  <p class="bg-btns">{repositories.map(([l, u]) => <a class="bg-btn" href={u} target="_blank" rel="noopener">{l}</a>)}</p>
+  <div class="pb-split bg-sub">
+    <div><h3>Single photos in website</h3><HexPhotos here={here} photos={[['images/hands.jpg', 'Two people holding hands']]} size="min(80%,290px)" /></div>
+    <div><h3>Multiple photos in website</h3><img class="pb-fig" src={`${img}guide-multiple-photos.webp`} alt="A cluster of hexagon photos in different sizes, with the symbol in one of them" loading="lazy"></div>
+  </div>
+  <h3 class="bg-sub">Photos as a whole Page</h3>
+  <p>When a photo is being displayed across a whole page or section in a website, it will often be accompanied with relevant text on top. To allow the text to be readable while also not dampening the image, overlaying gradients should be used. Specially shaped bitmap frames are also used to ensure the photo fits into the general flow of the website.</p>
+  <h3 class="bg-sub">Bitmap Frames</h3>
+  <img class="pb-fig" src={`${img}guide-bitmap-frames.webp`} alt="One photo in four bitmap frames, each with its own wavy top and bottom edge" loading="lazy">
+  <h3 class="bg-sub">Gradients and Text</h3>
+  <p>When adding text to a photo, first add an overlaying deep green gradient mask over the photo, in the same bitmap frame as the photo itself. Text can then be added in solid white on top of the darker side of the gradient.</p>
+  <img class="pb-fig" src={`${img}guide-gradient.webp`} alt="A photo in a bitmap frame, and the dark green gradient in the same frame" loading="lazy">
+  <img class="pb-fig" style="max-width:860px;margin:20px auto 0" src={`${img}guide-text-on-photo.webp`} alt="Example: white text about activities on the dark side of the gradient, over the photo" loading="lazy">
+  <h3 class="bg-sub">Location Renders</h3>
+  <p>The global brand and every location will have a Mid Journey location render in a simplified Japanese poster style. The render is done in the same colour scheme and edited here in Canva for each location depending on that locations chosen colour.</p>
+  <p><strong>Prompt framework:</strong></p>
+  <p class="bg-prompt" style="max-width:none">Simple Japanese minimalist poster illustration of <strong>Acatenango in Guatemala</strong>. Flat clean gradients, 4 layers maximum, tranquil layered distant landscape, dramatic expansive sky occupies three-quarters of the composition, horizon very low. Evoking classical Japanese prints. Elegant silkscreen aesthetic, timeless and dramatic. The Gathering brand palette: deep forest green, sage, soft aqua, warm beige, earthy brown, muted terracotta. Classical composition with heightened sense of scale and atmosphere, no text, no logos no texture.</p>
+  <p><strong>To use:</strong> Simply replace the bold text above with your desired location.<br><strong>Parametres:</strong> Version 6, Style - Raw, Stylize - 50, AR - 6 x9, chaos 5<br>For greater accuracy and coherence with other images, <strong>use one of these images as a style reference in Mid Journey.</strong></p>
+  <div class="pb-grid">{renders.map(([f, h, p]) => <figure><img class="pb-fig" src={`${img}${f}.webp`} alt={`Location render: ${h}`} loading="lazy"><figcaption><strong>{h}</strong><br>{p}</figcaption></figure>)}</div>
+  <p style="margin-top:20px">These renders can be found in brand assets.</p>
+  <h3 class="bg-sub">Country Branded Renders</h3>
+  <div class="pb-grid">{[['MAG37wuP0Bw', 'olive'], ['MAG3761lxXs', 'clay'], ['MAG376p2TQE', 'blue']].map(([f, c]) => <img class="pb-fig" src={`${img}${f}.webp`} alt={`A mountain render in ${c}`} loading="lazy">)}</div>
+  <p style="margin-top:28px">Apply Canva image Duotone filter as follows:</p>
+  <div class="pb-split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><img class="pb-fig" style="max-width:340px" src={`${img}MAG4lRen_Xw-image.webp`} alt="Canva’s Duotone panel with Custom chosen and intensity at 100" loading="lazy">
+    <p><strong>Filter:</strong> Duotone<br><strong>Style:</strong> Custom<br><strong>Highlights:</strong> White<br><strong>Shadows:</strong> Country colour<br><strong>Intensity</strong>: 100</p></div>
+</div></section>
+
+<section class="pb-cream" id="graphics"><div class="pb-in">
+  <h2>Graphics</h2>
+  <h3>Background texture renders</h3>
+  <p>These graphics are used as background textures on the website and all digital media.</p>
+  <p><strong>Prompt framework:</strong><br>Abstract horizontal ink composition with flowing, calligraphic green lines inspired by the forest, watercolor texture, light and spacious design, organic brushstrokes with rhythmic flow, evoking air, movement, and natural harmony, minimal and poetic aesthetic on white background, airy and luminous feeling</p>
+  <p><strong>To use:</strong> Simply use this prompt as is and include one of the existing images as a style reference.<br><strong>Parametres:</strong> Version 5.2, chaos 30</p>
+  <div class="pb-grid">{['guide-ink-1', 'guide-ink-2', 'guide-ink-3'].map((f, i) => <figure><img class="pb-fig" src={`${img}${f}.webp`} alt="Green ink lines on white" loading="lazy"><figcaption><strong>Example {i + 1}</strong></figcaption></figure>)}</div>
+  <p style="margin-top:28px">These graphics are adjusted using the location colour and the duotone function in Canva to match the chosen colour for that location.</p>
+  <div class="pb-grid">{['guide-ink-tinted-1', 'guide-ink-tinted-2', 'guide-ink-tinted-3'].map((f, i) => <figure><img class="pb-fig" src={`${img}${f}.webp`} alt="Ink lines tinted in a country colour" loading="lazy"><figcaption><strong>Example {i + 1}</strong></figcaption></figure>)}</div>
+  <p class="bg-btns" style="justify-content:center"><span class="bg-btn">Access existing graphics</span></p>
+</div></section>
+
+<section id="icons"><div class="pb-in">
+  <h2>Icons</h2>
+  <p>These are the icons used for the brand DNA.<br><a href={DRIVE} target="_blank" rel="noopener">You can download these from google drive</a></p>
+  <ul class="pb-icons" style="--n:6">{dna.map(([l, f]) => <li><img style="height:84px;max-width:96px" src={`${img}guide-icon-${f}.webp`} alt="" loading="lazy">{l}</li>)}</ul>
+  <p style="margin-top:44px">These are the icons used for the facilities provided at The Gathering.</p>
+  <ul class="pb-icons">{facilities.map(([l, f]) => <li><img src={`../images/pages/home/${f}.webp`} alt={l} loading="lazy"></li>)}</ul>
+  <h3 class="bg-sub">Location specific symbols</h3>
+  <p>These symbols are another way that each location can identify and personalise their communications.<br>The symbols should only ever be in The Gathering brand colours or in white.<br>Never introduce new colours with these symbols.</p>
+  <div class="pb-grid pb-center" style="--min:200px">{symbols.map(([f, l]) => <figure><img class="pb-fig" style="max-width:220px;margin:auto" src={`${img}${f}.webp`} alt={`Round line symbol: ${l}`} loading="lazy"><figcaption><strong>{l}</strong></figcaption></figure>)}</div>
+  <p style="margin-top:28px"><strong>Prompt framework:</strong><br>Clean circular simplistic symbol inspired by ancient civilisations of <strong>Mexico, Aztecs</strong>, clean thin lines, dark solid lines, minimalist on white background --v 7 --style raw --style 100 --ar 1:1</p>
+  <p><strong>To use:</strong> Simply replace the bold text above with your desired location and ancient civilisation.<br><strong>Parametres:</strong> --v 7 --style raw --style 100 --ar 1:1<br>For greater accuracy and coherence one of the above symbols, use one of these as a style reference in Mid Journey.</p>
+</div></section>
+
+<section class="pb-cream" id="buttons"><div class="pb-in">
+  <h2>Buttons</h2>
+  <p>The official brand color for buttons on the website is “Vivid Orange” (#f84c01), the same as for alerts. Buttons are to be rounded at the corners by a factor of 7, and accompanied by text in white.</p>
+  <p><strong>Example:</strong></p>
+  <p style="display:flex;flex-wrap:wrap;gap:14px;max-width:none"><a class="bg-btn" style="background:#F84C01;color:#fff;text-decoration:none" href="https://gatheringoftribes.world/">Join The Gathering</a><span class="bg-btn">View pass on OpenSea</span><span class="bg-btn">Read security notice</span></p>
+  <p>When building on Canva, care must be taken to ensure that the links are not being broken due to any sort of layering issue. The ideal button layering is:</p>
+  <ol><li><strong>Vivid orange rectangle rounded by 7</strong></li><li><strong>White text in Red Hat on top</strong></li><li><strong>A hyperlinked duplicate of the rectangle on top, with opacity set to zero</strong></li></ol>
+  <p>Action buttons globally retain this formatting regardless of local branding.</p>
+  <p>Any links that are not CTAs remain as just hyperlinked text instead of separate buttons. If buttons are required, they will be formatted all the same as the CTA buttons, except for their colour which is #93bf57.</p>
+  <p class="bg-btns" style="justify-content:center"><span class="bg-btn">Read security notice</span></p>
+</div></section>
+
+<section id="templates"><div class="pb-in">
+  <h2>Templates</h2>
+  <p>Following are the standardized social media post types that are used by The Gathering.<br>The colours and details can be adjusted according to the requirements of each local Gathering.<br>To access a template, click on its image where it has a link:</p>
+  <h3 class="bg-sub">Social Media Post Templates:</h3>
+  <div class="pb-grid" style="--min:250px">{posts.map(([f, h, p, id]) => <figure>{id ? <a href={canva(id)} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}${f}.webp`} alt={`Open the ${h} template on Canva`} loading="lazy"></a> : <img class="pb-fig" src={`${img}${f}.webp`} alt={`${h} template`} loading="lazy">}<figcaption><strong>{h}</strong><br><Fragment set:html={p} /></figcaption></figure>)}</div>
+  {wide.map(([f, h, p, id]) => <figure style="margin-top:44px">{id ? <a href={canva(id)} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}${f}.webp`} alt={`Open the ${h} template on Canva`} loading="lazy"></a> : <img class="pb-fig" src={`${img}${f}.webp`} alt={`${h} template`} loading="lazy">}<figcaption><strong>{h}</strong><br><Fragment set:html={p} /></figcaption></figure>)}
+  <h3 class="bg-sub">Website Template</h3>
+  <figure><a href={canva('DAHBHwU35-U/t2R13YsPM3SrTXv37yEulA')} target="_blank" rel="noopener"><img class="pb-fig" src={`${img}MAHBH34VqkU-Screenshot-2026-02-12-at-20-45-00-Local.webp`} alt="Open the Local Gathering Website Template on Canva" loading="lazy"></a><figcaption><strong>Local Gathering Website Template</strong><br>This website template can be duplicated with the colors of each new local Gathering with relevant information.</figcaption></figure>
+</div></section>
+</main>
+</div>
+<Footer here={here} />
+</Page>

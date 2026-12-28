@@ -2,15 +2,15 @@
 /* The site header and menu. Real links; the Menu button is a link to /sitemap/ that a small
    script turns into a toggle, so the menu works without JavaScript too. */
 import { layout, rootOf, linkTo } from '../lib/layout';
-interface Props { here: string; over?: boolean }
-const { here, over = false } = Astro.props;
+interface Props { here: string; over?: boolean; country?: string }
+const { here, over = false, country } = Astro.props;
 const root = rootOf(here);
 const to = (path: string) => linkTo(here, path);
 const cur = (path: string) => (path === here ? 'page' : undefined);
 ---
 <header class:list={['site-head', { 'site-head--over': over }]}>
   <div class="site-head-in">
-    <a class="site-logo" href={to('')} aria-label="The Gathering, connect for action, home"><img src={`${root}brand/logos/the-gathering-connect-for-action--on-light.svg`} alt="" width="263" height="85"></a>
+    <a class="site-logo" href={to('')} aria-label="The Gathering, connect for action, home"><img src={`${root}brand/logos/the-gathering-${country ?? 'connect-for-action'}--on-light.svg`} alt="" width="263" height="85"></a>
     {over ? (
       <a class="tg-btn tg-btn--tickets site-cta" href={here === 'host-invite/' ? 'https://invite.the-gathering.earth/' : to(layout.cta.path)} aria-current={here === 'host-invite/' ? undefined : cur(layout.cta.path)}>{layout.cta.label}</a>
     ) : (

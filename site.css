@@ -341,8 +341,8 @@ body { margin: 0; background: var(--surface-canvas); }
 .cv-eh { position: absolute; width: calc(var(--s) * 253); }
 .cv-eh--big { left: calc(var(--s) * 283); top: 0; width: calc(var(--s) * 497); }
 .cv-eh--a { left: calc(var(--s) * 13); top: calc(var(--s) * 207); }
-.cv-eh--b { left: calc(var(--s) * 148); top: calc(var(--s) * 444); }
-.cv-eh--logo { left: calc(var(--s) * -122); top: calc(var(--s) * 444); height: auto; }
+.cv-eh--b { left: calc(var(--s) * 148); top: calc(var(--s) * 441); }
+.cv-eh--logo { left: calc(var(--s) * -122); top: calc(var(--s) * 441); height: auto; }
 
 /* Connecting ecosystems: the ring with the movements around it */
 .cv-eco { padding: calc(var(--s) * 90) 0 calc(var(--s) * 80); }
@@ -405,10 +405,10 @@ body { margin: 0; background: var(--surface-canvas); }
   .cv-why .cv-tag { width: auto; margin: 8px 0 0; }
   .cv-upcoming .cv-in { flex-direction: column; }
   .cv-gatherings { width: 100%; max-width: 420px; gap: 16px; }
-  .cv-event-hexes { height: 66vw; margin-top: 8px; }
+  .cv-event-hexes { height: 76vw; margin-top: 8px; }
   .cv-event-copy .cv-lead, .cv-event-body { max-width: none; }
-  .cv-event-hexes .cv-eh { width: 28vw; } .cv-event-hexes .cv-eh--big { width: 52vw; left: 40vw; }
-  .cv-eh--a { left: 6vw; top: 10vw; } .cv-eh--b { left: 21vw; top: 35vw; } .cv-eh--logo { left: -8vw; top: 35vw; }
+  .cv-event-hexes .cv-eh { width: 26.3vw; } .cv-event-hexes .cv-eh--big { width: 51.7vw; left: 40vw; }
+  .cv-eh--a { left: 11.9vw; top: 21.5vw; } .cv-eh--b { left: 26vw; top: 45.9vw; } .cv-eh--logo { left: -2.1vw; top: 45.9vw; }
   .cv-gather { padding-top: 74vw; }
   .cv-gather-hex { width: 52vw; top: 6vw; left: -4vw; }
   .cv-gather .cv-tag { margin-top: 0; }

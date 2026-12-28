@@ -29,19 +29,10 @@ for f in (ROOT / "src/pages").rglob("*.astro"):
         continue
     built.add("" if str(rel) == "index" else rel.parent.as_posix() if rel.name == "index" else rel.as_posix())
 cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
-redirects = {a.strip("/"): b.strip("/") for a, b in re.findall(r"'(/[^']*)':\s*'(/[^']*)'", cfg)}
+redirects = {a.strip("/"): b for a, b in re.findall(r"'(/[^']*)':\s*'((?:/|https?:)[^']*)'", cfg)}
 
 
-EMAIL = "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
 HELD = {
-    "czechia": EMAIL,
-    "mexico": EMAIL,
-    "mexico-esp": EMAIL,
-    "que-es-the-gathering-mx": EMAIL,
-    "portugal-camp-landing": EMAIL,
-    "invitacion-camp-leaders": EMAIL + "; also an invitation to camp leaders that may not be meant to be public",
-    "tgp26-crowdfunding": EMAIL + "; also embeds a Canva page and is a past crowdfunding",
-    "brand": "carries Canva edit links and MEGA and Google Drive folder links with sharing keys (public-review: stay out); the plan says /brand stays off until the team decides it is public",
     "partnership-camp-invitation-template": "a template (the inventory: probably should not be public)",
 }
 
@@ -52,7 +43,7 @@ def where(p):
     if p in archive:
         return "archive", "/" + p + "/"
     if p in redirects:
-        return "forwarded", "/" + redirects[p] + "/"
+        return "forwarded", redirects[p]
     if p in HELD:
         return "held", ""
     return "GAP", ""
@@ -81,7 +72,7 @@ lines = [
     f"**{count(sm, 'forwarded')} forwarded**, **{count(sm, 'held')} held back** (built, not committed; reason in the last column), **{count(sm, 'GAP')} gaps** (no page, nothing built).",
     "",
     "Kinds: **built** = an Astro page at the same path; **archive** = the frozen Canva copy, same path; "
-    "**forwarded** = a redirect page to the archive page; **held** = the page is rebuilt (docs/held/, git-ignored) but not in the build, for the reason given; **GAP** = nothing here yet, so after the domain moves this address would return 404 "
+    "**forwarded** = a redirect page to the address shown; **held** = the page is rebuilt (docs/held/, git-ignored) but not in the build, for the reason given; **GAP** = nothing here yet, so after the domain moves this address would return 404 "
     "until the page is rebuilt (or a forward is added). Canva's addresses have no trailing slash; GitHub Pages redirects `/dna` to `/dna/`.",
     "",
     "## The 33 addresses of the live Canva sitemap",

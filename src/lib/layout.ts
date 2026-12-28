@@ -26,11 +26,13 @@ export const rel = (here: string, path: string) => rootOf(here) + path || './';
    its link points at the full address on the domain, so it keeps working while Canva serves
    that domain and shows up as the gap it is in docs/plans/url-map.md. When a page is built,
    add it to BUILT_PAGES and the link becomes relative again. */
-export const BUILT_PAGES = ['', 'dna/', 'sitemap/', 'podcasts/', 'portugal/', 'portugal-pt/', 'host-invite/', 'partner/', 'nft/'];
+export const BUILT_PAGES = ['', 'dna/', 'sitemap/', 'podcasts/', 'host-invite/', 'partner/', 'brand/', 'czechia/'];
 const archive = new Set(layout.groups.filter((g) => g.title === 'Archive').flatMap((g) => g.pages.map((p) => p.path)));
+/** Portugal has its own website: every Portugal link goes there. A full address is used as it is. */
+export const isExternal = (path: string) => /^https?:/.test(path);
 export const isBuilt = (path: string) => BUILT_PAGES.includes(path) || archive.has(path);
 
 import { site } from '../site.config';
 /** The href for a menu or footer link on the page at `here`. */
 export const linkTo = (here: string, path: string) =>
-  isBuilt(path) ? rootOf(here) + path || './' : `${site.url}/${path}`;
+  isExternal(path) ? path : isBuilt(path) ? rootOf(here) + path || './' : `${site.url}/${path}`;

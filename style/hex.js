@@ -20,8 +20,8 @@
                 row data-r, measured on a page `width` wide and starting
                 `left` px in. Everything scales with the container, so
                 it looks the same at every width.
-     row        row pitch as a share of the column pitch (default 0.878,
-                the DNA's; the programme's is 0.887)
+     row        row pitch as a share of the column pitch. Leave it out: the default,
+                cos 30, makes the gap between rows the same as the gap within a row
    Below `min` the comb stacks: a hexagon with a body (.tg-hx-body) keeps
    its head and foot inside the shape and puts the body below (CSS does it).
 
@@ -33,7 +33,7 @@
    ------------------------------------------------------------------ */
 (function () {
   var RATIO = 640.532 / 567.013;   // height / width of the brand hexagon
-  var ROW = 0.878;                 // row pitch / column pitch, as on the live site
+  var ROW = Math.sqrt(3) / 2;       // row pitch / column pitch: even gaps on all six sides
 
   function opts(el) {
     var o = {};
@@ -83,7 +83,8 @@
           var inRow = r % 2 === 0 ? n : n - 1;
           var left2 = r % 2 === 0 ? x0 : x0 + pitch / 2;
           var count = Math.min(inRow, real.length - i);
-          if (r % 2 === 0 && count < n) left2 = x0 + (n - count) * pitch / 2;
+          // a short last row is centred in whole steps, so it stays in the honeycomb
+          left2 += Math.floor((inRow - count) / 2) * pitch;
           for (var k = 0; k < count; k++, i++) place(real[i], left2 + k * pitch, r * rowsY, w);
           height = r * rowsY + w * RATIO; r++;
         }

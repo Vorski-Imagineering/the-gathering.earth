@@ -1,0 +1,8 @@
+---
+/* The brand's hexagon clip shape (.tg-hex--soft), once per page, and the same shape on its side
+   (.pb-hex-flat: flat top and bottom, points left and right). */
+import defs from '../../style/assets/hex/hex-defs.html?raw';
+const turned = (/ d="([^"]+)"/.exec(defs)?.[1] ?? '').replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, '$2 $1');
+---
+<Fragment set:html={defs} />
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="pb-hex-flat" clipPathUnits="objectBoundingBox"><path d={turned} /></clipPath></defs></svg>

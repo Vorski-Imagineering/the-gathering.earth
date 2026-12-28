@@ -1,0 +1,11 @@
+---
+/* The eight photos of the 2025 edition, in the comb the Canva designs repeat (Czechia, camp invitation, roles). */
+import HexStage from './HexStage.astro';
+import { edition } from '../lib/hexes';
+/* `small`: the size on the Portugal designs, a little smaller than Czechia's. */
+interface Props { here: string; alts?: string[]; small?: boolean }
+const { here, alts = [], small } = Astro.props;
+const photos = ['MAHAjNcgy7Q', 'MAHBN7Tfdrk', 'MAHBN96U7bg', 'MAHBN_jEWmw', 'MAHBN7D00Ow', 'MAHBN_ypR0s', 'MAHBN0h1OKQ', 'MAHBN4tgHgE'];
+const { at, h } = small ? edition(690, 226, 444, 14) : edition(694, 250, 492, 15);
+---
+<HexStage here={here} h={h} class="wide" items={photos.map((f, i) => [`images/pages/czechia/${f}.webp`, alts[i] ?? '', ...at[i]])} />

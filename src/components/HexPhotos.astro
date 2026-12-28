@@ -1,0 +1,10 @@
+---
+/* A row of hexagon photos. `src` is a path from the site root. */
+import { rootOf } from '../lib/layout';
+interface Props { here: string; photos: [string, string][]; size?: string }
+const { here, photos, size } = Astro.props;
+const root = rootOf(here);
+---
+<div class="pb-hexes" style={size ? `--pb-hex:${size}` : undefined}>
+  {photos.map(([src, alt]) => <div class="tg-hex tg-hex--soft"><img src={root + src} alt={alt} loading="lazy"></div>)}
+</div>

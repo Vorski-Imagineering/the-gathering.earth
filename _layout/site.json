@@ -19,8 +19,7 @@
     {
       "title": "Gatherings",
       "pages": [
-        { "label": "Portugal 2027", "path": "portugal/", "about": "Gathering of Tribes Portugal, 10 to 16 May 2027." },
-        { "label": "Portugal 2027, em português", "path": "portugal-pt/", "about": "A página de Portugal 2027 em português." },
+        { "label": "Portugal 2027", "path": "https://gatheringoftribes.world/", "about": "Gathering of Tribes Portugal, 10 to 16 May 2027, on its own website." },
         { "label": "Czechia 2027", "path": "czechia/", "about": "The Gathering in Czechia, 2027." }
       ]
     },
@@ -29,14 +28,6 @@
       "pages": [
         { "label": "Host a Gathering", "path": "host-invite/", "about": "Bring The Gathering to your land and community." },
         { "label": "Partner with us", "path": "partner/", "about": "Partner with a Gathering as an organisation." }
-      ]
-    },
-    {
-      "title": "Other pages",
-      "about": "Pages from earlier campaigns, still online.",
-      "inFooter": false,
-      "pages": [
-        { "label": "Portugal 2026: the Genesis Pass (NFT)", "path": "nft/", "about": "A limited NFT festival pass for The Gathering Portugal 2026." }
       ]
     },
     {
@@ -51,6 +42,7 @@
         { "label": "Portugal 2024: choose your camp", "path": "2024-portugal-choose-camp/" },
         { "label": "Portugal 2024: camp builders’ guide", "path": "2024-portugal-camp-build/" },
         { "label": "Portugal 2024: partnership invitation", "path": "2024-partnership-invitation/" },
+        { "label": "Portugal 2024: glamping & camping guide", "path": "glamping-guide/" },
         { "label": "Guatemala 2025", "path": "guatemala/" },
         { "label": "Guatemala 2025, en español", "path": "guatemala-esp/" },
         { "label": "Grandmother Circle, San Marcos", "path": "grandmother-circle-san-marcos/" },

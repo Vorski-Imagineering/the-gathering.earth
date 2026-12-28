@@ -20,6 +20,10 @@ could see at the audit).
 **Settings → Web domains → the-gathering.earth** lists them all; every one returns 200. Only 33
 are in `sitemap.xml`, so the sitemap is not a complete list.
 
+**Decided 28 December 2026.** Portugal 2026 and 2027 have their own website. Those pages are kept, unpublished, in
+[`archive/`](../../archive/README.md), and their addresses forward to https://gatheringoftribes.world/. `/czechia`, `/brand` and
+`/glamping-guide` are built. The table below is the state before that.
+
 | Group | Count | Pages |
 |---|---|---|
 | Active: rewrite and maintain | 10 | `/`, `/portugal`, `/portugal-pt`, `/czechia`, `/dna`, `/host-invite`, `/partner`, `/brand`, `/podcasts`, `/sitemap` |

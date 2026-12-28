@@ -1,0 +1,11 @@
+---
+/* A dark card with three photos on each side, running off the page edges (Czechia: Join, collaborators: Ready). */
+import HexStage from './HexStage.astro';
+import { sides } from '../lib/hexes';
+/* `inset`: how much further in the middle photo sits. */
+interface Props { here: string; alts?: string[]; inset?: number }
+const { here, alts = [], inset = 113 } = Astro.props;
+const photos = ['MAHABMh8a7I-2-20-2-2-20-2', 'MAG_QT6NDoc-D2A5783-1', 'MAHAAduLZXc-1-53-1-1-53-1', '../home/MAGKfZTQJH8', 'MAGZwdUIhKw-D2A6318', 'MAG5ufK8rGE-435220173-914112330411599-25441759103120'];
+const { at, h } = sides(250, 52, inset, 13);
+---
+<div class="pb-sides"><HexStage here={here} h={h} class="wide" items={photos.map((f, i) => [`images/pages/${f.startsWith('../') ? f.slice(3) : `czechia/${f}`}.webp`, alts[i] ?? '', ...at[i]])} /><div class="pb-sides-card"><slot /></div></div>

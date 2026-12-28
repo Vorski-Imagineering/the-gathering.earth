@@ -148,56 +148,56 @@
   {
    "old": "/nft",
    "inSitemap": true,
-   "kind": "built",
-   "new": "/nft/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/invitacion-camp-leaders",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it; also an invitation to camp leaders that may not be meant to be public"
+   "why": ""
   },
   {
    "old": "/czechia",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
+   "kind": "built",
+   "new": "/czechia/",
    "inventory": "active",
    "treatment": "rewrite",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
+   "why": ""
   },
   {
    "old": "/brand",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
+   "kind": "built",
+   "new": "/brand/",
    "inventory": "active",
    "treatment": "rewrite",
-   "why": "carries Canva edit links and MEGA and Google Drive folder links with sharing keys (public-review: stay out); the plan says /brand stays off until the team decides it is public"
+   "why": ""
   },
   {
    "old": "/portugal-camp-landing",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "rewrite?",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
+   "why": ""
   },
   {
    "old": "/tgp26-crowdfunding",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "archive?",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it; also embeds a Canva page and is a past crowdfunding"
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
+   "why": ""
   },
   {
    "old": "/partnership-camp-invitation-template",
@@ -211,19 +211,19 @@
   {
    "old": "/portugal",
    "inSitemap": true,
-   "kind": "built",
-   "new": "/portugal/",
-   "inventory": "active",
-   "treatment": "rewrite",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/portugal-pt",
    "inSitemap": true,
-   "kind": "built",
-   "new": "/portugal-pt/",
-   "inventory": "active",
-   "treatment": "rewrite",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
    "why": ""
   },
   {
@@ -274,35 +274,35 @@
   {
    "old": "/mexico",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
+   "why": ""
   },
   {
    "old": "/mexico-esp",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
+   "why": ""
   },
   {
    "old": "/que-es-the-gathering-mx",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
-   "why": "the live page prints a role email address of the organisation; the guard refuses it in this public repository until Victor allows it"
+   "why": ""
   },
   {
    "old": "/about-the-gathering-mx-eng-live",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
    "why": ""
@@ -319,17 +319,17 @@
   {
    "old": "/collaborator-webpage-portugal",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "rewrite?",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/czechia-pop-up",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/czechia/",
    "inventory": "decide",
    "treatment": "archive?",
    "why": ""
@@ -337,17 +337,17 @@
   {
    "old": "/glamping-guide",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "rewrite?",
+   "kind": "archive",
+   "new": "/glamping-guide/",
+   "inventory": "historical",
+   "treatment": "archive as-is",
    "why": ""
   },
   {
    "old": "/mexico-2026-crowdfunding",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
    "why": ""
@@ -355,8 +355,8 @@
   {
    "old": "/mexico-media-kit",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
    "why": ""
@@ -373,8 +373,8 @@
   {
    "old": "/mx-2026-artizen",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/",
    "inventory": "decide",
    "treatment": "archive?",
    "why": ""
@@ -382,17 +382,17 @@
   {
    "old": "/pt-partnership-camp-invitation-the-gathering-portugal-2027",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "rewrite?",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/summit",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "https://coherence.tv/",
    "inventory": "decide",
    "treatment": "archive? or move to coherence.tv",
    "why": ""
@@ -400,46 +400,46 @@
   {
    "old": "/tgp26-role-artist-and-media-hub-lead",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "archive? or rewrite",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/tgp26-role-camps-lead",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "archive? or rewrite",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/tgp26-role-production-lead",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "archive? or rewrite",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/tgp26-role-volunteer-coordinator-and-collaborator-weaver",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "archive? or rewrite",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/tgp27-collaborator-roles",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "rewrite?",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "kept unpublished in archive/, forwards to gatheringoftribes.world",
    "why": ""
   },
   {
@@ -544,8 +544,8 @@
   {
    "old": "/partner-invitation",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
+   "kind": "forwarded",
+   "new": "/partner/",
    "inventory": "broken link",
    "treatment": "fix the link",
    "why": ""
@@ -553,19 +553,19 @@
   {
    "old": "/portugal-tickets",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "broken link",
-   "treatment": "fix the link",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
    "why": ""
   },
   {
    "old": "/tgp26-collaborator-roles",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "broken link",
-   "treatment": "redirect to /tgp27-collaborator-roles",
+   "kind": "forwarded",
+   "new": "https://gatheringoftribes.world/",
+   "inventory": "retired",
+   "treatment": "forwards to gatheringoftribes.world",
    "why": ""
   }
  ]
