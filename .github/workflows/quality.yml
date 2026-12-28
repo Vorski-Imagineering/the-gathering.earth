@@ -26,4 +26,4 @@ jobs:
       # they are noindex, so the shared check only reads their links. See
       # docs/astro-migration-status.md before turning the draft off.
       extra-check: node scripts/copy-static.mjs --verify && python3 scripts/url-map.py --check && python3 scripts/css-to-tokens.py --check
-      # cname: true   # at the switch, together with public/CNAME
+      cname: true

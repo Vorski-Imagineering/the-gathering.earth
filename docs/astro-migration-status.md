@@ -1,8 +1,9 @@
-# Astro migration: status (2026-12-20)
+# Astro migration: status (2026-12-28)
 
-Branch `claude/astro-migration-3bf7a2`, local commits only. Nothing was pushed, no pull request was
-opened, and Pages, DNS and the Canva domain are untouched. The old hand-written site is still in
-place at the repository root and is still what GitHub Pages publishes.
+**Switched over on 2026-12-28**, because Canva was no longer paid for and the domain showed
+Cloudflare error 1000. The Astro build is what GitHub Pages publishes at the-gathering.earth.
+Still to do: the nine held pages, and the live Canva pages outside the sitemap that have no page
+yet (see [plans/url-map.md](plans/url-map.md)). The notes below describe the state before the switch.
 
 ## What is done
 

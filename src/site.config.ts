@@ -31,7 +31,7 @@ export const site = {
   /** Draft: every page carries `<meta name="robots" content="noindex">` and is left out of
       the sitemap. Set to false in the same change that moves the domain from Canva (see
       docs/astro-migration-status.md). */
-  draft: true,
+  draft: false,
   /** robots.txt policy. 'open' allows every crawler. While `draft` is true the pages' own
       noindex keeps them out of search results; robots.txt must stay open so crawlers can see it. */
   robots: 'open' as 'open' | 'closed',
