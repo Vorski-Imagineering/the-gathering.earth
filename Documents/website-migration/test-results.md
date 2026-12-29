@@ -26,12 +26,13 @@ Problems found while testing, one line each, under the page. How to test and how
 ## `/host-invite`
 
 - [x] parts A and B — 29 Dec 2026, Claude: passes at 390, 768, 1024 and 1440 px; every sentence of the Canva design is on the page, except the hidden "Theory of Change" page
-- [ ] later — "In 2026, The Gathering is coming to Portugal, the USA, Mexico and Czechia" is out of date; and Canva's typos are kept: "organisaing", "create spark collaborations" — found by Claude, 29 Dec 2026
+- [x] later — "In 2026, The Gathering is coming to Portugal, the USA, Mexico and Czechia" was out of date; it now names Portugal 2027 — found by Claude, 29 Dec 2026
+- [x] later — Canva's typos: fixed on every page, 29 Dec 2026
 
 ## `/partner`
 
 - [x] parts A and B — 29 Dec 2026, Claude: passes at 390, 768, 1024 and 1440 px; every sentence of the Canva design is on the page
-- [ ] later — "Partner up with us!" had no link in Canva; it goes to invite.the-gathering.earth. Canva's typos are kept: "The Gathering takes brings us together", "while find this is their place" — found by Claude, 29 Dec 2026
+- [x] later — "Partner up with us!" had no link in Canva; confirmed 29 Dec 2026: it goes to invite.the-gathering.earth — found by Claude, 29 Dec 2026
 
 ## `/podcasts`
 
