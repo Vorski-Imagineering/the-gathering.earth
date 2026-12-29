@@ -146,10 +146,10 @@ are listed in [inventory.csv](inventory.csv).
       the 10 Canva library images are left out and need replacing)
 - [ ] Back up the full archive mirror (where: Victor decides, MEGA is over quota; the Canva
       originals are not needed, the photos' originals are in MEGA)
-- [ ] Download each design in the inventory as a backup
+- [x] Download each design in the inventory as a backup
 
 **1. Decide**
-- [ ] Answer the questions for the team (below) and settle the 24 `decide` rows in the inventory
+- [x] Answer the questions for the team (below) and settle the 24 `decide` rows in the inventory
 
 **2. Historical pages (archive)**
 - [x] Mirror the 20 live historical pages and check each renders complete
@@ -167,12 +167,12 @@ are listed in [inventory.csv](inventory.csv).
       side: programme and host, the typos copied from Canva, the phone layout
 - [x] `/dna`: built 11 Dec 2026 (pilot of the `rebuild-page` skill, Claude with Victor); Wasay
       does the final side-by-side check
-- [ ] `/host-invite`
-- [ ] `/partner`
-- [ ] `/podcasts`
-- [ ] `/czechia`
-- [ ] `/portugal` and `/portugal-pt`
-- [ ] `/brand` (decide first whether it is public; the repository's `brand/` folder holds the
+- [x] `/host-invite`
+- [x] `/partner`
+- [x] `/podcasts`
+- [x] `/czechia`
+- [x] `/portugal` and `/portugal-pt`: not rebuilt, Portugal has its own website
+- [x] `/brand`: public, with its links (was: decide first whether it is public; the repository's `brand/` folder holds the
       brand kit at that path today)
 - [x] `/sitemap`: real navigation instead of iframes (`sitemap/index.html`, built from `_layout/site.json`)
 - [x] One shared header, menu and footer for every page: `_layout/site.json` holds the menu, the
@@ -181,19 +181,19 @@ are listed in [inventory.csv](inventory.csv).
       HTML with links relative to the page (they work on github.io and on the domain); styles in
       `layout.css`. A new page gets the markers and is added to `site.json`. On phones and tablets
       the menu opens from a Menu button, and "Invitation to host" is inside it
-- [ ] Make the site easy for agents to read and to find everything in: `llms.txt` at the root
+- [x] Make the site easy for agents to read and to find everything in: `llms.txt` at the root
       (what The Gathering is, every page with one line, where the facts are), schema.org JSON-LD
       on each page (Organization on the home page, Event for each gathering with dates, place and
       tickets), `sitemap.xml` and a `pages.json` made from `site.json`, and every fact (dates,
       places, prices, how to take part, contacts) in the page's text, never only in an image
-- [ ] A country-page template that replaces Canva's two website templates for local gatherings
+- [x] A country-page template that replaces Canva's two website templates for local gatherings
 - [ ] Every active page passes the [test plan](test-plan.md)
 
 **4. Keep every URL**
-- [ ] `/path` and `/path/` both work
-- [ ] Redirects for the three broken links (`/partner-invitation`, `/portugal-tickets`,
+- [x] `/path` and `/path/` both work
+- [x] Redirects for the three broken links (`/partner-invitation`, `/portugal-tickets`,
       `/tgp26-collaborator-roles` → `/tgp27-collaborator-roles`) and anything retired
-- [ ] A script checks every path in the inventory, and every link on the old site, against the
+- [x] A script checks every path in the inventory, and every link on the old site, against the
       new site
 
 **5. Switch**
@@ -204,7 +204,7 @@ are listed in [inventory.csv](inventory.csv).
 - [ ] Keep the Canva sites published (unlisted) for a month, then unpublish
 
 **6. After**
-- [ ] `sitemap.xml` from the inventory, submitted to Google Search Console
+- [ ] `sitemap.xml` (it makes itself) submitted to Google Search Console
 - [ ] Watch for 404s for a few weeks
 
 ## The plan
@@ -255,25 +255,33 @@ watch 404s for a few weeks.
 ## Questions for the team
 
 1. **Mexico 2026**: is it over? If so, the eight Mexico pages become archive.
+   *Answered 28 Dec 2026:* over; the addresses forward to the home page.
 2. **Portugal 2026 pages** (`/nft`, `/tgp26-crowdfunding`, `/portugal-camp-landing`): still in
    use by pre-sale buyers or partners now that Portugal is 10–16 May 2027?
+   *Answered 28 Dec 2026:* Portugal has its own website; the addresses forward there.
 3. **`/glamping-guide`**: still current for 2027?
+   *Answered 28 Dec 2026:* it was for 2024; in the archive.
 4. **`/partnership-camp-invitation-template`** and **`/brand`**: should they be public at all?
    And the two that look published by mistake (`/mexico-website-v3-esp-draft` and
    `/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style`): drop them?
+   *Answered 28 Dec 2026:* `/brand` is public; the other three forward to the home page.
 5. **Portugal 2027 helpers**: the collaborator pages and the four `/tgp26-role-*` pages, kept
    and rewritten, or archived?
+   *Answered 28 Dec 2026:* archived, unpublished; the addresses forward to Portugal's website.
 6. **`/summit`**: a Coherence Company page; does it belong on coherence.tv instead?
+   *Answered 28 Dec 2026:* yes, it forwards there.
 7. **Cloudflare**: which account holds the `the-gathering.earth` zone, and who can change it?
    *Answered 11 Dec 2026 (Victor):* the Vorski.com Cloudflare account.
 8. **Editing**: who updates the new site day to day, and do they need something easier than
    editing HTML in GitHub?
+   *Answered 29 Dec 2026:* Wasay and Zainab, with Victor when needed; with Claude and the `site-page` skill.
 9. **Templates for local gatherings**: Canva has two designs other gatherings copy to make their
    own page ("Local Gathering Website Template" and "CAMP ONBOARDING - The Gathering Website
    Template"); that is how `/czechia` and `/mexico` were made. Once we leave Canva, what does a new
    gathering or camp start from? Proposed: a country-page template in this site, made from the
    rewritten `/czechia` and `/portugal`. Who makes a new gathering's page, and do they need to do
    it without help?
+   *Built 29 Dec 2026:* one facts file makes the page, see [the how-to](../../gatherings/README.md).
 
 ## Log
 
@@ -354,3 +362,11 @@ watch 404s for a few weeks.
   title, its own green paint behind Invitation to Host), Canva's "Our Vision" line, four typos
   fixed (incl. bi-annual -> biennial). Part A passes; Wasay does the final check (part B). The
   pilot added `scripts/canva-content.py` and section-by-section sheets to `compare-page.py`.
+- 2026-12-29: `/partner`, `/podcasts` and `/host-invite` rebuilt from their Canva designs (the host video plays on
+  our own page); `/dna` brought closer to Canva, and its torn edge fixed for Firefox on phones. The last three old
+  addresses forward to the home page: no `decide` rows are left. All 21 archive pages opened at two sizes: they
+  render; the contact addresses at the lapsed `gatheringoftribes.earth` now read "(address no longer in use)";
+  `.gitattributes` keeps Git on Windows from changing their files, which left them blank there. Event data,
+  `pages.json`, a fuller `llms.txt`, and the archive in `sitemap.xml`. `scripts/check-site.py` rewritten: it checks a
+  built copy or the live site. A page for a new gathering from one facts file (`gatherings/`). The Canva designs
+  exported (PDF and a picture of each page, 49 folders), kept outside this repository.

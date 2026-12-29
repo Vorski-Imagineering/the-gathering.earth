@@ -1,54 +1,48 @@
 ---
 /*
-  Rebuilt from the live Canva page https://the-gathering.earth/podcasts (read 2026-12-21 with scripts/read-live.mjs). The words are Canva's own; the layout is the site's. 0 live picture(s) are not used: not in images/pages/ (Canva library image or not exported yet).
+  Podcasts, rebuilt from the Canva design DAGlh5h-iX8 (4 pages; page 4, the footer, is the shared one).
+  Canva's words and links. The microphone is our own drawing: Canva's is a library picture we may not publish.
 */
 import Page from '../../layouts/Page.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import '../../styles/pg.css';
+import '../../styles/podcasts.css';
 const here = 'podcasts/';
+const pic = '../images/pages/podcasts/';
+const shared = 'https://open.spotify.com/episode/5OQvUOBZfvIUE1yzbKWX6b?si=eb6a4a5620ce459d';
+// name, cover, what it is a cover of, words, episode
+const shows: [string, string, string, string, string][] = [
+  ['world of wisdom', 'MAGL3FOv31o', 'Cover of the World of Wisdom podcast', 'Victor and Audrey talk about the philosophy behind the Gathering of Tribes, our ‘why’ and the importance of supporting the emergence of a new culture based on collaboration with <a href="https://www.linkedin.com/in/amitpaul-changemaker/" target="_blank" rel="noopener">Amit Paul</a> of World of Wisdom.', shared],
+  ['reclaiming earth', 'MAGL3OzO408', 'Cover of the Reclaiming Earth podcast: a green tree', 'A short, 30mn summary of the “why” and the “what” of the Gathering of Tribes.', 'https://open.spotify.com/episode/76AXJxC6wxYlduw5v1h1F0?si=cc6eb52ac99748e2'],
+  ['political hope', 'MAGL3MAAm3E', 'Cover of the Political Hope podcast', 'Victor and Audrey talk about the Gathering of Tribes and our work in the regenerative space with <a href="https://www.linkedin.com/in/indyrishisingh/" target="_blank" rel="noopener">Indy Rishi Singh</a> at Political Hope.', shared],
+  ['vine permaculture', 'MAGL3GsKmQg', 'Cover of the Vine Permaculture podcast: a green leaf', '<a href="https://www.linkedin.com/in/pcormacharkin/" target="_blank" rel="noopener">Cormac Harkin</a> interviews Victor &amp; Audrey and they discuss regeneration &amp; permaculture and why they need one another and why transformational events for organisations are the cornerstone of scaling up the regenerative movement.', shared],
+];
 ---
 <Page page="podcasts">
-  <Header here={here} />
-  <main class="pg">
-  <section class="pg-sec">
-    <img class="pg-img" src="../images/pages/podcasts/MAGmGyP1Vew-The-Gathering-white.webp" alt="" width="799" height="244" loading="lazy" style="max-width:596px">
-    <h1 class="pg-title">podcasts</h1>
-  </section>
-  <section class="pg-sec">
-    <p class="pg-p">Tune in to the story, the philosophy and the practical details of The Gathering in those podcasts.</p>
-      <p class="pg-p">Hear &amp; feel into what The Gathering is, where it comes from and join the regenerative ecosystem in this large-scale collective experiment.</p>
-      <p class="pg-p">We express deep gratitude to those who shared our voice, who led us through those meaningful and meaning-making conversations and who helped spread our message.</p>
-  </section>
-  <section class="pg-sec">
-    <div class="pg-cols">
-    <div class="pg-col">
-      <p class="pg-p">world of wisdom</p>
-      <img class="pg-img" src="../images/pages/podcasts/MAGL3FOv31o.webp" alt="" width="450" height="454" loading="lazy" style="max-width:117px">
-      <p class="pg-small">Victor and Audrey talk about the philosophy behind the Gathering of Tribes, our ‘why’ and the importance of supporting the emergence of a new culture based on collaboration with <a href="https://www.linkedin.com/in/amitpaul-changemaker/" target="_blank" rel="noopener">Amit Paul</a> of World of Wisdom.</p>
-      <p style="margin-left:4.75rem" class="pg-small pg-b"><a href="https://open.spotify.com/episode/5OQvUOBZfvIUE1yzbKWX6b?si=eb6a4a5620ce459d" target="_blank" rel="noopener">TUNE IN</a></p>
-    </div>
-    <div class="pg-col">
-      <p class="pg-p">reclaiming earth</p>
-      <img class="pg-img" src="../images/pages/podcasts/MAGL3OzO408.webp" alt="" width="452" height="462" loading="lazy" style="max-width:155px">
-      <p class="pg-small">A short, 30mn summary of the “why” and the “what” of the Gathering of Tribes.</p>
-      <p style="margin-left:6.00rem" class="pg-small pg-b"><a href="https://open.spotify.com/episode/76AXJxC6wxYlduw5v1h1F0?si=cc6eb52ac99748e2" target="_blank" rel="noopener">TUNE IN</a></p>
-      <p class="pg-p">vine permaculture</p>
-      <img class="pg-img" src="../images/pages/podcasts/MAGL3GsKmQg.webp" alt="" width="398" height="386" loading="lazy" style="max-width:134px">
-      <p class="pg-small"><a href="https://www.linkedin.com/in/pcormacharkin/" target="_blank" rel="noopener">Cormac Harkin</a> interviews Victor &amp; Audrey and they discuss regeneration &amp; permaculture and why they need one another and why transformational events for organisations are the cornerstone of scaling up the regenerative movement.</p>
-      <p style="margin-left:6.00rem" class="pg-small pg-b"><a href="https://open.spotify.com/episode/5OQvUOBZfvIUE1yzbKWX6b?si=eb6a4a5620ce459d" target="_blank" rel="noopener">TUNE IN</a></p>
-    </div>
-    <div class="pg-col">
-      <p class="pg-p">political hope</p>
-      <img class="pg-img" src="../images/pages/podcasts/MAGL3MAAm3E.webp" alt="" width="440" height="444" loading="lazy" style="max-width:144px">
-      <p class="pg-small">Victor and Audrey talk about the Gathering of Tribes and our work in the regenerative space with <a href="https://www.linkedin.com/in/indyrishisingh/" target="_blank" rel="noopener">Indy</a> <a href="https://www.linkedin.com/in/indyrishisingh/" target="_blank" rel="noopener">Rishi Singh</a> at Political Hope.</p>
-      <p style="margin-left:5.25rem" class="pg-small pg-b"><a href="https://open.spotify.com/episode/5OQvUOBZfvIUE1yzbKWX6b?si=eb6a4a5620ce459d" target="_blank" rel="noopener">TUNE IN</a></p>
-    </div>
+<Header here={here} />
+<main class="pod">
+  <section class="pod-hero" data-canva-page="1">
+    <div class="pod-brand"><img src="../style/assets/logo-mark-white.svg" alt="" width="104" height="117"><img src={`${pic}the-gathering-wordmark-white.webp`} alt="The Gathering" width="450" height="182"></div>
+    <div class="pod-name">
+      <svg viewBox="0 0 243 173" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><rect x="85" y="3" width="73" height="118" rx="36.500" fill="currentColor" stroke="none" /><path d="M72 74v12a49.500 49.500 0 0 0 99 0V74M121.500 137v26M92 169.500h59" /><path d="M4 60v14M17 50v34M30 36v62M43 52v30M56 30v74M239 60v14M226 50v34M213 36v62M200 52v30M187 30v74" /></svg>
+      <h1>podcasts</h1>
     </div>
   </section>
-  <section class="pg-sec">
-    <img class="pg-img" src="../images/pages/home/MAF0OrDww94.webp" alt="" width="256" height="256" loading="lazy" style="max-width:46px">
+  <section class="pod-intro" data-canva-page="2">
+    <p>Tune in to the story, the philosophy and the practical details of The Gathering in those podcasts.</p>
+    <p>Hear &amp; feel into what The Gathering is, where it comes from and join the regenerative ecosystem in this large-scale collective experiment.</p>
+    <p>We express deep gratitude to those who shared our voice, who led us through those meaningful and meaning-making conversations and who helped spread our message.</p>
   </section>
-  </main>
-  <Footer here={here} />
+  <section class="pod-list" data-canva-page="3">
+    {shows.map(([name, img, alt, words, url]) => (
+      <article>
+        <h2>{name}</h2>
+        <div class="pod-cover"><img src={`${pic}${img}.webp`} alt={alt} loading="lazy"></div>
+        <p set:html={words} />
+        <a class="pod-play" href={url} target="_blank" rel="noopener" aria-label={`Tune in: ${name}`}>TUNE IN<svg viewBox="0 0 18 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600"><path d="M2 1.500 8.500 8 2 14.500M9 1.500 15.500 8 9 14.500" /></svg></a>
+      </article>
+    ))}
+  </section>
+</main>
+<Footer here={here} />
 </Page>

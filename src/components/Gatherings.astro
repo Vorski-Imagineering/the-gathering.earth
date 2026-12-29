@@ -1,0 +1,7 @@
+---
+/* The upcoming gatherings as a list, from gatherings.js. */
+import { gatherings } from '../lib/gatherings';
+---
+<ul class="cv-gatherings" data-gatherings>{gatherings.length
+  ? gatherings.map((g) => <li><a href={g.link} {...(/^https?:/.test(g.link) ? { target: '_blank', rel: 'noopener' } : {})}><b>{g.place}</b><span>{g.dates}</span></a></li>)
+  : <li><b>New dates</b><span>Coming soon</span></li>}</ul>

@@ -1,0 +1,17 @@
+---
+/* What happens at a Gathering, as a honeycomb. Used by /czechia and the gathering pages; paths are for a page one folder deep. */
+// icon, words, place in the honeycomb (column, row)
+const activities: [string, string, number, number][] = [
+  ['Presentations', 'Project<br>Presentations', 1, 0], ['Dialogue', 'Questions<br>&amp; Dialogue', 3, 0], ['Circles', 'Circles', 5, 0], ['Celebration', 'Celebration', 7, 0],
+  ['Networking', 'Ecosystem Building<br>&amp; Network Weaving', 2, 1], ['yinyang', '', 4, 1], ['Art', 'Art', 6, 1],
+  ['Workshops', 'Workshops<br>Case Clinics', 1, 2], ['Thinktank', 'Think Tanks<br>Workshops<br>Masterclasses', 3, 2], ['Wellness', 'Wellness<br>Mindfulness<br>Fitness', 5, 2], ['Dance', 'Dance', 7, 2],
+];
+const icon = (n: string) => `-webkit-mask-image:url(../style/assets/icons/program/${n}.svg);mask-image:url(../style/assets/icons/program/${n}.svg)`;
+---
+  <ul class="tg-comb prog-comb" aria-label="What happens at the Gathering" data-comb='{"w":266,"gap":9,"min":150,"design":{"from":821,"width":1440,"left":10}}'>
+    {activities.map(([n, words, c, r]) => n === 'yinyang'
+      ? <li class="prog-centre" data-c={c} data-r={r}><span>being &amp; doing</span><img src="../images/yin-yang.svg" alt="" width="149" height="149"><span>mind &amp; body</span></li>
+      : <li class="tg-hx tg-hx--light tg-hx--tile" data-c={c} data-r={r}><span class="tg-icon" style={icon(n)}></span><span set:html={words} /></li>)}
+    <li class="tg-hx tg-hx--plain prog-logo" data-deco data-c="0" data-r="1" aria-hidden="true"><img src="../style/assets/logo-mark-white.svg" alt=""></li>
+    <li class="tg-hx tg-hx--plain prog-logo" data-deco data-c="8" data-r="1" aria-hidden="true"><img src="../style/assets/logo-mark-white.svg" alt=""></li>
+  </ul>

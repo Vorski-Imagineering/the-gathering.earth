@@ -41,6 +41,21 @@ export function website(extra: Json = {}): Json {
   };
 }
 
+export function webPage(p: { url: string; name: string; description: string; lang?: string; image?: string }): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${abs(p.url)}#webpage`,
+    url: abs(p.url),
+    name: p.name,
+    description: p.description,
+    inLanguage: p.lang ?? site.lang,
+    ...(p.image && { primaryImageOfPage: abs(p.image) }),
+    isPartOf: { '@type': 'WebSite', '@id': SITE_ID(), name: site.name, url: `${origin()}/` },
+    publisher: { '@type': 'Organization', '@id': ORG_ID(), name: site.organization.name, url: `${origin()}/` },
+  };
+}
+
 export interface EventInput {
   name: string;
   description: string;
@@ -85,7 +100,7 @@ export function event(e: EventInput, extra: Json = {}): Json {
     url: abs(e.url),
     ...(e.image && { image: e.image.map(abs) }),
     ...(location.length && { location: location.length === 1 ? location[0] : location }),
-    organizer: e.organizer ? { '@type': 'Organization', ...e.organizer } : { '@id': ORG_ID() },
+    organizer: e.organizer ? { '@type': 'Organization', ...e.organizer } : { '@type': 'Organization', '@id': ORG_ID(), name: site.organization.name, url: `${origin()}/` },
     ...(e.offerUrl && { offers: { '@type': 'Offer', url: e.offerUrl } }),
     ...extra,
   };

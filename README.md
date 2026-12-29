@@ -1,9 +1,8 @@
 # the-gathering.earth
 
 The Gathering's website, its brand and its templates. This repository is **public**, and
-GitHub Pages serves it from `main` about a minute after a push:
-https://vorski-imagineering.github.io/the-gathering.earth/ (a draft, not indexed). The domain
-the-gathering.earth still shows the Canva site until we switch it.
+a push to `main` is live on https://the-gathering.earth about two minutes later. Wasay and Zainab make the
+day-to-day changes, with Victor when needed.
 
 ## Start here
 
@@ -40,13 +39,14 @@ wait on it.
 
 | Where | What |
 |---|---|
-| `index.html`, `site.css`, `gatherings.js` | The home page; `gatherings.js` is the upcoming gatherings list |
-| `<page>/index.html` | Each rebuilt page (`sitemap/`, `dna/` …) |
-| `_layout/site.json`, `layout.css` | The shared header, menu and footer: change the menu in `site.json`, then run `python3 scripts/build-layout.py` |
+| `src/pages/` | Every page we built, one folder each; the home page is `src/pages/index.astro`. (The `index.html` files in the root, `dna/`, `host-invite/` and `sitemap/` are unused leftovers) |
+| `gatherings.js` | The upcoming gatherings list |
+| `gatherings/` | A page for a new gathering, from one facts file: see its [how-to](gatherings/README.md) |
+| `_layout/site.json`, `layout.css` | The shared header, menu and footer: change the menu in `site.json` |
 | `images/` | The site's photos and graphics, as WebP (`images/pages/<page>/` from Canva) |
 | `brand/`, `style/` | The brand guide, logos and icons; the style kit (fonts, colours, hexagons). Start with `brand/README.md` |
 | `brand/instagram/` | The Instagram templates (`INDEX.md` lists them) |
-| `scripts/` | `setup.py`, `build-layout.py`, `compare-page.py`, `check-site.py` |
+| `scripts/` | `setup.py`, `compare-page.py`, `check-site.py` (the checks on every page, on the archive and on every old address) |
 | `Documents/` | The Exit Canva plan, the website plan, the test plan and its results |
 | `_shared/` and the dated folders (`2024-…`, `guatemala/`, `connect-for-action/` …) | **The archive**: the old Canva pages, kept exactly as they were. Don't edit them; the list is in `Documents/website-migration/README.md` |
 | `.imagineering/` | The project's records (Imagineering); change them only through `python3 .imagineering/holon` |
@@ -57,5 +57,5 @@ Anything private: contact details, emails, finance, keys, people's photos we hav
 publish, unannounced plans. They go in The Gathering LDA Drive or The Gathering Global. The
 `public-review` skill checks for them before every push.
 
-To view the site locally: the "site" preview in the Claude app, or `python3 -m http.server 8768`
-and http://127.0.0.1:8768/.
+To view the site locally: `npm ci` once, then `npm run dev` and http://localhost:4321/. Before a push: `npm run build`
+and `python3 scripts/check-site.py`.

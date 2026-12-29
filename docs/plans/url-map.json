@@ -159,8 +159,8 @@
    "inSitemap": true,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -202,10 +202,10 @@
   {
    "old": "/partnership-camp-invitation-template",
    "inSitemap": true,
-   "kind": "held",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "drop?",
+   "kind": "forwarded",
+   "new": "/",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": "a template (the inventory: probably should not be public)"
   },
   {
@@ -276,8 +276,8 @@
    "inSitemap": true,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -285,8 +285,8 @@
    "inSitemap": true,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -294,8 +294,8 @@
    "inSitemap": true,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -303,17 +303,17 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
    "old": "/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "drop?",
+   "kind": "forwarded",
+   "new": "/",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -330,8 +330,8 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "/czechia/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to /czechia",
    "why": ""
   },
   {
@@ -348,8 +348,8 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -357,17 +357,17 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
    "old": "/mexico-website-v3-esp-draft",
    "inSitemap": false,
-   "kind": "GAP",
-   "new": "",
-   "inventory": "decide",
-   "treatment": "drop?",
+   "kind": "forwarded",
+   "new": "/",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -375,8 +375,8 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "/",
-   "inventory": "decide",
-   "treatment": "archive?",
+   "inventory": "retired",
+   "treatment": "forwards to the home page",
    "why": ""
   },
   {
@@ -393,8 +393,8 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "https://coherence.tv/",
-   "inventory": "decide",
-   "treatment": "archive? or move to coherence.tv",
+   "inventory": "retired",
+   "treatment": "forwards to https://coherence.tv/",
    "why": ""
   },
   {
@@ -448,7 +448,7 @@
    "kind": "forwarded",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?",
+   "treatment": "forwards to the closest archived page",
    "why": ""
   },
   {
@@ -457,7 +457,7 @@
    "kind": "forwarded",
    "new": "/2024-portugal-es-gathering-of-tribes-2024-11-15-september-2024-portugal/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?",
+   "treatment": "forwards to the closest archived page",
    "why": ""
   },
   {
@@ -466,7 +466,7 @@
    "kind": "forwarded",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?",
+   "treatment": "forwards to the closest archived page",
    "why": ""
   },
   {
@@ -484,7 +484,7 @@
    "kind": "forwarded",
    "new": "/2024-participants-guide/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?",
+   "treatment": "forwards to the closest archived page",
    "why": ""
   },
   {
@@ -520,7 +520,7 @@
    "kind": "forwarded",
    "new": "/2024-portugal-pt-gathering-of-tribes-2024-11-15-september-2024-portugal/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?",
+   "treatment": "forwards to the closest archived page",
    "why": ""
   },
   {
@@ -529,7 +529,7 @@
    "kind": "forwarded",
    "new": "/2024-portugal-choose-camp/",
    "inventory": "historical",
-   "treatment": "restore from Wayback?",
+   "treatment": "forwards to the closest archived page",
    "why": ""
   },
   {
@@ -546,8 +546,8 @@
    "inSitemap": false,
    "kind": "forwarded",
    "new": "/partner/",
-   "inventory": "broken link",
-   "treatment": "fix the link",
+   "inventory": "retired",
+   "treatment": "forwards to /partner",
    "why": ""
   },
   {

@@ -254,8 +254,8 @@
 @media (max-width: 1099.98px) {
   /* A tall band would stretch the wavy mask into a peak: keep both edges at their own proportions, solid between */
   .pb-plant > .bg { background: linear-gradient(rgba(25,47,43,.84), rgba(25,47,43,.84)), url(../../images/pages/partner/MAG5uWn_BcY-504471848-18049457513377052-107845328928.webp) 50% 50% / cover;
-    -webkit-mask: url(../../style/assets/masks/dna-section-mask.svg) 0 0 / 100% auto no-repeat, url(../../style/assets/masks/dna-section-mask.svg) 0 100% / 100% auto no-repeat, linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
-    mask: url(../../style/assets/masks/dna-section-mask.svg) 0 0 / 100% auto no-repeat, url(../../style/assets/masks/dna-section-mask.svg) 0 100% / 100% auto no-repeat, linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat; }
+    -webkit-mask: url(../../style/assets/masks/dna-section-mask.svg) 0 0 / 100% 158.75vw no-repeat, url(../../style/assets/masks/dna-section-mask.svg) 0 100% / 100% 158.75vw no-repeat, linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
+    mask: url(../../style/assets/masks/dna-section-mask.svg) 0 0 / 100% 158.75vw no-repeat, url(../../style/assets/masks/dna-section-mask.svg) 0 100% / 100% 158.75vw no-repeat, linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat; }
   .pb-areas .tg-hx p, .pb-areas .tg-hx .tg-hx-head h3 { font-size: max(14px, calc(var(--hx-w) * .055)); }
 }
 @media (max-width: 820px) {
@@ -274,4 +274,50 @@
 @media (min-width: 821px) and (max-width: 1199.98px) {
   .pb-photo::before { background: linear-gradient(90deg, rgba(25,47,43,.94), rgba(25,47,43,.72) 65%, rgba(25,47,43,.2)); }
   .pb-sides-card > .mark { position: static; display: block; width: 80px; margin: 16px auto; }
+}
+
+/* /partner: Canva's wider margins (60 px on its 1366 px page), its ring of fields, steps card and dark FAQ */
+.pb-in.pb-wide { width: min(100% - 40px, 1246px); }
+.pb-hero-title .pb-hero-copy { padding-top: clamp(48px, 10.5vw, 150px); }
+.pb-hero-title .site-head { z-index: 20; }
+.pb .pb-ring { position: relative; padding-bottom: 0; background: linear-gradient(var(--white) 60%, var(--surface-canvas)); }
+.pb-wheel li.r { transform: translate(-100%, -50%); text-align: right; }
+.pb-wheel.tall { aspect-ratio: 1366 / 480; margin-top: 40px; z-index: 1; }
+.pb-wheel.tall svg { left: 41.95%; top: 13.75%; width: 22.33%; height: 58.33%; }
+.pb-wheel.tall .mark { left: 49.7%; top: 35.2%; width: 6.75%; }
+.pb-wheel.tall li { top: calc(var(--y) * 100% / 480); font-size: 1.49cqw; }
+.pb-ring-ink { aspect-ratio: 1366 / 595; margin-top: calc(100vw * -45 / 1366); overflow: hidden; }
+.pb-ring-ink img { display: block; width: 100%; margin-top: calc(100% * -76 / 1366); }
+.pb p.pb-era { color: var(--accent); text-align: right; max-width: none; }
+.pb-steps { max-width: 825px; margin-inline: auto; padding: clamp(28px, 3.6vw, 50px); border-radius: 26px; background: var(--surface-inverse); color: var(--text-on-dark); --accent: var(--olive-green-600); }
+.pb .pb-steps h2 { margin-bottom: clamp(24px, 3vw, 40px); padding-bottom: clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--accent); text-align: center; color: inherit; }
+.pb .pb-steps p { max-width: none; font-family: var(--font-display); font-size: clamp(17px, 1.69vw, 23px); line-height: 1.35; }
+.pb .pb-steps h3 { margin: 28px 0 2px; font-weight: 700; font-size: clamp(18px, 1.69vw, 23px); }
+.pb-steps .pb-actions { justify-content: center; }
+.pb-steps .tg-btn { text-transform: uppercase; }
+.pb-split > .pb-land { width: auto; }
+.pb-faq-dark { --accent: var(--olive-green-600); }
+.pb-faq-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
+.pb-faq-cols > div > div { padding: 26px 0; }
+.pb-faq-cols > div > div + div { border-top: 1px solid var(--accent); }
+.pb .pb-faq-cols h3 { font-size: clamp(22px, 2.44vw, 33px); letter-spacing: -.02em; line-height: 1.15; margin-bottom: 14px; }
+@media (max-width: 820px) {
+  .pb-wheel li.r { transform: none; text-align: center; }
+  .pb-wheel.tall { aspect-ratio: auto; }
+  .pb-wheel.tall svg { width: 190px; height: auto; }
+  .pb-wheel.tall .mark { left: 50%; top: 66px; width: 58px; }
+  .pb-wheel.tall ul { padding-inline: 20px !important; }
+  .pb-wheel.tall li { font-size: 14px; background: var(--white); border: 1px solid var(--olive-green-200); }
+  .pb-ring-ink { margin-top: 24px; }
+  .pb-faq-cols > div + div { border-top: 1px solid var(--accent); }
+}
+.pb .site-head a:not(.tg-btn) { text-decoration: none; }
+@media (min-width: 1100px) { .pb-plant.frame > .bg { -webkit-mask-image: url(../../style/assets/masks/photo-frame.svg); mask-image: url(../../style/assets/masks/photo-frame.svg); } }
+
+/* Canva's own text sizes on its 1366 px page: titles 80, introductions 32, text 20 (/partner, /host-invite) */
+.pb.pb-full h1, .pb.pb-full h2 { font-size: clamp(36px, 5.86vw, 104px); line-height: 1; }
+.pb.pb-full .lead { font-size: clamp(20px, 2.34vw, 40px); }
+@media (min-width: 1100px) {
+  .pb-full .pb-split p:not(.lead):not(.tag), .pb-full .pb-faq-cols p { font-size: clamp(16px, 1.42vw, 24px); }
+  .pb-full .pb-actions .tg-btn { font-size: clamp(16px, 1.46vw, 22px); }
 }

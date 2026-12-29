@@ -1,0 +1,47 @@
+{
+  "live": false,
+  "place": "Example Country",
+  "year": "2028",
+  "headline": ["A catalyst", "for change"],
+  "dates": "June 5–9, 2028",
+  "starts": "2028-06-05",
+  "ends": "2028-06-09",
+  "venue": "Name of the venue",
+  "venueLink": "https://example.org/",
+  "country": "XX",
+  "description": "Five days at Name of the venue, Example Country, in June 2028: camps, workshops and circles. One or two sentences; search engines show this.",
+  "button": { "label": "Join the Gathering", "link": "https://app.the-gathering.earth/" },
+  "inShort": ["5 days", "3 camps", "200 changemakers"],
+  "themes": [
+    { "title": "First theme", "text": ["What this theme is about, in two or three sentences.", "A second paragraph, if you need one."] },
+    { "title": "Second theme", "text": ["What this theme is about, in two or three sentences."] }
+  ],
+  "land": {
+    "text": "The Gathering will take place at a venue surrounded by forest. Say where it is, and what makes the place special.",
+    "amenities": "Parking, community kitchens, showers and bathrooms, access to drinking water, (limited) electricity, indoor spaces, campsite, glamping (at extra cost), a lake to swim in and a forest to walk through.",
+    "photos": [
+      ["images/canva/event-circle.webp", "People sitting in a circle under the trees, between white tents"],
+      ["images/pages/home/MAGKfZTQJH8.webp", "People talking around low wooden tables under a sun sail"],
+      ["images/canva/event-workshop.webp", "Five people writing and making things at a table beside a tent"],
+      ["images/canva/quote-meadow.webp", "A person standing in a meadow, playing a flute"]
+    ]
+  },
+  "logistics": [
+    { "title": "Transportation", "text": ["Which airport or station is closest, how long the drive is, and whether there are shared rides."] },
+    { "title": "Accommodation", "text": ["What the ticket includes, and what can be booked at extra cost."] },
+    { "title": "Food", "text": ["Whether meals are included, who cooks, and what to bring."] }
+  ],
+  "ticketIncludes": ["Camping spot near your camp", "Access to community kitchens", "Access to all camps and sessions"],
+  "ticketExcludes": ["Glamping", "Transport"],
+  "policies": [
+    { "title": "Fire", "text": ["The rules at this venue."] },
+    { "title": "Pets", "text": ["The rules at this venue."] },
+    { "title": "Land", "text": ["The rules at this venue."] }
+  ],
+  "partners": [],
+  "team": [],
+  "faq": [
+    { "title": "Who is this for?", "text": ["Anyone building toward a better future. If you're working on meaningful change in any form, you belong here."] },
+    { "title": "Do I need to prepare anything before coming?", "text": ["No formal preparation needed. Think about what you'd like to bring: a practice, a conversation, an idea, a skill."] }
+  ]
+}

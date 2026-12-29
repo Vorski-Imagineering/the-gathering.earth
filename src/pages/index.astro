@@ -1,8 +1,9 @@
 ---
 /*
-  Generated from index.html by scripts/root-to-astro.py; edit index.html and run the script again.
+  The home page. Edit it here (the old index.html in the root is no longer used).
   The header, menu, footer, site map and DNA section are shared components.
 */
+import Gatherings from '../components/Gatherings.astro';
 import Page from '../layouts/Page.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -23,7 +24,7 @@ import Dna from '../components/Dna.astro';
 
 <!-- Hero and ink composition: Figma FINAL Home frame (309:403). -->
 <div class="cv-hero" id="hero">
-  <img class="cv-hero-img" src="images/canva/hero-mountains.png" alt="">
+  <img class="cv-hero-img" src="images/canva/hero-mountains.webp" alt="">
   <Header here="" over />
   <h1 class="tg-sr-only">The Gathering</h1>
 </div>
@@ -32,7 +33,7 @@ import Dna from '../components/Dna.astro';
 
 <!-- WHY (Canva page 2) -->
 <section class="cv cv-why" id="why">
-  <img id="artwork" class="cv-why-ink" src="images/canva/why-ink.png" alt="" aria-hidden="true">
+  <img id="artwork" class="cv-why-ink" src="images/canva/why-ink.webp" alt="" aria-hidden="true">
   <div class="cv-in">
     <div class="cv-col cv-col--l">
       <h2 class="cv-title">Why</h2>
@@ -53,13 +54,13 @@ import Dna from '../components/Dna.astro';
 <section class="cv cv-upcoming cv-cream" id="gatherings">
   <div class="cv-in">
     <h2 class="cv-title">Upcoming<br><span class="tg-accent">Gatherings</span></h2>
-    <ul class="cv-gatherings" data-gatherings></ul>
+    <Gatherings />
   </div>
 </section>
 
 <!-- THE VISION (Canva page 4) -->
 <section class="cv-band cv-band--shade" style="--above:var(--cv-cream);--below:var(--white)">
-  <div class="cv-band-media"><img src="images/canva/vision.jpg" alt=""></div>
+  <div class="cv-band-media"><img src="images/canva/vision.webp" alt="A group of people standing in a circle at sunset, listening to one of them"></div>
   <div class="cv-band-copy cv-vision-copy">
     <h2 class="cv-title cv-title--light">The<br><span>Vision</span></h2>
     <p class="cv-lead">Catalyse the emergence of ecosystems of collaboration.</p>
@@ -76,9 +77,9 @@ import Dna from '../components/Dna.astro';
       <p class="cv-body cv-event-body">Join The Gathering to build your purpose driven initiative , impact business, village or community. learn, be inspired, dance, celebrate. Connect with potential team members, partners, collaborators to create change in the world.</p>
     </div>
     <div class="cv-event-hexes" aria-hidden="true">
-      <div class="tg-hex tg-hex--soft cv-eh cv-eh--big"><img src="images/canva/event-circle.jpg" alt=""></div>
-      <div class="tg-hex tg-hex--soft cv-eh cv-eh--a"><img src="images/canva/event-workshop.jpg" alt=""></div>
-      <div class="tg-hex tg-hex--soft cv-eh cv-eh--b"><img src="images/canva/event-shade.jpg" alt=""></div>
+      <div class="tg-hex tg-hex--soft cv-eh cv-eh--big"><img src="images/canva/event-circle.webp" alt="People sitting in a circle under the trees, between white tents"></div>
+      <div class="tg-hex tg-hex--soft cv-eh cv-eh--a"><img src="images/canva/event-workshop.webp" alt="Five people writing and making things at a table beside a tent"></div>
+      <div class="tg-hex tg-hex--soft cv-eh cv-eh--b"><img src="images/canva/event-shade.webp" alt="A group in conversation around a wooden table under shade sails"></div>
       <img class="cv-eh cv-eh--logo" src="images/hex-logo-dark.svg" alt="">
     </div>
   </div>
@@ -122,7 +123,7 @@ import Dna from '../components/Dna.astro';
 
 <!-- WHY GATHER (Canva page 7) -->
 <section class="cv cv-gather">
-  <div class="tg-hex tg-hex--soft cv-gather-hex" aria-hidden="true"><img src="images/canva/why-gather-hands.jpg" alt=""></div>
+  <div class="tg-hex tg-hex--soft cv-gather-hex" aria-hidden="true"><img src="images/canva/why-gather-hands.jpg" alt="Two people holding hands, with others in the background"></div>
   <div class="cv-in">
     <div class="cv-col cv-gather-l">
       <h2 class="cv-title">Why<br><span class="tg-accent">Gather</span></h2>
@@ -202,7 +203,7 @@ import Dna from '../components/Dna.astro';
 
 <!-- A PHOTO (Canva page 11) -->
 <section class="cv-band cv-band--plain" style="--above:var(--white);--below:var(--surface-canvas)">
-  <div class="cv-band-media"><img src="images/canva/singing.jpg" alt="People singing together with a guitar in a garden"></div>
+  <div class="cv-band-media"><img src="images/canva/singing.webp" alt="People singing together with a guitar in a garden"></div>
 </section>
 
 <!-- INVITATION TO HOST: a white hexagon over the ink, as in the Figma home page (node 309:410) -->
@@ -224,7 +225,7 @@ import Dna from '../components/Dna.astro';
 
 <!-- QUOTE (Canva page 13) -->
 <section class="cv-band cv-band--shade" style="--above:var(--surface-canvas);--below:var(--white)">
-  <div class="cv-band-media"><img src="images/canva/quote-meadow.jpg" alt=""></div>
+  <div class="cv-band-media"><img src="images/canva/quote-meadow.webp" alt="A person standing in a meadow, playing a flute"></div>
   <figure class="cv-band-copy cv-quote">
     <blockquote class="cv-lead">“At the heart of regeneration in all fields is the potential for us to heal the ongoing story of separation – between humans and nature, and humans and humans – which both pervades our world and manifests through our ongoing ecological, social and economic crisis.”</blockquote>
     <figcaption class="cv-body"><b>The Power Of Place</b><br>Regenerative Place-Making For Systemic Changemakers<br>Jenny Andersson</figcaption>
@@ -252,7 +253,7 @@ import Dna from '../components/Dna.astro';
 <section class="cv cv-upcoming cv-cream">
   <div class="cv-in">
     <h2 class="cv-title">Upcoming<br><span class="tg-accent">Gatherings</span></h2>
-    <ul class="cv-gatherings" data-gatherings></ul>
+    <Gatherings />
   </div>
 </section>
 

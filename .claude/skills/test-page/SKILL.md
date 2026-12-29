@@ -38,27 +38,13 @@ into the repository.
 python3 scripts/check-site.py <page>          # one page ("home" for /), or no name for all
 ```
 
-It serves the folder itself (no server to start), reads the files a push would publish and, when
-Playwright is there (`brand/instagram/.venv`; it switches to it by itself), opens each page in a
-headless browser. It prints one row per page, `pass` or `FAIL` in each column, then the details:
+Run `npm run build` first: it checks the built copy in `dist/`. With `npm ci` done it also opens each page in
+a headless browser. It prints one row per page, `pass` or `FAIL` in each column, then the details; what
+each column means is at the top of the script. Without a page name it also checks every old address in the
+inventory and every archive page.
 
-| Column | Passes when |
-|---|---|
-| Opens | the page answers at `/<page>/` and `/<page>` |
-| Layout | `build-layout.py --check` passes and the shared header and footer are in it |
-| Links/files | every local link, image, stylesheet, script and font is a file here (links to active pages not built yet are a note, not a failure, until the switch) |
-| No Canva | nothing from `canva.com`, `canva-embed.com` or `_assets/`, no Canva iframe |
-| Outside | nothing loads from another site except Google Fonts |
-| Alt | every image has `alt` (empty only for decoration; the notes list photos with empty alt to look at) |
-| Img <1MB | no image file over 1 MB |
-| Weight <5MB | the page and all it loads, as the browser measured it |
-| Noindex | the draft line `<meta name="robots" content="noindex">` is there (with `--after-switch`: it is gone) |
-| Relative | no link starting with `/` (they break on the github.io preview), including links a script adds |
-| JSON-LD | every JSON-LD block parses |
-
-Other ways to run it: `--base https://vorski-imagineering.github.io/the-gathering.earth/` opens the
-pages on the preview instead (the file checks still read this folder, so pull first);
-`--no-browser` for the file checks only; `--devices` for part C's first pass (step 3).
+Other ways to run it: `--base https://the-gathering.earth/` checks the live site; `--no-browser` leaves the
+browser out; `--devices` adds part C's first pass (step 3): four widths, screenshots in `.compare/devices/`.
 
 Then, with the person:
 
@@ -66,7 +52,7 @@ Then, with the person:
    1.2 MB; it should be under 1"). Notes are not failures, but read them out: a photo with empty
    alt may need a description.
 2. For each failure ask: **fix it now**, or **record it**? Fix what is quick and clearly ours to
-   fix (a relative link, a missing alt, a stale header: `python3 scripts/build-layout.py`), then run
+   fix (a broken link, a missing alt), then run
    the script again. Never change the page's words or pictures in this skill without their yes:
    that is the `rebuild-page` or `site-page` skill's job.
 3. Record what stays open (step 4), each as *must fix*: part A must pass before the page is ready.

@@ -14,3 +14,7 @@ log/actions.js merge=holon
 # Written from the records; a pull keeps both sides and the next save or doctor --tidy writes it again
 DIRECTORY.md merge=union
 Documents/INDEX.md merge=union
+# The frozen Canva pages check their own files byte for byte: changed line endings leave them blank
+**/_assets/** -text
+connect-for-action/*.js -text
+connect-for-action/*.css -text

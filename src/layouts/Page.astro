@@ -11,33 +11,46 @@ import '../../site.css';
 import Head from '../components/Head.astro';
 import { site } from '../site.config';
 import { route, href, HOME, type RouteKey } from '../lib/routes';
-import { organization, website } from '../lib/structured-data';
+import { organization, webPage, website } from '../lib/structured-data';
+import { eventsFor, gatheringEvents } from '../lib/gatherings';
 
 interface Props {
   page?: RouteKey;
   title?: string;
   description?: string;
+  /** Address of a page that is not in the registry, e.g. /iceland-2028/. */
+  path?: string;
+  lang?: string;
   /** Not indexed even when the site is no longer a draft (404, forwarders). */
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 const { page, noindex = false } = Astro.props;
 const r = page ? route(page) : undefined;
+const path = page ? href(page) : Astro.props.path;
+const lang = Astro.props.lang ?? r?.lang;
 const title = Astro.props.title ?? r?.title ?? site.name;
 const description = Astro.props.description ?? r?.description ?? site.description;
-const jsonLd = [...(page === HOME ? [organization(), website()] : []), ...(Astro.props.jsonLd ?? [])];
+// Every page says what it is; the home page also names the organisation and the gatherings coming up,
+// and a gathering's own page carries its event.
+const jsonLd = [
+  ...(page === HOME ? [organization(), website(), ...gatheringEvents] : []),
+  ...(path ? [webPage({ url: path, name: title, description, lang, image: r?.image })] : []),
+  ...(page ? eventsFor(path!) : []),
+  ...(Astro.props.jsonLd ?? []),
+];
 ---
 <!doctype html>
-<html lang={r?.lang ?? site.lang}>
+<html lang={lang ?? site.lang}>
 <head>
   <Head
     title={title}
     description={description}
     socialDescription={r?.socialDescription}
-    path={page ? href(page) : undefined}
+    path={path}
     image={r?.image}
     imageAlt={r?.imageAlt}
-    lang={r?.lang}
+    lang={lang}
     alternates={r?.alternates?.map(([l, k]) => [l, href(k as RouteKey)])}
     noindex={noindex || site.draft}
     jsonLd={jsonLd}

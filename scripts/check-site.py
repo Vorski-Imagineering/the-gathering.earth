@@ -1,575 +1,260 @@
 #!/usr/bin/env python3
-"""Part A of the test plan: the automated checks on the site's active pages.
+"""Part A of the test plan: the automated checks on the whole site.
 
-    python3 scripts/check-site.py                 every active page, served from this folder
-    python3 scripts/check-site.py dna portugal    only these pages ("" or "home" is the home page)
-    python3 scripts/check-site.py --base https://vorski-imagineering.github.io/the-gathering.earth/
-                                                  also open the pages on the preview (or the domain)
-    python3 scripts/check-site.py dna --devices   also screenshots at 375, 768 and 1440 px (part C, first pass)
-    python3 scripts/check-site.py --after-switch  the page must NOT carry noindex any more
+    npm run build && python3 scripts/check-site.py       every page, from the built copy in dist/
+    python3 scripts/check-site.py dna partner            only these pages ("home" is the home page)
+    python3 scripts/check-site.py --base https://the-gathering.earth/     the live site
+    python3 scripts/check-site.py --devices              also at 390, 768, 1024 and 1440 px, with screenshots
 
-The active pages are the ones in _layout/site.json, without the Archive group, plus /sitemap
-(every footer links it). A page that is
-not built yet is listed as "not built", not failed. For each built page it checks:
+(On Windows: py -3 instead of python3.) It reads everything over the web address it is given, so the
+local copy and the live site get the same checks. For each page in _layout/site.json, plus /sitemap:
 
-  Opens         the page answers 200 at /path/ (and /path reaches it)
-  Layout        build-layout.py --check passes for it, and it has the shared header and footer
-  Links/files   every local link, image, stylesheet, script and CSS url() is a file here
-                (a link to an active page not built yet is listed, not failed)
-  No Canva      nothing from canva.com, canva-embed.com or _assets/, no Canva iframe
-  Outside       nothing loads from another site, except Google Fonts
-  Alt           every <img> has alt (alt="" is fine for decoration)
-  Img <1MB      no image file over 1 MB
-  Weight <5MB   the page with everything it loads
-  Noindex       <meta name="robots" content="noindex"> while the site is a draft
-  Relative      no link or file path starting with "/" (they break on the github.io preview)
-  JSON-LD       every application/ld+json block parses (none is fine)
+  Opens      /path and /path/ both answer
+  Layout     the shared header and footer are there
+  Links      every link to our own site, picture, stylesheet, script and font answers
+  No Canva   nothing is loaded from Canva (a link to a Canva template is fine)
+  Outside    nothing is loaded from another site
+  Alt        every picture has an alt (alt="" only for decoration)
+  Pictures   no picture over 1 MB
+  Weight     the page with everything it loads is under 5 MB
+  Findable   no "noindex", and a canonical address of its own
+  Agents     its JSON-LD parses and says WebPage (Organization on the home page, Event on a gathering's
+             page), and it is listed in llms.txt, sitemap.xml and pages.json
 
-The file checks read the files on disk, i.e. what a push would publish. If Playwright is there
-(brand/instagram/.venv; the script re-runs itself under it), it also opens each page in headless
-Chromium, scrolls it through and adds what only a browser sees: requests that failed or left
-the site, images and links that scripts add, script errors, and the real weight.
-With --devices it writes screenshots to .compare/<page>/devices/ (ignored by Git) and checks at
-each width that nothing scrolls sideways, every image loaded, and the menu opens on a phone.
+And for the site: every address in Documents/website-migration/inventory.csv answers, and a forward
+lands on a page that answers; every archive page has its banner, no old gatheringoftribes.earth
+address, and files that still match the checksums Canva's code checks (if not, the page is blank).
 
-Exit status 0 when every built page passes, 1 otherwise. Standard library, plus Playwright
-if it is there.
+The parts only a browser sees (weight, failed files, script errors, --devices) need `npm ci`; without it they
+are skipped and the report says so. Exit status 0 when all passes, 1 otherwise.
 """
-import argparse
-import functools
-import html.parser
-import http.server
-import json
-import os
-import pathlib
-import re
-import subprocess
-import sys
-import threading
-import urllib.error
-import urllib.request
-from urllib.parse import urljoin, urlparse, unquote
+import argparse, base64, concurrent.futures as cf, csv, functools, hashlib, html.parser, http.server
+import json, os, pathlib, re, subprocess, sys, threading, urllib.error, urllib.request
+from urllib.parse import urljoin, urlparse, urldefrag, quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VENV = ROOT / "brand" / "instagram" / ".venv"
-
-try:
-    from playwright.sync_api import sync_playwright
-except ImportError:
-    py = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    if py.exists() and pathlib.Path(sys.prefix).resolve() != py.parents[1].resolve():
-        os.execv(py, [str(py), __file__, *sys.argv[1:]])
-    sync_playwright = None
-
-ALLOWED_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
-CANVA = re.compile(r"canva\.com|canva-embed\.com|(^|[/\"'(])_assets/", re.I)
-IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
-FONT_EXT = {".ttf", ".otf", ".woff", ".woff2"}
+DIST = ROOT / "dist"
 MB = 1024 * 1024
-WIDTHS = (375, 768, 1440)
-
-COLUMNS = ["Opens", "Layout", "Links/files", "No Canva", "Outside", "Alt", "Img <1MB",
-           "Weight <5MB", "Noindex", "Relative", "JSON-LD"]
-
-
-# ---------------------------------------------------------------- the active pages
-
-def active_pages():
-    site = json.loads((ROOT / "_layout" / "site.json").read_text(encoding="utf-8"))
-    out = []
-    for g in site["groups"]:
-        if g["title"] == "Archive":
-            continue
-        for p in g["pages"]:
-            path = p["path"].strip("/")
-            if path not in out:
-                out.append(path)
-    # The site map is not in a group: build-layout.py links it from every footer ("More").
-    if "sitemap" not in out:
-        out.append("sitemap")
-    return out
+SITE = "https://the-gathering.earth/"
+CANVA = re.compile(r"//[^/]*canva(-embed)?\.(com|site)", re.I)
+IMAGE = re.compile(r"\.(png|jpe?g|webp|gif|avif|svg)$", re.I)
+COLUMNS = ["Opens", "Layout", "Links", "No Canva", "Outside", "Alt", "Pictures", "Weight", "Findable", "Agents"]
+sys.stdout.reconfigure(encoding="utf-8")
 
 
-def page_file(path):
-    return ROOT / path / "index.html" if path else ROOT / "index.html"
-
-
-def label(path):
-    return "/" + path if path else "/"
-
-
-# ---------------------------------------------------------------- reading a page's file
-
-class PageParser(html.parser.HTMLParser):
-    """Collects what the checks need: references, images, the robots meta, JSON-LD, styles."""
-
+class Parser(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.refs = []          # (kind, value): kind is "link" (a), "load" (fetched by the browser)
-        self.imgs = []          # attrs of each <img>
-        self.iframes = []
-        self.robots = []
-        self.jsonld = []
-        self.styles = []        # inline style="" and <style> text, for url()
-        self._in = None
-        self._buf = []
+        self.links, self.loads, self.imgs, self.jsonld, self.css = [], [], [], [], []
+        self.robots = self.canonical = self.refresh = ""
+        self.classes, self._in, self._buf = set(), None, []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if a.get("style"):
-            self.styles.append(a["style"])
-        if tag == "a" and a.get("href") is not None:
-            self.refs.append(("link", a["href"]))
-        elif tag == "link" and a.get("href"):
+        self.classes |= set((a.get("class") or "").split())
+        self.css.append(a.get("style") or "")
+        if tag == "a" and a.get("href"): self.links.append(a["href"])
+        if tag == "link" and a.get("href"):
             rel = (a.get("rel") or "").lower()
-            if rel in ("canonical", "alternate"):
-                self.refs.append(("link", a["href"]))
-            else:
-                self.refs.append(("load", a["href"]))
-        elif tag in ("script", "iframe", "source", "video", "audio", "embed", "track") and a.get("src"):
-            self.refs.append(("load", a["src"]))
-        if tag == "img":
-            self.imgs.append(a)
-            if a.get("src"):
-                self.refs.append(("load", a["src"]))
-        for key in ("srcset",):
-            if a.get(key):
-                for part in a[key].split(","):
-                    if part.strip():
-                        self.refs.append(("load", part.strip().split()[0]))
-        if tag in ("video",) and a.get("poster"):
-            self.refs.append(("load", a["poster"]))
-        if tag == "iframe":
-            self.iframes.append(a.get("src") or "")
-        if tag == "meta" and (a.get("name") or "").lower() == "robots":
-            self.robots.append((a.get("content") or "").lower())
-        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
-            self._in, self._buf = "jsonld", []
-        elif tag == "style":
-            self._in, self._buf = "style", []
+            if rel == "canonical": self.canonical = a["href"]
+            elif rel != "alternate": self.loads.append(a["href"])
+        if tag in ("script", "img", "iframe", "source", "video", "audio", "embed") and a.get("src"): self.loads.append(a["src"])
+        if a.get("poster"): self.loads.append(a["poster"])
+        for part in (a.get("srcset") or "").split(","):
+            if part.strip(): self.loads.append(part.split()[0])
+        if tag == "img": self.imgs.append(a)
+        if tag == "meta" and (a.get("name") or "").lower() == "robots": self.robots = a.get("content") or ""
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh":
+            m = re.search(r"url=(.+)", a.get("content") or "", re.I); self.refresh = m[1].strip("'\" ") if m else ""
+        if tag == "script" and a.get("type") == "application/ld+json": self._in, self._buf = "ld", []
+        if tag == "style": self._in, self._buf = "css", []
 
-    def handle_data(self, data):
-        if self._in:
-            self._buf.append(data)
+    def handle_data(self, d):
+        if self._in: self._buf.append(d)
 
     def handle_endtag(self, tag):
-        if self._in == "jsonld" and tag == "script":
-            self.jsonld.append("".join(self._buf))
-            self._in = None
-        elif self._in == "style" and tag == "style":
-            self.styles.append("".join(self._buf))
-            self._in = None
-
-
-CSS_URL = re.compile(r"""url\(\s*(['"]?)([^'")]+)\1\s*\)""")
-CSS_IMPORT = re.compile(r"""@import\s+(?:url\()?\s*['"]([^'"]+)['"]""")
-
-
-def is_external(ref):
-    return bool(urlparse(ref).scheme) or ref.startswith("//")
-
-
-def skip_ref(ref):
-    r = ref.strip()
-    return (not r or r.startswith("#") or r.startswith("data:")
-            or r.split(":", 1)[0].lower() in ("mailto", "tel", "javascript", "sms"))
-
-
-def resolve_local(base_file, ref):
-    """The file a relative reference points to, on disk (None if it climbs out of the repo)."""
-    clean = unquote(ref.split("#", 1)[0].split("?", 1)[0])
-    if clean.startswith("/"):
-        target = ROOT / clean.lstrip("/")
-    else:
-        target = (base_file.parent / clean)
-    try:
-        target = target.resolve()
-        target.relative_to(ROOT)
-    except ValueError:
-        return None
-    if clean == "" or clean.endswith("/") or target.is_dir():
-        target = target / "index.html"
-    return target
-
-
-def css_refs(css_file, seen):
-    """Every url() and @import in a local stylesheet, following its imports."""
-    if css_file in seen or not css_file.is_file():
-        return []
-    seen.add(css_file)
-    text = css_file.read_text(encoding="utf-8", errors="replace")
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    out = []
-    for m in CSS_IMPORT.finditer(text):
-        out.append((css_file, m.group(1)))
-        if not is_external(m.group(1)):
-            t = resolve_local(css_file, m.group(1))
-            if t:
-                out += css_refs(t, seen)
-    for m in CSS_URL.finditer(text):
-        if not skip_ref(m.group(2)):
-            out.append((css_file, m.group(2)))
-    return out
-
-
-def stale_pages():
-    """build-layout.py --check, once: the pages it says are out of date."""
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build-layout.py"), "--check"],
-                       capture_output=True, text=True)
-    if r.returncode == 0:
-        return set(), None
-    stale = {l.strip() for l in r.stdout.splitlines()[1:] if l.strip()}
-    return stale, (r.stdout + r.stderr).strip()
-
-
-def file_checks(path, active, stale, after_switch):
-    """Every check that reads the page's files. Returns {column: (ok, [details])}, notes, weight."""
-    f = page_file(path)
-    text = f.read_text(encoding="utf-8", errors="replace")
-    p = PageParser()
-    p.feed(text)
-    res = {c: [] for c in COLUMNS}
-    notes = []
-    unbuilt = {page_file(a).resolve() for a in active if not page_file(a).exists()}
-
-    # Layout
-    rel = f.relative_to(ROOT).as_posix()
-    if rel in stale:
-        res["Layout"].append("header/footer out of date: run python3 scripts/build-layout.py")
-    for mark in ("site-header", "site-footer"):
-        if f"<!-- {mark}" not in text:
-            res["Layout"].append(f"no <!-- {mark} --> marker: the shared {mark.split('-')[1]} is missing")
-
-    # Every reference: from the HTML, from inline styles, and from local stylesheets.
-    refs = [(f, kind, r.strip()) for kind, r in p.refs if not skip_ref(r)]
-    for s in p.styles:
-        refs += [(f, "load", m.group(2).strip()) for m in CSS_URL.finditer(s) if not skip_ref(m.group(2))]
-    seen_css = set()
-    for _, kind, r in list(refs):
-        if kind == "load" and not is_external(r) and r.split("?")[0].endswith(".css"):
-            t = resolve_local(f, r)
-            if t:
-                refs += [(cf, "load", cr.strip()) for cf, cr in css_refs(t, seen_css)]
-
-    loaded, unbuilt_links = set(), []
-    for base, kind, r in refs:
-        where = "" if base == f else f" (in {base.relative_to(ROOT).as_posix()})"
-        if CANVA.search(r):
-            res["No Canva"].append(f"{r}{where}")
-        if is_external(r):
-            host = urlparse(r if not r.startswith("//") else "https:" + r).netloc.lower()
-            if r.startswith("//"):
-                res["Relative"].append(f"protocol-relative address {r}{where}")
-            if kind == "load" and urlparse(r).scheme in ("http", "https", "") and host not in ALLOWED_HOSTS \
-                    and not CANVA.search(r):
-                res["Outside"].append(f"loads from {host}: {r}{where}")
-            continue
-        if r.startswith("/"):
-            res["Relative"].append(f"{r}{where}: write it relative to the page")
-        t = resolve_local(base, r)
-        if t is None:
-            res["Links/files"].append(f"{r}{where} points outside the site")
-            continue
-        if not t.exists() and not t.suffix and (t / "index.html").exists():
-            t = t / "index.html"
-        if not t.exists():
-            if r.startswith("/"):
-                continue  # already a Relative failure
-            if kind == "link" and (t in unbuilt or (t / "index.html") in unbuilt):
-                unbuilt_links.append(r.split("#")[0])
-            else:
-                res["Links/files"].append(f"{r}{where}: no such file")
-            continue
-        if kind == "load":
-            loaded.add(t)
-
-    if unbuilt_links:
-        names = list(dict.fromkeys(u.strip("./").rstrip("/") for u in unbuilt_links))
-        notes.append(f"links to {len(names)} active page(s) not built yet (fine until the switch): "
-                     + ", ".join(names))
-    for src in p.iframes:
-        if "canva" in src.lower():
-            res["No Canva"].append(f"Canva iframe: {src}")
-    if not res["No Canva"]:  # Canva named anywhere else in the page (scripts, data, comments)
-        for m in CANVA.finditer(text):
-            line = text[:m.start()].count("\n") + 1
-            res["No Canva"].append(f"line {line}: …{text[max(0, m.start() - 30):m.end() + 30].strip()}…".replace("\n", " "))
-
-    # Alt text
-    for a in p.imgs:
-        if "alt" not in a:
-            res["Alt"].append(f"<img src=\"{a.get('src', '')}\"> has no alt")
-    empty = [a.get("src", "") for a in p.imgs if a.get("alt") == "" and a.get("aria-hidden") != "true"
-             and "/logos/" not in a.get("src", "") and not a.get("src", "").endswith(".svg")]
-    if empty:
-        notes.append(f"{len(empty)} photo(s) with empty alt=\"\", fine only if decoration: "
-                     + ", ".join(empty[:8]) + (" …" if len(empty) > 8 else ""))
-
-    # Sizes and weight (fonts are left to the browser: only the ones a page uses are loaded)
-    weight = f.stat().st_size
-    for t in sorted(loaded):
-        size = t.stat().st_size
-        if t.suffix.lower() in IMAGE_EXT and size > MB:
-            res["Img <1MB"].append(f"{t.relative_to(ROOT).as_posix()} is {size / MB:.1f} MB")
-        if t.suffix.lower() not in FONT_EXT:
-            weight += size
-
-    # Noindex
-    has_noindex = any("noindex" in c for c in p.robots)
-    if after_switch and has_noindex:
-        res["Noindex"].append("still carries noindex after the switch")
-    if not after_switch and not has_noindex:
-        res["Noindex"].append('no <meta name="robots" content="noindex"> (the site is still a draft)')
-
-    # JSON-LD
-    for i, block in enumerate(p.jsonld, 1):
-        try:
-            json.loads(block)
-        except json.JSONDecodeError as ex:
-            res["JSON-LD"].append(f"block {i} does not parse: {ex}")
-    if p.jsonld:
-        notes.append(f"{len(p.jsonld)} JSON-LD block(s)")
-
-    # For agents (test plan A.10): listed in llms.txt, sitemap.xml, pages.json, where they exist.
-    for name in ("llms.txt", "sitemap.xml", "pages.json"):
-        lf = ROOT / name
-        if lf.exists():
-            body = lf.read_text(encoding="utf-8", errors="replace")
-            needle = "/" + path + ("/" if path else "")
-            if needle not in body and (path and path not in body):
-                notes.append(f"not listed in {name}")
-
-    heavy = sorted(((t.stat().st_size, t.relative_to(ROOT).as_posix()) for t in loaded
-                    if t.suffix.lower() not in FONT_EXT), reverse=True)[:5]
-    return res, list(dict.fromkeys(notes)), weight, heavy
-
-
-# ---------------------------------------------------------------- serving and opening
-
-def serve():
-    handler = functools.partial(Quiet, directory=str(ROOT))
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+        if self._in == "ld" and tag == "script": self.jsonld.append("".join(self._buf)); self._in = None
+        if self._in == "css" and tag == "style": self.css.append("".join(self._buf)); self._in = None
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+    def log_message(self, *a): pass
+    def copyfile(self, src, out):
+        try: super().copyfile(src, out)
+        except ConnectionError: pass  # the browser closed the page before the file was finished
 
 
-def answers(base, path):
-    """Opens: /path/ answers 200, and /path (no slash) reaches it."""
-    problems = []
-    for url in ([urljoin(base, path + "/"), urljoin(base, path)] if path else [base]):
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256  # a page opens many files at once; the default of 5 refuses some
+
+
+@functools.lru_cache(maxsize=None)
+def get(url):
+    """(status, final address, size, body): the body of pages and stylesheets only."""
+    req = urllib.request.Request(quote(url, safe="%/:=&?~#+!$,;'@()*[]"), headers={"User-Agent": "check-site"})
+    for attempt in (1, 2, 3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "check-site"}),
-                                        timeout=30) as r:
-                if r.status != 200:
-                    problems.append(f"{url} answered {r.status}")
-        except urllib.error.HTTPError as ex:
-            problems.append(f"{url} answered {ex.code}")
-        except Exception as ex:  # noqa: BLE001 — any failure to open is the finding
-            problems.append(f"{url} did not open: {ex}")
-    return problems
+            with urllib.request.urlopen(req, timeout=30) as r:
+                kind = r.headers.get("content-type", "")
+                size = int(r.headers.get("content-length") or 0)
+                text = re.search("html|css|javascript|json|xml|text/plain", kind)
+                body = r.read() if text or not size else b""
+                return r.status, r.url, size or len(body), body if text else b""
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 3: return e.code, url, 0, b""
+        except Exception as e:  # noqa: BLE001: a page that does not open is the finding
+            if attempt == 3: return 0, url, 0, str(e).encode()
 
 
-SCROLL = """async () => { const h = document.scrollingElement.scrollHeight;
-  for (let y = 0; y < h; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
-  window.scrollTo(0, 0); }"""
+def text(url): return get(url)[3].decode("utf-8", "replace")
+def parse(t): p = Parser(); p.feed(t); return p
+def local(ref): return ref and not re.match(r"(#|data:|mailto:|tel:|javascript:|sms:|blob:)", ref.strip())
 
 
-def browser_checks(browser, url, base_host):
-    """What only a browser sees, at desktop width."""
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
-    page = ctx.new_page()
-    outside, failed, errors, size = set(), [], [], [0]
-    page.on("request", lambda r: (urlparse(r.url).netloc not in (base_host, "")
-                                   and urlparse(r.url).scheme in ("http", "https")
-                                   and outside.add(r.url)))
-    page.on("requestfailed", lambda r: failed.append(f"{r.url} ({r.failure})"))
-
-    def finished(r):
-        resp = r.response()
-        if resp and resp.status >= 400:
-            failed.append(f"{r.url} ({resp.status})")
-        if resp:
-            length = resp.headers.get("content-length")
-            if length and length.isdigit():
-                size[0] += int(length)
-            else:
-                try:
-                    size[0] += r.sizes().get("responseBodySize", 0) or 0
-                except Exception:  # noqa: BLE001 — a size we cannot read is left out
-                    pass
-    page.on("requestfinished", finished)
-    page.on("pageerror", lambda ex: errors.append(str(ex).splitlines()[0]))
-    page.goto(url, wait_until="networkidle", timeout=90000)
-    page.evaluate(SCROLL)
-    page.wait_for_load_state("networkidle")
-    dom = page.evaluate("""() => ({
-      noAlt: [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.getAttribute('src')),
-      rootLinks: [...document.querySelectorAll('[href],[src]')]
-         .map(e => e.getAttribute('href') ?? e.getAttribute('src'))
-         .filter(v => v && v.startsWith('/') && !v.startsWith('//')),
-      broken: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.getAttribute('src'))
-         .map(i => i.getAttribute('src')),
-    })""")
-    ctx.close()
-    return {"outside": sorted(outside), "failed": failed, "errors": errors, "bytes": size[0], **dom}
+def ours(url, base):
+    """An address on our own site, on whichever copy is being checked; None for another site."""
+    u = urldefrag(url)[0]
+    if u.startswith(SITE): u = urljoin(base, u[len(SITE):])
+    return u if u.startswith(base) else None
 
 
-def device_checks(browser, url, out_dir):
-    """Part C, first pass: screenshots at phone, tablet and laptop widths, and what can be measured."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for width in WIDTHS:
-        phone = width < 768
-        ctx = browser.new_context(viewport={"width": width, "height": 812 if phone else 1000},
-                                  device_scale_factor=2 if phone else 1, is_mobile=phone, has_touch=phone)
-        page = ctx.new_page()
-        page.goto(url, wait_until="networkidle", timeout=90000)
-        page.evaluate(SCROLL)
-        page.wait_for_load_state("networkidle")
-        m = page.evaluate("""() => {
-          const se = document.scrollingElement;
-          const wide = [...document.body.querySelectorAll('*')].filter(e => {
-            const r = e.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 1; })
-            .slice(0, 5).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).join('.') : ''));
-          const small = [...document.body.querySelectorAll('p, li, a, span, td, label, button')].filter(e => {
-            if (!e.offsetParent || !e.textContent.trim()) return false;
-            return parseFloat(getComputedStyle(e).fontSize) < 12; }).length;
-          const broken = [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.getAttribute('src')).length;
-          return { sideways: se.scrollWidth > innerWidth + 1, scrollWidth: se.scrollWidth, wide, small, broken };
-        }""")
-        menu = "n/a"
-        btn = page.locator(".site-menu-btn")
-        if btn.count() and btn.first.is_visible():
-            btn.first.click()
-            page.wait_for_timeout(300)
-            ok = page.evaluate("""() => { const h = document.querySelector('.site-head');
-              const n = document.querySelector('.site-nav');
-              return !!(h && h.classList.contains('is-open') && n && n.getBoundingClientRect().height > 0); }""")
-            menu = "opens" if ok else "DOES NOT OPEN"
-            if ok:
-                page.screenshot(path=str(out_dir / f"{width}-menu-open.png"))
-            btn.first.click()
-        page.screenshot(path=str(out_dir / f"{width}.png"), full_page=True)
-        ctx.close()
-        rows.append((width, m, menu))
-    return rows
+def css_files(url, body, seen):
+    out = []
+    for ref in re.findall(r"""url\(\s*['"]?([^'")]+)""", re.sub(r'/\*.*?\*/|url\("data:[^"]*"\)', "", body, flags=re.S)) + re.findall(r"""@import\s+['"]([^'"]+)""", body):
+        if not local(ref): continue
+        full = urljoin(url, ref); out.append(full)
+        if full.split("?")[0].endswith(".css") and full not in seen:
+            seen.add(full); out += css_files(full, text(full), seen)
+    return out
 
 
-# ---------------------------------------------------------------- the report
+def check_page(path, base, lists, gatherings, pool):
+    res, notes = {c: [] for c in COLUMNS}, []
+    url = urljoin(base, path)
+    for u in {url, url.rstrip("/") if path else url}:
+        s = get(u)[0]
+        if s != 200: res["Opens"].append(f"{u} answered {s or 'nothing'}")
+    if res["Opens"]: return res, notes
+    p = parse(text(url))
+    for c, name in (("site-head", "header"), ("site-foot", "footer")):
+        if c not in p.classes: res["Layout"].append(f"the shared {name} is missing")
+    loads = [urljoin(url, r.strip()) for r in p.loads if local(r)]
+    for block in p.css: loads += css_files(url, block, set())
+    for u in list(loads):
+        if u.split("?")[0].endswith(".css"): loads += css_files(u, text(u), {u})
+    loads = list(dict.fromkeys(loads))
+    for u in loads:
+        if CANVA.search(u): res["No Canva"].append(f"loads {u}")
+        elif not ours(u, base): res["Outside"].append(f"loads {u}")
+    links = [urljoin(url, r.strip()) for r in p.links if local(r)]
+    mine = list(dict.fromkeys(filter(None, (ours(u, base) for u in links + loads))))
+    for u, (s, _, size, _) in zip(mine, pool.map(get, mine)):
+        if s != 200: res["Links"].append(f"{u} answered {s or 'nothing'}")
+        if IMAGE.search(u) and size > MB: res["Pictures"].append(f"{u} is {size / MB:.1f} MB")
+    for a in p.imgs:
+        if "alt" not in a: res["Alt"].append(f"{a.get('src')} has no alt")
+    empty = [a.get("src", "") for a in p.imgs if a.get("alt") == "" and a.get("aria-hidden") != "true" and not a.get("src", "").endswith(".svg")]
+    if empty: notes.append(f"{len(empty)} picture(s) marked as decoration (alt=\"\"): " + ", ".join(e.rsplit("/", 1)[-1] for e in empty[:6]))
+    if "noindex" in p.robots: res["Findable"].append("carries noindex")
+    if p.canonical != urljoin(SITE, path): res["Findable"].append(f"canonical is {p.canonical or 'missing'}")
+    types = []
+    for b in p.jsonld:
+        try: types.append(json.loads(b).get("@type"))
+        except ValueError as e: res["Agents"].append(f"JSON-LD does not parse: {e}")
+    want = ["WebPage"] + (["Organization"] if not path else []) + (["Event"] if "/" + path in gatherings else [])
+    res["Agents"] += [f"no {t} in its JSON-LD" for t in want if t not in types]
+    res["Agents"] += [f"not listed in {n}" for n, body in lists.items() if urljoin(SITE, path) not in body]
+    return res, notes
 
-def table(rows, headers):
-    widths = [max(len(str(x)) for x in col) for col in zip(headers, *rows)]
-    line = lambda r: "  ".join(str(x).ljust(w) for x, w in zip(r, widths))
-    return "\n".join([line(headers), line(["-" * w for w in widths])] + [line(r) for r in rows])
+
+def check_forward(row, base):
+    path = row["path"].lstrip("/")
+    s, final, _, body = get(urljoin(base, path + "/" if path else ""))
+    if s != 200: return f"{row['path']} answered {s or 'nothing'}"
+    to = parse(body.decode("utf-8", "replace")).refresh
+    if to:
+        target = ours(urljoin(final, to), base)
+        if target and get(target)[0] != 200: return f"{row['path']} forwards to {to}, which does not answer"
+
+
+def check_archive(page, base):
+    url = urljoin(base, page["path"]); body = text(url); out = []
+    if get(url)[0] != 200: return [f"/{page['path']} does not open"]
+    if "this page is from" not in body: out.append(f"/{page['path']} has no archive banner")
+    if "gatheringoftribes.earth" in body: out.append(f"/{page['path']} still names gatheringoftribes.earth")
+    for f, want in set(re.findall(r'(?:href|src)="([^":]+)"[^>]*?integrity="sha512-([^"]+)"', body)):
+        if base64.b64encode(hashlib.sha512(get(urljoin(url, f))[3]).digest()).decode() != want:
+            out.append(f"/{page['path']} is blank: {f} does not match its checksum (changed line endings? see .gitattributes)"); break
+    return out
+
+
+def browser(paths, base, devices):
+    if not (ROOT / "node_modules" / "playwright").exists(): return None
+    r = subprocess.run(["node", str(ROOT / "scripts" / "check-browser.mjs"), base, "1" if devices else "", *[p or "home" for p in paths]],
+                       capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+    if r.returncode: print("Browser checks did not run: " + r.stderr.strip()[:400]); return None
+    return json.loads(r.stdout)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("pages", nargs="*", help='pages to check, e.g. dna sitemap ("home" for the home page); default all active')
-    ap.add_argument("--base", help="open the pages here instead of a local server, e.g. the github.io preview")
-    ap.add_argument("--devices", action="store_true", help="screenshots and checks at 375, 768 and 1440 px")
-    ap.add_argument("--no-browser", action="store_true", help="only the file checks, no headless browser")
-    ap.add_argument("--after-switch", action="store_true", help="the domain has switched: noindex must be gone")
-    args = ap.parse_args()
-
-    active = active_pages()
-    wanted = active
-    if args.pages:
-        wanted = []
-        for w in args.pages:
-            w = "" if w.strip("/") in ("", "home", "index") else w.strip("/")
-            if w not in active:
-                sys.exit(f"{label(w)} is not an active page in _layout/site.json. Active: "
-                         + ", ".join(label(a) for a in active))
-            wanted.append(w)
-
-    stale, stale_msg = stale_pages()
-    srv = None
-    base = args.base
+    ap.add_argument("pages", nargs="*"); ap.add_argument("--base"); ap.add_argument("--devices", action="store_true")
+    ap.add_argument("--no-browser", action="store_true")
+    a = ap.parse_args()
+    groups = json.loads((ROOT / "_layout/site.json").read_text(encoding="utf-8"))["groups"]
+    active = [p["path"] for g in groups if g["title"] != "Archive" for p in g["pages"] if "//" not in p["path"]] + ["sitemap/"]
+    archive = [p for g in groups if g["title"] == "Archive" for p in g["pages"]]
+    names = [("" if n.strip("/") in ("", "home") else n.strip("/") + "/") for n in a.pages]
+    unknown = [n for n in names if n not in active]
+    if unknown: sys.exit("Not a current page: " + ", ".join(unknown) + "\nPages: " + ", ".join("/" + p for p in active))
+    wanted, base = names or active, a.base
     if not base:
-        srv, base = serve()
-    if not base.endswith("/"):
-        base += "/"
+        if not (DIST / "index.html").exists(): sys.exit("No built copy in dist/: run npm run build first, or give --base")
+        srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(DIST)))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{srv.server_address[1]}/"
+    base = base.rstrip("/") + "/"
+    lists = {n: text(urljoin(base, n)) for n in ("llms.txt", "sitemap.xml", "pages.json")}
+    try:  # a gathering made from a facts file is in pages.json, not in site.json
+        extra = [p["path"].lstrip("/") for p in json.loads(lists["pages.json"])["pages"] if p["status"] == "current"]
+        if not names: wanted = active = active + [p for p in extra if p not in active]
+    except (ValueError, KeyError): pass
+    try: gatherings = {urlparse(g["url"]).path for g in json.loads(lists["pages.json"])["gatherings"] if g["url"].startswith(SITE)}
+    except (ValueError, KeyError): gatherings = set()
 
-    use_browser = not args.no_browser and sync_playwright is not None
-    pw = browser = None
-    if use_browser:
-        pw = sync_playwright().start()
-        browser = pw.chromium.launch()
-
-    rows, details, devices, not_built = [], [], [], []
-    for path in wanted:
-        if not page_file(path).exists():
-            not_built.append(label(path))
-            rows.append([label(path)] + ["–"] * len(COLUMNS) + ["not built"])
-            continue
-        res, notes, weight, heavy = file_checks(path, active, stale, args.after_switch)
-        static_root = {d.split(":")[0] for d in res["Relative"]}
-        res["Opens"] += answers(base, path)
-        url = urljoin(base, path + "/" if path else "")
-        if browser:
-            b = browser_checks(browser, url, urlparse(base).netloc)
-            canva = [u for u in b["outside"] if CANVA.search(u)]
-            res["No Canva"] += [f"browser loaded {u}" for u in canva]
-            res["Outside"] += [f"browser loaded {u}" for u in b["outside"]
-                               if u not in canva and urlparse(u).netloc not in ALLOWED_HOSTS]
-            res["Links/files"] += [f"failed to load {u}" for u in b["failed"]]
-            res["Links/files"] += [f"image did not load: {s}" for s in b["broken"]]
-            res["Links/files"] += [f"script error: {e}" for e in b["errors"]]
-            res["Alt"] += [f"<img src=\"{s}\"> (added by a script) has no alt"
-                           for s in b["noAlt"] if not any(s and s in d for d in res["Alt"])]
-            res["Relative"] += [f"{v} (added by a script): write it relative to the page"
-                                for v in sorted(set(b["rootLinks"])) if v not in static_root]
-            weight = b["bytes"]  # what the browser really loaded; the file sum counts unused CSS images too
-        if weight > 5 * MB:
-            res["Weight <5MB"].append(f"{weight / MB:.1f} MB; the heaviest files: "
-                                      + ", ".join(f"{n} {sz / MB:.1f} MB" for sz, n in heavy))
-        failed = [c for c in COLUMNS if res[c]]
-        rows.append([label(path)] + [("FAIL" if res[c] else "pass") for c in COLUMNS]
-                    + [f"{weight / MB:.1f} MB"])
-        if failed or notes:
-            details.append((label(path), [(c, d) for c in COLUMNS for d in res[c]], notes))
-        if browser and args.devices:
-            out = ROOT / ".compare" / (path or "home") / "devices"
-            devices.append((label(path), out, device_checks(browser, url, out)))
-
-    if browser:
-        browser.close()
-        pw.stop()
-    if srv:
-        srv.shutdown()
-
-    where = args.base or "a local server at this folder"
-    print(f"Part A, automated checks: {len(wanted)} active page(s), opened from {where}.")
-    print("Browser checks: " + ("yes (headless Chromium)" if use_browser else
-                                "no" + (" (--no-browser)" if args.no_browser else
-                                        " (Playwright not found: set up brand/instagram/.venv)")))
+    rows, bad = [], []
+    with cf.ThreadPoolExecutor(8) as pool, cf.ThreadPoolExecutor(3) as pages:
+        seen = None if a.no_browser else pages.submit(browser, wanted, base, a.devices)
+        done = list(pages.map(lambda p: check_page(p, base, lists, gatherings, pool), wanted))
+        seen = seen and seen.result()
+        for path, (res, notes) in zip(wanted, done):
+            b = (seen or {}).get(path or "home")
+            if b:
+                res["Weight"] += [f"{b['bytes'] / MB:.1f} MB"] if b["bytes"] > 5 * MB else []
+                res["Links"] += [f for f in b["failed"] if not (f.endswith(" did not load") and get(f[:-13])[0] == 200)]; res["Layout"] += b["layout"]
+                res["No Canva"] += [f"browser loaded {u}" for u in b["outside"] if CANVA.search(u)]
+                res["Outside"] += [f"browser loaded {u}" for u in b["outside"] if not CANVA.search(u)]
+            rows.append(["/" + path] + ["FAIL" if res[c] else "-" if c == "Weight" and not b else "pass" for c in COLUMNS] + [f"{b['bytes'] / MB:.1f} MB" if b else "-"])
+            bad += [f"/{path}  {c}: {d}" for c in COLUMNS for d in dict.fromkeys(res[c])]
+            bad += [f"  note /{path}  {n}" for n in notes]
+        site = []
+        if not names:
+            inv = list(csv.DictReader((ROOT / "Documents/website-migration/inventory.csv").open(encoding="utf-8-sig")))
+            f = [x for x in pool.map(lambda r: check_forward(r, base), inv) if x]
+            undecided = [r["path"] for r in inv if r["status"] == "decide"]
+            ar = [x for l in pool.map(lambda p: check_archive(p, base), archive) for x in l]
+            site = f + ar + [f"{u} is still marked decide in the inventory" for u in undecided]
+    head = ["Page"] + COLUMNS + ["Loads"]
+    w = [max(len(r[i]) for r in rows + [head]) for i in range(len(head))]
+    for r in [head] + rows: print("  ".join(x.ljust(n) for x, n in zip(r, w)))
     print()
-    print(table(rows, ["Page"] + COLUMNS + ["Weight"]))
-    if stale_msg:
-        print("\nbuild-layout.py --check:\n  " + stale_msg.replace("\n", "\n  "))
-    for page, problems, notes in details:
-        print(f"\n{page}")
-        for c, d in problems:
-            print(f"  FAIL  {c}: {d}")
-        for n in notes:
-            print(f"  note  {n}")
-    for page, out, rws in devices:
-        print(f"\nDevices, {page} (screenshots in {out.relative_to(ROOT)}/):")
-        for width, m, menu in rws:
-            side = f"SCROLLS SIDEWAYS ({m['scrollWidth']} px wide; e.g. {', '.join(m['wide'][:3])})" if m["sideways"] else "fits"
-            print(f"  {width:>4} px: {side}; images not loaded: {m['broken']}; "
-                  f"text under 12 px: {m['small']} element(s); menu: {menu}")
-    if not_built:
-        print(f"\nNot built yet: {', '.join(not_built)}")
-    bad = any(r[1] != "–" and "FAIL" in r for r in rows)
-    print("\nResult: " + ("problems to fix (above)." if bad else "every built page passes."))
-    sys.exit(1 if bad else 0)
+    for x in bad: print(x if x.startswith("  note") else "FAIL " + x)
+    if not names: print(f"Old addresses: {len(inv)} checked, {len(f)} problem(s). Archive: {len(archive)} pages checked, {len(ar)} problem(s).")
+    for x in site: print("FAIL " + x)
+    if not seen: print("Not checked: weight and what only a browser sees" + ("" if a.no_browser else " (run npm ci first)") + ".")
+    failed = site or any("FAIL" in r for r in rows)
+    print("\nResult: " + ("problems to fix (above)." if failed else "everything passes."))
+    sys.stdout.flush(); os._exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

@@ -81,7 +81,7 @@ body { margin: 0; background: var(--surface-canvas); }
 .dna { position: relative; overflow: hidden; background: none; isolation: isolate; }
 /* The ground, as in the Figma home page: the texture in luminosity under 90% forest green */
 .dna-bg {
-  --dna-frame-mask: url(style/assets/masks/dna-section-mask.svg);
+  --dna-frame-mask: url(style/assets/masks/dna-section-mask.svg); --dna-frame-h: 158.75vw;
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: var(--dark-green-900) url(images/figma/dna-texture.jpg) center / cover no-repeat;
   background-blend-mode: luminosity;
@@ -90,14 +90,15 @@ body { margin: 0; background: var(--surface-canvas); }
 }
 /* Below the wide layout the section is many times taller than the mask's own proportions, so
    stretching it to fit pulls the top edge into a tall peak. Instead: the mask's top and bottom
-   edges at their natural size (width 100%, height in proportion), solid between them. */
+   edges at their natural size, solid between them. The height is written out (--dna-frame-h): the
+   masks have preserveAspectRatio none, so for `auto` a browser stretches them to the whole section. */
 @media (max-width: 1099.98px) {
   .dna-bg {
-    -webkit-mask: var(--dna-frame-mask) 0 0 / 100% auto no-repeat,
-                  var(--dna-frame-mask) 0 100% / 100% auto no-repeat,
+    -webkit-mask: var(--dna-frame-mask) 0 0 / 100% var(--dna-frame-h) no-repeat,
+                  var(--dna-frame-mask) 0 100% / 100% var(--dna-frame-h) no-repeat,
                   linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
-            mask: var(--dna-frame-mask) 0 0 / 100% auto no-repeat,
-                  var(--dna-frame-mask) 0 100% / 100% auto no-repeat,
+            mask: var(--dna-frame-mask) 0 0 / 100% var(--dna-frame-h) no-repeat,
+                  var(--dna-frame-mask) 0 100% / 100% var(--dna-frame-h) no-repeat,
                   linear-gradient(#000, #000) 0 40px / 100% calc(100% - 80px) no-repeat;
     -webkit-mask-composite: source-over; mask-composite: add;
   }
@@ -108,7 +109,7 @@ body { margin: 0; background: var(--surface-canvas); }
   background: linear-gradient(var(--white) 0 50%, var(--surface-canvas) 50%);
 }
 .dna--ink .dna-bg {
-  --dna-frame-mask: url(style/assets/masks/dna-live-frame.svg);
+  --dna-frame-mask: url(style/assets/masks/dna-live-frame.svg); --dna-frame-h: 72.2vw;
   background: #060a09 url(images/pages/home/MAG5_nPvFdE.webp) 5.4% top / 452% auto no-repeat;
   background-blend-mode: normal;
 }
@@ -159,6 +160,7 @@ body { margin: 0; background: var(--surface-canvas); }
   bottom: 10%; font-family: var(--font-text); font-size: calc(var(--hx-w) * .0326); color: #d8d9b0;
 }
 .dna--ink .dna-comb .tg-hx-foot b { font-weight: 700; }
+.dna--ink .dna-comb:not(.is-stacked) .tg-hx h3 { margin-top: calc(var(--hx-w) * .01); font-size: calc(var(--hx-w) * .065); line-height: 1.33; }
 
 /* Wide screens: the Figma layout, a 1320 box inside 1440, scaled */
 .dna-stage:has(.dna-comb.is-design) { --u: calc(100cqw / 1440); padding: calc(var(--u) * 160) 0; }
@@ -192,8 +194,9 @@ body { margin: 0; background: var(--surface-canvas); }
   margin-top: calc(var(--u) * 34); font-size: calc(var(--u) * 20);
 }
 .dna--ink .dna-stage:has(.dna-comb.is-design) .dna-outro {
-  top: calc(var(--u) * 1748); left: calc(var(--u) * 896); width: calc(var(--u) * 456);
+  top: calc(var(--u) * 1748); left: calc(var(--u) * 896); width: calc(var(--u) * 456); text-align: left;
 }
+.dna--ink .dna-stage:has(.dna-comb.is-design) .dna-outro .dna-text { font-size: calc(var(--u) * 20); line-height: 1.375; }
 
 /* ---------- Co-created Programme ---------- */
 .programme { position: relative; overflow: hidden; container-type: inline-size; isolation: isolate; }

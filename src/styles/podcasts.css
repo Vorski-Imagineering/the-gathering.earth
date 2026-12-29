@@ -1,0 +1,23 @@
+/* /podcasts: Canva design DAGlh5h-iX8, white on black. Sizes are Canva's, on its 1366 px page. */
+.pod { background: #000; color: var(--white); font-family: var(--font-display); }
+.pod a { color: inherit; }
+.pod-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 56px 40px; min-height: min(51vw, 700px); padding: 72px 20px; }
+.pod-brand, .pod-name { display: grid; justify-items: center; }
+.pod-brand { gap: clamp(32px, 4.7vw, 64px); }
+.pod-brand img:first-child { width: clamp(76px, 7.6vw, 104px); height: auto; }
+.pod-brand img:last-child { width: clamp(250px, 33vw, 450px); height: auto; }
+.pod-name { gap: 18px; }
+.pod-name svg { width: clamp(180px, 17.8vw, 243px); height: auto; }
+.pod h1 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(46px, 4.6vw, 63px); line-height: 1.2; color: inherit; }
+.pod-intro { width: min(100% - 40px, 460px); margin-inline: auto; padding-block: clamp(40px, 8vw, 120px) clamp(72px, 10vw, 140px); text-align: center; }
+.pod-intro p { margin: 0 0 1.2em; font-size: clamp(19px, 1.66vw, 22.7px); line-height: 1.2; }
+.pod-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(24px, 3.6vw, 50px); width: min(100% - 40px, 1171px); margin-inline: auto; padding-bottom: clamp(56px, 7vw, 100px); }
+.pod-list article { display: flex; flex-direction: column; align-items: center; width: min(100%, 357px); min-height: 466px; padding: 38px 30px 26px; border: 2px solid currentColor; border-radius: 27px; text-align: center; }
+.pod-list h2 { width: 100%; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.2; text-transform: uppercase; color: inherit; }
+.pod-cover { width: 144px; height: 144px; flex: none; border-radius: 50%; overflow: hidden; margin-bottom: 22px; }
+.pod-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pod-list p { margin: 0 0 20px; font-size: 16px; line-height: 1.25; }
+.pod-play { display: inline-flex; align-items: center; gap: 14px; margin-top: auto; padding: 15px 22px; border: 3px solid currentColor; border-radius: 99px; font-weight: 700; font-size: 16px; letter-spacing: .16em; line-height: 1; }
+.pod-play svg { width: 18px; height: 16px; }
+.pod-play:hover, .pod-play:focus-visible { background: var(--white); color: #000 !important; }
+.pod p a { text-decoration: underline; text-underline-offset: .18em; }

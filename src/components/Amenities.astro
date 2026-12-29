@@ -1,0 +1,6 @@
+---
+/* The land's amenities, as icons. Used by /czechia and the gathering pages; paths are for a page one folder deep. */
+const home = '../images/pages/home/';
+const amenities = [['Forest', 'MAG5_xYnyS0-forest'], ['Parking', 'MAG5__vMdLM-parking'], ['Camping', 'MAG5_0pILHI-camping'], ['Toilets', 'MAG5_5hoMCQ-toilets'], ['Showers', 'MAG5_3k7Hbc-shower'], ['Food Vendors', 'MAG5_zuLiek-food'], ['Community Kitchens', 'MAG5_ztoJjw-kitchen'], ['Gathering Space', 'MAG5_zGNxNc-gathering'], ['Power', 'MAG5_7riMSo-power'], ['WiFi', 'MAG5_-nxQE4-shower-1']];
+---
+<ul class="pb-icons">{amenities.map(([l, i]) => <li><img src={`${home}${i}.webp`} alt="" loading="lazy">{l}</li>)}</ul>

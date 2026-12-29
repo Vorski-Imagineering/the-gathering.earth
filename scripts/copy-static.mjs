@@ -59,6 +59,23 @@ if (!verifyOnly) {
       if (!html.includes('name="robots"')) fs.writeFileSync(f, html.replace('<meta charset="utf-8">', `<meta charset="utf-8">${NOINDEX}`));
     }
   }
+  // Share and search tags the frozen pages lack (in dist/ only; the sources stay as they were).
+  for (const p of layout.groups.find((g) => g.title === 'Archive').pages) {
+    const f = path.join(DIST, p.path, 'index.html');
+    let html = fs.readFileSync(f, 'utf8');
+    const url = `${ORIGIN}/${p.path}`;
+    const about = `${p.label}. A page from a past Gathering, kept as it was.`;
+    const add = [
+      [/rel="canonical"/, `<link rel="canonical" href="${url}">`],
+      [/name="description"/, `<meta name="description" content="${about}">`],
+      [/property="og:url"/, `<meta property="og:url" content="${url}">`],
+      [/property="og:title"/, `<meta property="og:title" content="${p.label}">`],
+      [/property="og:description"/, `<meta property="og:description" content="${about}">`],
+      [/property="og:image"/, `<meta property="og:image" content="${ORIGIN}/og/home.jpg">`],
+      [/name="twitter:card"/, '<meta name="twitter:card" content="summary_large_image">'],
+    ].filter(([re]) => !re.test(html)).map(([, tag]) => tag).join('');
+    if (add) fs.writeFileSync(f, html.replace(/<meta charset="utf-8" ?\/?>/i, (m) => m + add));
+  }
   for (const dir of Object.keys(HREFLANG)) {
     const f = path.join(DIST, dir, 'index.html');
     let html = fs.readFileSync(f, 'utf8');

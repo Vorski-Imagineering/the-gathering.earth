@@ -1,0 +1,137 @@
+---
+/* The page of a gathering, built from its facts file in gatherings/ (see gatherings/README.md). It has
+   the sections of Canva's "Local Gathering Website Template" in the look of /czechia. A section whose
+   facts are missing or empty is left out. */
+import Page from '../layouts/Page.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Dna from '../components/Dna.astro';
+import HexDefs from '../components/HexDefs.astro';
+import HexStage from '../components/HexStage.astro';
+import SideHexes from '../components/SideHexes.astro';
+import Ecosystems from '../components/Ecosystems.astro';
+import Programme from '../components/Programme.astro';
+import Amenities from '../components/Amenities.astro';
+import '../styles/page-blocks.css';
+import { gatheringPages, type GatheringPage } from '../lib/gathering-pages';
+import { event } from '../lib/structured-data';
+export const getStaticPaths = () => gatheringPages.map((g) => ({ params: { gathering: g.slug }, props: g }));
+const { data: g, path: here, name } = Astro.props as { data: GatheringPage; path: string; name: string };
+const photos = g.land.photos;
+const ext = (u: string) => (/^https?:/.test(u) ? { target: '_blank', rel: 'noopener' } : {});
+const data = event({ name, description: g.description, startDate: g.starts, ...(g.starts.length === 10 && { endDate: g.ends }), url: `/${here}`, place: { name: g.venue, country: g.country } });
+---
+<Page title={`${name} · ${g.headline.join(' ')}`} description={g.description} path={`/${here}`} lang={g.lang} noindex={!g.live} jsonLd={[data]}>
+<HexDefs />
+<div class="pb">
+<div class="pb-hero cut pb-hero-title">
+  <img src="../images/canva/hero-mountains.webp" alt="">
+  <Header here={here} />
+  <div class="pb-in pb-hero-copy sides">
+    <h1>{g.headline[0]}<br><span>{g.headline[1]}</span></h1>
+    <p class="when"><b>{g.dates}</b>{g.venue}<br>{g.place}</p>
+  </div>
+</div>
+<main>
+<section><div class="pb-in pb-split">
+  <div><h2>What is<br><span>The Gathering?</span></h2><p class="lead">How do we gather to connect for action, to build ecosystems of collaboration?</p></div>
+  <div>
+    <p>A new kind of event designed for a new era.</p>
+    <p>A co-created conference &amp; festival bringing together impact entrepreneurs, change makers, activists and community builders across ecosystems. A festival to celebrate the regenerative ecosystem and to connect for action.</p>
+    <p>Join the Gathering to build your purpose-driven initiative, impact business, village or community. Learn, be inspired, dance, celebrate. Connect with potential team members, partners, collaborators, mentors and supporters. Start projects and build collaborations to create change in the world!</p>
+    {!!g.inShort?.length && <p><strong>{g.inShort.map((s) => <>{s}.<br></>)}</strong></p>}
+    <div class="pb-actions"><a class="tg-btn tg-btn--tickets" href={g.button.link} {...ext(g.button.link)}>{g.button.label}</a></div>
+  </div>
+</div></section>
+
+{!!g.themes?.length && <section class="pb-cream"><div class="pb-in">
+  <h2>The <span>themes</span></h2>
+  <div class="pb-grid" style="margin-top:28px">{g.themes.map((t) => <article class="pb-card"><h3>{t.title}</h3>{t.text.map((p) => <p>{p}</p>)}</article>)}</div>
+</div></section>}
+
+<section style="padding-bottom:24px"><div class="pb-in">
+  <h2>Connecting <span>Ecosystems</span></h2>
+  <p class="lead tag" style="font-weight:400">The Gathering brings together people across all fields of systems change.</p></div>
+  <Ecosystems />
+</section>
+
+<section class="pb-photo" style="--below:var(--white)">
+  <img src="../images/pages/home/MAGKfZTQJH8.webp" alt="People talking around low wooden tables under a sun sail" loading="lazy">
+  <div class="pb-in"><div class="copy">
+    <h2>Activities</h2>
+    <p><strong>Each ticket holder is considered a co-creator of the Gathering.</strong> By purchasing a ticket, you are invited to think through what you would like to bring to the event: a workshop, an activity, a piece of art, music, a stand... Your imagination is the limit!</p>
+    <p>Joining any of the camps, you will gain access to the entire event location, be able to enjoy public activities as well as the private camp-member activities.</p>
+  </div></div>
+</section>
+<section class="pb-cream"><Programme /></section>
+
+<section><div class="pb-in pb-split">
+  <h2>The <span>How</span></h2>
+  <div>
+    <h3>What is a Camp?</h3>
+    <p>A camp is your <strong>temporary home</strong> at the gathering. A place to sleep, eat, relax, meet; a place to host activities &amp; events.</p>
+    <hr class="pb-rule">
+    <h3>Choosing your Camp...</h3>
+    <p>Selecting the camp you want to be a part of means that you are making a meaningful choice about the regenerative theme that you are most passionate about, the people you are most excited to co-create with and the sub-culture you most identify with.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="pb-in"><h2>Join <span>{name}</span></h2></div>
+  <SideHexes here={here} alts={['People working together with straw in a field', 'A woman working on a laptop at an outdoor table', 'Many hands holding soil together', 'People talking around low wooden tables under a sun sail', 'A musician playing a kora outside a tent', 'People meditating together']}>
+    <h4>Join a Camp</h4>
+    <p>Browse through the camps that have committed to the Gathering and buy a ticket to the one that you resonate with the most.</p>
+    {!!g.ticketIncludes?.length && <><p class="tag">Included:</p><ul class="checks">{g.ticketIncludes.map((x) => <li>{x}</li>)}</ul></>}
+    {!!g.ticketExcludes?.length && <><p class="tag">Not included:</p><ul>{g.ticketExcludes.map((x) => <li>{x}</li>)}</ul></>}
+    <div class="pb-actions"><a class="tg-btn tg-btn--tickets" href={g.button.link} {...ext(g.button.link)}>{g.button.label}</a></div>
+  </SideHexes>
+</section>
+
+{!!g.partners?.length && <section style="padding-top:0"><div class="pb-in pb-center">
+  <h2>Our <span>Partners</span></h2>
+  <div class="pb-logos few">{g.partners.map((p) => <a href={p.link} {...ext(p.link)}><img src={`../${p.logo}`} alt={p.name} loading="lazy"></a>)}</div>
+</div></section>}
+
+<section class="pb-cream pb-over" id="land" style="--top:clamp(40px,7vw,100px)"><div class="pb-in">
+  <div class="pb-land">
+    <h2>The <span>Land</span></h2>
+    <p class="lead">{g.land.text}</p>
+    {g.venueLink && <p><a href={g.venueLink} {...ext(g.venueLink)}>{g.venue}</a></p>}
+    {g.land.amenities && <p><strong>Amenities available on-site:</strong><br>{g.land.amenities}</p>}
+    <Amenities />
+  </div>
+</div>
+  <HexStage here={here} h={722} items={[[...photos[0], 971.0, 0.0, 492], ['logo', '', 835.0, 86.0, 118], [...photos[1], 703.0, 206.5, 250], [...photos[2], 569.0, 438.6, 250], [...photos[3], 837.0, 438.6, 250]]} />
+</section>
+
+{!!g.logistics?.length && <section id="logistics"><div class="pb-in"><h2>Logistics</h2>
+  <div class="pb-grid" style="margin-top:28px">{g.logistics.map((t) => <div><h3>{t.title}</h3>{t.text.map((p) => <p>{p}</p>)}</div>)}</div>
+</div></section>}
+
+{!!g.policies?.length && <section class="pb-cream"><div class="pb-in"><h2>Policies and <span>Conditions</span></h2>
+  <div class="pb-grid" style="margin-top:28px">{g.policies.map((t) => <div><h3>{t.title}</h3>{t.text.map((p) => <p>{p}</p>)}</div>)}</div>
+</div></section>}
+
+{!!g.faq?.length && <section id="faq"><div class="pb-in pb-faq">
+  <h2>FAQ</h2>
+  <div class="pb-qa one" style="margin-top:32px">{g.faq.map((q) => <div><h3>{q.title}</h3>{q.text.map((p) => <p>{p}</p>)}</div>)}</div>
+</div></section>}
+
+{!!g.team?.length && <section><div class="pb-in pb-center"><h2>Meet <span>the team</span></h2>
+  <div class="gp-team">{g.team.map((t) => <figure><div class="tg-hex tg-hex--soft"><img src={`../${t.photo}`} alt={t.name} loading="lazy"></div><figcaption>{t.link ? <a href={t.link} {...ext(t.link)}>{t.name}</a> : t.name}</figcaption></figure>)}</div>
+</div></section>}
+
+<section class="pb-photo big" style="--below:#081211">
+  <img src="../images/pages/home/MAGJyoa1fHE.webp" alt="A group of people talking outdoors at a Gathering" loading="lazy">
+  <div class="pb-in"><div class="copy"><h2>Our<br><span>Vision</span></h2><p class="lead">Catalyse the emergence of a regenerative ecosystem of collaboration.</p></div></div>
+</section>
+</main>
+</div>
+<Dna here={here} />
+<Footer here={here} />
+<script is:inline src="../style/hex.js"></script>
+</Page>
+<style>
+  .gp-team { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; margin-top: 28px; }
+  .gp-team figure { width: 220px; margin: 0; }
+  .gp-team figcaption { margin-top: 12px; }
+</style>

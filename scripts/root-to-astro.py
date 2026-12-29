@@ -15,6 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 file, key = sys.argv[1], sys.argv[2]
+# These pages are edited in src/pages/ now; converting the old root file again would undo that work.
+if key in ("home", "dna", "host-invite", "sitemap"):
+    sys.exit(f"{key}: edit its page in src/pages/ directly. The old {file} is no longer used.")
 src = (ROOT / file).read_text(encoding="utf-8")
 here = "" if file == "index.html" else file.replace("index.html", "")
 depth = here.count("/")

@@ -1,0 +1,17 @@
+---
+/* The ring of fields The Gathering connects. Used by /czechia and the gathering pages; paths are for a page one folder deep. */
+// name, place on Canva's ring (x, y), and 'l' where the text starts at x instead of centring on it
+const fields: [string, number, number, string?][] = [
+  ['Indigenous Knowledge', 642, 40], ['Sustainability', 459, 81], ['Regenerative Leadership,<br> Teams &amp; Organisations', 330, 150],
+  ['Circular Economy', 343, 221], ['Regenerative Finance', 312, 275], ['Bioregionalism', 317, 328], ['Spirituality', 367, 381],
+  ['Plant Medicine', 380, 435], ['Ecosystem Mapping<br> &amp; Weaving', 489, 506], ['Regenerative Travel &amp; Tourism', 768, 71, 'l'],
+  ['Regenerative Agriculture<br> &amp; Ecosystem Restoration', 846, 136, 'l'], ['Biophilic Design', 877, 208, 'l'],
+  ['Regenerative Marketing,<br> Storytelling &amp; Communications', 877, 278, 'l'], ['Post-growth', 870, 347, 'l'], ['Inner Development Goals', 845, 401, 'l'],
+  ['Regenerative Art', 805, 454, 'l'], ['Regenerative Education<br> &amp; Learning', 786, 525],
+];
+---
+  <div class="pb-wheel" style="margin-top:32px">
+    <svg viewBox="470 85 366 320" preserveAspectRatio="xMidYMid meet" class="arcs" aria-hidden="true" fill="none" stroke="#192f2b" stroke-width="29" stroke-linecap="round"><path d="M491.500 268A161.500 161.500 0 0 1 814.500 268" /><path d="M536.500 268A116.500 116.500 0 0 0 769.500 268" /></svg>
+    <img class="mark" src="../style/assets/logo-mark-dark.svg" alt="">
+    <ul>{fields.map(([f, x, y, l]) => <li class={l} style={`--x:${x};--y:${y}`} set:html={f} />)}</ul>
+  </div>

@@ -34,6 +34,10 @@ export default defineConfig({
     '/mexico-2026-crowdfunding/': '/',
     '/mexico-media-kit/': '/',
     '/mx-2026-artizen/': '/',
+    // Drafts and templates that Canva had published by mistake.
+    '/mexico-website-v3-esp-draft/': '/',
+    '/partnership-camp-invitation-template/': '/',
+    '/brand-agency-portfolio-website-in-white-black-sleek-monochrome-style/': '/',
     // Portugal 2026 and 2027 have their own website. The pages are kept, unpublished, in archive/portugal-2026-2027/.
     '/portugal/': 'https://gatheringoftribes.world/',
     '/portugal-pt/': 'https://gatheringoftribes.world/',

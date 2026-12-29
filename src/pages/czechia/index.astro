@@ -14,28 +14,13 @@ import HexPhotos from '../../components/HexPhotos.astro';
 import HexStage from '../../components/HexStage.astro';
 import EditionHexes from '../../components/EditionHexes.astro';
 import SideHexes from '../../components/SideHexes.astro';
+import Ecosystems from '../../components/Ecosystems.astro';
+import Programme from '../../components/Programme.astro';
+import Amenities from '../../components/Amenities.astro';
 import '../../styles/page-blocks.css';
 const here = 'czechia/';
 const join = 'https://app.the-gathering.earth/invite/2027-czechia/';
 const cz = 'images/pages/czechia/';
-const home = '../images/pages/home/';
-// name, place on Canva's ring (x, y), and 'l' where the text starts at x instead of centring on it
-const fields: [string, number, number, string?][] = [
-  ['Indigenous Knowledge', 642, 40], ['Sustainability', 459, 81], ['Regenerative Leadership,<br> Teams &amp; Organisations', 330, 150],
-  ['Circular Economy', 343, 221], ['Regenerative Finance', 312, 275], ['Bioregionalism', 317, 328], ['Spirituality', 367, 381],
-  ['Plant Medicine', 380, 435], ['Ecosystem Mapping<br> &amp; Weaving', 489, 506], ['Regenerative Travel &amp; Tourism', 768, 71, 'l'],
-  ['Regenerative Agriculture<br> &amp; Ecosystem Restoration', 846, 136, 'l'], ['Biophilic Design', 877, 208, 'l'],
-  ['Regenerative Marketing,<br> Storytelling &amp; Communications', 877, 278, 'l'], ['Post-growth', 870, 347, 'l'], ['Inner Development Goals', 845, 401, 'l'],
-  ['Regenerative Art', 805, 454, 'l'], ['Regenerative Education<br> &amp; Learning', 786, 525],
-];
-// icon, words, place in the honeycomb (column, row)
-const activities: [string, string, number, number][] = [
-  ['Presentations', 'Project<br>Presentations', 1, 0], ['Dialogue', 'Questions<br>&amp; Dialogue', 3, 0], ['Circles', 'Circles', 5, 0], ['Celebration', 'Celebration', 7, 0],
-  ['Networking', 'Ecosystem Building<br>&amp; Network Weaving', 2, 1], ['yinyang', '', 4, 1], ['Art', 'Art', 6, 1],
-  ['Workshops', 'Workshops<br>Case Clinics', 1, 2], ['Thinktank', 'Think Tanks<br>Workshops<br>Masterclasses', 3, 2], ['Wellness', 'Wellness<br>Mindfulness<br>Fitness', 5, 2], ['Dance', 'Dance', 7, 2],
-];
-const icon = (n: string) => `-webkit-mask-image:url(../style/assets/icons/program/${n}.svg);mask-image:url(../style/assets/icons/program/${n}.svg)`;
-const amenities = [['Forest', 'MAG5_xYnyS0-forest'], ['Parking', 'MAG5__vMdLM-parking'], ['Camping', 'MAG5_0pILHI-camping'], ['Toilets', 'MAG5_5hoMCQ-toilets'], ['Showers', 'MAG5_3k7Hbc-shower'], ['Food Vendors', 'MAG5_zuLiek-food'], ['Community Kitchens', 'MAG5_ztoJjw-kitchen'], ['Gathering Space', 'MAG5_zGNxNc-gathering'], ['Power', 'MAG5_7riMSo-power'], ['WiFi', 'MAG5_-nxQE4-shower-1']];
 ---
 <Page page="czechia">
 <HexDefs />
@@ -96,11 +81,7 @@ const amenities = [['Forest', 'MAG5_xYnyS0-forest'], ['Parking', 'MAG5__vMdLM-pa
 <section style="padding-bottom:24px"><div class="pb-in">
   <h2>Connecting ecosystems</h2>
   <p class="lead tag" style="font-weight:400">The Gathering brings together people across all fields of systems change.</p></div>
-  <div class="pb-wheel" style="margin-top:32px">
-    <svg viewBox="470 85 366 320" preserveAspectRatio="xMidYMid meet" class="arcs" aria-hidden="true" fill="none" stroke="#192f2b" stroke-width="29" stroke-linecap="round"><path d="M491.500 268A161.500 161.500 0 0 1 814.500 268" /><path d="M536.500 268A116.500 116.500 0 0 0 769.500 268" /></svg>
-    <img class="mark" src="../style/assets/logo-mark-dark.svg" alt="">
-    <ul>{fields.map(([f, x, y, l]) => <li class={l} style={`--x:${x};--y:${y}`} set:html={f} />)}</ul>
-  </div>
+  <Ecosystems />
 </section>
 
 <section class="pb-photo" style="--below:var(--white)">
@@ -126,13 +107,7 @@ const amenities = [['Forest', 'MAG5_xYnyS0-forest'], ['Parking', 'MAG5__vMdLM-pa
 </div></section>
 
 <section class="pb-cream">
-  <ul class="tg-comb prog-comb" aria-label="What happens at the Gathering" data-comb='{"w":266,"gap":9,"min":150,"design":{"from":821,"width":1440,"left":10}}'>
-    {activities.map(([n, words, c, r]) => n === 'yinyang'
-      ? <li class="prog-centre" data-c={c} data-r={r}><span>being &amp; doing</span><img src="../images/yin-yang.svg" alt="" width="149" height="149"><span>mind &amp; body</span></li>
-      : <li class="tg-hx tg-hx--light tg-hx--tile" data-c={c} data-r={r}><span class="tg-icon" style={icon(n)}></span><span set:html={words} /></li>)}
-    <li class="tg-hx tg-hx--plain prog-logo" data-deco data-c="0" data-r="1" aria-hidden="true"><img src="../style/assets/logo-mark-white.svg" alt=""></li>
-    <li class="tg-hx tg-hx--plain prog-logo" data-deco data-c="8" data-r="1" aria-hidden="true"><img src="../style/assets/logo-mark-white.svg" alt=""></li>
-  </ul>
+  <Programme />
 </section>
 
 <section class="pb-cream pb-over" id="land" style="--top:clamp(40px,7vw,100px)"><div class="pb-in">
@@ -140,7 +115,7 @@ const amenities = [['Forest', 'MAG5_xYnyS0-forest'], ['Parking', 'MAG5__vMdLM-pa
     <h2>The <span>Land</span></h2>
     <p class="lead">The Gathering Czechia 2027 will take place in a magical place of <a href="https://www.hostacov.com/" target="_blank" rel="noopener">Zámek Hostačov</a>, offering easy access and an immersive experience into nature.</p>
     <p><strong>Amenities available on-site:</strong><br>Parking, catering, showers and bathrooms, access to drinking water, (limited) electricity, indoor rooms, campsite, glamping (at extra cost), van camping, indoor and outdoor workshop spaces, a lake to swim in, a forest to walk through and much to explore.</p>
-    <ul class="pb-icons">{amenities.map(([l, i]) => <li><img src={`${home}${i}.webp`} alt="" loading="lazy">{l}</li>)}</ul>
+    <Amenities />
   </div>
 </div>
   <HexStage here={here} h={722} items={[[cz + 'MAHA2SLRq4E.webp', 'The lake and meadow at Zámek Hostačov, seen from above', 971.0, 0.0, 492], ['logo', '', 835.0, 86.0, 118], [cz + 'MAHBO8g8ZB4.webp', 'A bright château salon with tall windows and chandeliers', 703.0, 206.5, 250], [cz + 'MAHBOzDzeic.webp', 'A pond among trees in spring', 569.0, 438.6, 250], [cz + 'MAHBO7zADoY.webp', 'A vaulted room with sofas and floor cushions', 837.0, 438.6, 250]]} />

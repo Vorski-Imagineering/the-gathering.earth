@@ -3,6 +3,8 @@
    hand-written pages, so the site works at the domain and under a sub-path alike. */
 import data from '../../_layout/site.json';
 
+import { gatheringPages } from './gathering-pages';
+
 export interface PageLink { label: string; path: string; about?: string }
 export interface Group { title: string; about?: string; inFooter?: boolean; pages: PageLink[] }
 export interface Social { label: string; icon: string; url: string; wide?: boolean }
@@ -13,6 +15,11 @@ export const layout = data as unknown as {
   groups: Group[];
   social: Social[];
 };
+
+// The gatherings with a facts file (gatherings/) join the Gatherings column by themselves.
+const column = layout.groups.find((g) => g.title === 'Gatherings');
+for (const g of gatheringPages) if (g.data.live && column && !column.pages.some((p) => p.path === g.path))
+  column.pages.push({ label: `${g.data.place} ${g.data.year}`, path: g.path, about: `${g.name}, ${g.data.dates}.` });
 
 /** `here` is the page's own path from the site root ("" for home, "dna/"). */
 export const rootOf = (here: string) => '../'.repeat(here.split('/').length - 1);
@@ -26,7 +33,8 @@ export const rel = (here: string, path: string) => rootOf(here) + path || './';
    its link points at the full address on the domain, so it keeps working while Canva serves
    that domain and shows up as the gap it is in docs/plans/url-map.md. When a page is built,
    add it to BUILT_PAGES and the link becomes relative again. */
-export const BUILT_PAGES = ['', 'dna/', 'sitemap/', 'podcasts/', 'host-invite/', 'partner/', 'brand/', 'czechia/'];
+export const BUILT_PAGES = ['', 'dna/', 'sitemap/', 'podcasts/', 'host-invite/', 'partner/', 'brand/', 'czechia/', ...gatheringPages.map((g) => g.path)];
+export const archivePages = layout.groups.filter((g) => g.title === 'Archive').flatMap((g) => g.pages);
 const archive = new Set(layout.groups.filter((g) => g.title === 'Archive').flatMap((g) => g.pages.map((p) => p.path)));
 /** Portugal has its own website: every Portugal link goes there. A full address is used as it is. */
 export const isExternal = (path: string) => /^https?:/.test(path);

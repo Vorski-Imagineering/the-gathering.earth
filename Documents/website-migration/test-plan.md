@@ -4,11 +4,10 @@ How we know each rewritten page is ready to replace its Canva page, who checks w
 to be true before the domain switches. Part of the [website migration](README.md).
 
 - Written: 2026-12-11 (Victor Vorski, with Claude)
-- The pages: the 10 active pages in [inventory.csv](inventory.csv): `/`, `/dna`, `/host-invite`,
-  `/partner`, `/podcasts`, `/czechia`, `/portugal`, `/portugal-pt`, `/brand`, `/sitemap`, plus
-  any `decide` page the team chooses to rewrite.
-- Where to test: the preview, https://vorski-imagineering.github.io/the-gathering.earth/<path>/,
-  against the live Canva page, https://the-gathering.earth/<path>, until the switch.
+- The pages: the active pages in [inventory.csv](inventory.csv): `/`, `/dna`, `/host-invite`,
+  `/partner`, `/podcasts`, `/czechia`, `/brand`, `/sitemap`. Portugal has its own website.
+- Where to test: https://the-gathering.earth/<path>/, against the Canva design (the domain switched in
+  December 2026; the design IDs are in the inventory).
 
 ## Who checks what
 
@@ -27,26 +26,21 @@ signed it off. Tick it in the table at the end.
 
 ## A. Automated checks (each page)
 
-To build: `scripts/check-site.py`, run against a local server and against the preview.
+`python3 scripts/check-site.py` after `npm run build`; add `--base https://the-gathering.earth/` for the live
+site and `--devices` for four screen widths. For each page:
 
-1. **The page answers** at `/path` and `/path/` with status 200.
-2. **No broken links or files:** every link, image, font, stylesheet and script on the page
-   answers 200 (or is a redirect we meant). Links to pages not yet built are listed, not failed,
-   until the switch.
-3. **No Canva:** nothing loads from `canva.com`, `canva-embed.com`, `_assets/` or any Canva
-   runtime file; no `canva` iframes.
-4. **No other outside calls** except the ones we list on purpose (none today).
-5. **Every image has `alt` text** (empty `alt=""` only for decoration), and no image file is
-   over 1 MB.
+1. **It answers** at `/path` and `/path/`.
+2. **No broken links or files:** every link to our own site, picture, stylesheet, script and font answers.
+3. **Nothing loads from Canva.** (A link to a Canva template is fine.)
+4. **Nothing loads from another site.**
+5. **Every image has `alt` text** (empty only for decoration), and none is over 1 MB.
 6. **Weight:** the page with everything it loads is under 5 MB.
-7. **The draft marker:** while we are on github.io, the page has `noindex`; the switch removes it
-   everywhere at once.
-8. **The same header and footer** as every other active page: `python3 scripts/build-layout.py --check`
-   passes, and the page is in `_layout/site.json`.
-10. **Readable by agents:** the page's facts are in its text, it carries its JSON-LD, and it is
+7. **Findable:** no `noindex`, and its own canonical address.
+8. **The shared header and footer.**
+9. **Every URL kept** (whole site): every path in the inventory answers or forwards to a page that answers, and
+   every archive page has its banner and files that match Canva's checksums.
+10. **Readable by agents:** its JSON-LD (Organization on the home page, Event on a gathering's page), and it is
     listed in `llms.txt`, `sitemap.xml` and `pages.json`.
-9. **Every URL kept:** every path in the inventory and every link found on the old site answers
-   200 or the intended redirect (the whole site, before the switch).
 
 ## B. Side by side with Canva (each page)
 
@@ -119,13 +113,11 @@ For two weeks:
 
 | Page | Built (Wasay) | A automated | B side by side (Wasay) | C devices (Zainab) | Ready (Victor) |
 |---|---|---|---|---|---|
-| `/` | draft | | | | |
-| `/dna` | done 11 Dec (Claude with Victor, pilot) | pass 11 Dec | Wasay: final check | 1 open (dark peak still in Firefox on the phone), 2026-12-17 | |
-| `/host-invite` | | | | | |
-| `/partner` | | | | | |
-| `/podcasts` | | | | | |
-| `/czechia` | | | | | |
-| `/portugal` | | | | | |
-| `/portugal-pt` | | | | | |
-| `/brand` | | | | | |
-| `/sitemap` | | | | | |
+| `/` | built | pass 29 Dec | words compared: match | | |
+| `/dna` | built 11 Dec, brought closer to Canva 29 Dec | pass 29 Dec | words compared: match | | |
+| `/host-invite` | rebuilt 29 Dec | pass 29 Dec | words compared: match | | |
+| `/partner` | rebuilt 29 Dec | pass 29 Dec | words compared: match | | |
+| `/podcasts` | rebuilt 29 Dec | pass 29 Dec | words compared: match | | |
+| `/czechia` | built 28 Dec | pass 29 Dec | words compared: match | | |
+| `/brand` | built 28 Dec | pass 29 Dec |  | | |
+| `/sitemap` | built 11 Dec | pass 29 Dec | new page | | |
